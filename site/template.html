@@ -828,7 +828,7 @@ import dbis
 net = dbis.load("dbisf-BSSTNet")       # every model the same way; the weight file comes from Hugging Face on first use
 out = net.restore(frames)              # options: tile, tile_overlap, window, batch, precision, compile, out
 
-# the files: https://huggingface.co/Illaitar/&lt;model&gt;, or made from the authors' checkpoints
+# the files: https://huggingface.co/Illaitar/dbis (a folder per model), or made from the authors' checkpoints
 python -m dbis.convert NAFNet-64 NAFNet-GoPro-width64.pth          # -> weights/dbis/
 python -m dbis.convert BSSTNet BSST_gopro.pth raft-things.pth      # BSST and its RAFT
 python -m dbis.convert DSTNetPlus-L DSTNetPlus_L_gopro.pth</pre>
@@ -1191,7 +1191,11 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     } else {
       var more = h("a", { href: "#dbis" }, "What dbis is");
       more.addEventListener("click", function () { dlg.close(); });
-      left.append(h("p", null, "We port methods one at a time and check every output against the authors' code. NAFNet-64, BSSTNet and DSTNet+ L are done; this method is not yet."),
+      var done = [];   /* the methods that have our version, from the data, in leaderboard order */
+      ROWS.forEach(function (x) { if (dbisOf(x) && done.indexOf(x.name) < 0) done.push(x.name); });
+      var list = done.length > 1 ? done.slice(0, -1).join(", ") + " and " + done[done.length - 1] : done.join("");
+      left.append(h("p", null, "We port methods one at a time and check every output against the authors' code. "
+        + list + (done.length > 1 ? " are" : " is") + " done; this method is not yet."),
         h("p", { class: "gd-note" }, more));
     }
     var dl = h("dl", { class: "gd-dl" });

@@ -339,6 +339,7 @@ def split(page):
     s = s.replace('<a class="mark" href="#top">', '<a class="mark" href="index.html">', 1)
     # 2. in-page links -> the page that holds the section
     s = re.sub(r'href="#([a-z0-9-]+)"', lambda m: f'href="{PAGES[m.group(1)]}#{m.group(1)}"' if m.group(1) in PAGES else m.group(0), s)
+    s = re.sub(r'href: "#([a-z0-9-]+)"', lambda m: f'href: "{PAGES[m.group(1)]}#{m.group(1)}"' if m.group(1) in PAGES else m.group(0), s)
     # a name of the cloud opens its row in the leaderboard, which is on the Benchmarks page now
     s = s.replace('var lb = document.getElementById("leaderboard"); if (lb) lb.scrollIntoView();', 'location.href = "benchmarks.html#leaderboard";', 1)
     # 3. home text: subtitle under the authors, the problem instead of the lede, "We do" under it

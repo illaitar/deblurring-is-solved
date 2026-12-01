@@ -266,7 +266,7 @@ def _tag(name):
 FACTS["tag_dbis"], FACTS["tag_dbisf"] = _tag("dbis-plain-css.svg"), _tag("dbisf-plain-css.svg")
 FACTS["tag_dbis_big"], FACTS["tag_dbisf_big"] = _tag("dbis-css.svg"), _tag("dbisf-css.svg")
 DBIS_FILES = ["NAFNet-64.json", "BSSTNet.json", "DSTNetPlus-L.json", "Turtle.json"]      # results/dbis/<file>, each with a "site" block
-DBIS_URL = "https://huggingface.co/Illaitar/{model}/resolve/main/"   # one repository per model (dbis.url); None: "soon"
+DBIS_URL = "https://huggingface.co/Illaitar/dbis/resolve/main/{model}/"   # one repository, a folder per model (dbis.url); None: "soon"
 # 27.11: the dbis package for pip (pyproject.toml): distribution DBIS_DIST, installed from DBIS_FROM (a PEP 508 direct
 # reference; "" once it is on PyPI), described as coming from DBIS_WHERE; its size in KB of code
 DBIS_DIST, DBIS_FROM, DBIS_WHERE = "deblurring-is-solved", " @ git+https://github.com/illaitar/deblurring-is-solved", "GitHub"
