@@ -494,61 +494,65 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
   border-radius: 999px; color: var(--ink); font-size: .74rem; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
 .dav svg.dtag { height: .95em; }
 .fastv { display: block; color: var(--fast); font-weight: 600; margin-top: .1rem; }
-.getdlg { padding: 0; border: 1px solid var(--ink-16); border-radius: 1rem; background: var(--paper); color: var(--ink);
-  width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-shadow: 0 24px 64px rgba(0, 0, 0, .28); }
-.getdlg::backdrop { background: rgba(10, 12, 16, .55); }
-.gd-in { padding: 1.1rem 1.2rem 1.2rem; display: grid; gap: 1rem; }
+/* 01.12: the download window, one quiet column: the files (one row each: the name, what it is, the numbers, its button),
+   one code block to use it, a line of links */
+.getdlg { padding: 0; border: 1px solid var(--ink-8); border-radius: 18px; background: var(--paper); color: var(--ink);
+  width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+.getdlg::backdrop { background: rgba(10, 12, 16, .55); backdrop-filter: blur(3px); }
+.gd-in { padding: 1.5rem 1.6rem 1.4rem; display: grid; gap: 1.35rem; }
 .gd-top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-.gd-top h3 { margin: 0; font: 600 1.35rem/1.2 var(--display); }
-.gd-top .sub { margin: .25rem 0 0; }
-.gd-x { flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--ink-8); background: var(--paper); color: var(--ink-56);
-  font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.gd-top h3 { margin: 0; font: 700 1.6rem/1.1 var(--display); letter-spacing: -.025em; }
+.gd-top .sub { margin: .4rem 0 0; font-size: var(--t-s); color: var(--ink-56); }
+.gd-x { flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: var(--paper-2); color: var(--ink-56);
+  font-size: 1.2rem; line-height: 1; cursor: pointer; }
 .gd-x:hover { color: var(--ink); }
-.gd-cards { display: grid; grid-template-columns: 1.45fr 1fr; gap: .8rem; }
-@media (max-width: 44rem) { .gd-cards { grid-template-columns: 1fr; } }
-.gd-card { border-radius: .9rem; padding: .95rem 1rem; display: grid; gap: .75rem; align-content: start; min-width: 0; border: 1px solid var(--ink-8); }
-.gd-ours { background: color-mix(in srgb, var(--img) 9%, var(--paper)); border-color: color-mix(in srgb, var(--img) 40%, transparent); }
-.gd-h { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: 1.05rem; }
-.gd-h svg.dtag { height: 1.15em; }
-.gd-card p { margin: 0; font-size: var(--t-s); line-height: 1.5; }
-.gd-opt { background: var(--paper); border: 1px solid color-mix(in srgb, var(--img) 25%, var(--ink-8)); border-radius: .75rem; padding: .75rem .8rem; display: grid; gap: .6rem; min-width: 0; }
-.gd-on { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; align-items: baseline; }
-.gd-on code { font: 600 var(--t-s)/1.3 var(--mono); }
-.gd-kind { font-size: var(--t-xs); color: var(--ink-56); }
-.gd-kind.f { color: var(--fast); font-weight: 600; }
-.gd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
-@media (max-width: 30rem) { .gd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.gd-st { display: grid; gap: .1rem; min-width: 0; align-content: start; }
-.gd-st .l { font-size: .7rem; color: var(--ink-56); line-height: 1.2; }
-.gd-st .val { font: 600 1rem/1.25 var(--display); font-variant-numeric: tabular-nums; }
-.gd-st .d { font-size: .72rem; color: var(--ink-56); }
-.gd-st .d.good { color: var(--fast); font-weight: 600; }
-.gd-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border-radius: 999px; padding: .5rem 1rem; font: 600 var(--t-s)/1.2 var(--sans);
-  text-decoration: none; cursor: pointer; border: 1px solid transparent; justify-self: start; max-width: 100%; }
-.gd-btn.pri { background: var(--img); color: var(--on-img); }
-.gd-btn.pri[aria-disabled="true"] { background: var(--ink-8); color: var(--ink-56); cursor: default; }
-.gd-btn.ghost { border-color: var(--ink-16); color: var(--ink); background: var(--paper); overflow-wrap: anywhere; }
-.gd-btn.ghost:hover { border-color: var(--ink-40); }
-.gd-note { font-size: var(--t-xs); color: var(--ink-56); }
-.gd-base { font-size: var(--t-xs); color: var(--ink-72); }
-.gd-code { position: relative; min-width: 0; }
-.gd-code pre.code { font-size: .72rem; padding-right: 4rem; }
-.gd-copy { position: absolute; top: .45rem; right: .45rem; font: 500 .7rem/1 var(--sans); border: 1px solid var(--ink-16); background: var(--paper);
-  color: var(--ink-72); border-radius: 999px; padding: .3rem .55rem; cursor: pointer; }
-.gd-save { right: 3.6rem; }
-.gd-code pre.code.two { padding-right: 8.5rem; }
-.gd-dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin: 0; font-size: var(--t-s); }
-/* 27.11: "Run it": an install line and a command or a script, put together from three choices */
-.gd-run { display: grid; gap: .55rem; min-width: 0; }
-.gd-runh { font-weight: 600; font-size: var(--t-s); }
-.gd-segrow { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
-.gd-segrow .l { font-size: var(--t-xs); color: var(--ink-56); min-width: 3.6rem; }
-.gd-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ink-16); border-radius: 999px; padding: 2px; background: var(--paper); }
-.gd-seg button { font: 500 var(--t-xs)/1.2 var(--sans); border: 0; background: none; color: var(--ink-72); padding: .32rem .7rem; border-radius: 999px; cursor: pointer; }
-.gd-seg button[aria-checked="true"] { background: var(--img); color: var(--on-img); font-weight: 600; }
+.gd-cards { display: grid; gap: 1.35rem; min-width: 0; }
+.gd-files { display: grid; min-width: 0; }
+.gd-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem 1rem; padding: .85rem 0;
+  border-top: 1px solid var(--ink-8); min-width: 0; }
+.gd-file:last-child { border-bottom: 1px solid var(--ink-8); }
+.gd-fn { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .65rem; min-width: 0; }
+.gd-fn code { font: 600 .95rem/1.3 var(--mono); overflow-wrap: anywhere; }
+.gd-fn .nm { font: 600 .95rem/1.3 var(--sans); }
+.gd-fn .k { font-size: var(--t-xs); color: var(--ink-56); }
+.gd-fn .k.f { color: var(--fast); font-weight: 600; }
+.gd-fm { grid-column: 1; font-size: var(--t-s); line-height: 1.45; color: var(--ink-56); font-variant-numeric: tabular-nums; }
+.gd-fm b { font-weight: 600; color: var(--fast); }
+.gd-file > .gd-btn { grid-column: 2; grid-row: 1 / span 2; }
+.gd-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; padding: .5rem .95rem;
+  font: 600 var(--t-s)/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--ink-16); color: var(--ink);
+  background: var(--paper); white-space: nowrap; }
+.gd-btn:hover { border-color: var(--ink-40); }
+.gd-btn.pri { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.gd-btn.pri:hover { background: var(--ink-72); border-color: var(--ink-72); }
+.gd-btn[aria-disabled="true"] { background: var(--ink-8); border-color: transparent; color: var(--ink-56); cursor: default; }
+.gd-btn svg { width: 1em; height: 1em; flex: none; }
+.gd-use { display: grid; gap: .6rem; min-width: 0; }
+.gd-useh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.gd-useh b { font: 600 1rem/1.2 var(--display); }
+.gd-sw { display: flex; flex-wrap: wrap; gap: .4rem; }
+.gd-seg { display: inline-flex; border: 1px solid var(--ink-16); border-radius: 999px; padding: 2px; background: var(--paper); }
+.gd-seg button { font: 500 var(--t-xs)/1.2 var(--sans); border: 0; background: none; color: var(--ink-56); padding: .3rem .7rem;
+  border-radius: 999px; cursor: pointer; }
+.gd-seg button:hover { color: var(--ink); }
+.gd-seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .gd-seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.gd-dl dt { color: var(--ink-56); }
-.gd-dl dd { margin: 0; min-width: 0; }
+.gd-code { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; min-width: 0; }
+.gd-code pre.code { flex: 1 1 100%; min-width: 0; font-size: .74rem; line-height: 1.7; padding: .85rem 1rem; white-space: pre; overflow-x: auto; }
+.gd-copy { font: 500 .7rem/1 var(--sans); border: 1px solid var(--ink-16); background: var(--paper);
+  color: var(--ink-72); border-radius: 999px; padding: .32rem .6rem; cursor: pointer; }
+.gd-copy:hover { color: var(--ink); border-color: var(--ink-40); }
+.gd-note { margin: 0; font-size: var(--t-xs); line-height: 1.5; color: var(--ink-56); }
+.gd-none { margin: 0; font-size: var(--t-s); line-height: 1.55; color: var(--ink-72); }
+.gd-foot { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: var(--t-xs); color: var(--ink-56); }
+.gd-foot a { color: var(--ink-72); text-decoration: none; }
+.gd-foot a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-40); }
+.gd-foot code { font-size: .95em; }
+@media (max-width: 30rem) {
+  .gd-in { padding: 1.15rem 1.1rem 1.1rem; }
+  .gd-file { grid-template-columns: minmax(0, 1fr); }
+  .gd-file > .gd-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .45rem; }
+}
 
 /* 27.11: anatomy of the networks (section 05): a share matrix (network x scale) and one silhouette per network,
    x = the blocks in the order the forward pass runs them, y = their scale, colour = parameters or FLOPs */
@@ -1155,7 +1159,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
   var dlg = document.getElementById("getdlg");
   document.getElementById("getdlg-x").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
-  function copyBox(text, filename) {
+  function copyBox(text, filename, saveText) {
     var pre = h("pre", { class: "code" + (filename ? " two" : "") }, text), b = h("button", { type: "button", class: "gd-copy" }, "Copy");
     var select = function () { var rg = document.createRange(); rg.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(rg); };
     b.addEventListener("click", function () {
@@ -1164,9 +1168,9 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     });
     var box = h("div", { class: "gd-code" }, pre, b);
     if (filename) {        // 27.11: the same text as a file
-      var d = h("button", { type: "button", class: "gd-copy gd-save", title: "Save as " + filename }, "Download");
+      var d = h("button", { type: "button", class: "gd-copy gd-save", title: "Save as " + filename }, "Save as file");
       d.addEventListener("click", function () {
-        var url = URL.createObjectURL(new Blob([text + "\n"], { type: "text/plain" })), a = h("a", { href: url, download: filename });
+        var url = URL.createObjectURL(new Blob([(saveText || text) + "\n"], { type: "text/plain" })), a = h("a", { href: url, download: filename });
         document.body.append(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       });
@@ -1230,97 +1234,91 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         launch + " " + m.name + init + " --data \"$DATA\" --out \"$OUT\"",
         "echo \"weights: $OUT (python: dbis.load('" + m.name + "', weights_dir='$OUT'))\""]).join("\n") };
   }
-  function runBuilder(r, v) {
-    var inputs = r.task === "video" ? [["video", "Video file"], ["frames", "Frames folder"]]
-      : [["image", "Image"], ["frames", "Frames folder"], ["video", "Video file"]];
-    if (!inputs.some(function (o) { return o[0] === RUN.input; })) RUN.input = inputs[0][0];
-    var rows = h("div", { class: "gd-run" }), code = h("div", { class: "gd-run" });
-    function seg(key, label, opts) {
-      var g = h("div", { class: "gd-seg", role: "radiogroup", "aria-label": label });
-      opts.forEach(function (o) {
-        var b = h("button", { type: "button", role: "radio", "aria-checked": String(RUN[key] === o[0]) }, o[1]);
-        b.addEventListener("click", function () { RUN[key] = o[0]; layout(); });
-        g.append(b);
-      });
-      return h("div", { class: "gd-segrow" }, h("span", { class: "l" }, label), g);
-    }
-    function layout() {
-      var v2 = seg("ver", "Version", v.models.slice().reverse().map(function (x) { return [x.kind, x.kind === "dbisf" ? "dbisf, fast" : "dbis, exact"]; }));
-      rows.replaceChildren.apply(rows, [seg("task", "Task", [["run", "Restore"], ["train", "Train"]]), v2].concat(RUN.task === "run"
-        ? [seg("input", "Input", inputs), seg("as", "As", [["cli", "Command line"], ["py", "Python"]])]
-        : [seg("init", "Start", [["released", "Released weights"], ["scratch", "From scratch"]]), seg("gpus", "GPUs", [["all", "All of them"], ["one", "One"]])]));
-      draw();
-    }
+  /* 01.12: the download window. One row per file (ours first: dbisf, the one to take, then dbis; the authors' code last),
+     then one code block for the chosen version and task, then a line of links. dbis.load fetches the weight file from
+     Hugging Face (Illaitar/dbis, a folder per model) on first use */
+  var DL_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
+  var HF_DBIS = "https://huggingface.co/Illaitar/dbis";
+  function gdSeg(label, opts, val, set) {
+    var g = h("div", { class: "gd-seg", role: "radiogroup", "aria-label": label });
+    opts.forEach(function (o) {
+      var b = h("button", { type: "button", role: "radio", "aria-checked": String(val === o[0]) }, o[1]);
+      b.addEventListener("click", function () { set(o[0]); });
+      g.append(b);
+    });
+    return g;
+  }
+  function gdFile(nameEl, kind, fast, meta, btn, about) {
+    var row = h("div", { class: "gd-file" }, h("div", { class: "gd-fn" }, nameEl, kind ? h("span", { class: "k" + (fast ? " f" : "") }, kind) : ""), meta, btn);
+    if (about) row.title = about;
+    return row;
+  }
+  function gdUse(r, v) {
+    var box = h("div", { class: "gd-use" });
+    RUN.input = r.task === "video" ? "video" : "image";
     function draw() {
       var m = v.models.filter(function (x) { return x.kind === RUN.ver; })[0] || v.models[v.models.length - 1];
-      var pip = "pip install \"" + v.dist + (v.extra ? "[" + v.extra + "]" : "") + v.from + "\"", sc = runScript(r, v, m, pip);
+      var pip = "pip install \"" + v.dist + (v.extra ? "[" + v.extra + "]" : "") + v.from + "\"", io = RUN_IO[RUN.input];
+      var text = RUN.task === "run"
+        ? [pip, "python -m dbis.run " + m.name + " " + io[0] + " " + io[1]].join("\n")
+        : [pip, "python -m dbis.train " + m.name + " --plan --data DATA --out runs/" + m.name + "   # once per machine",
+           "torchrun --standalone --nproc-per-node $(nvidia-smi -L | wc -l) -m dbis.train " + m.name + " --data DATA --out runs/" + m.name].join("\n");
+      var sc = runScript(r, v, m, pip);
       var note = RUN.task === "run"
-        ? "pip installs the dbis package (" + v.wheel_kb + " KB of code) from " + v.where + "; on the first run dbis.load fetches " +
-          m.file + " (" + m.mb + " MB) from Hugging Face and checks its sha256." +
-          (RUN.input === "video" ? " Video files are read and written with ffmpeg, which must be on PATH." : "") +
-          " A GPU is used when there is one (--device cpu otherwise)."
-        : "The plan step runs a few training steps at growing batch sizes, times the frame readers on your data and writes plan.json; " +
-          "the training then uses the largest batch that fits and reaches the recipe's global batch by accumulation, so any GPU " +
-          "gives the same training, only faster or slower. The recipe and our memory table per model: DBIS.md, Training.";
-      code.replaceChildren(copyBox(sc.text, sc.file), h("p", { class: "gd-note" }, note));
+        ? "dbis.load fetches " + m.file + " (" + m.mb + " MB) from Hugging Face on first use and checks its sha256." +
+          (RUN.input === "video" ? " Video files need ffmpeg on PATH." : " Also a folder of frames or a video.")
+        : "The plan step measures the batch, precision and frame reader for this machine; the training keeps the authors' recipe.";
+      var head = h("div", { class: "gd-useh" }, h("b", null, "Use it"), h("div", { class: "gd-sw" },
+        gdSeg("Task", [["run", "Restore"], ["train", "Train"]], RUN.task, function (x) { RUN.task = x; draw(); }),
+        gdSeg("Version", v.models.slice().reverse().map(function (x) { return [x.kind, x.kind]; }), m.kind, function (x) { RUN.ver = x; draw(); })));
+      box.replaceChildren(head, copyBox(text, sc.file, sc.text), h("p", { class: "gd-note" }, note));
     }
-    var box = h("div", { class: "gd-run" }, h("div", { class: "gd-runh" }, "Run it"), rows, code);
-    layout();
+    draw();
     return box;
-  }
-  function stat(label, val, d) {
-    return h("div", { class: "gd-st" }, h("span", { class: "l" }, label), h("span", { class: "val" }, val),
-      h("span", { class: "d" + (d && d[1] ? " good" : "") }, d ? d[0] : ""));
   }
   function openGet(r) {
     var v = dbisOf(r), repo = (D.repo || {})[r.key] || (D.repo || {})[r.base];
     document.getElementById("getdlg-t").textContent = r.name;
     document.getElementById("getdlg-s").textContent = metaText(r) + " · trained on " + r.train;
-    var left = h("section", { class: "gd-card gd-ours", "aria-label": "Our version" }), hd = h("div", { class: "gd-h" });
-    hd.innerHTML = D.tags.dbis;
-    hd.append(h("span", null, v ? "our version" : "our version: not yet"));
-    left.append(hd);
+    var files = h("div", { class: "gd-files" }), parts = [files];
+    if (v) v.models.slice().reverse().forEach(function (m) {    /* dbisf first */
+      var f = m.kind === "dbisf", meta = h("div", { class: "gd-fm" }, m.mb + " MB · " + fmtT(m.ms) + " per 720p frame");
+      var gains = [m.d_mb, m.d_ms].filter(function (d) { return d && d[1]; }).map(function (d) { return d[0]; });
+      if (gains.length) meta.append(" · ", h("b", null, gains.join(", ")));
+      meta.append(" · " + (f ? "GoPro PSNR " + (m.d_psnr ? m.d_psnr[0] : fx(m.psnr, 2)) : "the authors' outputs"));
+      var btn;
+      if (m.url) { btn = h("a", { class: "gd-btn" + (f ? " pri" : ""), href: m.url, download: m.file }); btn.innerHTML = DL_ICON; btn.append(m.ext); }
+      else btn = h("span", { class: "gd-btn", "aria-disabled": "true", title: "The weight file is not hosted yet" }, "soon");
+      files.append(gdFile(h("code", null, m.name), f ? "fast and light" : "exact", f, meta, btn, m.about));
+    });
+    var a = v && v.authors, ometa = h("div", { class: "gd-fm" }, a
+      ? a.mb + " MB · " + fmtT(a.ms) + " per 720p frame · GoPro PSNR " + fx(a.psnr, 2)
+      : [r.params ? fx(r.params, 1) + " M parameters" : "", r.ms ? fmtT(r.ms) + " per 720p frame" : ""].filter(Boolean).join(" · "));
+    var host = repo ? (/github\.com/.test(repo) ? "GitHub" : repo.replace(/^https?:\/\//, "").split("/")[0]) : "";
+    files.append(gdFile(h("span", { class: "nm" }, "Authors' code"), "as scored in the leaderboard", false, ometa,
+      repo ? h("a", { class: "gd-btn", href: repo, target: "_blank", rel: "noopener" }, host + " ↗") : h("span", { class: "gd-btn", "aria-disabled": "true" }, "no public code")));
     if (v) {
-      var a = v.authors;
-      left.append(h("p", { class: "gd-base" }, "Compared with the authors' code: " + a.mb + " MB, " + fmtT(a.ms) + " per frame, load " + fx(a.load, 2) + " s, GoPro PSNR " + fx(a.psnr, 4) + " dB."));
-      v.models.forEach(function (m) {
-        var o = h("div", { class: "gd-opt" },
-          h("div", { class: "gd-on" }, h("code", null, m.name), h("span", { class: "gd-kind" + (m.kind === "dbisf" ? " f" : "") }, m.kind === "dbisf" ? "fast and light" : "same outputs as the authors")),
-          h("div", { class: "gd-stats" }, stat("Weights", m.mb + " MB", m.d_mb), stat("Per 720p frame", fmtT(m.ms), m.d_ms),
-            stat("Load", fx(m.load, 2) + " s", m.d_load), stat("GoPro PSNR", fx(m.psnr, 4), m.d_psnr)));
-        if (m.about) o.append(h("p", { class: "gd-note" }, m.about));
-        if (m.url) o.append(h("a", { class: "gd-btn pri", href: m.url, download: m.file }, "Download " + m.ext));
-        else o.append(h("span", { class: "gd-btn pri", "aria-disabled": "true", title: "The weight files are not hosted yet" }, "Download · soon"));
-        left.append(o);
-      });
       var hosted = v.models.some(function (m) { return m.url; });
-      if (hosted && v.wheel) left.append(runBuilder(r, v));
-      else left.append(h("p", { class: "gd-note" }, "Until the files are hosted, the converter makes them from the authors' checkpoint (" + v.checkpoint + "):"),
-        copyBox("pip install " + v.pip + "\npython -m dbis.convert " + v.source + " " + v.checkpoint + "\npython -c \"import dbis; net = dbis.load('" + v.models[v.models.length - 1].name + "')\""));
-      left.append(
-        ...(hosted ? [h("p", { class: "gd-note" }, "Or make the weights from the authors' checkpoint: python -m dbis.convert " + v.source + " " + v.checkpoint + ".")] : []),
-        ...(v.extra_note ? [h("p", { class: "gd-note" }, v.extra_note)] : []),
-        h("p", { class: "gd-note" }, (v.note || "") + " ",
-          h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed")));
+      if (hosted && v.wheel) parts.push(gdUse(r, v));
+      else parts.push(h("div", { class: "gd-use" }, h("div", { class: "gd-useh" }, h("b", null, "Make the weights")),
+        copyBox("pip install " + v.pip + "\npython -m dbis.convert " + v.source + " " + v.checkpoint + "\npython -c \"import dbis; net = dbis.load('" + v.models[v.models.length - 1].name + "')\""),
+        h("p", { class: "gd-note" }, "Until the files are hosted, the converter makes them from the authors' checkpoint (" + v.checkpoint + ").")));
+      if (v.extra_note) parts.push(h("p", { class: "gd-note" }, v.extra_note));
+      var foot = h("div", { class: "gd-foot" });
+      if (hosted) foot.append(h("a", { href: HF_DBIS, target: "_blank", rel: "noopener" }, "Hugging Face ↗"));
+      foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"),
+        h("span", null, "From the authors' checkpoint: ", h("code", null, "python -m dbis.convert " + v.source + " " + v.checkpoint)));
+      parts.push(foot);
+      if (v.note) parts.push(h("p", { class: "gd-note" }, v.note));
     } else {
-      var more = h("a", { href: "download.html#dbis" }, "What dbis is");
-      more.addEventListener("click", function () { dlg.close(); });
       var done = [];   /* the methods that have our version, from the data, in leaderboard order */
       ROWS.forEach(function (x) { if (dbisOf(x) && done.indexOf(x.name) < 0) done.push(x.name); });
       var list = done.length > 1 ? done.slice(0, -1).join(", ") + " and " + done[done.length - 1] : done.join("");
-      left.append(h("p", null, "We port methods one at a time and check every output against the authors' code. "
-        + list + (done.length > 1 ? " are" : " is") + " done; this method is not yet."),
-        h("p", { class: "gd-note" }, more));
+      var more = h("a", { href: "download.html#dbis" }, "What dbis is");
+      more.addEventListener("click", function () { dlg.close(); });
+      parts.push(h("p", { class: "gd-none" }, "Our version of this method is not ready yet. Ported so far: " + list + ". "), h("div", { class: "gd-foot" }, more));
     }
-    var dl = h("dl", { class: "gd-dl" });
-    var add = function (k, x) { if (x) dl.append(h("dt", null, k), h("dd", null, x)); };
-    add("Venue", ((r.venue ? r.venue + " " : "") + (r.year || "")).trim()); add("Variant", variantText(r)); add("Trained on", r.train);
-    add("Parameters", r.params ? fx(r.params, 1) + " M" : null); add("Latency", r.ms ? fx(r.ms, 1) + " ms per frame" : null);
-    var right = h("section", { class: "gd-card gd-orig", "aria-label": "Original" }, h("div", { class: "gd-h" }, h("span", null, "Original")),
-      h("p", { class: "gd-note" }, "The authors' code and released checkpoint, as scored in this leaderboard."),
-      repo ? h("a", { class: "gd-btn ghost", href: repo, target: "_blank", rel: "noopener" }, repo.replace("https://", "") + " ↗")
-           : h("p", { class: "gd-note" }, "No public repository."), dl);
-    document.getElementById("getdlg-c").replaceChildren(left, right);
+    document.getElementById("getdlg-c").replaceChildren.apply(document.getElementById("getdlg-c"), parts);
     dlg.showModal();
   }
 
