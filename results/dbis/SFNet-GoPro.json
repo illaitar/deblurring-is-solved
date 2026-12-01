@@ -1,0 +1,129 @@
+{
+ "models": {
+  "dbis-SFNet": {
+   "kind": "dbis",
+   "source": "SFNet-GoPro",
+   "method": "SFNet",
+   "venue": "ICLR 2023",
+   "paper": "Selective Frequency Network for Image Restoration",
+   "code": "https://github.com/c-yn/SFNet",
+   "trained_on": "GoPro",
+   "row": "SFNet",
+   "file": "dbis-SFNet.safetensors",
+   "store": "float32",
+   "sha256": "9fdc4c465f55350b083b83c5eedd5a94a57e226c4d1399660e07b5736ba3a3e3",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SFNet/dbis-SFNet.safetensors",
+   "bytes": 53203220,
+   "authors_gopro_psnr": 32.7705,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "sfnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.6676,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.955474853515625,
+     "psnr_authors_report": 33.955474853515625,
+     "psnr_now": 33.95547,
+     "frames_used": "all",
+     "per_frame": [
+      33.9033,
+      33.6091,
+      34.354
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.513429641723633e-07,
+    "psnr_authors": 33.955474853515625,
+    "psnr_dbis": 33.955474853515625,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, fp16 autocast (benchmark meta.json); dbis-SFNetTLC = authors' test mode AvgPool2d base 80"
+   },
+   "gopro_psnr": 32.7705,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-SFNetTLC": {
+   "kind": "dbis",
+   "source": "SFNet-GoPro",
+   "method": "SFNet",
+   "venue": "ICLR 2023",
+   "paper": "Selective Frequency Network for Image Restoration",
+   "code": "https://github.com/c-yn/SFNet",
+   "trained_on": "GoPro",
+   "row": "SFNet_TLC",
+   "file": "dbis-SFNetTLC.safetensors",
+   "store": "float32",
+   "sha256": "088e46f1e3276750af0f583aa89b413ff982b77c7391dae6b38f44a51e9736ab",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SFNetTLC/dbis-SFNetTLC.safetensors",
+   "bytes": 53203220,
+   "authors_gopro_psnr": 33.2252,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "sfnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.1025,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.513429641723633e-07,
+    "psnr_authors": 33.955474853515625,
+    "psnr_dbis": 33.955474853515625,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, fp16 autocast (benchmark meta.json); dbis-SFNetTLC = authors' test mode AvgPool2d base 80"
+   },
+   "gopro_psnr": 33.2252,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "SFNet, GoPro weights",
+  "row_key": "SFNet",
+  "source": "SFNet-GoPro",
+  "checkpoint": "GOPRO.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-SFNet"
+  },
+  "all_models": [
+   "dbis-SFNet",
+   "dbis-SFNetTLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 53203220,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.7705,
+   "dbis": 32.7705,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

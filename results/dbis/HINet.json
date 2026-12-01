@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-HINet": {
+   "kind": "dbis",
+   "source": "HINet",
+   "method": "HINet",
+   "venue": "CVPR Workshops 2021",
+   "paper": "HINet: Half Instance Normalization Network for Image Restoration",
+   "code": "https://github.com/megvii-model/HINet",
+   "trained_on": "GoPro",
+   "row": "HINet",
+   "file": "dbis-HINet.safetensors",
+   "store": "float32",
+   "sha256": "6a0e9f31cca87ecefac216a1b02333d155e840f80016052e23b5774806cbfbc5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-HINet/dbis-HINet.safetensors",
+   "bytes": 354694016,
+   "authors_gopro_psnr": 32.9013,
+   "license": "MIT, Copyright (c) 2021 megvii-model",
+   "port": "hinet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.3471,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.709506648056376,
+     "psnr_authors_report": 33.709506648056376,
+     "psnr_now": 33.70951,
+     "frames_used": "all",
+     "per_frame": [
+      33.4348,
+      33.4587,
+      34.235
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.709506648056376,
+    "psnr_dbis": 33.709506648056376,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16 (fastbl adapter), fp32, TF32 off"
+   },
+   "gopro_psnr": 32.9013,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 29.93,
+   "authors_bytes": null
+  },
+  "dbisf-HINet": {
+   "kind": "dbisf",
+   "source": "HINet",
+   "method": "HINet",
+   "venue": "CVPR Workshops 2021",
+   "paper": "HINet: Half Instance Normalization Network for Image Restoration",
+   "code": "https://github.com/megvii-model/HINet",
+   "trained_on": "GoPro",
+   "row": "HINet",
+   "file": "dbisf-HINet.wpk",
+   "store": "qc32",
+   "sha256": "2da522fca3516c6b43533d83baf8fe7799a07e38bc5b30d0b54dfb8f0f34772f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-HINet/dbisf-HINet.wpk",
+   "bytes": 78722867,
+   "authors_gopro_psnr": 32.9013,
+   "license": "MIT, Copyright (c) 2021 megvii-model",
+   "port": "hinet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.3173,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00821,
+   "gopro_psnr": 32.89309,
+   "sets_delta_db": {
+    "gopro": -0.00821,
+    "reds_val": 0.007,
+    "bsd2": -0.01255,
+    "dvd": -0.00834,
+    "realblur_j": -0.00052,
+    "realblur_r": -0.00583,
+    "gsblur": -0.00805,
+    "miore": 0.00628
+   },
+   "latency_ms": 27.398,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 29.93,
+   "latency_source": "same node",
+   "authors_bytes": 354710000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "HINet, GoPro weights",
+  "row_key": "HINet",
+  "source": "HINet",
+  "checkpoint": "HINet-GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-HINet",
+   "dbisf": "dbisf-HINet"
+  },
+  "all_models": [
+   "dbis-HINet",
+   "dbisf-HINet"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 29.93,
+   "dbis": null,
+   "dbisf": 27.398
+  },
+  "weights_bytes": {
+   "authors": 354710000,
+   "dbis": 354694016,
+   "dbisf": 78722867
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.9013,
+   "dbis": 32.9013,
+   "dbisf": 32.89309
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

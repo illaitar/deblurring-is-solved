@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DATPRL-IR": {
+   "kind": "dbis",
+   "source": "DATPRL-IR",
+   "method": "DATPRL-IR",
+   "venue": "ICLR 2026",
+   "paper": "Learning Domain-Aware Task Prompt Representations for Multi-Domain All-in-One Image Restoration",
+   "code": "https://github.com/GuangluDong0728/DATPRL-IR",
+   "trained_on": "mix",
+   "row": "DATPRL-IR",
+   "file": "dbis-DATPRL-IR.safetensors",
+   "store": "float32",
+   "sha256": "f396f46268aea092f54ddb55ef71a275ee34d8c105b044d285b69f29dd1f8ebc",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DATPRL-IR/dbis-DATPRL-IR.safetensors",
+   "bytes": 170341108,
+   "authors_gopro_psnr": 29.7124,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui (All_in_One/LICENSE)",
+   "port": "datprlir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.1432,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.52226370131477,
+     "psnr_authors_report": 30.52226370131477,
+     "psnr_now": 30.52227,
+     "frames_used": "all",
+     "per_frame": [
+      30.507,
+      30.2531,
+      30.8067
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.52226370131477,
+    "psnr_dbis": 30.52226370131477,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 32, fp16 autocast (benchmark meta.json)"
+   },
+   "gopro_psnr": 29.7124,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DATPRL-IR, mix weights",
+  "row_key": "DATPRL-IR",
+  "source": "DATPRL-IR",
+  "checkpoint": "5task_epoch=131-step=2695780.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DATPRL-IR"
+  },
+  "all_models": [
+   "dbis-DATPRL-IR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 170341108,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.7124,
+   "dbis": 29.7124,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

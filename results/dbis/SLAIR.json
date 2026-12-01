@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-SLAIR": {
+   "kind": "dbis",
+   "source": "SLAIR",
+   "method": "SLAIR",
+   "venue": null,
+   "paper": null,
+   "code": "https://github.com/Fightforql/SLAIR",
+   "trained_on": "mix",
+   "row": "SLAIR",
+   "file": "dbis-SLAIR.safetensors",
+   "store": "float32",
+   "sha256": "4504cebaaff3f983a213aedd6e0a6b4271d8e4e11213efa9cbe9fafb4a713f7d",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SLAIR/dbis-SLAIR.safetensors",
+   "bytes": 3119288204,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2024 HUST Vision Lab (repository LICENSE); HF weights ash1313/SLAIR state no license",
+   "port": "slair",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 21.0122,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 24.6858011502577,
+     "psnr_authors_report": 24.685801842348052,
+     "psnr_now": 24.6858,
+     "frames_used": "all",
+     "per_frame": [
+      24.1602,
+      24.6389,
+      25.2583
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.003921627998352051,
+    "psnr_authors": 24.685801842348052,
+    "psnr_dbis": 24.6858011502577,
+    "frames": 3,
+    "preset": "whole frame (replicate pad 16), fp32, seed 0 per frame, 5 Euler points"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "SLAIR, mix weights",
+  "row_key": "SLAIR",
+  "source": "SLAIR",
+  "checkpoint": "0100000.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-SLAIR"
+  },
+  "all_models": [
+   "dbis-SLAIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 3119288204,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

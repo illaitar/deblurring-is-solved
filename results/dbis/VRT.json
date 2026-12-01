@@ -1,0 +1,96 @@
+{
+ "models": {
+  "dbis-VRT": {
+   "kind": "dbis",
+   "source": "VRT",
+   "method": "VRT",
+   "venue": "IEEE TIP 2024 (arXiv 2201.12288)",
+   "paper": "VRT: A Video Restoration Transformer",
+   "code": "https://github.com/JingyunLiang/VRT",
+   "trained_on": "GoPro",
+   "row": "VRT",
+   "file": "dbis-VRT.safetensors",
+   "store": "float32",
+   "sha256": "f73ed4bb3deb8b0dc59cb026ec73d3058bbcd308ae0a6d0d1beb21314100aeaf",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-VRT/dbis-VRT.safetensors",
+   "bytes": 106207204,
+   "authors_gopro_psnr": 34.8082,
+   "license": "CC BY-NC 4.0 (repository LICENSE), non-commercial use only; network_vrt.py header: Copyright (c) Facebook, Inc. and its affiliates, BSD license",
+   "port": "vrt",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.716,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 35.205720754032086,
+     "psnr_authors_report": 35.205720754032086,
+     "psnr_now": 35.20572,
+     "frames_used": "all",
+     "per_frame": [
+      34.6804,
+      35.8149,
+      35.4829,
+      28.2718,
+      36.7572,
+      36.5248,
+      37.7346,
+      36.3791
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 35.205720754032086,
+    "psnr_dbis": 35.205720754032086,
+    "frames": 8,
+    "preset": "authors' test_video: temporal clips 18 (overlap 2, averaged), spatial tiles 192 / overlap 20 (inner borders dropped), fp32 (GoPro, 006); DVD 005 / REDS 007: clips 12, tiles 256 / 20"
+   },
+   "gopro_psnr": 34.8082,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 103827.8,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "VRT, GoPro weights",
+  "row_key": "VRT",
+  "source": "VRT",
+  "checkpoint": "006_VRT_videodeblurring_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-VRT"
+  },
+  "all_models": [
+   "dbis-VRT"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 103827.8,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 106207204,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 34.8082,
+   "dbis": 34.8082,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

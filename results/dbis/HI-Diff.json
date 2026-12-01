@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-HI-Diff": {
+   "kind": "dbis",
+   "source": "HI-Diff",
+   "method": "HI-Diff",
+   "venue": "NeurIPS 2023",
+   "paper": "Hierarchical Integration Diffusion Model for Realistic Image Deblurring",
+   "code": "https://github.com/zhengchen1999/HI-Diff",
+   "trained_on": "GoPro",
+   "row": "HI-Diff",
+   "file": "dbis-HI-Diff.safetensors",
+   "store": "float32",
+   "sha256": "7465d77f601f35c3a55defc6c602e207f11ac711a34fff3e6cccc6b1e32f0189",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-HI-Diff/dbis-HI-Diff.safetensors",
+   "bytes": 114013392,
+   "authors_gopro_psnr": 33.3243,
+   "license": "Apache-2.0 (repository LICENSE)",
+   "port": "hidiff",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8146,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.405308295142824,
+     "psnr_authors_report": 34.405308295142824,
+     "psnr_now": 34.40531,
+     "frames_used": "all",
+     "per_frame": [
+      34.2712,
+      34.0244,
+      34.9204
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.405308295142824,
+    "psnr_dbis": 34.405308295142824,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (leaderboard precision from meta.json; fp32 also checked), replicate pad to 8, prior start noise from a generator seeded 100 per frame"
+   },
+   "gopro_psnr": 33.3243,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 138.41,
+   "authors_bytes": null
+  },
+  "dbisf-HI-Diff": {
+   "kind": "dbisf",
+   "source": "HI-Diff",
+   "method": "HI-Diff",
+   "venue": "NeurIPS 2023",
+   "paper": "Hierarchical Integration Diffusion Model for Realistic Image Deblurring",
+   "code": "https://github.com/zhengchen1999/HI-Diff",
+   "trained_on": "GoPro",
+   "row": "HI-Diff",
+   "file": "dbisf-HI-Diff.wpk",
+   "store": "qc48",
+   "sha256": "f148df5ac7bf0840d857a7a26fa4d1b8acdc06558ed8f2ab09d9b31c34719db3",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-HI-Diff/dbisf-HI-Diff.wpk",
+   "bytes": 28102211,
+   "authors_gopro_psnr": 33.3243,
+   "license": "Apache-2.0 (repository LICENSE)",
+   "port": "hidiff",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8154,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00329,
+   "gopro_psnr": 33.32101,
+   "sets_delta_db": {
+    "gopro": -0.00329,
+    "reds_val": 0.00055,
+    "bsd2": -0.00434,
+    "dvd": 0.01864,
+    "realblur_j": 0.00019,
+    "realblur_r": 0.0042,
+    "gsblur": -0.00169,
+    "miore": 0.00634
+   },
+   "latency_ms": 95.16,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 138.41,
+   "latency_source": "same node",
+   "authors_bytes": 114170000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "HI-Diff, GoPro weights",
+  "row_key": "HI-Diff",
+  "source": "HI-Diff",
+  "checkpoint": "HI_Diff_GoPro.zip/net_g.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-HI-Diff",
+   "dbisf": "dbisf-HI-Diff"
+  },
+  "all_models": [
+   "dbis-HI-Diff",
+   "dbisf-HI-Diff"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 138.41,
+   "dbis": null,
+   "dbisf": 95.16
+  },
+  "weights_bytes": {
+   "authors": 114170000,
+   "dbis": 114013392,
+   "dbisf": 28102211
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.3243,
+   "dbis": 33.3243,
+   "dbisf": 33.32101
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

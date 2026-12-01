@@ -5,8 +5,11 @@
 WEIGHTS_DIR holds the files made by `python -m dbis.convert` (weights/dbis/ by default). Every model of dbis.MODELS
 with a recorded sha256 (all, or the MODELs named) goes to the folder <model>/ of dbis.HF_REPO = Illaitar/dbis: its
 file, checked against the sha256, a JSON card (from dbis.MODELS and dbis.SOURCES), a model card README.md (the method,
-the file with its numbers from results/dbis/<source>.json, how to load it), LICENSE.md and the license texts of
-hf/dbis/licenses/ of its source. The repository's own README.md is the index of every model there (rebuilt from what is
+the file with its numbers from results/dbis/<source>.json or results/dbis/ports.json, how to load it), LICENSE.md and
+the license texts of hf/dbis/licenses/ of its source. The terms come from dbis.SOURCES (01.12): the "license" text of
+every checkpoint the file is made from, the license file of its repository (hf/dbis/licenses/index.json), and a mark
+for non-commercial terms and for repositories that state no license, in LICENSE.md, the model card and the index. The
+repository's own README.md is the index of every model there (rebuilt from what is
 uploaded and what the repository already holds) and its LICENSE.md says that each folder carries its own terms. Files
 inside an uploaded model's folder that are not among its files are deleted in a commit of their own (the history keeps
 them); files outside the model folders (the loose files of 26.11 that older versions of the package fetch) are left.
@@ -14,6 +17,7 @@ A model's file alone: hf_hub_download("Illaitar/dbis", "<model>/<file>") or `hf 
 """
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -30,32 +34,77 @@ PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblu
 CODE = "https://github.com/illaitar/deblurring-is-solved"
 SITE = "https://illaitar.github.io/deblurring-is-solved/"
 LIC = ROOT / "hf" / "dbis" / "licenses"
-# per source: the Hub license id, the license texts in hf/dbis/licenses/, and the terms row of LICENSE.md
-TERMS = {
-    "NAFNet-64": ("mit", ["NAFNet-LICENSE.txt"],
-                  "`NAFNet-GoPro-width64.pth` of [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet) "
-                  "(commit 2b4af71) | MIT, Copyright (c) 2022 megvii-model (`licenses/NAFNet-LICENSE.txt`)"),
-    "BSSTNet": ("other", ["RAFT-LICENSE.txt"],
-                "`BSST_gopro.pth` of [huicongzhang/BSSTNet](https://github.com/huicongzhang/BSSTNet) (commit c35a43c) "
-                "| MIT, as its README states (\"This project is open sourced under MIT license\"); the repository has "
-                "no LICENSE file |\n| the same file | `raft-things.pth` of [princeton-vl/RAFT](https://github.com/"
-                "princeton-vl/RAFT) | BSD 3-Clause, Copyright (c) 2020, princeton-vl (`licenses/RAFT-LICENSE.txt`)"),
-    "DSTNetPlus-L": ("apache-2.0", ["DSTNet-plus-LICENSE.txt"],
-                     "`DSTNetPlus_L_gopro.pth` of [sunny2109/DSTNet-plus](https://github.com/sunny2109/DSTNet-plus) "
-                     "(release v0.1.0) | Apache License 2.0 (`licenses/DSTNet-plus-LICENSE.txt`)"),
-    "Turtle": ("mit", ["Turtle-LICENSE.txt"],
-               "`GoPro_Deblur.pth` of [Ascend-Research/Turtle](https://github.com/Ascend-Research/Turtle) (commit "
-               "7094f42) | MIT, Copyright (c) 2024 Huawei Technologies Co., Ltd. (`licenses/Turtle-LICENSE.txt`)"),
-    "Concertormer": ("mit", ["Concertormer-LICENSE.txt"],
-                     "`Concertormer.pth` (CSA_models.zip, models/GoPro/) of [setsunil/Concertormer](https://github.com/"
-                     "setsunil/Concertormer) (commit 94269c5) | MIT, Copyright (c) 2022 megvii-model "
-                     "(`licenses/Concertormer-LICENSE.txt`)"),
-    "Concertormer-lite": ("mit", ["Concertormer-LICENSE.txt"],
-                          "`Concertormer_lite.pth` (CSA_models.zip, models/GoPro/) of [setsunil/Concertormer]("
-                          "https://github.com/setsunil/Concertormer) (commit 94269c5) | MIT, Copyright (c) 2022 "
-                          "megvii-model (`licenses/Concertormer-LICENSE.txt`)"),
-}
-VIDEO = {"BSSTNet", "DSTNetPlus-L", "Turtle"}
+# 01.12: the terms of a weight file come from dbis.SOURCES: the "license" of its source checkpoint (and of the further
+# checkpoints under "extra" or "sources"), the license text copied from the pinned checkout of each repository
+# (hf/dbis/licenses/index.json: code URL -> file, made from $C/ext/<repo>/), the Hub license id from the license's text.
+LIC_INDEX = json.loads((LIC / "index.json").read_text(encoding="utf-8")) if (LIC / "index.json").exists() else {}
+from terms_dbis import classify  # noqa: E402  (01.12: the license of a checkpoint from its text in SOURCES)
+
+
+def parts(name):
+    """Every checkpoint a model's file is made from: (file, code URL, commit, license text)."""
+    m = MODELS[name]
+    out = []
+    for sname in [m["source"], *[s for s in m.get("sources", []) if s != m["source"]]]:
+        src = SOURCES[sname]
+        out.append((src["file"], src["code"], src.get("commit"), src["license"]))
+        ex = src.get("extra")
+        for e in ex if isinstance(ex, list) else []:
+            out.append((e["file"], e.get("code", src["code"]), e.get("commit"), e.get("license", src["license"])))
+        if isinstance(ex, dict) and ex.get("file"):
+            out.append((ex["file"], src["code"], src.get("commit"), src["license"]))
+    return out
+
+
+def terms(name):
+    """(Hub license id, license texts in hf/dbis/licenses/, the rows of the terms table, summary) of a model's file."""
+    rows, texts, kinds = [], [], []
+    for file, code, commit, lic in parts(name):
+        c = classify(lic)
+        kinds.append(c)
+        rep = re.search(r"github\.com/([^/\s]+/[^/\s#)]+)", code)
+        where = f"[{rep.group(1)}]({code})" if rep else code
+        txt = (LIC_INDEX.get(code) or {}).get("file")
+        if txt and txt not in texts:
+            texts.append(txt)
+        flag = "**No license stated.** " if c["none"] else "**Non-commercial use only.** " if c["nc"] else ""
+        rows.append(f"`{Path(file).name}` of {where}" + (f" (commit {commit[:7]})" if commit and re.fullmatch(r"[0-9a-f]{7,40}", commit) else "")
+                    + f" | {flag}{lic}" + (f" (`licenses/{txt}`)" if txt else " (no license file in the repository)"))
+    ids = {c["id"] for c in kinds}
+    summary = {"id": ids.pop() if len(ids) == 1 else "other",
+               "label": "; ".join(dict.fromkeys(c["label"] for c in kinds)),
+               "nc": any(c["nc"] for c in kinds), "none": any(c["none"] for c in kinds)}
+    return summary["id"], texts, rows, summary
+
+
+PORTS = ROOT / "results" / "dbis" / "ports.json"     # 01.12: per model numbers of the ported methods
+PORT_NUM = json.loads(PORTS.read_text(encoding="utf-8"))["models"] if PORTS.exists() else {}
+_KIND = {}
+
+
+def video(name):
+    """True for a model that restores clips (its class's kind; the network is built on the meta device)."""
+    if name not in _KIND:
+        from dbis import build
+        _KIND[name] = build(name).kind == "video"
+    return _KIND[name]
+
+
+def numbers(name):
+    """GoPro PSNR and time per 720p frame of a model and of the authors' code: from the "site" block of
+    results/dbis/<source>.json (the first ten models) or from results/dbis/ports.json; missing values are None."""
+    m = MODELS[name]
+    kd = "dbisf" if name.startswith("dbisf-") else "dbis"
+    res = ROOT / "results" / "dbis" / f"{m['source']}.json"
+    site = json.loads(res.read_text(encoding="utf-8")).get("site") if res.exists() else None
+    if site and site.get("models", {}).get(kd) == name:
+        return {"psnr": site["gopro_psnr"][kd], "ms": site["latency_ms"][kd], "a_psnr": site["gopro_psnr"]["authors"],
+                "a_ms": site["latency_ms"]["authors"], "a_bytes": site["weights_bytes"]["authors"]}
+    p = PORT_NUM.get(name, {})
+    return {"psnr": p.get("gopro_psnr"), "ms": p.get("latency_ms"), "a_psnr": p.get("authors_gopro_psnr"),
+            "a_ms": p.get("authors_latency_ms"), "a_bytes": p.get("authors_bytes"), "status": p.get("status")}
+
+
 CHANGES = ("Changes made to the source checkpoint (also stated for the Apache License 2.0, section 4): tensors renamed "
            "to the names of our code, tensors folded into the next layers where that is exact up to float rounding, "
            "fixed tensors that the code rebuilds dropped, and in dbisf files the weights rounded per output channel "
@@ -78,66 +127,91 @@ def _ms(x):
 def card(name, size):
     m = MODELS[name]
     source = m["source"]
-    src, (lic, texts, row) = SOURCES[source], TERMS[source]
+    src = SOURCES[source]
+    lic, texts, rows, summ = terms(name)
     fast = name.startswith("dbisf-")
-    res = ROOT / "results" / "dbis" / f"{source}.json"
-    site = json.loads(res.read_text(encoding="utf-8"))["site"] if res.exists() else None
-    tags = ["deblurring", "motion-deblurring"] + (["video-deblurring"] if source in VIDEO else []) + \
-        ["image-restoration", "dbis"]
-    head = ["---", f"license: {lic}"] + (["license_name: mit-and-bsd-3-clause", "license_link: LICENSE.md"]
-                                         if lic == "other" else []) + \
+    vid = video(name)
+    tags = ["deblurring", "motion-deblurring"] + (["video-deblurring"] if vid else []) + ["image-restoration", "dbis"]
+    lname = ("no-license-stated" if summ["none"] else "non-commercial-terms-of-the-authors" if summ["nc"]
+             else "terms-of-the-authors")
+    head = ["---", f"license: {lic}"] + ([f"license_name: {lname}", "license_link: LICENSE.md"] if lic == "other" else []) + \
         ["library_name: pytorch", "pipeline_tag: image-to-image", "tags:"] + [f"- {t}" for t in tags] + ["---", ""]
     what = ("our fast and light version: a shorter run time and a smaller file, at most 0.05 dB below the authors' mean "
             "PSNR on every test set of the benchmark" if fast else
             "our code and weight file, the same outputs as the authors' code")
+    ours = str(src.get("url", "")).startswith("not released")
+    made = ("a checkpoint the benchmark trained with the authors' code and recipe (not released by the authors)" if ours
+            else "the authors' checkpoint")
+    trained = src.get("trained_on")
     sib = [n for n, x in MODELS.items() if x["source"] == source and n != name and x["sha256"]]
-    lines = [f"# {name}", "",
-             f"{src['method']} ({src['paper']}, {src['venue']}) in plain PyTorch, {what}. Made from the authors' GoPro "
-             f"checkpoint by `python -m dbis.convert` of [deblurring is solved?]({CODE}) ([benchmark site]({SITE})); "
-             f"the authors' code: {src['code']}.", ""]
+    lines = [f"# {name}", ""]
+    if summ["nc"] or summ["none"]:
+        lines += ["> **" + ("Non-commercial use only" if summ["nc"] else "No license stated by the authors")
+                  + "**: this file keeps the terms of its source checkpoint, " + summ["label"] + " (see `LICENSE.md`)"
+                  + ("." if not summ["none"] else "; without a license, the authors keep all rights."), ""]
+    lines += [f"{src['method']} ({src['paper']}, {src['venue']}) in plain PyTorch, {what}. Made from {made}"
+              + (f" (trained on {trained})" if trained else "") + f" by the conversion of [deblurring is solved?]({CODE}) "
+              f"([benchmark site]({SITE})); the authors' code: {src['code']}.", ""]
     if sib:
-        lines.append("The same method " + ("with the authors' outputs" if fast else "faster and lighter") + ": "
-                     + ", ".join(f"[{s}]({HUB}/tree/main/{s})" for s in sib) + ". ")
+        lines.append("The same checkpoint in other versions: " + ", ".join(f"[{x}]({HUB}/tree/main/{x})" for x in sib) + ". ")
     lines += [f"Every model: [the index of {HF_REPO}]({HUB}).", ""]
     run = (f"python -m dbis.run {name} blurry_frames/ sharp_frames/   # a folder of frames (one clip) or a video file"
-           if source in VIDEO else f"python -m dbis.run {name} blurry.png sharp.png   # an image, a folder of frames or a video")
+           if vid else f"python -m dbis.run {name} blurry.png sharp.png   # an image, a folder of frames or a video")
     lines += ["## Use", "", "```bash", PIP.replace("solved @", "solved[bsst] @") if source == "BSSTNet" else PIP, run,
               f"hf download {HF_REPO} {path(name)}   # this file alone, without the package", "```", "",
               "```python", "import dbis",
               f'net = dbis.load("{name}")   # fetches only this folder\'s file on first use and checks its sha256',
               "out = net.restore(frames)   # frames [T, 3, H, W], [B, T, 3, H, W] or [3, H, W]", "```", "", "## File", ""]
-    kd = "dbisf" if fast else "dbis"
-    if site:
+    n = numbers(name)
+
+    def f(v, fmt):
+        return fmt(v) if v is not None else "–"
+    if n["psnr"] is not None or n["ms"] is not None:
         lines += ["| File | Size | GoPro PSNR, dB | Time per 720p frame |", "|---|---:|---:|---:|",
-                  f"| `{m['file']}` | {size / 1e6:.0f} MB | {site['gopro_psnr'][kd]:.4f} | {_ms(site['latency_ms'][kd])} |",
-                  f"| the authors' code and checkpoint | {site['weights_bytes']['authors'] / 1e6:.0f} MB | "
-                  f"{site['gopro_psnr']['authors']:.4f} | {_ms(site['latency_ms']['authors'])} |", "",
-                  "PSNR: the 1,111 GoPro test frames, 8-bit outputs. Time: the benchmark's latency harness, one A100, "
-                  "batch 1 ([DBIS.md](" + CODE + "/blob/main/DBIS.md) has every number and option)."]
+                  f"| `{m['file']}` | {size / 1e6:.0f} MB | {f(n['psnr'], lambda v: f'{v:.4f}')} | {f(n['ms'], _ms)} |",
+                  f"| the authors' code and checkpoint | {f(n['a_bytes'], lambda v: f'{v / 1e6:.0f} MB')} | "
+                  f"{f(n['a_psnr'], lambda v: f'{v:.4f}')} | {f(n['a_ms'], _ms)} |", "",
+                  "PSNR: the 1,111 GoPro test frames, 8-bit outputs, as the benchmark runs the method. Time: the "
+                  "benchmark's latency harness, one A100, batch 1 ([DBIS.md](" + CODE + "/blob/main/DBIS.md))."]
     else:
-        lines += ["| File | Size |", "|---|---:|", f"| `{m['file']}` | {size / 1e6:.0f} MB |", "",
-                  "The outputs equal those of the authors' code on the GoPro test frames we compared."]
+        lines += ["| File | Size |", "|---|---:|", f"| `{m['file']}` | {size / 1e6:.0f} MB |"]
+    if not fast:
+        lines += ["", "The outputs equal those of the authors' code on the GoPro frames of the equality check of its port "
+                  "(DBIS.md)."]
     lines += ["", "`" + Path(m["file"]).stem + ".json` here has the file's sha256, the source checkpoint and its md5, and "
               "the network's arguments. " + ("`.wpk` is the repository's wpack format (`dbis/wpack.py`, needs zstandard)."
-                                             if fast else "`.safetensors`, float32."), "", "## Terms", "",
-              "The file keeps the terms of the checkpoint it is made from: see `LICENSE.md`"
+                                             if m["file"].endswith(".wpk") else "`.safetensors`, float32."), "", "## Terms", "",
+              "The file keeps the terms of the checkpoint it is made from: " + summ["label"] + ". See `LICENSE.md`"
               + (" and `licenses/`" if texts else "") + ". Cite the method's paper when you use its weights.", ""]
-    terms = ["# Terms of the weight file", "", "| File | Source checkpoint | Terms |", "|---|---|---|",
-             f"| `{m['file']}` | " + row + " |", "", CHANGES, ""]
-    return "\n".join(head + lines), "\n".join(terms), texts
+    tl = ["# Terms of the weight file", "", "| File | Source checkpoint | Terms |", "|---|---|---|"]
+    tl += [f"| {'`' + m['file'] + '`' if i == 0 else 'the same file'} | {r} |" for i, r in enumerate(rows)]
+    if summ["none"]:
+        tl += ["", "No license stated: the repository of the source checkpoint has no license, so its authors keep all "
+               "rights to it. This file is shared for research and evaluation only, as the benchmark uses it; ask the "
+               "authors before any other use."]
+    if summ["nc"]:
+        tl += ["", "Non-commercial: the license of the source checkpoint allows non-commercial use only, and so does this "
+               "file."]
+    tl += ["", CHANGES, ""]
+    return "\n".join(head + lines), "\n".join(tl), texts
 
 
 def index_card(rows):
-    """The repository's README.md: every model folder with its method, file, size, GoPro PSNR and terms."""
+    """The repository's README.md: every model folder with its method, training set, file, size, GoPro PSNR and terms."""
     head = ["---", "license: other", "license_name: per-model-terms-of-the-authors", "license_link: LICENSE.md",
             "library_name: pytorch", "pipeline_tag: image-to-image",
             "tags:", "- deblurring", "- motion-deblurring", "- video-deblurring", "- image-restoration", "- dbis", "---", ""]
+    nc = sum(r["nc"] for r in rows)
+    none = sum(r["none"] for r in rows)
     lines = ["# dbis: every weight file of deblurring is solved?", "",
              f"Plain-PyTorch re-implementations of published deblurring networks ([deblurring is solved?]({CODE}), "
              f"[benchmark site]({SITE})): `dbis-<method>` gives the authors' outputs, `dbisf-<method>` is our fast and "
              "light version (at most 0.05 dB below the authors on every test set of the benchmark). One folder per "
              "model, each with its weight file, a JSON card (sha256, source checkpoint and its md5, the network's "
              "arguments), a model card and the terms of the checkpoint it is made from.", "",
+             f"**Terms differ per folder.** Of the {len(rows)} models, {nc} are for non-commercial use only and {none} "
+             "come from repositories that state no license (their authors keep all rights; shared for research and "
+             "evaluation only); the column Terms says which. Read the folder's `LICENSE.md` before you use a file.", "",
              "## Download one model, not the repository", "", "```bash", PIP,
              "```", "", "```python", "import dbis",
              'net = dbis.load("dbisf-NAFNet-64")   # fetches only dbisf-NAFNet-64/dbisf-NAFNet-64.wpk, checks its sha256',
@@ -145,20 +219,33 @@ def index_card(rows):
              f'f = hf_hub_download("{HF_REPO}", "dbisf-NAFNet-64/dbisf-NAFNet-64.wpk")', "```", "",
              f"`hf download {HF_REPO} dbisf-Turtle/dbisf-Turtle.wpk` works from the shell; "
              f"`hf download {HF_REPO} --include \"dbisf-Turtle/*\"` takes the whole folder.", "",
-             "## Models", "", "| Model | Method | File | Size | GoPro PSNR, dB | Terms of the source |",
-             "|---|---|---|---:|---:|---|"]
+             "## Models", "", "| Model | Method | Trained on | File | Size | GoPro PSNR, dB | Terms of the source |",
+             "|---|---|---|---|---:|---:|---|"]
     for r in rows:
         psnr = f"{r['psnr']:.4f}" if r.get("psnr") is not None else "–"
-        lines.append(f"| [{r['name']}]({HUB}/tree/main/{r['name']}) | {r['method']} | `{r['file']}` | "
-                     f"{r['bytes'] / 1e6:.0f} MB | {psnr} | {r['lic']} |")
-    lines += ["", "Terms: every folder keeps the terms of the checkpoint it is made from (its `LICENSE.md` and "
-              "`licenses/`); cite the method's paper when you use its weights. The loose files at the top level are "
-              "the layout of 26.11, kept for older versions of the package.", ""]
-    terms = ["# Terms", "", "The weight files in this repository are made from the authors' released checkpoints and keep "
-             "their terms. Each model folder has its own `LICENSE.md` (the source checkpoint and its terms) and the "
-             "license texts in `licenses/`; the table of the README lists them. The code that made and reads the files "
-             f"is MIT licensed: {CODE}.", "", CHANGES, ""]
-    return "\n".join(head + lines), "\n".join(terms)
+        if r["none"]:
+            lic = "**no license stated**" + ("" if r["lic"] == "no license stated" else f" ({r['lic']})")
+        elif r["nc"]:
+            lic = f"**non-commercial**: {r['lic']}"
+        else:
+            lic = r["lic"]
+        lines.append(f"| [{r['name']}]({HUB}/tree/main/{r['name']}) | {r['method']} | {r['trained_on'] or '–'} | "
+                     f"`{r['file']}` | {r['bytes'] / 1e6:.0f} MB | {psnr} | {lic} |")
+    lines += ["", "GoPro PSNR: the 1,111 GoPro test frames as the benchmark runs the method. Every folder keeps the terms "
+              "of the checkpoint it is made from (its `LICENSE.md` and `licenses/`); cite the method's paper when you use "
+              "its weights. The loose files at the top level are the layout of 26.11, kept for older versions of the "
+              "package.", ""]
+    terms_md = ["# Terms", "", "The weight files in this repository are made from the authors' released checkpoints (and "
+                "a few checkpoints the benchmark trained with the authors' code) and keep their terms. Each model folder "
+                "has its own `LICENSE.md` (the source checkpoint and its terms) and the license texts in `licenses/`; "
+                "the table of the README lists them.", "",
+                f"- Non-commercial use only: {nc} folders (Academic Public License, CC BY-NC, CC BY-NC-SA, Pi-Lab and "
+                "MIT-style non-commercial licenses).",
+                f"- No license stated: {none} folders. The authors' repositories state no license, so the authors keep "
+                "all rights; these files are shared for research and evaluation, as the benchmark uses them. Ask the "
+                "authors before any other use.", "",
+                f"The code that made and reads the files is MIT licensed: {CODE}.", "", CHANGES, ""]
+    return "\n".join(head + lines), "\n".join(terms_md)
 
 
 def prune(api, keep, folders):
@@ -190,11 +277,10 @@ def existing_rows(api, names):
 def row_of(name, size):
     m = MODELS[name]
     src = SOURCES[m["source"]]
-    res = ROOT / "results" / "dbis" / f"{m['source']}.json"
-    site = json.loads(res.read_text(encoding="utf-8"))["site"] if res.exists() else None
-    kd = "dbisf" if name.startswith("dbisf-") else "dbis"
+    summ = terms(name)[3]
     return {"name": name, "method": f"{src['method']} ({src['venue']})", "file": m["file"], "bytes": size,
-            "psnr": site["gopro_psnr"][kd] if site else None, "lic": TERMS[m["source"]][0]}
+            "trained_on": src.get("trained_on"), "psnr": numbers(name)["psnr"], "lic": summ["label"],
+            "nc": summ["nc"], "none": summ["none"]}
 
 
 args = sys.argv[1:]
@@ -215,9 +301,9 @@ for name, m in MODELS.items():
          "store": m["store"], "class": f"dbis.{src['arch']}.{m['cls']}", "args": m["args"],
          "source": {k: v for k, v in src.items() if k != "arch"}, "load": f'import dbis; net = dbis.load("{name}")',
          "code": CODE}
-    readme, terms, texts = card(name, p.stat().st_size)
+    readme, terms_md, texts = card(name, p.stat().st_size)
     ops = [(p, m["file"]), (json.dumps(c, indent=1, ensure_ascii=False).encode("utf-8"), Path(m["file"]).stem + ".json"),
-           (readme.encode("utf-8"), "README.md"), (terms.encode("utf-8"), "LICENSE.md")]
+           (readme.encode("utf-8"), "README.md"), (terms_md.encode("utf-8"), "LICENSE.md")]
     ops += [(LIC / t, "licenses/" + t) for t in texts]
     for x, q in ops:
         t = stage / name / q
@@ -244,9 +330,9 @@ if not dry:
     rows += existing_rows(api, names)
 order = list(MODELS)
 rows.sort(key=lambda r: order.index(r["name"]))
-index, terms = index_card(rows)
+index, root_terms = index_card(rows)
 (stage / "README.md").write_text(index, encoding="utf-8")
-(stage / "LICENSE.md").write_text(terms, encoding="utf-8")
+(stage / "LICENSE.md").write_text(root_terms, encoding="utf-8")
 print(index)
 if dry:
     print(f"dry run: staged in {stage}")

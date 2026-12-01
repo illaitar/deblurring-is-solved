@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-VLU-Net": {
+   "kind": "dbis",
+   "source": "VLU-Net-5task",
+   "method": "VLU-Net",
+   "venue": "CVPR 2025",
+   "paper": "Vision-Language Gradient Descent-driven All-in-One Deep Unfolding Networks",
+   "code": "https://github.com/xianggkl/VLU-Net",
+   "trained_on": "mix",
+   "row": "VLU-Net",
+   "file": "dbis-VLU-Net.safetensors",
+   "store": "float32",
+   "sha256": "a5ecf50fabeb0642900a46cb8df5f7af6aad6e72ba3f56a741ae6c12b59c252b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-VLU-Net/dbis-VLU-Net.safetensors",
+   "bytes": 496072960,
+   "authors_gopro_psnr": 27.4933,
+   "license": "none stated in the repository (no LICENSE file); CLIP part from open_clip (MIT)",
+   "port": "vlunet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.7065,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 28.104528746626112,
+     "psnr_authors_report": 28.104528746626112,
+     "psnr_now": 28.10528,
+     "frames_used": "all",
+     "per_frame": [
+      27.9047,
+      27.9456,
+      28.4655
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 28.104528746626112,
+    "psnr_dbis": 28.104528746626112,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 16, fp16 autocast (benchmark precision); fp32 also checked: max_abs_diff 0.0, PSNR 28.106032 both"
+   },
+   "gopro_psnr": 27.4933,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "VLU-Net, mix weights",
+  "row_key": "VLU-Net",
+  "source": "VLU-Net-5task",
+  "checkpoint": "5task_vlunet.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-VLU-Net"
+  },
+  "all_models": [
+   "dbis-VLU-Net"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 496072960,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 27.4933,
+   "dbis": 27.4933,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

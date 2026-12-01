@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-UFPNet-RealBlurR": {
+   "kind": "dbis",
+   "source": "UFPNet-RealBlurR",
+   "method": "UFPNet",
+   "venue": "CVPR 2023",
+   "paper": "Self-supervised Non-uniform Kernel Estimation with Flow-based Motion Prior for Blind Image Deblurring",
+   "code": "https://github.com/Fangzhenxuan/UFPDeblur",
+   "trained_on": "RealBlur-R",
+   "row": "UFPNet@RealBlurR",
+   "file": "dbis-UFPNet-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "1fb90f942e1205100711e20e9e33a3be8aaa51148b5d7399438320e49656f4a0",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UFPNet-RealBlurR/dbis-UFPNet-RealBlurR.safetensors",
+   "bytes": 321482964,
+   "authors_gopro_psnr": 23.9857,
+   "license": "none stated in the repository (no LICENSE file); built on NAFNet (MIT, Copyright (c) 2022 megvii-model) and FKP",
+   "port": "ufpnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 20.3674,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.418187829925394,
+    "psnr_dbis": 34.418187829925394,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast (benchmark meta.json); dbis-UFPNetTLC: TLC windows 1.5 x 256 crop per scale"
+   },
+   "gopro_psnr": 23.9857,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-UFPNetTLC-RealBlurR": {
+   "kind": "dbis",
+   "source": "UFPNet-RealBlurR",
+   "method": "UFPNet",
+   "venue": "CVPR 2023",
+   "paper": "Self-supervised Non-uniform Kernel Estimation with Flow-based Motion Prior for Blind Image Deblurring",
+   "code": "https://github.com/Fangzhenxuan/UFPDeblur",
+   "trained_on": "RealBlur-R",
+   "row": "UFPNet_TLC@RealBlurR",
+   "file": "dbis-UFPNetTLC-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "331f80ba07821cb7133c9287638cff91362171cfc696e20e8a9b45f5e2d5cb8e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UFPNetTLC-RealBlurR/dbis-UFPNetTLC-RealBlurR.safetensors",
+   "bytes": 321482972,
+   "authors_gopro_psnr": 24.3029,
+   "license": "none stated in the repository (no LICENSE file); built on NAFNet (MIT, Copyright (c) 2022 megvii-model) and FKP",
+   "port": "ufpnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 20.3678,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.418187829925394,
+    "psnr_dbis": 34.418187829925394,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast (benchmark meta.json); dbis-UFPNetTLC: TLC windows 1.5 x 256 crop per scale"
+   },
+   "gopro_psnr": 24.3029,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "UFPNet, RealBlur-R weights",
+  "row_key": "UFPNet@RealBlurR",
+  "source": "UFPNet-RealBlurR",
+  "checkpoint": "train_on_RealBlurR/net_g_latest.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-UFPNet-RealBlurR"
+  },
+  "all_models": [
+   "dbis-UFPNet-RealBlurR",
+   "dbis-UFPNetTLC-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 321482964,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.9857,
+   "dbis": 23.9857,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

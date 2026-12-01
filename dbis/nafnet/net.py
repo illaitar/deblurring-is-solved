@@ -1,5 +1,8 @@
 """The full network of NAFNet: NAFNet (the encoder of encoder.py, then the decoder; restore() of dbis/restore.py) and
 fold() (the authors' checkpoint -> the state dict of NAFNet). See dbis/nafnet/__init__.py."""
+import re
+
+import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
@@ -11,13 +14,16 @@ from .encoder import NAFNetEncoder, tlc_window
 class NAFNet(Restorer, NAFNetEncoder):
     """U-Net of NAFBlocks (its first half: NAFNetEncoder). Defaults: NAFNet-64 of the GoPro release (enc 1, 1, 1, 28; middle 1; dec 1, 1, 1, 1).
     tlc: None (plain NAFNet), "exact" (dbis, the authors' test configuration) or "fast" (dbisf).
+    layout: "nchw" (dbis and dbisf-NAFNet-64) or "nhwc" (the later dbisf models: the blocks on channels-last token
+    maps, 1x1 convs as matrix products, restore() in float16 by default; the same weights).
     restore(frames, ...) is the inference call (dbis/restore.py); forward(x) takes [B, 3, H, W] in [0, 1], any H, W
     (zero-padded to a multiple of 16 inside, as the authors do). Defaults of restore: the whole frame, one frame per
-    call, float32 (as the quality of dbis and dbisf was measured)."""
+    call, float32 (as the quality of dbis and dbisf-NAFNet-64 was measured; layout "nhwc": float16)."""
     kind = "image"
     train_checkpoint = ("Block",)          # blocks recomputed in the backward pass with activation checkpointing (train.py)
 
-    def __init__(self, width=64, enc=(1, 1, 1, 28), middle=1, dec=(1, 1, 1, 1), tlc=None, train_crop=256):
+    def __init__(self, width=64, enc=(1, 1, 1, 28), middle=1, dec=(1, 1, 1, 1), tlc=None, train_crop=256, pad="zero",
+                 layout="nchw"):
         super().__init__(width, enc, middle, tlc, train_crop)      # intro, encoders, downs, middle_blks (encoder.py)
         fast = tlc == "fast"
         self.ups, self.decoders = nn.ModuleList(), nn.ModuleList()
@@ -28,14 +34,47 @@ class NAFNet(Restorer, NAFNetEncoder):
             self.decoders.append(nn.Sequential(*[Block(c, tlc_window(tlc, train_crop, len(enc) - 1 - i), fast)
                                                  for _ in range(n)]))
         self.ending = nn.Conv2d(width, 3, 3, padding=1)
+        self.pad = pad        # "zero" (the authors' NAFNet) or "replicate" (DCPT's NAFNetBaseline as the benchmark pads it)
+        if layout not in ("nchw", "nhwc"):
+            raise ValueError(f"layout: 'nchw' or 'nhwc', not {layout!r}")
+        self.layout = layout
+
+    def _defaults(self):
+        d = super()._defaults()
+        if self.layout == "nhwc":
+            d["precision"] = "fp16"
+        return d
 
     def forward(self, inp):
         h, w = inp.shape[-2:]
-        inp = F.pad(inp, (0, -w % self.mult, 0, -h % self.mult))
+        p = (0, -w % self.mult, 0, -h % self.mult)
+        inp = F.pad(inp, p) if self.pad == "zero" or not any(p) else F.pad(inp, p, mode="replicate")
+        if self.layout == "nhwc":
+            return self._forward_tokens(inp)[..., :h, :w]
         *skips, x = self.encode(inp)
         for up, dec, skip in zip(self.ups, self.decoders, reversed(skips)):
             x = dec(up(x) + skip)
         return (self.ending(x) + inp)[..., :h, :w]
+
+    def _forward_tokens(self, inp):
+        """forward() with the blocks on channels-last token maps [B, H, W, C]; the strided, transposed and 3x3 convs
+        run on the channels-last NCHW view of the same memory."""
+        def blocks(seq, t):
+            for blk in seq:
+                t = blk.tokens(t)
+            return t
+
+        nchw, nhwc = (lambda t: t.permute(0, 3, 1, 2)), (lambda t: t.permute(0, 2, 3, 1))
+        t = nhwc(self.intro(inp.contiguous(memory_format=torch.channels_last)))
+        skips = []
+        for enc, down in zip(self.encoders, self.downs):
+            t = blocks(enc, t)
+            skips.append(t)
+            t = nhwc(down(nchw(t)))
+        t = blocks(self.middle_blks, t)
+        for up, dec, skip in zip(self.ups, self.decoders, reversed(skips)):
+            t = blocks(dec, nhwc(up(nchw(t)).contiguous(memory_format=torch.channels_last)) + skip)
+        return self.ending(nchw(t)) + inp
 
     def train_forward(self, x):
         """Training (dbis/train.py): x [B, 3, H, W] -> [B, 3, H, W]. At the training crop the TLC window covers the
@@ -44,9 +83,10 @@ class NAFNet(Restorer, NAFNetEncoder):
 
 
 def fold(sd):
-    """The authors' state dict (key "params" of NAFNet-GoPro-width64.pth) -> the state dict of NAFNet above.
+    """The authors' state dict (key "params" of NAFNet-GoPro-width64.pth / -width32 / -REDS-width64, or "params_ema" of
+    DCPT's dcpt_nafnet_5d.pth, whose decoders are named decoder{i}) -> the state dict of NAFNet above.
     Computed in float64, stored as float32."""
-    sd = {k: v.double() for k, v in sd.items()}
+    sd = {re.sub(r"^decoder(?=[0-9])", "decoders.", k): v.double() for k, v in sd.items()}   # DCPT: decoder{i}.
     out, used = {}, set()
     for p in sorted({k[:-len("norm1.weight")] for k in sd if k.endswith("norm1.weight")}):
         for nm, conv in (("norm1", "conv1"), ("norm2", "conv4")):

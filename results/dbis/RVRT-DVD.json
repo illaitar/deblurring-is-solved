@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-rvrt-DVD": {
+   "kind": "dbis",
+   "source": "RVRT-DVD",
+   "method": "RVRT",
+   "venue": "NeurIPS 2022",
+   "paper": "Recurrent Video Restoration Transformer with Guided Deformable Attention",
+   "code": "https://github.com/JingyunLiang/RVRT",
+   "trained_on": "DVD",
+   "row": "rvrt@DVD",
+   "file": "dbis-rvrt-DVD.safetensors",
+   "store": "float32",
+   "sha256": "b4326d99b89b8f92c3d8901aaae813e17fd459764333f642514023e3b5d47d78",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-rvrt-DVD/dbis-rvrt-DVD.safetensors",
+   "bytes": 56584132,
+   "authors_gopro_psnr": 31.9407,
+   "license": "CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International), non-commercial use only; source headers say Copyright (c) Facebook, Inc. and its affiliates, BSD",
+   "port": "rvrt",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 32.1671,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 2.2649765014648438e-06,
+    "psnr_authors": 35.14523696899414,
+    "psnr_dbis": 35.14523696899414,
+    "frames": 8,
+    "preset": "whole clip as one window (mirror-padded to even length), tile 256/20 (authors' test_clip band dropping), fp32"
+   },
+   "gopro_psnr": 31.9407,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 3867.181,
+   "authors_latency_ms": 6941.114,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RVRT, DVD weights",
+  "row_key": "rvrt@DVD",
+  "source": "RVRT-DVD",
+  "checkpoint": "004_RVRT_videodeblurring_DVD_16frames.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-rvrt-DVD"
+  },
+  "all_models": [
+   "dbis-rvrt-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 6941.114,
+   "dbis": 3867.181,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 56584132,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.9407,
+   "dbis": 31.9407,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

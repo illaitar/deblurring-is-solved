@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-IDBlau-Restormer-RealBlurJ": {
+   "kind": "dbis",
+   "source": "IDBlau-Restormer-RealBlurJ",
+   "method": "ID-Blau (Restormer)",
+   "venue": "CVPR 2024",
+   "paper": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+   "code": "https://github.com/plusgood-steven/ID-Blau",
+   "trained_on": "RealBlur-J",
+   "row": "IDBlau-Restormer@RealBlurJ",
+   "file": "dbis-IDBlau-Restormer-RealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "058b8343ef2da04ec84a984ca65dc58d3f7d561bab80655c3acb0c3758cdacdf",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-IDBlau-Restormer-RealBlurJ/dbis-IDBlau-Restormer-RealBlurJ.safetensors",
+   "bytes": 104557568,
+   "authors_gopro_psnr": 24.7043,
+   "license": "none stated in the repository (architecture MIT, Restormer)",
+   "port": "restormer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.3823,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.12790056016048,
+    "psnr_dbis": 34.12790056016048,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, fp16 autocast (runs' meta.json); checked fp16 and fp32"
+   },
+   "gopro_psnr": 24.7043,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 154.13,
+   "authors_latency_ms": 151.31,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ID-Blau (Restormer), RealBlur-J weights",
+  "row_key": "IDBlau-Restormer@RealBlurJ",
+  "source": "IDBlau-Restormer-RealBlurJ",
+  "checkpoint": "Restormer_Realblur_J.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-IDBlau-Restormer-RealBlurJ"
+  },
+  "all_models": [
+   "dbis-IDBlau-Restormer-RealBlurJ"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 151.31,
+   "dbis": 154.13,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 104557568,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.7043,
+   "dbis": 24.7043,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

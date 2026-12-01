@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-MLWNet-B-RealBlurR": {
+   "kind": "dbis",
+   "source": "MLWNet-B-RealBlurR",
+   "method": "MLWNet",
+   "venue": "CVPR 2024",
+   "paper": "Efficient Multi-Scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+   "code": "https://github.com/thqiu0419/MLWNet",
+   "trained_on": "RealBlur-R",
+   "row": "MLWNet-B@RealBlurR",
+   "file": "dbis-MLWNet-B-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "0b09fe78b89865babb6f5c35aa661740da7eb2d2a19074a8e40cfdeefcb4ed7e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-B-RealBlurR/dbis-MLWNet-B-RealBlurR.safetensors",
+   "bytes": 380464736,
+   "authors_gopro_psnr": 23.8238,
+   "license": "MIT, Copyright (c) 2022 megvii-model (repository LICENSE)",
+   "port": "mlwnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 21.0026,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.5260574077277,
+    "psnr_dbis": 34.5260574077277,
+    "frames": 3,
+    "preset": "MLWNet-B: whole frame, replicate pad to 16; MLWNet-B_TLC: whole frame, TLC (MLWNet_Local base_size 384, train 256 -> windows 384/192/96/48 at 1/1..1/8); fp32"
+   },
+   "gopro_psnr": 23.8238,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-MLWNet-BTLC-RealBlurR": {
+   "kind": "dbis",
+   "source": "MLWNet-B-RealBlurR",
+   "method": "MLWNet",
+   "venue": "CVPR 2024",
+   "paper": "Efficient Multi-Scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+   "code": "https://github.com/thqiu0419/MLWNet",
+   "trained_on": "RealBlur-R",
+   "row": "MLWNet-B_TLC@RealBlurR",
+   "file": "dbis-MLWNet-BTLC-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "c2e59d68d9682d24e374e1139a3effb5efe1de0ebe1523998bb5cc87aab8df8b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC-RealBlurR/dbis-MLWNet-BTLC-RealBlurR.safetensors",
+   "bytes": 380464736,
+   "authors_gopro_psnr": 24.1093,
+   "license": "MIT, Copyright (c) 2022 megvii-model (repository LICENSE)",
+   "port": "mlwnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 21.0026,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.5260574077277,
+    "psnr_dbis": 34.5260574077277,
+    "frames": 3,
+    "preset": "MLWNet-B: whole frame, replicate pad to 16; MLWNet-B_TLC: whole frame, TLC (MLWNet_Local base_size 384, train 256 -> windows 384/192/96/48 at 1/1..1/8); fp32"
+   },
+   "gopro_psnr": 24.1093,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MLWNet, RealBlur-R weights",
+  "row_key": "MLWNet-B@RealBlurR",
+  "source": "MLWNet-B-RealBlurR",
+  "checkpoint": "realblur_r-width64.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MLWNet-B-RealBlurR"
+  },
+  "all_models": [
+   "dbis-MLWNet-B-RealBlurR",
+   "dbis-MLWNet-BTLC-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 380464736,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.8238,
+   "dbis": 23.8238,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

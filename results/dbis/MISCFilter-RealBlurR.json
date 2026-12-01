@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-MISCFilter-RealBlurR": {
+   "kind": "dbis",
+   "source": "MISCFilter-RealBlurR",
+   "method": "MISCFilter",
+   "venue": "CVPR 2024",
+   "paper": "Motion-adaptive Separable Collaborative Filters for Blind Motion Deblurring",
+   "code": "https://github.com/ChengxuLiu/MISCFilter",
+   "trained_on": "RealBlur-R",
+   "row": "MISCFilter@RealBlurR",
+   "file": "dbis-MISCFilter-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "0d1f2ff25a7d63a28472755cb5ce43ec5e4c2a50e3b32be0c747bf33a8880617",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MISCFilter-RealBlurR/dbis-MISCFilter-RealBlurR.safetensors",
+   "bytes": 59410336,
+   "authors_gopro_psnr": 24.853,
+   "license": "MIT, Copyright (c) 2024 Chengxu Liu",
+   "port": "miscfilter",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.4311,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0001308917999267578,
+    "psnr_authors": 33.1148454859,
+    "psnr_dbis": 33.11484022145018,
+    "frames": 3,
+    "preset": "whole frame (dbis-MISCFilter*, window=None) | authors' 256 px window_partitionx, all windows in one batch (dbis-MISCFiltertiled*, window=256)"
+   },
+   "gopro_psnr": 24.853,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 291.8,
+   "authors_latency_ms": 267.765,
+   "authors_bytes": null
+  },
+  "dbis-MISCFiltertiled-RealBlurR": {
+   "kind": "dbis",
+   "source": "MISCFilter-RealBlurR",
+   "method": "MISCFilter",
+   "venue": "CVPR 2024",
+   "paper": "Motion-adaptive Separable Collaborative Filters for Blind Motion Deblurring",
+   "code": "https://github.com/ChengxuLiu/MISCFilter",
+   "trained_on": "RealBlur-R",
+   "row": "MISCFilter_tiled@RealBlurR",
+   "file": "dbis-MISCFiltertiled-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "822bdccfcf038160dade4a7b0271a2d9fa154047de30fe678ce342999878b4fc",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MISCFiltertiled-RealBlurR/dbis-MISCFiltertiled-RealBlurR.safetensors",
+   "bytes": 59410336,
+   "authors_gopro_psnr": 25.1464,
+   "license": "MIT, Copyright (c) 2024 Chengxu Liu",
+   "port": "miscfilter",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.1861,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0001308917999267578,
+    "psnr_authors": 33.1148454859,
+    "psnr_dbis": 33.11484022145018,
+    "frames": 3,
+    "preset": "whole frame (dbis-MISCFilter*, window=None) | authors' 256 px window_partitionx, all windows in one batch (dbis-MISCFiltertiled*, window=256)"
+   },
+   "gopro_psnr": 25.1464,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 291.8,
+   "authors_latency_ms": 267.765,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MISCFilter, RealBlur-R weights",
+  "row_key": "MISCFilter@RealBlurR",
+  "source": "MISCFilter-RealBlurR",
+  "checkpoint": "checkpoints/RealBlur_R.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MISCFilter-RealBlurR"
+  },
+  "all_models": [
+   "dbis-MISCFilter-RealBlurR",
+   "dbis-MISCFiltertiled-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 267.765,
+   "dbis": 291.8,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 59410336,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.853,
+   "dbis": 24.853,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

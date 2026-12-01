@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-CDVD-TSP-DVD": {
+   "kind": "dbis",
+   "source": "CDVD-TSP-DVD",
+   "method": "CDVD-TSP",
+   "venue": "CVPR 2020",
+   "paper": "Cascaded Deep Video Deblurring Using Temporal Sharpness Prior",
+   "code": "https://github.com/csbhr/CDVD-TSP",
+   "trained_on": "DVD",
+   "row": "CDVD-TSP@DVD",
+   "file": "dbis-CDVD-TSP-DVD.safetensors",
+   "store": "float32",
+   "sha256": "08f43939a5633c41928acdfeeb7d0c4d914d7b720f924669a0873a1669caf014",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-CDVD-TSP-DVD/dbis-CDVD-TSP-DVD.safetensors",
+   "bytes": 64772892,
+   "authors_gopro_psnr": 29.7349,
+   "license": "MIT, Copyright (c) 2020 Haoran Bai (PWC-Net part from sniklaus/pytorch-pwc)",
+   "port": "cdvdtsp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 29.4212,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.02001953125,
+    "psnr_authors": 32.627354219940564,
+    "psnr_dbis": 32.62724070778805,
+    "frames": 8,
+    "preset": "CDVD-TSP: 5-frame windows [t-2..t+2] -> t, whole frame, fp16 autocast (cost volume fp32); CDVD-TSPNL: 10-frame clips without overlap, last clip end-aligned, whole frame padded to 16, fp16 autocast"
+   },
+   "gopro_psnr": 29.7349,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "CDVD-TSP, DVD weights",
+  "row_key": "CDVD-TSP@DVD",
+  "source": "CDVD-TSP-DVD",
+  "checkpoint": "CDVD_TSP_DVD_Paper.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-CDVD-TSP-DVD"
+  },
+  "all_models": [
+   "dbis-CDVD-TSP-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 64772892,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.7349,
+   "dbis": 29.7349,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

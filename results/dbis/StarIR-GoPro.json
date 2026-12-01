@@ -1,0 +1,220 @@
+{
+ "models": {
+  "dbis-StarIR": {
+   "kind": "dbis",
+   "source": "StarIR-GoPro",
+   "method": "StarIR",
+   "venue": "not stated in the repo",
+   "paper": "StarIR: Convolutional Image Restoration with Spatial-Frequency Fusion",
+   "code": "https://github.com/c-yn/StarIR",
+   "trained_on": "GoPro",
+   "row": "StarIR",
+   "file": "dbis-StarIR.safetensors",
+   "store": "float32",
+   "sha256": "8f64940f3455e612ded29dbd241f3559383be0371caf2eb4e9090957a59d96cc",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-StarIR/dbis-StarIR.safetensors",
+   "bytes": 74769480,
+   "authors_gopro_psnr": 33.7192,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "starir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.5172,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.71148681640625,
+     "psnr_authors_report": 34.71148681640625,
+     "psnr_now": 34.71148,
+     "frames_used": "all",
+     "per_frame": [
+      34.5481,
+      34.3549,
+      35.2314
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.71148681640625,
+    "psnr_dbis": 34.71148681640625,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 32, fp16 autocast (benchmark meta); dbis-StarIR-TLC: basesize 95 local pooling"
+   },
+   "gopro_psnr": 33.7192,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 342.521,
+   "authors_latency_ms": 332.01,
+   "authors_bytes": null
+  },
+  "dbis-StarIR-TLC": {
+   "kind": "dbis",
+   "source": "StarIR-GoPro",
+   "method": "StarIR",
+   "venue": "not stated in the repo",
+   "paper": "StarIR: Convolutional Image Restoration with Spatial-Frequency Fusion",
+   "code": "https://github.com/c-yn/StarIR",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbis-StarIR-TLC.safetensors",
+   "store": "float32",
+   "sha256": "dda069d80368a8f3fa886ddc1f48bf399787b1f34d5bfc05aa7d94a4b1a34288",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-StarIR-TLC/dbis-StarIR-TLC.safetensors",
+   "bytes": 74769488,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "starir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.2701,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.71148681640625,
+    "psnr_dbis": 34.71148681640625,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 32, fp16 autocast (benchmark meta); dbis-StarIR-TLC: basesize 95 local pooling"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 365.138,
+   "authors_bytes": null
+  },
+  "dbisf-StarIR": {
+   "kind": "dbisf",
+   "source": "StarIR-GoPro",
+   "method": "StarIR",
+   "venue": "not stated in the repo",
+   "paper": "StarIR: Convolutional Image Restoration with Spatial-Frequency Fusion",
+   "code": "https://github.com/c-yn/StarIR",
+   "trained_on": "GoPro",
+   "row": "StarIR",
+   "file": "dbisf-StarIR.wpk",
+   "store": "f16",
+   "sha256": "2f69bda51211e6107c6584be07ab820e883686e4bf90b40fadff22f02f2d96cb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-StarIR/dbisf-StarIR.wpk",
+   "bytes": 31743784,
+   "authors_gopro_psnr": 33.7192,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "starir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.5181,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.0001,
+   "gopro_psnr": 33.7191,
+   "sets_delta_db": {
+    "gopro": -0.0001,
+    "reds_val": -0.00089,
+    "bsd2": -0.00072,
+    "dvd": -0.00068,
+    "realblur_j": -0.00095,
+    "realblur_r": -0.00303,
+    "gsblur": 0.00073,
+    "miore": 0.00164
+   },
+   "latency_ms": 175.551,
+   "dbis_latency_ms": 342.521,
+   "authors_latency_ms": 332.01,
+   "latency_source": "same node",
+   "authors_bytes": 75080000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-StarIR-TLC": {
+   "kind": "dbisf",
+   "source": "StarIR-GoPro",
+   "method": "StarIR",
+   "venue": "not stated in the repo",
+   "paper": "StarIR: Convolutional Image Restoration with Spatial-Frequency Fusion",
+   "code": "https://github.com/c-yn/StarIR",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbisf-StarIR.wpk",
+   "store": "f16",
+   "sha256": "2f69bda51211e6107c6584be07ab820e883686e4bf90b40fadff22f02f2d96cb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-StarIR-TLC/dbisf-StarIR.wpk",
+   "bytes": 31743784,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "starir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.2704,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -2e-05,
+   "gopro_psnr": 34.26875,
+   "sets_delta_db": {
+    "gopro": -2e-05,
+    "reds_val": -0.00098,
+    "bsd2": -0.00136,
+    "dvd": -0.00064,
+    "realblur_j": -0.00112,
+    "realblur_r": -0.00194,
+    "gsblur": -0.00898,
+    "miore": -0.00564
+   },
+   "latency_ms": 220.909,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 365.138,
+   "latency_source": "same node",
+   "authors_bytes": 75080000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "StarIR, GoPro weights",
+  "row_key": "StarIR",
+  "source": "StarIR-GoPro",
+  "checkpoint": "StarIR-GOPRO.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-StarIR",
+   "dbisf": "dbisf-StarIR"
+  },
+  "all_models": [
+   "dbis-StarIR",
+   "dbis-StarIR-TLC",
+   "dbisf-StarIR",
+   "dbisf-StarIR-TLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 332.01,
+   "dbis": 342.521,
+   "dbisf": 175.551
+  },
+  "weights_bytes": {
+   "authors": 75080000,
+   "dbis": 74769480,
+   "dbisf": 31743784
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.7192,
+   "dbis": 33.7192,
+   "dbisf": 33.7191
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

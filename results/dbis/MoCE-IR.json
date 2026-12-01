@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-MoCE-IR": {
+   "kind": "dbis",
+   "source": "MoCE-IR",
+   "method": "MoCE-IR",
+   "venue": "CVPR 2025",
+   "paper": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration",
+   "code": "https://github.com/eduardzamfir/MoCE-IR",
+   "trained_on": "mix (all-in-one 5D: denoise, dehaze, derain, GoPro deblur, low light)",
+   "row": "MoCE-IR",
+   "file": "dbis-MoCE-IR.safetensors",
+   "store": "float32",
+   "sha256": "e88634a13e451632b07d8c1b7baf0b8b37ccdf48e275f5d87032ed993b36f0db",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MoCE-IR/dbis-MoCE-IR.safetensors",
+   "bytes": 101560384,
+   "authors_gopro_psnr": 30.0401,
+   "license": "CC BY-NC-SA 4.0 (non-commercial, share-alike), as stated in the repository README",
+   "port": "moceir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.1648,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 31.036743919746915,
+     "psnr_authors_report": 31.036743919746915,
+     "psnr_now": 31.03674,
+     "frames_used": "all",
+     "per_frame": [
+      30.8472,
+      30.6601,
+      31.603
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 31.036743919746915,
+    "psnr_dbis": 31.036743919746915,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 16, no clamp, no TLC/tiling; gate noise seeded 0 per frame"
+   },
+   "gopro_psnr": 30.0401,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MoCE-IR, mix (all-in-one 5D: denoise, dehaze, derain, GoPro deblur, low light) weights",
+  "row_key": "MoCE-IR",
+  "source": "MoCE-IR",
+  "checkpoint": "checkpoints/MoCE_IR_AIO5/last.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MoCE-IR"
+  },
+  "all_models": [
+   "dbis-MoCE-IR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 101560384,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.0401,
+   "dbis": 30.0401,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

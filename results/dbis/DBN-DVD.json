@@ -1,0 +1,92 @@
+{
+ "models": {
+  "dbis-DBN-DVD": {
+   "kind": "dbis",
+   "source": "DBN-DVD",
+   "method": "DBN",
+   "venue": "CVPR 2017",
+   "paper": "Deep Video Deblurring for Hand-held Cameras",
+   "code": "https://github.com/ljzycmd/SimDeblur",
+   "trained_on": "DVD",
+   "row": "DBN-DVD",
+   "file": "dbis-DBN-DVD.safetensors",
+   "store": "float32",
+   "sha256": "82eb3bdcc9a2684f65bb588075175d47e021621fab4530e08f0509257c5ee802",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DBN-DVD/dbis-DBN-DVD.safetensors",
+   "bytes": 61273292,
+   "authors_gopro_psnr": 28.3191,
+   "license": "MIT, Copyright (c) 2021 Mingdeng Cao (SimDeblur re-implementation and checkpoint); original code https://github.com/shuochsu/DeepVideoDeblurring c23eeac",
+   "port": "dbn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.5251,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 29.45635986328125,
+     "psnr_authors_report": 29.456357955932617,
+     "psnr_now": 27.18581,
+     "frames_used": "all",
+     "per_frame": [
+      25.1497,
+      28.5567,
+      29.7398,
+      25.297
+     ],
+     "match": false
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.7881393432617188e-07,
+    "psnr_authors": 29.456357955932617,
+    "psnr_dbis": 29.45635986328125,
+    "frames": 4,
+    "preset": "sliding 5-frame window [t-2..t+2] -> t, stride 1, whole frame 1280x720, fp32, pad to 8 (8-frame clip: frames 2..5 restored by the reference)"
+   },
+   "gopro_psnr": 28.3191,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DBN, DVD weights",
+  "row_key": "DBN-DVD",
+  "source": "DBN-DVD",
+  "checkpoint": "dbn_ckpt.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DBN-DVD"
+  },
+  "all_models": [
+   "dbis-DBN-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 61273292,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.3191,
+   "dbis": 28.3191,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

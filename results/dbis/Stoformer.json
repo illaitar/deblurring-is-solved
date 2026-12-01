@@ -1,0 +1,220 @@
+{
+ "models": {
+  "dbis-Stoformer": {
+   "kind": "dbis",
+   "source": "Stoformer",
+   "method": "Stoformer",
+   "venue": "NeurIPS 2022",
+   "paper": "Stochastic Window Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/Stoformer",
+   "trained_on": "GoPro",
+   "row": "Stoformer",
+   "file": "dbis-Stoformer.safetensors",
+   "store": "float32",
+   "sha256": "47d71c9d2c1a39d0644a7d8588b34ccfd4393da711555a83f9ee56c6f9cac3c0",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Stoformer/dbis-Stoformer.safetensors",
+   "bytes": 203260832,
+   "authors_gopro_psnr": 33.191,
+   "license": "none stated (the repository has no LICENSE file); all rights with the authors",
+   "port": "stoformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5896,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.845759681374716,
+     "psnr_authors_report": 33.845759681374716,
+     "psnr_now": 33.84576,
+     "frames_used": "all",
+     "per_frame": [
+      33.7129,
+      33.512,
+      34.3124
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.845759681374716,
+    "psnr_dbis": 33.845759681374716,
+    "frames": 3,
+    "preset": "dbis-Stoformer: whole frame, replicate pad to 128; dbis-Stoformertiled: 512 crops, overlap 32, mean merge; both fp16 autocast (benchmark run precision fp16)"
+   },
+   "gopro_psnr": 33.191,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 1169.5,
+   "authors_bytes": null
+  },
+  "dbis-Stoformertiled": {
+   "kind": "dbis",
+   "source": "Stoformer",
+   "method": "Stoformer",
+   "venue": "NeurIPS 2022",
+   "paper": "Stochastic Window Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/Stoformer",
+   "trained_on": "GoPro",
+   "row": "Stoformer_tiled",
+   "file": "dbis-Stoformertiled.safetensors",
+   "store": "float32",
+   "sha256": "9a7ad97fa5cbf1838605397864bc1ff4cf8d232091303a44bce13f82f000f68c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Stoformertiled/dbis-Stoformertiled.safetensors",
+   "bytes": 203260840,
+   "authors_gopro_psnr": 33.2303,
+   "license": "none stated (the repository has no LICENSE file); all rights with the authors",
+   "port": "stoformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.781,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.845759681374716,
+    "psnr_dbis": 33.845759681374716,
+    "frames": 3,
+    "preset": "dbis-Stoformer: whole frame, replicate pad to 128; dbis-Stoformertiled: 512 crops, overlap 32, mean merge; both fp16 autocast (benchmark run precision fp16)"
+   },
+   "gopro_psnr": 33.2303,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 14537.9,
+   "authors_bytes": null
+  },
+  "dbisf-Stoformer": {
+   "kind": "dbisf",
+   "source": "Stoformer",
+   "method": "Stoformer",
+   "venue": "NeurIPS 2022",
+   "paper": "Stochastic Window Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/Stoformer",
+   "trained_on": "GoPro",
+   "row": "Stoformer",
+   "file": "dbisf-Stoformer.wpk",
+   "store": "qc32",
+   "sha256": "344cfe337cefc6f011637ef7455044ee70e7ecfbfb5c50943a9e751273bac7a1",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Stoformer/dbisf-Stoformer.wpk",
+   "bytes": 45930917,
+   "authors_gopro_psnr": 33.191,
+   "license": "none stated (the repository has no LICENSE file); all rights with the authors",
+   "port": "stoformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5761,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00513,
+   "gopro_psnr": 33.18587,
+   "sets_delta_db": {
+    "gopro": -0.00513,
+    "reds_val": 0.0039,
+    "bsd2": 0.01233,
+    "dvd": -0.00043,
+    "realblur_j": -0.00397,
+    "realblur_r": -0.0129,
+    "gsblur": 0.00547,
+    "miore": -0.00515
+   },
+   "latency_ms": 153.4,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 1169.5,
+   "latency_source": "leaderboard",
+   "authors_bytes": 607680000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-Stoformertiled": {
+   "kind": "dbisf",
+   "source": "Stoformer",
+   "method": "Stoformer",
+   "venue": "NeurIPS 2022",
+   "paper": "Stochastic Window Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/Stoformer",
+   "trained_on": "GoPro",
+   "row": "Stoformer_tiled",
+   "file": "dbisf-Stoformer.wpk",
+   "store": "qc32",
+   "sha256": "344cfe337cefc6f011637ef7455044ee70e7ecfbfb5c50943a9e751273bac7a1",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Stoformertiled/dbisf-Stoformer.wpk",
+   "bytes": 45930917,
+   "authors_gopro_psnr": 33.2303,
+   "license": "none stated (the repository has no LICENSE file); all rights with the authors",
+   "port": "stoformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.773,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00632,
+   "gopro_psnr": 33.22398,
+   "sets_delta_db": {
+    "gopro": -0.00632,
+    "reds_val": 0.00377,
+    "bsd2": 0.00808,
+    "dvd": 0.00612,
+    "realblur_j": -0.00399,
+    "realblur_r": -0.01294,
+    "gsblur": 0.0059,
+    "miore": -0.00278
+   },
+   "latency_ms": 180.16,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 14537.9,
+   "latency_source": "leaderboard",
+   "authors_bytes": 607680000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "Stoformer, GoPro weights",
+  "row_key": "Stoformer",
+  "source": "Stoformer",
+  "checkpoint": "sto_gopro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-Stoformer",
+   "dbisf": "dbisf-Stoformer"
+  },
+  "all_models": [
+   "dbis-Stoformer",
+   "dbis-Stoformertiled",
+   "dbisf-Stoformer",
+   "dbisf-Stoformertiled"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 1169.5,
+   "dbis": null,
+   "dbisf": 153.4
+  },
+  "weights_bytes": {
+   "authors": 607680000,
+   "dbis": 203260832,
+   "dbisf": 45930917
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.191,
+   "dbis": 33.191,
+   "dbisf": 33.18587
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

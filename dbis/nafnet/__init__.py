@@ -17,6 +17,13 @@ upsamples bilinearly. Both steps are linear and the upsampling weights sum to 1,
 upsampling changes nothing; the cell pooling is the only approximation (see DBIS.md for its cost in dB).
 tlc=None is the plain NAFNet (global channel attention).
 
+Leaderboard variants (registry.json): dbis-NAFNet / dbis-NAFNet32 (TLC, widths 64 / 32), dbis-NAFNet64plain /
+dbis-NAFNet32plain (global attention), the REDS-trained width64 (dbis-NAFNet-REDSjpeg, dbis-NAFNet64plain-REDSjpeg),
+and dbis-DCPT-NAFNet: the plain NAFNet-64 trained by DCPT (Hu et al., "Universal Image Restoration Pre-training via
+Degradation Classification", ICLR 2025, https://github.com/MILab-PKU/dcpt @ edd4c7a, checkpoint dcpt_nafnet_5d.pth,
+key params_ema). The DCPT repository states NO license; its weights carry no stated terms of use.
+DCPT is run with pad="replicate" (the benchmark replicate-pads its NAFNetBaseline to 16).
+
 Layout (the same for every method of dbis):
   net.py        the full network: NAFNet (restore()), fold() (the authors' checkpoint -> the state dict of NAFNet)
   encoder.py    NAFNetEncoder: intro, the four encoder stages and the middle blocks (features at 1, 1/2, 1/4, 1/8,

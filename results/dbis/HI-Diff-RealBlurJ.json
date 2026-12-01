@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-HI-Diff-RealBlurJ": {
+   "kind": "dbis",
+   "source": "HI-Diff-RealBlurJ",
+   "method": "HI-Diff",
+   "venue": "NeurIPS 2023",
+   "paper": "Hierarchical Integration Diffusion Model for Realistic Image Deblurring",
+   "code": "https://github.com/zhengchen1999/HI-Diff",
+   "trained_on": "RealBlur-J",
+   "row": "HI-Diff@RealBlurJ",
+   "file": "dbis-HI-Diff-RealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "aebd7242cd371dc3db46ce82437db230975f687175f758914b560ea726a0ccbe",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-HI-Diff-RealBlurJ/dbis-HI-Diff-RealBlurJ.safetensors",
+   "bytes": 96795588,
+   "authors_gopro_psnr": 24.1088,
+   "license": "Apache-2.0 (repository LICENSE)",
+   "port": "hidiff",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.8961,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.405308295142824,
+    "psnr_dbis": 34.405308295142824,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (leaderboard precision from meta.json; fp32 also checked), replicate pad to 8, prior start noise from a generator seeded 100 per frame"
+   },
+   "gopro_psnr": 24.1088,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 138.41,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "HI-Diff, RealBlur-J weights",
+  "row_key": "HI-Diff@RealBlurJ",
+  "source": "HI-Diff-RealBlurJ",
+  "checkpoint": "HI_Diff_RealBlur_J.zip/net_g.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-HI-Diff-RealBlurJ"
+  },
+  "all_models": [
+   "dbis-HI-Diff-RealBlurJ"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 138.41,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 96795588,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.1088,
+   "dbis": 24.1088,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

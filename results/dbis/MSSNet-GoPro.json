@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-MSSNet": {
+   "kind": "dbis",
+   "source": "MSSNet-GoPro",
+   "method": "MSSNet",
+   "venue": "ECCV Workshops 2022",
+   "paper": "MSSNet: Multi-Scale-Stage Network for Single Image Deblurring",
+   "code": "https://github.com/kky7/MSSNet",
+   "trained_on": "GoPro",
+   "row": "MSSNet",
+   "file": "dbis-MSSNet.safetensors",
+   "store": "float32",
+   "sha256": "0c6b47a5e563a35d83dfeff113cd31dc8e4ce74e5f25f58e7d6e45a8ca1c8ec2",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MSSNet/dbis-MSSNet.safetensors",
+   "bytes": 62410452,
+   "authors_gopro_psnr": 33.0098,
+   "license": "none stated by the repository (no LICENSE file; code based on MPRNet, MIT); all rights reserved by the authors",
+   "port": "mssnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.3736,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.66586797114484,
+     "psnr_authors_report": 33.66586797114484,
+     "psnr_now": 33.66587,
+     "frames_used": "all",
+     "per_frame": [
+      33.7042,
+      33.34,
+      33.9534
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.66586797114484,
+    "psnr_dbis": 33.66586797114484,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to x8, fp16 autocast (benchmark meta.json precision fp16); also checked fp32"
+   },
+   "gopro_psnr": 33.0098,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 59.93989109992981,
+   "authors_latency_ms": 59.91330603137612,
+   "authors_bytes": 187541468
+  },
+  "dbisf-MSSNet": {
+   "kind": "dbisf",
+   "source": "MSSNet-GoPro",
+   "method": "MSSNet",
+   "venue": "ECCV Workshops 2022",
+   "paper": "MSSNet: Multi-Scale-Stage Network for Single Image Deblurring",
+   "code": "https://github.com/kky7/MSSNet",
+   "trained_on": "GoPro",
+   "row": "MSSNet",
+   "file": "dbisf-MSSNet.wpk",
+   "store": "qc32",
+   "sha256": "9960bc697c9608ba6580208c52228820a90aeddd2ecd50938ae4d325d2b7c191",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MSSNet/dbisf-MSSNet.wpk",
+   "bytes": 13993994,
+   "authors_gopro_psnr": 33.0098,
+   "license": "none stated by the repository (no LICENSE file; code based on MPRNet, MIT); all rights reserved by the authors",
+   "port": "mssnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.37,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.01996,
+   "gopro_psnr": 32.98984,
+   "sets_delta_db": {
+    "gopro": -0.01996,
+    "reds_val": 0.00564,
+    "bsd2": -0.00014,
+    "dvd": -0.01942,
+    "realblur_j": -0.00196,
+    "realblur_r": -0.00315,
+    "gsblur": -0.00762,
+    "miore": 0.0187
+   },
+   "latency_ms": 43.5659633949399,
+   "dbis_latency_ms": 59.93989109992981,
+   "authors_latency_ms": 59.91330603137612,
+   "latency_source": "same node (cn16.sc.test/cn16.sc.test)",
+   "authors_bytes": 187540000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MSSNet, GoPro weights",
+  "row_key": "MSSNet",
+  "source": "MSSNet-GoPro",
+  "checkpoint": "model_03000E.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MSSNet",
+   "dbisf": "dbisf-MSSNet"
+  },
+  "all_models": [
+   "dbis-MSSNet",
+   "dbisf-MSSNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 59.91330603137612,
+   "dbis": 59.93989109992981,
+   "dbisf": 43.5659633949399
+  },
+  "weights_bytes": {
+   "authors": 187541468,
+   "dbis": 62410452,
+   "dbisf": 13993994
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.0098,
+   "dbis": 33.0098,
+   "dbisf": 32.98984
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

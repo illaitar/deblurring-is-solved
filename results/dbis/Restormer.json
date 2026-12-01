@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-Restormer": {
+   "kind": "dbis",
+   "source": "Restormer",
+   "method": "Restormer",
+   "venue": "CVPR 2022",
+   "paper": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "code": "https://github.com/swz30/Restormer",
+   "trained_on": "GoPro",
+   "row": "Restormer",
+   "file": "dbis-Restormer.safetensors",
+   "store": "float32",
+   "sha256": "8baebb837e73a0a04c0c3e7ae735d81876ac36b1b0963d67d42235a6d97c066f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Restormer/dbis-Restormer.safetensors",
+   "bytes": 104557544,
+   "authors_gopro_psnr": 32.9176,
+   "license": "MIT, Copyright (c) 2022 Syed Waqas Zamir and contributors",
+   "port": "restormer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7358,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.12790056016048,
+     "psnr_authors_report": 34.12790056016048,
+     "psnr_now": 34.1279,
+     "frames_used": "all",
+     "per_frame": [
+      33.9483,
+      33.7958,
+      34.6396
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.12790056016048,
+    "psnr_dbis": 34.12790056016048,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, fp16 autocast (runs' meta.json); checked fp16 and fp32"
+   },
+   "gopro_psnr": 32.9176,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 154.13,
+   "authors_latency_ms": 151.31,
+   "authors_bytes": null
+  },
+  "dbisf-Restormer": {
+   "kind": "dbisf",
+   "source": "Restormer",
+   "method": "Restormer",
+   "venue": "CVPR 2022",
+   "paper": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "code": "https://github.com/swz30/Restormer",
+   "trained_on": "GoPro",
+   "row": "Restormer",
+   "file": "dbisf-Restormer.wpk",
+   "store": "qc48",
+   "sha256": "fd5f742ea2109d5e3d4c950219df5922964aec3b0b3f7abddbe51be02ba47c47",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Restormer/dbisf-Restormer.wpk",
+   "bytes": 25768941,
+   "authors_gopro_psnr": 32.9176,
+   "license": "MIT, Copyright (c) 2022 Syed Waqas Zamir and contributors",
+   "port": "restormer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7255,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00012,
+   "gopro_psnr": 32.91748,
+   "sets_delta_db": {
+    "gopro": -0.00012,
+    "reds_val": 0.00628,
+    "bsd2": -0.01473,
+    "dvd": -0.01595,
+    "realblur_j": 0.00269,
+    "realblur_r": 0.0015,
+    "gsblur": -0.00225,
+    "miore": -0.00934
+   },
+   "latency_ms": 103.42,
+   "dbis_latency_ms": 154.13,
+   "authors_latency_ms": 151.31,
+   "latency_source": "same node",
+   "authors_bytes": 104700000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "Restormer, GoPro weights",
+  "row_key": "Restormer",
+  "source": "Restormer",
+  "checkpoint": "motion_deblurring.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-Restormer",
+   "dbisf": "dbisf-Restormer"
+  },
+  "all_models": [
+   "dbis-Restormer",
+   "dbisf-Restormer"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 151.31,
+   "dbis": 154.13,
+   "dbisf": 103.42
+  },
+  "weights_bytes": {
+   "authors": 104700000,
+   "dbis": 104557544,
+   "dbisf": 25768941
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.9176,
+   "dbis": 32.9176,
+   "dbisf": 32.91748
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

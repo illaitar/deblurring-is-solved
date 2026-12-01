@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-Shift-NetPlus-DVD": {
+   "kind": "dbis",
+   "source": "Shift-NetPlus-DVD",
+   "method": "Shift-Net+",
+   "venue": "CVPR 2023",
+   "paper": "A Simple Baseline for Video Restoration with Grouped Spatial-temporal Shift",
+   "code": "https://github.com/dasongli1/Shift-Net",
+   "trained_on": "DVD",
+   "row": null,
+   "file": "dbis-Shift-NetPlus-DVD.safetensors",
+   "store": "float32",
+   "sha256": "9b190b76e0417bae2275150a8e78faa76cb189391e570a8696a1a7f8806af052",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Shift-NetPlus-DVD/dbis-Shift-NetPlus-DVD.safetensors",
+   "bytes": 52247580,
+   "authors_gopro_psnr": null,
+   "license": "none stated (the repository has no LICENSE file)",
+   "port": "shiftnet",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 29.3436,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.87904739379883,
+    "psnr_dbis": 34.87904739379883,
+    "frames": 8,
+    "preset": "fp16 (net.half()), whole frame, windows of 52 inputs -> 48 outputs, edge frame repeated 2x in time"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 3049.767,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "Shift-Net+, DVD weights",
+  "row_key": null,
+  "source": "Shift-NetPlus-DVD",
+  "checkpoint": "net_dvd_deblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-Shift-NetPlus-DVD"
+  },
+  "all_models": [
+   "dbis-Shift-NetPlus-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 3049.767,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 52247580,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

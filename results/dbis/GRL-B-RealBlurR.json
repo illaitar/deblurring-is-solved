@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-GRL-B-RealBlurR": {
+   "kind": "dbis",
+   "source": "GRL-B-RealBlurR",
+   "method": "GRL",
+   "venue": "CVPR 2023",
+   "paper": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+   "code": "https://github.com/ofsoundof/GRL-Image-Restoration",
+   "trained_on": "RealBlur-R",
+   "row": "GRL-B@RealBlurR",
+   "file": "dbis-GRL-B-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "32a549c7f632c7b81f4881a265880d878d845426b6533cc83c5d85d00c6bb346",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-B-RealBlurR/dbis-GRL-B-RealBlurR.safetensors",
+   "bytes": 79381428,
+   "authors_gopro_psnr": 23.7689,
+   "license": "MIT, Copyright (c) 2023 Yawei Li",
+   "port": "grl",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 21.7826,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.23740768432617,
+    "psnr_dbis": 34.23740768432617,
+    "frames": 3,
+    "preset": "whole frame (self reflect-pad to 96), fp32; *tiled models: tile 480 / overlap 48, uniform average, fp32"
+   },
+   "gopro_psnr": 23.7689,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 79841165
+  },
+  "dbis-GRL-Btiled-RealBlurR": {
+   "kind": "dbis",
+   "source": "GRL-B-RealBlurR",
+   "method": "GRL",
+   "venue": "CVPR 2023",
+   "paper": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+   "code": "https://github.com/ofsoundof/GRL-Image-Restoration",
+   "trained_on": "RealBlur-R",
+   "row": "GRL-B_tiled@RealBlurR",
+   "file": "dbis-GRL-Btiled-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "a381ba982df52e3e8d74a15c2a1fc073c48a04036d54a57799b6d833e3229532",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-Btiled-RealBlurR/dbis-GRL-Btiled-RealBlurR.safetensors",
+   "bytes": 79381428,
+   "authors_gopro_psnr": 24.4102,
+   "license": "MIT, Copyright (c) 2023 Yawei Li",
+   "port": "grl",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 21.7826,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.23740768432617,
+    "psnr_dbis": 34.23740768432617,
+    "frames": 3,
+    "preset": "whole frame (self reflect-pad to 96), fp32; *tiled models: tile 480 / overlap 48, uniform average, fp32"
+   },
+   "gopro_psnr": 24.4102,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 79841165
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "GRL, RealBlur-R weights",
+  "row_key": "GRL-B@RealBlurR",
+  "source": "GRL-B-RealBlurR",
+  "checkpoint": "db_motion_grl_base_realblur_r.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-GRL-B-RealBlurR"
+  },
+  "all_models": [
+   "dbis-GRL-B-RealBlurR",
+   "dbis-GRL-Btiled-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 79841165,
+   "dbis": 79381428,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.7689,
+   "dbis": 23.7689,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

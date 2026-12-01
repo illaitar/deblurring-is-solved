@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-X-Restormer": {
+   "kind": "dbis",
+   "source": "X-Restormer",
+   "method": "X-Restormer",
+   "venue": "ECCV 2024",
+   "paper": "A Comparative Study of Image Restoration Networks for General Backbone Network Design",
+   "code": "https://github.com/Andrew0613/X-Restormer",
+   "trained_on": "GoPro",
+   "row": "X-Restormer",
+   "file": "dbis-X-Restormer.safetensors",
+   "store": "float32",
+   "sha256": "6d8370db20b3a4df5c1dec6bc383fa02af48a63f201fd5350378daf4da24b481",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-X-Restormer/dbis-X-Restormer.safetensors",
+   "bytes": 104233984,
+   "authors_gopro_psnr": 33.3657,
+   "license": "MIT, Copyright (c) 2021 Xintao Wang and BasicSR-examples contributors",
+   "port": "xrestormer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.2823,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.52998455351439,
+     "psnr_authors_report": 34.52998455351439,
+     "psnr_now": 34.52999,
+     "frames_used": "all",
+     "per_frame": [
+      34.3837,
+      34.171,
+      35.0352
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.52998455351439,
+    "psnr_dbis": 34.52998455351439,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast, replicate pad to 64 (benchmark adapter nb_freqtrans)"
+   },
+   "gopro_psnr": 33.3657,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "X-Restormer, GoPro weights",
+  "row_key": "X-Restormer",
+  "source": "X-Restormer",
+  "checkpoint": "net_g_latest.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-X-Restormer"
+  },
+  "all_models": [
+   "dbis-X-Restormer"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 104233984,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.3657,
+   "dbis": 33.3657,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

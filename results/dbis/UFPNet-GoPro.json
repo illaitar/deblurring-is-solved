@@ -1,0 +1,129 @@
+{
+ "models": {
+  "dbis-UFPNet": {
+   "kind": "dbis",
+   "source": "UFPNet-GoPro",
+   "method": "UFPNet",
+   "venue": "CVPR 2023",
+   "paper": "Self-supervised Non-uniform Kernel Estimation with Flow-based Motion Prior for Blind Image Deblurring",
+   "code": "https://github.com/Fangzhenxuan/UFPDeblur",
+   "trained_on": "GoPro",
+   "row": "UFPNet",
+   "file": "dbis-UFPNet.safetensors",
+   "store": "float32",
+   "sha256": "1bf425879d1f4f0d655a7787afe60c81776ce072752be3a6314397f7c426d7ca",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UFPNet/dbis-UFPNet.safetensors",
+   "bytes": 321482948,
+   "authors_gopro_psnr": 33.4578,
+   "license": "none stated in the repository (no LICENSE file); built on NAFNet (MIT, Copyright (c) 2022 megvii-model) and FKP",
+   "port": "ufpnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.2786,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.418187829925394,
+     "psnr_authors_report": 34.418187829925394,
+     "psnr_now": 34.4181,
+     "frames_used": "all",
+     "per_frame": [
+      34.1893,
+      34.1179,
+      34.9471
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.418187829925394,
+    "psnr_dbis": 34.418187829925394,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast (benchmark meta.json); dbis-UFPNetTLC: TLC windows 1.5 x 256 crop per scale"
+   },
+   "gopro_psnr": 33.4578,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-UFPNetTLC": {
+   "kind": "dbis",
+   "source": "UFPNet-GoPro",
+   "method": "UFPNet",
+   "venue": "CVPR 2023",
+   "paper": "Self-supervised Non-uniform Kernel Estimation with Flow-based Motion Prior for Blind Image Deblurring",
+   "code": "https://github.com/Fangzhenxuan/UFPDeblur",
+   "trained_on": "GoPro",
+   "row": "UFPNet_TLC",
+   "file": "dbis-UFPNetTLC.safetensors",
+   "store": "float32",
+   "sha256": "fde2c0ef28f86576e83c292edcd6667892e3ff432c6c51a3225c11269d9f77f6",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UFPNetTLC/dbis-UFPNetTLC.safetensors",
+   "bytes": 321482956,
+   "authors_gopro_psnr": 34.0856,
+   "license": "none stated in the repository (no LICENSE file); built on NAFNet (MIT, Copyright (c) 2022 megvii-model) and FKP",
+   "port": "ufpnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.2792,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.418187829925394,
+    "psnr_dbis": 34.418187829925394,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast (benchmark meta.json); dbis-UFPNetTLC: TLC windows 1.5 x 256 crop per scale"
+   },
+   "gopro_psnr": 34.0856,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "UFPNet, GoPro weights",
+  "row_key": "UFPNet",
+  "source": "UFPNet-GoPro",
+  "checkpoint": "train_on_GoPro_net_g_latest.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-UFPNet"
+  },
+  "all_models": [
+   "dbis-UFPNet",
+   "dbis-UFPNetTLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 321482948,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.4578,
+   "dbis": 33.4578,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

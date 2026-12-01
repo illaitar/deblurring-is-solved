@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-AdaIR": {
+   "kind": "dbis",
+   "source": "AdaIR",
+   "method": "AdaIR",
+   "venue": "ICLR 2025",
+   "paper": "AdaIR: Adaptive All-in-One Image Restoration via Frequency Mining and Modulation",
+   "code": "https://github.com/c-yn/AdaIR",
+   "trained_on": "mix (all-in-one 5D: denoise, dehaze, derain, GoPro deblur, low light)",
+   "row": "AdaIR",
+   "file": "dbis-AdaIR.safetensors",
+   "store": "float32",
+   "sha256": "df018ebbed984942a90b3fb5c1b8ab2ec2f8199491fb0b68a4a628742744a900",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-AdaIR/dbis-AdaIR.safetensors",
+   "bytes": 115200864,
+   "authors_gopro_psnr": 28.1216,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "adair",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.9744,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 29.04246631255351,
+     "psnr_authors_report": 29.04246631255351,
+     "psnr_now": 29.04246,
+     "frames_used": "all",
+     "per_frame": [
+      29.1509,
+      28.8843,
+      29.0922
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 29.04246631255351,
+    "psnr_dbis": 29.04246631255351,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 16, no clamp, no TLC/tiling"
+   },
+   "gopro_psnr": 28.1216,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "AdaIR, mix (all-in-one 5D: denoise, dehaze, derain, GoPro deblur, low light) weights",
+  "row_key": "AdaIR",
+  "source": "AdaIR",
+  "checkpoint": "adair5d.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-AdaIR"
+  },
+  "all_models": [
+   "dbis-AdaIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 115200864,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.1216,
+   "dbis": 28.1216,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

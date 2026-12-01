@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-DeepDeblur": {
+   "kind": "dbis",
+   "source": "DeepDeblur-GoPro",
+   "method": "DeepDeblur",
+   "venue": "CVPR 2017",
+   "paper": "Deep Multi-scale Convolutional Neural Network for Dynamic Scene Deblurring",
+   "code": "https://github.com/SeungjunNah/DeepDeblur-PyTorch",
+   "trained_on": "GoPro",
+   "row": "DeepDeblur",
+   "file": "dbis-DeepDeblur.safetensors",
+   "store": "float32",
+   "sha256": "5ded7d7d9281369210af897aa5ad10b92dac06db450121535eb8ead380c1d3ee",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepDeblur/dbis-DeepDeblur.safetensors",
+   "bytes": 46910708,
+   "authors_gopro_psnr": 27.8325,
+   "license": "MIT, Copyright (c) 2018 Seungjun Nah",
+   "port": "deepdeblur",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.8374,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 27.388492920833908,
+     "psnr_authors_report": 27.388492920833908,
+     "psnr_now": 27.38849,
+     "frames_used": "all",
+     "per_frame": [
+      26.2506,
+      27.4978,
+      28.417
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.388492920833908,
+    "psnr_dbis": 27.388492920833908,
+    "frames": 3,
+    "preset": "whole frame, fp32 (replicate pad to 4, skimage Gaussian pyramid)"
+   },
+   "gopro_psnr": 27.8325,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 54.114,
+   "authors_latency_ms": 54.568,
+   "authors_bytes": null
+  },
+  "dbisf-DeepDeblur": {
+   "kind": "dbisf",
+   "source": "DeepDeblur-GoPro",
+   "method": "DeepDeblur",
+   "venue": "CVPR 2017",
+   "paper": "Deep Multi-scale Convolutional Neural Network for Dynamic Scene Deblurring",
+   "code": "https://github.com/SeungjunNah/DeepDeblur-PyTorch",
+   "trained_on": "GoPro",
+   "row": "DeepDeblur",
+   "file": "dbisf-DeepDeblur.wpk",
+   "store": "qc128",
+   "sha256": "d1d463981eeb6c2abadf868caf64517c09b5c5a67e35bfe2202548696c577c49",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeepDeblur/dbisf-DeepDeblur.wpk",
+   "bytes": 13444004,
+   "authors_gopro_psnr": 27.8325,
+   "license": "MIT, Copyright (c) 2018 Seungjun Nah",
+   "port": "deepdeblur",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.8403,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00168,
+   "gopro_psnr": 27.83418,
+   "sets_delta_db": {
+    "gopro": 0.00168,
+    "reds_val": 0.00165,
+    "bsd2": -0.00819,
+    "dvd": 0.00081,
+    "realblur_j": 0.00271,
+    "realblur_r": 0.0018,
+    "gsblur": 0.00545,
+    "miore": 0.01013
+   },
+   "latency_ms": 51.384,
+   "dbis_latency_ms": 54.114,
+   "authors_latency_ms": 54.568,
+   "latency_source": "same node",
+   "authors_bytes": 46940000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DeepDeblur, GoPro weights",
+  "row_key": "DeepDeblur",
+  "source": "DeepDeblur-GoPro",
+  "checkpoint": "model-1000.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeepDeblur",
+   "dbisf": "dbisf-DeepDeblur"
+  },
+  "all_models": [
+   "dbis-DeepDeblur",
+   "dbisf-DeepDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 54.568,
+   "dbis": 54.114,
+   "dbisf": 51.384
+  },
+  "weights_bytes": {
+   "authors": 46940000,
+   "dbis": 46910708,
+   "dbisf": 13444004
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 27.8325,
+   "dbis": 27.8325,
+   "dbisf": 27.83418
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

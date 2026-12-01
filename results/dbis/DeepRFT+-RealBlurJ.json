@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-DeepRFTPlus-RealBlurJ": {
+   "kind": "dbis",
+   "source": "DeepRFT+-RealBlurJ",
+   "method": "DeepRFT",
+   "venue": "arXiv 2111.11745v1, 2021",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring (Mao et al.)",
+   "code": "https://github.com/INVOKERer/DeepRFT",
+   "trained_on": "RealBlur-J",
+   "row": "DeepRFT+@RealBlurJ",
+   "file": "dbis-DeepRFTPlus-RealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "1909febe5cb0f34693b8f24a4ff7a9e10a23b36ed22781347113e07bbdac142e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTPlus-RealBlurJ/dbis-DeepRFTPlus-RealBlurJ.safetensors",
+   "bytes": 91934584,
+   "authors_gopro_psnr": 24.6103,
+   "license": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.392,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 33.20084518641681,
+    "psnr_dbis": 33.20084584129631,
+    "frames": 3,
+    "preset": "whole frame (replicate pad to 4) for dbis-DeepRFT*, authors' test.py 256 windows (one batch) for *win; fp32 (benchmark fix2311 forced fp32)"
+   },
+   "gopro_psnr": 24.6103,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-DeepRFTPluswin-RealBlurJ": {
+   "kind": "dbis",
+   "source": "DeepRFT+-RealBlurJ",
+   "method": "DeepRFT",
+   "venue": "arXiv 2111.11745v1, 2021",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring (Mao et al.)",
+   "code": "https://github.com/INVOKERer/DeepRFT",
+   "trained_on": "RealBlur-J",
+   "row": "DeepRFT+_win@RealBlurJ",
+   "file": "dbis-DeepRFTPluswin-RealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "2b0f540b3cb109dcba052feb2b4fec518958e9bfbfc5be5b1e89c871cbd04c3e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTPluswin-RealBlurJ/dbis-DeepRFTPluswin-RealBlurJ.safetensors",
+   "bytes": 91934592,
+   "authors_gopro_psnr": 25.0459,
+   "license": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.1801,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 33.20084518641681,
+    "psnr_dbis": 33.20084584129631,
+    "frames": 3,
+    "preset": "whole frame (replicate pad to 4) for dbis-DeepRFT*, authors' test.py 256 windows (one batch) for *win; fp32 (benchmark fix2311 forced fp32)"
+   },
+   "gopro_psnr": 25.0459,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DeepRFT, RealBlur-J weights",
+  "row_key": "DeepRFT+@RealBlurJ",
+  "source": "DeepRFT+-RealBlurJ",
+  "checkpoint": "DeepRFT_PLUS/model_RealBlurJ.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeepRFTPlus-RealBlurJ"
+  },
+  "all_models": [
+   "dbis-DeepRFTPlus-RealBlurJ",
+   "dbis-DeepRFTPluswin-RealBlurJ"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 91934584,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.6103,
+   "dbis": 24.6103,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-MSFS-Net-RealBlurR": {
+   "kind": "dbis",
+   "source": "MSFS-Net-RealBlurR",
+   "method": "MSFS-Net",
+   "venue": "IEEE TCSVT 2023",
+   "paper": "Multi-scale frequency separation network for image deblurring (Li et al.)",
+   "code": "https://github.com/LiQiang0307/MSFS-Net",
+   "trained_on": "RealBlur-R",
+   "row": "MSFS-Net@RealBlurR",
+   "file": "dbis-MSFS-Net-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "e3b329bfcadd6c0232dd0a3f679033e58841cceb0862542679c1d56c54d83ca6",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MSFS-Net-RealBlurR/dbis-MSFS-Net-RealBlurR.safetensors",
+   "bytes": 86445556,
+   "authors_gopro_psnr": 24.6002,
+   "license": "Apache-2.0 (LICENSE of the repository)",
+   "port": "msfsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.64,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.00098419189453125,
+    "psnr_authors": 33.34782453868018,
+    "psnr_dbis": 33.34780891160966,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 4, fp16 autocast (benchmark quality precision); _TLC: TLC windows 96 px at 1/4, 192 px at 1/2 (base 384, train 256)"
+   },
+   "gopro_psnr": 24.6002,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-MSFS-NetTLC-RealBlurR": {
+   "kind": "dbis",
+   "source": "MSFS-Net-RealBlurR",
+   "method": "MSFS-Net",
+   "venue": "IEEE TCSVT 2023",
+   "paper": "Multi-scale frequency separation network for image deblurring (Li et al.)",
+   "code": "https://github.com/LiQiang0307/MSFS-Net",
+   "trained_on": "RealBlur-R",
+   "row": "MSFS-Net_TLC@RealBlurR",
+   "file": "dbis-MSFS-NetTLC-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "e190c8e941a06ccf8b048e881498f95f39b60be32e8279832444641bda72a584",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MSFS-NetTLC-RealBlurR/dbis-MSFS-NetTLC-RealBlurR.safetensors",
+   "bytes": 86445556,
+   "authors_gopro_psnr": 25.0214,
+   "license": "Apache-2.0 (LICENSE of the repository)",
+   "port": "msfsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.64,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.00098419189453125,
+    "psnr_authors": 33.34782453868018,
+    "psnr_dbis": 33.34780891160966,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 4, fp16 autocast (benchmark quality precision); _TLC: TLC windows 96 px at 1/4, 192 px at 1/2 (base 384, train 256)"
+   },
+   "gopro_psnr": 25.0214,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MSFS-Net, RealBlur-R weights",
+  "row_key": "MSFS-Net@RealBlurR",
+  "source": "MSFS-Net-RealBlurR",
+  "checkpoint": "model_R.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MSFS-Net-RealBlurR"
+  },
+  "all_models": [
+   "dbis-MSFS-Net-RealBlurR",
+   "dbis-MSFS-NetTLC-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 86445556,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.6002,
+   "dbis": 24.6002,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

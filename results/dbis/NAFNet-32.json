@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-NAFNet32": {
+   "kind": "dbis",
+   "source": "NAFNet-32",
+   "method": "NAFNet",
+   "venue": "ECCV 2022",
+   "paper": "Simple Baselines for Image Restoration",
+   "code": "https://github.com/megvii-research/NAFNet",
+   "trained_on": "GoPro",
+   "row": "NAFNet32",
+   "file": "dbis-NAFNet32.safetensors",
+   "store": "float32",
+   "sha256": "4d1b48b6a851088a873e495b2362fd83bdd76bf253fb973983e0953cb0f09ad9",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet32/dbis-NAFNet32.safetensors",
+   "bytes": 68289228,
+   "authors_gopro_psnr": 32.8705,
+   "license": "MIT, Copyright (c) 2022 megvii-model",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.9211,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.6093254089355469e-06,
+    "psnr_authors": 34.530213404529356,
+    "psnr_dbis": 34.53021540950577,
+    "frames": 3,
+    "preset": "whole frame, fp32; TLC (NAFNetLocal, train 256) for NAFNet/NAFNet32 rows, global attention for *_plain and DCPT; DCPT replicate-pads to 16 (adapter), no-op at 720p"
+   },
+   "gopro_psnr": 32.8705,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-NAFNet32plain": {
+   "kind": "dbis",
+   "source": "NAFNet-32",
+   "method": "NAFNet",
+   "venue": "ECCV 2022",
+   "paper": "Simple Baselines for Image Restoration",
+   "code": "https://github.com/megvii-research/NAFNet",
+   "trained_on": "GoPro",
+   "row": "NAFNet32_plain",
+   "file": "dbis-NAFNet32plain.safetensors",
+   "store": "float32",
+   "sha256": "e837ee51e0c806bfee99c255ca7ef52c14b180af4c1ff7bfc2aafd502ccb6b6e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet32plain/dbis-NAFNet32plain.safetensors",
+   "bytes": 68289228,
+   "authors_gopro_psnr": 32.2939,
+   "license": "MIT, Copyright (c) 2022 megvii-model",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.9211,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.6093254089355469e-06,
+    "psnr_authors": 34.530213404529356,
+    "psnr_dbis": 34.53021540950577,
+    "frames": 3,
+    "preset": "whole frame, fp32; TLC (NAFNetLocal, train 256) for NAFNet/NAFNet32 rows, global attention for *_plain and DCPT; DCPT replicate-pads to 16 (adapter), no-op at 720p"
+   },
+   "gopro_psnr": 32.2939,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "NAFNet, GoPro weights",
+  "row_key": "NAFNet32",
+  "source": "NAFNet-32",
+  "checkpoint": "NAFNet-GoPro-width32.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-NAFNet32"
+  },
+  "all_models": [
+   "dbis-NAFNet32",
+   "dbis-NAFNet32plain"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 68289228,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.8705,
+   "dbis": 32.8705,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

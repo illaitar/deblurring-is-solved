@@ -27,6 +27,8 @@ class DSTNetPlus(Restorer, DSTNetPlusEncoder):
       prop_channels_last: the propagation (its weights and features) in channels_last.
       autotune: _compile("default") compiles the dynamic conv with "max-autotune-no-cudagraphs" (the other blocks with
         "default").
+      half_weights: under fp16, the propagation keeps float16 copies of its weights (no weight casts in every call; the
+        weights rounded to float16). Off for dbisf-DSTNetPlus-L (its 26.11 setting), on for dbisf-DSTNetPlus-base.
     restore(frames, ...): window = frames per clip (the authors' GoPro test: 50), clips that do not overlap, the last one
     moved back to end at the last frame (runs/baselines/common.py clip_plan); batch = frame_chunk; no tiles."""
     kind = "video"
@@ -34,7 +36,8 @@ class DSTNetPlus(Restorer, DSTNetPlusEncoder):
     train_checkpoint = ("ResidualBlocks2D",)
 
     def __init__(self, num_feat=96, num_kernel_block=5, num_block=25, nonblind_denoise=False, window=50, frame_chunk=10,
-                 precision="fp32", exact_dynconv=True, fold_encoder=False, prop_channels_last=False, autotune=False):
+                 precision="fp32", exact_dynconv=True, fold_encoder=False, prop_channels_last=False, autotune=False,
+                 half_weights=False):
         super().__init__(num_feat, nonblind_denoise)       # feat_extractor, wave, x_wave_2_conv1/2, lrelu (encoder.py)
         self.num_feat, self.nonblind_denoise = num_feat, nonblind_denoise
         self.recons = nn.Conv2d(num_feat, 3, 3, 1, 1)
@@ -42,6 +45,7 @@ class DSTNetPlus(Restorer, DSTNetPlusEncoder):
         self.backward_propagation = Propagation(num_feat, num_kernel_block, num_block, backward=True)
         self.window, self.frame_chunk, self.precision = window, frame_chunk, precision
         self.fold_encoder, self.prop_channels_last, self.autotune = fold_encoder, prop_channels_last, autotune
+        self.half_weights = half_weights
         for p in (self.forward_propagation, self.backward_propagation):
             p.kernel_conv_pixel.exact = exact_dynconv
 
@@ -83,6 +87,13 @@ class DSTNetPlus(Restorer, DSTNetPlusEncoder):
                 p.channels_last = cl
             object.__setattr__(self, "_prop_cl", cl)
 
+    def _set_weights_dtype(self, dt):
+        want = torch.float16 if self.half_weights and dt == torch.float16 else torch.float32
+        if getattr(self, "_wdt", torch.float32) != want:
+            for p in (self.forward_propagation, self.backward_propagation):
+                p.to(want)
+            object.__setattr__(self, "_wdt", want)
+
     def train_forward(self, lrs):
         """Training (dbis/train.py): lrs (B, T, 3, H, W) -> (B, T, 3, H, W), the whole clip at once. The encoder
         unfolded (the folded kernels are made without gradients) and the dynamic conv as plain addcmul."""
@@ -122,6 +133,7 @@ class DSTNetPlus(Restorer, DSTNetPlusEncoder):
         low = lows[0] if len(lows) == 1 else torch.cat(lows, dim=0)
         high = highs[0] if len(highs) == 1 else torch.cat(highs, dim=0)
         del lows, highs
+        self._set_weights_dtype(low.dtype)
         low = self.backward_propagation(low.view(b, t, *low.shape[1:]))
         low = self.forward_propagation(low[:, :k1])[:, k0:].flatten(0, 1)
         if keep:

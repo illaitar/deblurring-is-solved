@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-ChaIR": {
+   "kind": "dbis",
+   "source": "ChaIR",
+   "method": "ChaIR",
+   "venue": "Knowledge-Based Systems 2023",
+   "paper": "Exploring the potential of channel interactions for image restoration",
+   "code": "https://github.com/c-yn/ChaIR",
+   "trained_on": "GoPro",
+   "row": "ChaIR",
+   "file": "dbis-ChaIR.safetensors",
+   "store": "float32",
+   "sha256": "b72eeca3007adf348f00780060affe2c543b8075e0aa3c116e65242cf96352ed",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ChaIR/dbis-ChaIR.safetensors",
+   "bytes": 60162884,
+   "authors_gopro_psnr": 33.2527,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "chair",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.3873,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.00302808678313,
+     "psnr_authors_report": 34.00302808678313,
+     "psnr_now": 34.00303,
+     "frames_used": "all",
+     "per_frame": [
+      33.9454,
+      33.6884,
+      34.3753
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.00302808678313,
+    "psnr_dbis": 34.00302808678313,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 4, fp16 autocast (benchmark run precision fp16)"
+   },
+   "gopro_psnr": 33.2527,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 54.883,
+   "authors_latency_ms": 55.542,
+   "authors_bytes": null
+  },
+  "dbisf-ChaIR": {
+   "kind": "dbisf",
+   "source": "ChaIR",
+   "method": "ChaIR",
+   "venue": "Knowledge-Based Systems 2023",
+   "paper": "Exploring the potential of channel interactions for image restoration",
+   "code": "https://github.com/c-yn/ChaIR",
+   "trained_on": "GoPro",
+   "row": "ChaIR",
+   "file": "dbisf-ChaIR.wpk",
+   "store": "qc64",
+   "sha256": "ff05f4cd5cb7a854b7ff24b63b42cfbcd553ca32b88a274f25eda4c697431d0f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ChaIR/dbisf-ChaIR.wpk",
+   "bytes": 15582662,
+   "authors_gopro_psnr": 33.2527,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "chair",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.3631,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00525,
+   "gopro_psnr": 33.24745,
+   "sets_delta_db": {
+    "gopro": -0.00525,
+    "reds_val": 0.00462,
+    "bsd2": 0.05978,
+    "dvd": -0.02522,
+    "realblur_j": 0.00477,
+    "realblur_r": 0.01453,
+    "gsblur": -0.00033,
+    "miore": 0.04654
+   },
+   "latency_ms": 47.377,
+   "dbis_latency_ms": 54.883,
+   "authors_latency_ms": 55.542,
+   "latency_source": "same node (adapter builder nb_freqtrans.b_chair through factory authors-ChaIR, dbisf_bench.py)",
+   "authors_bytes": 60410000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ChaIR, GoPro weights",
+  "row_key": "ChaIR",
+  "source": "ChaIR",
+  "checkpoint": "gopro.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ChaIR",
+   "dbisf": "dbisf-ChaIR"
+  },
+  "all_models": [
+   "dbis-ChaIR",
+   "dbisf-ChaIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 55.542,
+   "dbis": 54.883,
+   "dbisf": 47.377
+  },
+  "weights_bytes": {
+   "authors": 60410000,
+   "dbis": 60162884,
+   "dbisf": 15582662
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.2527,
+   "dbis": 33.2527,
+   "dbisf": 33.24745
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

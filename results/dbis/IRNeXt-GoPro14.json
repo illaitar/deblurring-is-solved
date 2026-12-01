@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-IRNeXt": {
+   "kind": "dbis",
+   "source": "IRNeXt-GoPro14",
+   "method": "IRNeXt",
+   "venue": "ICML 2023",
+   "paper": "IRNeXt: Rethinking Convolutional Network Design for Image Restoration",
+   "code": "https://github.com/c-yn/IRNeXt",
+   "trained_on": "GoPro",
+   "row": "IRNeXt",
+   "file": "dbis-IRNeXt.safetensors",
+   "store": "float32",
+   "sha256": "06981dc443f970423988bea04ae0e09149c8681776693e5ee641dc12eefef830",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-IRNeXt/dbis-IRNeXt.safetensors",
+   "bytes": 52895220,
+   "authors_gopro_psnr": 33.0861,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "irnext",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.1819,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.94019317626953,
+     "psnr_authors_report": 33.94019317626953,
+     "psnr_now": 33.90432,
+     "frames_used": "all",
+     "per_frame": [
+      33.6965,
+      33.5174,
+      34.4991
+     ],
+     "match": false
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 3.5762786865234375e-07,
+    "psnr_authors": 33.94019317626953,
+    "psnr_dbis": 33.94019317626953,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 32, output [2], fp16 autocast (benchmark meta precision fp16)"
+   },
+   "gopro_psnr": 33.0861,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "IRNeXt, GoPro weights",
+  "row_key": "IRNeXt",
+  "source": "IRNeXt-GoPro14",
+  "checkpoint": "gopro14.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-IRNeXt"
+  },
+  "all_models": [
+   "dbis-IRNeXt"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 52895220,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.0861,
+   "dbis": 33.0861,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

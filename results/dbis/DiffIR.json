@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-DiffIR": {
+   "kind": "dbis",
+   "source": "DiffIR",
+   "method": "DiffIR",
+   "venue": "ICCV 2023",
+   "paper": "DiffIR: Efficient Diffusion Model for Image Restoration",
+   "code": "https://github.com/Zj-BinXia/DiffIR",
+   "trained_on": "GoPro",
+   "row": "DiffIR",
+   "file": "dbis-DiffIR.safetensors",
+   "store": "float32",
+   "sha256": "c3c42fadf9dedc7132480e6afad189b2b5f7a0500c12ed2fc74752bfde34da76",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DiffIR/dbis-DiffIR.safetensors",
+   "bytes": 107705288,
+   "authors_gopro_psnr": 33.3093,
+   "license": "Apache-2.0 (repository LICENSE)",
+   "port": "diffir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7938,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.539751302128956,
+     "psnr_authors_report": 34.539751302128956,
+     "psnr_now": 34.53975,
+     "frames_used": "all",
+     "per_frame": [
+      34.4135,
+      34.1186,
+      35.0871
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.539751302128956,
+    "psnr_dbis": 34.539751302128956,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (leaderboard precision; fp32 also checked), replicate pad to 8, prior start torch.randn((1,256)) from a generator seeded 0 per frame"
+   },
+   "gopro_psnr": 33.3093,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 109.154,
+   "authors_bytes": null
+  },
+  "dbisf-DiffIR": {
+   "kind": "dbisf",
+   "source": "DiffIR",
+   "method": "DiffIR",
+   "venue": "ICCV 2023",
+   "paper": "DiffIR: Efficient Diffusion Model for Image Restoration",
+   "code": "https://github.com/Zj-BinXia/DiffIR",
+   "trained_on": "GoPro",
+   "row": "DiffIR",
+   "file": "dbisf-DiffIR.wpk",
+   "store": "qc48",
+   "sha256": "d5b14efe94e7dd3f0e48e2e5b3de586f41188858cb52a8684904f2ad0caf4038",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DiffIR/dbisf-DiffIR.wpk",
+   "bytes": 26511030,
+   "authors_gopro_psnr": 33.3093,
+   "license": "Apache-2.0 (repository LICENSE)",
+   "port": "diffir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7719,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00536,
+   "gopro_psnr": 33.30394,
+   "sets_delta_db": {
+    "gopro": -0.00536,
+    "reds_val": -0.00075,
+    "bsd2": -0.02421,
+    "dvd": -0.00013,
+    "realblur_j": -0.01013,
+    "realblur_r": -0.00831,
+    "gsblur": -0.00194,
+    "miore": -0.02774
+   },
+   "latency_ms": 79.92,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 109.154,
+   "latency_source": "leaderboard",
+   "authors_bytes": 225690000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DiffIR, GoPro weights",
+  "row_key": "DiffIR",
+  "source": "DiffIR",
+  "checkpoint": "Deblurring-DiffIRS2.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DiffIR",
+   "dbisf": "dbisf-DiffIR"
+  },
+  "all_models": [
+   "dbis-DiffIR",
+   "dbisf-DiffIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 109.154,
+   "dbis": null,
+   "dbisf": 79.92
+  },
+  "weights_bytes": {
+   "authors": 225690000,
+   "dbis": 107705288,
+   "dbisf": 26511030
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.3093,
+   "dbis": 33.3093,
+   "dbisf": 33.30394
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

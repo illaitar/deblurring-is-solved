@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-TUR-TransWeather": {
+   "kind": "dbis",
+   "source": "TUR-TransWeather",
+   "method": "TUR (TransWeather)",
+   "venue": "AAAI 2025",
+   "paper": "Debiased All-in-one Image Restoration with Task Uncertainty Regularization",
+   "code": "https://github.com/Aitical/TUR",
+   "trained_on": "mix",
+   "row": "TUR-TransWeather",
+   "file": "dbis-TUR-TransWeather.safetensors",
+   "store": "float32",
+   "sha256": "8174f0227a4a01c5f03f1bc05f2714f3fd3dd6ed8a80214d31c6f8e6c1641d78",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-TUR-TransWeather/dbis-TUR-TransWeather.safetensors",
+   "bytes": 151055796,
+   "authors_gopro_psnr": 26.6241,
+   "license": "TUR repository states no license; weights CC BY 4.0 (HF model card GWu/TUR); TransWeather architecture MIT, Copyright (c) 2021 Jeya Maria Jose",
+   "port": "tur",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.644,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 26.508901366595552,
+     "psnr_authors_report": 26.508901366595552,
+     "psnr_now": 26.5089,
+     "frames_used": "all",
+     "per_frame": [
+      26.1023,
+      26.4457,
+      26.9788
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 26.508901366595552,
+    "psnr_dbis": 26.508901366595552,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16, batch 1, fp16 autocast (benchmark meta.json)"
+   },
+   "gopro_psnr": 26.6241,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "TUR (TransWeather), mix weights",
+  "row_key": "TUR-TransWeather",
+  "source": "TUR-TransWeather",
+  "checkpoint": "Transweather_TUR_5task.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-TUR-TransWeather"
+  },
+  "all_models": [
+   "dbis-TUR-TransWeather"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 151055796,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.6241,
+   "dbis": 26.6241,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -83,6 +83,33 @@ def talk(conv, a, fast):
     return conv(a)
 
 
+def talk_shift(weight, a):
+    """The talking heads (Conv3d (3, 3, 1), "same", zero padding, no bias; weight (nh, nh, 3, 3)) of a (b, nh, hs, ws, e)
+    as a sum of shifted copies: under torch.compile this is one pointwise expression that the following mask and
+    softmax take in the same kernel, so the mixed logits are never written (dbisf, compiled)."""
+    nh, hs, ws = a.shape[1], a.shape[2], a.shape[3]
+    p = F.pad(a, (0, 0, 1, 1, 1, 1))
+    outs = []
+    for t in range(nh):
+        acc = None
+        for h in range(nh):
+            for i in range(3):
+                for j in range(3):
+                    term = weight[t, h, i, j] * p[:, h, i:i + hs, j:j + ws]
+                    acc = term if acc is None else acc + term
+        outs.append(acc)
+    return outs[0][:, None] if nh == 1 else torch.stack(outs, 1)
+
+
+def ln_hat(x, eps):
+    """(x - mean) / sqrt(var + eps) over the channels, with the statistics in float32 (dbisf: the LayerNorm's scale and
+    shift are folded into the next 1x1 convs)."""
+    xf = x.float()
+    mu = xf.mean(1, keepdim=True)
+    d = xf - mu
+    return d * torch.rsqrt(d.pow(2).mean(1, keepdim=True) + eps)
+
+
 _MASKS = {}
 
 
@@ -165,6 +192,81 @@ class CSAttention(nn.Module):
         out_r = back(torch.matmul(attn_r, vr.transpose(-1, -3)).reshape(b, nh, -1, KS, KS, hs, ws), (0, 1, 2, 5, 3, 6, 4))
         return torch.cat([out_b, out_l, out_g, out_r], dim=1)
 
+    def attend_fast(self, q, k, v):
+        """attend() for dbisf: the temperatures folded into the normalised queries, the normalisations in float32, the
+        talking heads as shifted sums when compiled (talk_shift; eager: talk(fast=True)), the probabilities cast to the
+        values' dtype. The same function as attend()."""
+        b, _, h, w = q.shape
+        hs, ws, nh = h // KS, w // KS, self.num_heads
+        q, k, v = (to_windows(t, nh) for t in (q, k, v))
+        qb, ql, qg, qr = q.float().chunk(4, dim=-1)
+        kb, kl, kg, kr = k.float().chunk(4, dim=-1)
+        vb, vl, vg, vr = v.chunk(4, dim=-1)
+        tb, tl, tg, tr = self.temperature.float()
+        qb, kb = F.normalize(qb, dim=-1) * tb, F.normalize(kb, dim=-1)
+        ql, kl = F.normalize(ql, dim=-2) * tl, F.normalize(kl, dim=-2)
+        qg, kg = F.normalize(qg, dim=-3) * tg, F.normalize(kg, dim=-3)
+        qr, kr = F.normalize(qr, dim=-3) * tr, F.normalize(kr, dim=-3)
+        attn_b = torch.matmul(qb, kb.transpose(-1, -2))                                            # b head hw k k
+        attn_l = torch.matmul(ql.transpose(-1, -2), kl)                                            # b head hw c c
+        attn_g = torch.matmul(qg.permute(0, 1, 3, 4, 2), kg.permute(0, 1, 3, 2, 4))                # b head k c c
+        attn_r = torch.matmul(qr.permute(0, 1, 4, 3, 2), kr.permute(0, 1, 4, 2, 3))                # b head c k k
+        n1, n2 = attn_b.shape[-1], attn_l.shape[-1]
+        if torch.compiler.is_compiling():
+            attn_b = talk_shift(self.b_talking.weight[..., 0], attn_b.reshape(b, nh, hs, ws, n1 * n1))
+            attn_l = talk_shift(self.l_talking.weight[..., 0], attn_l.reshape(b, nh, hs, ws, n2 * n2))
+        else:
+            attn_b = talk(self.b_talking, attn_b.reshape(b, nh, hs, -1, n1 * n1), True)
+            attn_l = talk(self.l_talking, attn_l.reshape(b, nh, hs, -1, n2 * n2), True)
+        attn_b, attn_l = attn_b.reshape(b, nh, -1, n1, n1), attn_l.reshape(b, nh, -1, n2, n2)
+        attn_g = torch.einsum("hklt, bhk... -> btl...", self.g_talking, attn_g)
+        attn_r = torch.einsum("hcdt, bhc... -> btd...", self.r_talking, attn_r)
+        if self.shift:
+            attn_b = attn_b + shift_mask(h, w, q.device)[None, None, ...]
+        dt = v.dtype
+        attn_b, attn_l, attn_g, attn_r = (torch.softmax(t.float(), dim=-1).to(dt) for t in (attn_b, attn_l, attn_g, attn_r))
+
+        def back(t, perm):          # -> b (head c) (h kh) (w kw)
+            return t.permute(*perm).reshape(b, -1, hs * KS, ws * KS)
+        out_b = back(torch.matmul(attn_b, vb).reshape(b, nh, hs, ws, KS, KS, -1), (0, 1, 6, 2, 4, 3, 5))
+        out_l = back(torch.matmul(attn_l, vl.transpose(-1, -2)).reshape(b, nh, hs, ws, -1, KS, KS), (0, 1, 4, 2, 5, 3, 6))
+        out_g = back(torch.matmul(attn_g, vg.permute(0, 1, 3, 4, 2)).reshape(b, nh, KS, KS, -1, hs, ws),
+                     (0, 1, 4, 5, 2, 6, 3))
+        out_r = back(torch.matmul(attn_r, vr.transpose(-1, -3)).reshape(b, nh, -1, KS, KS, hs, ws), (0, 1, 2, 5, 3, 6, 4))
+        return torch.cat([out_b, out_l, out_g, out_r], dim=1)
+
+    def fast_forward(self, xh, yh=None):
+        """dbisf: xh (and yh, a cross block's second half) already normalised without the LayerNorm's scale and shift,
+        which CSABlock.fast_setup folded into the input convs; q, u, z, k, v from one conv when there is no y."""
+        hd = self.h_dim
+        if yh is None:
+            t = F.conv2d(xh, self._w_in, self._b_in)
+            q, u, z, kv = t[:, :hd], t[:, hd:2 * hd], t[:, 2 * hd:3 * hd], t[:, 3 * hd:]
+        else:
+            q, u, z = F.conv2d(xh, self._w_quz, self._b_quz).chunk(3, dim=1)
+            kv = F.conv2d(yh, self._w_kv, self._b_kv)
+        if self.grid is None:
+            if self.shift:
+                q, kv = (torch.roll(t, shifts=(-self.shift_size, -self.shift_size), dims=(-1, -2)) for t in (q, kv))
+            k, v = kv.chunk(2, dim=1)
+            out = self.attend_fast(q, k, v)
+            if self.shift:
+                out = torch.roll(out, shifts=(self.shift_size, self.shift_size), dims=(-1, -2))
+            out = self.project(out * self.sca(out)) + self.dw_u(u)
+            return self.project_out(out * z)
+        boxes, size = grid_boxes(q.shape[-2:], self.grid)
+        q, kv = (torch.cat([t[:, :, i:i + size[0], j:j + size[1]] for i, j in boxes], dim=0) for t in (q, kv))
+        if self.shift:
+            q, kv = (torch.roll(t, shifts=(-self.shift_size, -self.shift_size), dims=(-1, -2)) for t in (q, kv))
+        k, v = kv.chunk(2, dim=1)
+        out = self.attend_fast(q, k, v)
+        if self.shift:
+            out = torch.roll(out, shifts=(self.shift_size, self.shift_size), dims=(-1, -2))
+        out = out * self.sca(out)
+        out = merge_boxes(out.float(), boxes, size, xh.shape[-2:])
+        out = self.project(out) + self.dw_u(u)
+        return self.project_out(z * out)
+
     def forward(self, x, y=None):
         if self.grid is None:          # Concertormer: the attention over the whole map
             k, v = self.to_kv(y if y is not None else x).chunk(2, dim=1)
@@ -223,6 +325,38 @@ def grid_boxes(hw, kernel):
     return boxes, (k1, k2)
 
 
+_COUNTS = {}
+
+
+def merge_boxes(out, boxes, size, hw):
+    """dbisf: the authors' grids_inverse (the windows' outputs summed where they overlap, divided by the number of
+    windows at each pixel) as one sum of zero-padded windows (one kernel when compiled) and a count made once per
+    size. out (n, C, kh, kw) for one image; boxes are a full grid of row and column starts (grid_boxes)."""
+    h, w = hw
+    kh, kw = size
+    acc = None
+    for n, (i, j) in enumerate(boxes):
+        t = F.pad(out[n:n + 1], (j, w - j - kw, i, h - i - kh))
+        acc = t if acc is None else acc + t
+    return acc * inv_count(hw, size, boxes, out.device)
+
+
+def inv_count(hw, size, boxes, device):
+    """1 / the number of windows covering each pixel, (1, 1, h, w) float32, made once per size and device (prepare()
+    makes it outside any compiled graph)."""
+    device = torch.device(device)
+    if device.type == "cuda" and device.index is None:
+        device = torch.device("cuda", torch.cuda.current_device())
+    key = (tuple(hw), tuple(size), str(device))
+    if key not in _COUNTS:
+        h, w = hw
+        cnt = torch.zeros((1, 1, h, w))
+        for i, j in boxes:
+            cnt[0, 0, i:i + size[0], j:j + size[1]] += 1.
+        _COUNTS[key] = (1.0 / cnt).to(device)
+    return _COUNTS[key]
+
+
 class CSABlock(nn.Module):
     """x + attention(norm(x)); a cross block takes the two halves of its input as (x, y): x + attention(norm1(x),
     norm2(y)), the keys and values from y."""
@@ -236,7 +370,33 @@ class CSABlock(nn.Module):
             self.norm = LayerNorm2d(dim)
         self.m = CSAttention(dim, head, ffn_expansion_factor, bias=False, shift=idx % 2, grid=grid, fast=fast, level=level)
 
+    @torch.no_grad()
+    def fast_setup(self):
+        """dbisf: the LayerNorms' scale and shift folded into the 1x1 input convs (conv(w * xh + b) = (W w) xh + W b,
+        exact up to float rounding), to_quz and to_kv merged into one conv where both read the same map. The weights
+        of the state dict are not changed (these are non-persistent buffers: blocks of the same kind then compile to
+        one graph, which torch.compile's caches share, instead of one graph per block with the weights as constants)."""
+        m = self.m
+
+        def fold(conv, ln):
+            wt = conv.weight.float()
+            return (wt * ln.weight.float().view(1, -1, 1, 1)).contiguous(), wt[:, :, 0, 0] @ ln.bias.float()
+
+        def put(name, t):
+            m.register_buffer(name, t.contiguous(), persistent=False)
+        if self.cross:
+            (wq, bq), (wk, bk) = fold(m.to_quz, self.norm1), fold(m.to_kv, self.norm2)
+            put("_w_quz", wq), put("_b_quz", bq), put("_w_kv", wk), put("_b_kv", bk)
+        else:
+            (wq, bq), (wk, bk) = fold(m.to_quz, self.norm), fold(m.to_kv, self.norm)
+            put("_w_in", torch.cat([wq, wk])), put("_b_in", torch.cat([bq, bk]))
+
     def forward(self, x):
+        if self.m.fast:
+            if self.cross:
+                x, y = x.chunk(2, dim=1)
+                return x + self.m.fast_forward(ln_hat(x, self.norm1.eps), ln_hat(y, self.norm2.eps)).to(x.dtype)
+            return x + self.m.fast_forward(ln_hat(x, self.norm.eps)).to(x.dtype)
         if self.cross:
             x, y = x.chunk(2, dim=1)
             return x + self.m(self.norm1(x), self.norm2(y))

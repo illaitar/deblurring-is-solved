@@ -26,10 +26,13 @@ content are skipped: the push can be run again after an interruption.
 """
 import fnmatch
 import hashlib
+import os
 import sys
 from pathlib import Path
 
-MAX_REQUEST = 15000          # bytes of a preupload or commit request body
+MAX_REQUEST = int(os.environ.get("HF_PUSH_MAX_REQUEST", 15000))   # bytes of a preupload or commit request body
+# (01.12: raised for a push that carries a large text file inline, e.g. the 75 KB index README of Illaitar/dbis; with the
+# OpenSSL file below, requests of that size go through)
 PRE_COST, LFS_COST = 900, 350  # per file: preupload entry (512-byte sample in base64 and the path), commit pointer
 LFS_LINE = "{} filter=lfs diff=lfs merge=lfs -text"
 

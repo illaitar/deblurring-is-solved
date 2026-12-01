@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-RT-Focuser": {
+   "kind": "dbis",
+   "source": "RT-Focuser",
+   "method": "RT-Focuser",
+   "venue": "arXiv 2025",
+   "paper": "RT-Focuser: A Real-Time Lightweight Model for Edge-side Image Deblurring",
+   "code": "https://github.com/ReaganWu/RT-Focuser",
+   "trained_on": "GoPro",
+   "row": "RT-Focuser",
+   "file": "dbis-RT-Focuser.safetensors",
+   "store": "float32",
+   "sha256": "9fa4ce1d42975cc4b695110a890c57305712878bbae00e6eda9b87fa36ee30fc",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RT-Focuser/dbis-RT-Focuser.safetensors",
+   "bytes": 23644220,
+   "authors_gopro_psnr": 28.3033,
+   "license": "MIT, Copyright (c) 2025 ReaganWu",
+   "port": "rtfocuser",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.3605,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 27.900467271498968,
+     "psnr_authors_report": 27.900467271498968,
+     "psnr_now": 27.90047,
+     "frames_used": "all",
+     "per_frame": [
+      27.2395,
+      27.8184,
+      28.6434
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.900467271498968,
+    "psnr_dbis": 27.900467271498968,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16 (none at 1280x720), fp32"
+   },
+   "gopro_psnr": 28.3033,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 13.835,
+   "authors_latency_ms": 14.292,
+   "authors_bytes": 23942214
+  },
+  "dbisf-RT-Focuser": {
+   "kind": "dbisf",
+   "source": "RT-Focuser",
+   "method": "RT-Focuser",
+   "venue": "arXiv 2025",
+   "paper": "RT-Focuser: A Real-Time Lightweight Model for Edge-side Image Deblurring",
+   "code": "https://github.com/ReaganWu/RT-Focuser",
+   "trained_on": "GoPro",
+   "row": "RT-Focuser",
+   "file": "dbisf-RT-Focuser.wpk",
+   "store": "qc64",
+   "sha256": "c9678d3c1f06719d70e3fa1707986208924849c2c13eff3f6696df382fc45070",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-RT-Focuser/dbisf-RT-Focuser.wpk",
+   "bytes": 6210286,
+   "authors_gopro_psnr": 28.3033,
+   "license": "MIT, Copyright (c) 2025 ReaganWu",
+   "port": "rtfocuser",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.3917,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.01301,
+   "gopro_psnr": 28.31631,
+   "sets_delta_db": {
+    "gopro": 0.01301,
+    "reds_val": -0.00476,
+    "bsd2": -0.03429,
+    "dvd": 0.00309,
+    "realblur_j": 0.00242,
+    "realblur_r": 0.00521,
+    "gsblur": -0.00689,
+    "miore": -0.03017
+   },
+   "latency_ms": 8.721,
+   "dbis_latency_ms": 13.835,
+   "authors_latency_ms": 14.292,
+   "latency_source": "same node",
+   "authors_bytes": 23940000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RT-Focuser, GoPro weights",
+  "row_key": "RT-Focuser",
+  "source": "RT-Focuser",
+  "checkpoint": "GoPro_RT_Focuser_Standard_256.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RT-Focuser",
+   "dbisf": "dbisf-RT-Focuser"
+  },
+  "all_models": [
+   "dbis-RT-Focuser",
+   "dbisf-RT-Focuser"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 14.292,
+   "dbis": 13.835,
+   "dbisf": 8.721
+  },
+  "weights_bytes": {
+   "authors": 23942214,
+   "dbis": 23644220,
+   "dbisf": 6210286
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.3033,
+   "dbis": 28.3033,
+   "dbisf": 28.31631
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

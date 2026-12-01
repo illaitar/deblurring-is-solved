@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-ALGNet-RealBlur": {
+   "kind": "dbis",
+   "source": "ALGNet-RealBlur",
+   "method": "ALGNet",
+   "venue": "ACM MM 2024",
+   "paper": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+   "code": "https://github.com/Tombs98/ALGNet",
+   "trained_on": "RealBlur (J or R not stated by the authors)",
+   "row": "ALGNet@RealBlur",
+   "file": "dbis-ALGNet-RealBlur.safetensors",
+   "store": "float32",
+   "sha256": "6ce4aef4f562a99a5d9371ced5c5c5f1ca4dad252cc154fb3064d3e28aec919a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNet-RealBlur/dbis-ALGNet-RealBlur.safetensors",
+   "bytes": 133195712,
+   "authors_gopro_psnr": 25.2296,
+   "license": "Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu",
+   "port": "algnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.3554,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.001220703125,
+    "psnr_authors": 33.51033425058815,
+    "psnr_dbis": 33.51031163518277,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (Mamba in fp32 as the authors force it); TLC variant: Llayer window mean base 384 at train 256 (window 384>>scale)"
+   },
+   "gopro_psnr": 25.2296,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 5296.1,
+   "authors_latency_ms": 152.17,
+   "authors_bytes": null
+  },
+  "dbis-ALGNetTLC-RealBlur": {
+   "kind": "dbis",
+   "source": "ALGNet-RealBlur",
+   "method": "ALGNet",
+   "venue": "ACM MM 2024",
+   "paper": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+   "code": "https://github.com/Tombs98/ALGNet",
+   "trained_on": "RealBlur (J or R not stated by the authors)",
+   "row": "ALGNet_TLC@RealBlur",
+   "file": "dbis-ALGNetTLC-RealBlur.safetensors",
+   "store": "float32",
+   "sha256": "1b60c3e6fec003cbd31f2a60bf42b571707984b5d4927cd01e8b6c9d52cd47d1",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNetTLC-RealBlur/dbis-ALGNetTLC-RealBlur.safetensors",
+   "bytes": 133195712,
+   "authors_gopro_psnr": 25.6684,
+   "license": "Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu",
+   "port": "algnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.3554,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.001220703125,
+    "psnr_authors": 33.51033425058815,
+    "psnr_dbis": 33.51031163518277,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (Mamba in fp32 as the authors force it); TLC variant: Llayer window mean base 384 at train 256 (window 384>>scale)"
+   },
+   "gopro_psnr": 25.6684,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 5296.1,
+   "authors_latency_ms": 152.17,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ALGNet, RealBlur (J or R not stated by the authors) weights",
+  "row_key": "ALGNet@RealBlur",
+  "source": "ALGNet-RealBlur",
+  "checkpoint": "realdeblur_model_best.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ALGNet-RealBlur"
+  },
+  "all_models": [
+   "dbis-ALGNet-RealBlur",
+   "dbis-ALGNetTLC-RealBlur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 152.17,
+   "dbis": 5296.1,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 133195712,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 25.2296,
+   "dbis": 25.2296,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

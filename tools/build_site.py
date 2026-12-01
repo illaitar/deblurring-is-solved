@@ -367,6 +367,39 @@ sys.path.insert(0, str(ROOT))
 import dbis as _DBIS  # noqa: E402
 _HOSTED_F = RES / "dbis" / "hosted.json"
 HOSTED = json.loads(_HOSTED_F.read_text(encoding="utf-8")) if _HOSTED_F.exists() else {}
+# 01.12: the site blocks of the mass port (results/dbis/<source>.json with a row_key), tolerant of missing numbers
+_row_keys = {_r["key"] for _r in rows}
+for _f in sorted((RES / "dbis").glob("*.json")):
+    if _f.name in DBIS_FILES or _f.name in ("anatomy.json", "hosted.json", "ports.json", "ports_merge.json"):
+        continue
+    _s = json.loads(_f.read_text(encoding="utf-8")).get("site") or {}
+    _rk = _s.get("row_key")
+    if not _rk or _rk not in _row_keys or _rk in DBIS_PAY:
+        continue
+    _L, _W, _P = _s.get("latency_ms") or {}, _s.get("weights_bytes") or {}, _s.get("gopro_psnr") or {}
+    _ms = []
+    for kd in ("dbis", "dbisf"):
+        _n = (_s.get("models") or {}).get(kd)
+        if not _n or _n not in HOSTED or _n not in _DBIS.MODELS:
+            continue
+        _file = _DBIS.MODELS[_n]["file"]
+        _mb = round((_W.get(kd) or HOSTED[_n]["bytes"]) / 1e6)
+        _ms.append({"name": _n, "kind": kd, "ext": "." + _file.rsplit(".", 1)[1], "file": _file, "about": None,
+                    "status": (_s.get("status") or {}).get(kd), "mb": _mb, "ms": _L.get(kd), "psnr": _P.get(kd),
+                    "d_mb": _times(_W["authors"], _W[kd], "smaller") if _W.get("authors") and _W.get(kd) else None,
+                    "d_ms": (_times(_L["authors"], _L[kd], "faster") if _L["authors"] / _L[kd] >= 1.5 else _pct(_L[kd], _L["authors"]))
+                            if _L.get("authors") and _L.get(kd) else None,
+                    "d_psnr": _dpsnr(_P[kd] - _P["authors"]) if _P.get("authors") is not None and _P.get(kd) is not None else None,
+                    "url": DBIS_URL.format(model=_n) + _file if DBIS_URL else None})
+    if not _ms:
+        continue
+    DBIS_PAY[_rk] = {
+        "source": _s.get("source"), "checkpoint": _s.get("checkpoint"), "note": _s.get("note"), "extra_note": _s.get("extra_note"),
+        "pip": _s.get("pip", "torch numpy safetensors zstandard"), "wheel": DBIS_DIST, "dist": DBIS_DIST, "from": DBIS_FROM,
+        "where": DBIS_WHERE, "wheel_kb": DBIS_WHEEL_KB, "extra": None,
+        "authors": {"mb": round(_W["authors"] / 1e6) if _W.get("authors") else None, "ms": _L.get("authors"), "load": None,
+                    "psnr": _P.get("authors")},
+        "models": _ms}
 _by_name = {}
 for _r in rows:
     if _r["train"] == "GoPro":
@@ -393,6 +426,8 @@ for _s_, _names in sorted(_src.items()):
                         "about": None, "mb": round(HOSTED[_n]["bytes"] / 1e6),
                         "url": DBIS_URL.format(model=_n) + _DBIS.MODELS[_n]["file"] if DBIS_URL else None}
                        for _n in _names]}
+for _v in DBIS_PAY.values():     # 01.12: the terms of the source, shown next to the download buttons
+    _v.setdefault("terms", (_DBIS.SOURCES.get(_v.get("source")) or {}).get("license"))
 REPOS = json.loads((ROOT / "site" / "method_repos.json").read_text(encoding="utf-8"))
 DATA_CARDS = [  # set, name, pairs, size, blur, license, authors' page
     ("gopro", "GoPro", "1,111 pairs", "1280&times;720", "", "CC BY 4.0", "https://seungjunnah.github.io/Datasets/gopro.html"),

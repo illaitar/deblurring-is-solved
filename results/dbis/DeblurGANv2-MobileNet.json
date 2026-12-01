@@ -1,0 +1,207 @@
+{
+ "models": {
+  "dbis-DeblurGANv2-MobileNet": {
+   "kind": "dbis",
+   "source": "DeblurGANv2-MobileNet",
+   "method": "DeblurGAN-v2",
+   "venue": "ICCV 2019",
+   "paper": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "code": "https://github.com/VITA-Group/DeblurGANv2",
+   "trained_on": "GoPro+DVD+NFS (mix)",
+   "row": "DeblurGANv2-MobileNet",
+   "file": "dbis-DeblurGANv2-MobileNet.safetensors",
+   "store": "float32",
+   "sha256": "688811277aff67b99cf6f0fb3d41fe2eba5579aef5b85eea79a485241fbf5698",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeblurGANv2-MobileNet/dbis-DeblurGANv2-MobileNet.safetensors",
+   "bytes": 8545564,
+   "authors_gopro_psnr": 23.6314,
+   "license": "BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang",
+   "port": "deblurganv2",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 17.2987,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 29.809147173313317,
+    "psnr_dbis": 29.809147173313317,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32, fp32, batch 1"
+   },
+   "gopro_psnr": 23.6314,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 2.1155821159482002,
+   "authors_latency_ms": 2.104092389345169,
+   "authors_bytes": 13505344
+  },
+  "dbis-DeblurGANv2-MobileNet_bnfix": {
+   "kind": "dbis",
+   "source": "DeblurGANv2-MobileNet",
+   "method": "DeblurGAN-v2",
+   "venue": "ICCV 2019",
+   "paper": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "code": "https://github.com/VITA-Group/DeblurGANv2",
+   "trained_on": "GoPro+DVD+NFS (mix)",
+   "row": null,
+   "file": "dbis-DeblurGANv2-MobileNet_bnfix.safetensors",
+   "store": "float32",
+   "sha256": "4cab2b15022f3e05fdf5105e3bab1bc3ab9c087ee5333b3d7830b2763aab460f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeblurGANv2-MobileNet_bnfix/dbis-DeblurGANv2-MobileNet_bnfix.safetensors",
+   "bytes": 8545572,
+   "authors_gopro_psnr": null,
+   "license": "BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang",
+   "port": "deblurganv2",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.256,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 29.809147173313317,
+    "psnr_dbis": 29.809147173313317,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32, fp32, batch 1"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 2.411622554063797,
+   "authors_latency_ms": 2.3861322551965714,
+   "authors_bytes": 13505344
+  },
+  "dbisf-DeblurGANv2-MobileNet": {
+   "kind": "dbisf",
+   "source": "DeblurGANv2-MobileNet",
+   "method": "DeblurGAN-v2",
+   "venue": "ICCV 2019",
+   "paper": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "code": "https://github.com/VITA-Group/DeblurGANv2",
+   "trained_on": "GoPro+DVD+NFS (mix)",
+   "row": "DeblurGANv2-MobileNet",
+   "file": "dbisf-DeblurGANv2-MobileNet.wpk",
+   "store": "f16",
+   "sha256": "b81a7b4fb56e5c8d3793e655716920a1bbf815eb28692b707a4538c1f64fc22e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeblurGANv2-MobileNet/dbisf-DeblurGANv2-MobileNet.wpk",
+   "bytes": 3685746,
+   "authors_gopro_psnr": 23.6314,
+   "license": "BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang",
+   "port": "deblurganv2",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 17.3084,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.01555,
+   "gopro_psnr": 23.64695,
+   "sets_delta_db": {
+    "gopro": 0.01555,
+    "reds_val": 0.00314,
+    "bsd2": 0.0224,
+    "dvd": 0.00453,
+    "realblur_j": 0.02119,
+    "realblur_r": -0.03331,
+    "gsblur": 0.01034,
+    "miore": 0.03382
+   },
+   "latency_ms": 1.7993515357375145,
+   "dbis_latency_ms": 2.1155821159482002,
+   "authors_latency_ms": 2.104092389345169,
+   "latency_source": "same node",
+   "authors_bytes": 13510000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-DeblurGANv2-MobileNet_bnfix": {
+   "kind": "dbisf",
+   "source": "DeblurGANv2-MobileNet",
+   "method": "DeblurGAN-v2",
+   "venue": "ICCV 2019",
+   "paper": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "code": "https://github.com/VITA-Group/DeblurGANv2",
+   "trained_on": "GoPro+DVD+NFS (mix)",
+   "row": null,
+   "file": "dbisf-DeblurGANv2-MobileNet.wpk",
+   "store": "f16",
+   "sha256": "b81a7b4fb56e5c8d3793e655716920a1bbf815eb28692b707a4538c1f64fc22e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeblurGANv2-MobileNet_bnfix/dbisf-DeblurGANv2-MobileNet.wpk",
+   "bytes": 3685746,
+   "authors_gopro_psnr": null,
+   "license": "BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang",
+   "port": "deblurganv2",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.257,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00028,
+   "gopro_psnr": 26.84994,
+   "sets_delta_db": {
+    "gopro": 0.00028,
+    "reds_val": 3e-05,
+    "bsd2": 0.00044,
+    "dvd": 0.00017,
+    "realblur_j": 0.00014,
+    "realblur_r": 0.0001,
+    "gsblur": 0.00043,
+    "miore": 0.00124
+   },
+   "latency_ms": 2.118876203894615,
+   "dbis_latency_ms": 2.411622554063797,
+   "authors_latency_ms": 2.3861322551965714,
+   "latency_source": "same node",
+   "authors_bytes": 13510000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DeblurGAN-v2, GoPro+DVD+NFS (mix) weights",
+  "row_key": "DeblurGANv2-MobileNet",
+  "source": "DeblurGANv2-MobileNet",
+  "checkpoint": "fpn_mobilenet.h5",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeblurGANv2-MobileNet",
+   "dbisf": "dbisf-DeblurGANv2-MobileNet"
+  },
+  "all_models": [
+   "dbis-DeblurGANv2-MobileNet",
+   "dbis-DeblurGANv2-MobileNet_bnfix",
+   "dbisf-DeblurGANv2-MobileNet",
+   "dbisf-DeblurGANv2-MobileNet_bnfix"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 2.104092389345169,
+   "dbis": 2.1155821159482002,
+   "dbisf": 1.7993515357375145
+  },
+  "weights_bytes": {
+   "authors": 13505344,
+   "dbis": 8545564,
+   "dbisf": 3685746
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.6314,
+   "dbis": 23.6314,
+   "dbisf": 23.64695
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

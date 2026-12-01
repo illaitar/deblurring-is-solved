@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-Motion-ETR": {
+   "kind": "dbis",
+   "source": "Motion-ETR",
+   "method": "Motion-ETR",
+   "venue": "TPAMI 2021",
+   "paper": "Exposure Trajectory Recovery from Motion Blur",
+   "code": "https://github.com/yjzhang96/Motion-ETR",
+   "trained_on": "GoPro",
+   "row": "Motion-ETR",
+   "file": "dbis-Motion-ETR.safetensors",
+   "store": "float32",
+   "sha256": "102dace84446aa9e4cb3563c10e6964449b70153352b5e8eb4d382e950bf7610",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Motion-ETR/dbis-Motion-ETR.safetensors",
+   "bytes": 26982944,
+   "authors_gopro_psnr": 31.0736,
+   "license": "none stated in the repository (no LICENSE file); DCN_v2 part BSD-3-Clause (CharlesShang/DCNv2), replaced by torchvision",
+   "port": "motionetr",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.0749,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 31.517186126092668,
+     "psnr_authors_report": 31.517186126092668,
+     "psnr_now": 31.51737,
+     "frames_used": "all",
+     "per_frame": [
+      31.2915,
+      31.278,
+      31.9825
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 31.517186126092668,
+    "psnr_dbis": 31.517186126092668,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, fp16 autocast (benchmark meta precision fp16)"
+   },
+   "gopro_psnr": 31.0736,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 26272878
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "Motion-ETR, GoPro weights",
+  "row_key": "Motion-ETR",
+  "source": "Motion-ETR",
+  "checkpoint": "latest_net_deblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-Motion-ETR"
+  },
+  "all_models": [
+   "dbis-Motion-ETR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 26272878,
+   "dbis": 26982944,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.0736,
+   "dbis": 31.0736,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

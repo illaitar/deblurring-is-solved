@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-EVSSM": {
+   "kind": "dbis",
+   "source": "EVSSM-GoPro",
+   "method": "EVSSM",
+   "venue": "CVPR 2025",
+   "paper": "Efficient Visual State Space Model for Image Deblurring",
+   "code": "https://github.com/kkkls/EVSSM",
+   "trained_on": "GoPro",
+   "row": "EVSSM",
+   "file": "dbis-EVSSM.safetensors",
+   "store": "float32",
+   "sha256": "072fa2fd835111e39ad07f57bec0cd98fa73761c2bc63b13ec3fecb2f11ec94d",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-EVSSM/dbis-EVSSM.safetensors",
+   "bytes": 68627976,
+   "authors_gopro_psnr": 34.5099,
+   "license": "MIT, Copyright (c) 2023 kkkls",
+   "port": "evssm",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.6623,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 35.09316966756904,
+     "psnr_authors_report": 35.093191699118535,
+     "psnr_now": 35.09303,
+     "frames_used": "all",
+     "per_frame": [
+      35.0516,
+      34.7041,
+      35.5235
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0021209716796875,
+    "psnr_authors": 35.093191699118535,
+    "psnr_dbis": 35.09316966756904,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (benchmark meta.json), replicate pad to 8"
+   },
+   "gopro_psnr": 34.5099,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 2662.939,
+   "authors_bytes": null
+  },
+  "dbisf-EVSSM": {
+   "kind": "dbisf",
+   "source": "EVSSM-GoPro",
+   "method": "EVSSM",
+   "venue": "CVPR 2025",
+   "paper": "Efficient Visual State Space Model for Image Deblurring",
+   "code": "https://github.com/kkkls/EVSSM",
+   "trained_on": "GoPro",
+   "row": "EVSSM",
+   "file": "dbisf-EVSSM.wpk",
+   "store": "f16",
+   "sha256": "abdc43055bac4d515383fc40dc1fc2b3f84603a0225ada5068758d960bf8cebc",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-EVSSM/dbisf-EVSSM.wpk",
+   "bytes": 29139322,
+   "authors_gopro_psnr": 34.5099,
+   "license": "MIT, Copyright (c) 2023 kkkls",
+   "port": "evssm",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.661,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00036,
+   "gopro_psnr": 34.50954,
+   "sets_delta_db": {
+    "gopro": -0.00036,
+    "reds_val": -0.00245,
+    "bsd2": -0.0062,
+    "dvd": -0.00435,
+    "realblur_j": -0.00657,
+    "realblur_r": -0.00165,
+    "gsblur": -0.00722,
+    "miore": -0.00505
+   },
+   "latency_ms": 302.183,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 2662.939,
+   "latency_source": "same node",
+   "authors_bytes": 68890000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "EVSSM, GoPro weights",
+  "row_key": "EVSSM",
+  "source": "EVSSM-GoPro",
+  "checkpoint": "net_g_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-EVSSM",
+   "dbisf": "dbisf-EVSSM"
+  },
+  "all_models": [
+   "dbis-EVSSM",
+   "dbisf-EVSSM"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 2662.939,
+   "dbis": null,
+   "dbisf": 302.183
+  },
+  "weights_bytes": {
+   "authors": 68890000,
+   "dbis": 68627976,
+   "dbisf": 29139322
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 34.5099,
+   "dbis": 34.5099,
+   "dbisf": 34.50954
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

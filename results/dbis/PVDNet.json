@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-PVDNet": {
+   "kind": "dbis",
+   "source": "PVDNet",
+   "method": "PVDNet",
+   "venue": "ACM TOG 2021",
+   "paper": "Recurrent Video Deblurring with Blur-Invariant Motion Estimation and Pixel Volumes",
+   "code": "https://github.com/codeslake/PVDNet",
+   "trained_on": "GoPro",
+   "row": "PVDNet",
+   "file": "dbis-PVDNet.safetensors",
+   "store": "float32",
+   "sha256": "eac7d27ed549f785bf5d0aad30a8f6d264eb6f5b0a319b26b1c4f5494350886c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-PVDNet/dbis-PVDNet.safetensors",
+   "bytes": 42089824,
+   "authors_gopro_psnr": 28.8135,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3.0), Copyright the authors",
+   "port": "pvdnet",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.6232,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 29.56979121245552,
+     "psnr_authors_report": 29.56978983277989,
+     "psnr_now": 29.56979,
+     "frames_used": "all",
+     "per_frame": [
+      26.7069,
+      27.9743,
+      29.446,
+      26.8722,
+      30.8543,
+      30.5983,
+      33.149,
+      30.9574
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.001511901617050171,
+    "psnr_authors": 29.56978983277989,
+    "psnr_dbis": 29.56979121245552,
+    "frames": 8,
+    "preset": "whole frame, causal over the whole clip (window None), k = 1 look-ahead, fp32 (TF32 off)"
+   },
+   "gopro_psnr": 28.8135,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 62.45,
+   "authors_latency_ms": 46.306,
+   "authors_bytes": null
+  },
+  "dbisf-PVDNet": {
+   "kind": "dbisf",
+   "source": "PVDNet",
+   "method": "PVDNet",
+   "venue": "ACM TOG 2021",
+   "paper": "Recurrent Video Deblurring with Blur-Invariant Motion Estimation and Pixel Volumes",
+   "code": "https://github.com/codeslake/PVDNet",
+   "trained_on": "GoPro",
+   "row": "PVDNet",
+   "file": "dbisf-PVDNet.wpk",
+   "store": "qc64",
+   "sha256": "b7b317400d3628b55e274e864c3c6ca6a31c94e3d8082833fe5e927c86bda062",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-PVDNet/dbisf-PVDNet.wpk",
+   "bytes": 10719310,
+   "authors_gopro_psnr": 28.8135,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3.0), Copyright the authors",
+   "port": "pvdnet",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.63,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": 0.00371,
+   "gopro_psnr": 28.81721,
+   "sets_delta_db": {
+    "gopro": 0.00371,
+    "reds_val": 0.00213,
+    "bsd2": 0.02054,
+    "dvd": 0.00579
+   },
+   "latency_ms": 18.873,
+   "dbis_latency_ms": 62.45,
+   "authors_latency_ms": 46.306,
+   "latency_source": "same node",
+   "authors_bytes": 42130000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "PVDNet, GoPro weights",
+  "row_key": "PVDNet",
+  "source": "PVDNet",
+  "checkpoint": "PVDNet_nah.pytorch",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-PVDNet",
+   "dbisf": "dbisf-PVDNet"
+  },
+  "all_models": [
+   "dbis-PVDNet",
+   "dbisf-PVDNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 46.306,
+   "dbis": 62.45,
+   "dbisf": 18.873
+  },
+  "weights_bytes": {
+   "authors": 42130000,
+   "dbis": 42089824,
+   "dbisf": 10719310
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.8135,
+   "dbis": 28.8135,
+   "dbisf": 28.81721
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

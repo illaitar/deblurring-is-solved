@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-DCPT-NAFNet": {
+   "kind": "dbis",
+   "source": "DCPT-NAFNet",
+   "method": "DCPT (NAFNet backbone)",
+   "venue": "ICLR 2025",
+   "paper": "Universal Image Restoration Pre-training via Degradation Classification",
+   "code": "https://github.com/MILab-PKU/dcpt",
+   "trained_on": "5-task all-in-one mix (incl. GoPro)",
+   "row": "DCPT-NAFNet",
+   "file": "dbis-DCPT-NAFNet.safetensors",
+   "store": "float32",
+   "sha256": "20bde2b344a6b521245a0bca7e9a4b388b5a32c0d9f820e592d412fdf0e7e32e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DCPT-NAFNet/dbis-DCPT-NAFNet.safetensors",
+   "bytes": 271196588,
+   "authors_gopro_psnr": 29.2198,
+   "license": "none stated (the repository has no LICENSE file and its README states no license)",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 27.6717,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.6093254089355469e-06,
+    "psnr_authors": 34.530213404529356,
+    "psnr_dbis": 34.53021540950577,
+    "frames": 3,
+    "preset": "whole frame, fp32; TLC (NAFNetLocal, train 256) for NAFNet/NAFNet32 rows, global attention for *_plain and DCPT; DCPT replicate-pads to 16 (adapter), no-op at 720p"
+   },
+   "gopro_psnr": 29.2198,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DCPT (NAFNet backbone), 5-task all-in-one mix (incl. GoPro) weights",
+  "row_key": "DCPT-NAFNet",
+  "source": "DCPT-NAFNet",
+  "checkpoint": "dcpt_nafnet_5d.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DCPT-NAFNet"
+  },
+  "all_models": [
+   "dbis-DCPT-NAFNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 271196588,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.2198,
+   "dbis": 29.2198,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

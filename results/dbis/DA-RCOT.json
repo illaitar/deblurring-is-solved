@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DA-RCOT": {
+   "kind": "dbis",
+   "source": "DA-RCOT",
+   "method": "DA-RCOT",
+   "venue": "IEEE TPAMI 2025",
+   "paper": "Degradation-Aware Residual-Conditioned Optimal Transport for Unified Image Restoration",
+   "code": "https://github.com/xl-tang3/DA-RCOT",
+   "trained_on": "mix",
+   "row": "DA-RCOT",
+   "file": "dbis-DA-RCOT.safetensors",
+   "store": "float32",
+   "sha256": "f4cbdc1d6474b7f552b157dda8dd638c502f312fa7110d6c5ecd6d54a23b2374",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DA-RCOT/dbis-DA-RCOT.safetensors",
+   "bytes": 209453848,
+   "authors_gopro_psnr": 29.0759,
+   "license": "MIT, Copyright (c) 2025 Xiaole Tang",
+   "port": "darcot",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 27.5042,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.00397571975236,
+     "psnr_authors_report": 30.00397571975236,
+     "psnr_now": 30.00398,
+     "frames_used": "all",
+     "per_frame": [
+      30.0948,
+      29.8387,
+      30.0784
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.00397571975236,
+    "psnr_dbis": 30.00397571975236,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 8, fp16 autocast (leaderboard precision); fp32 also checked: max_abs_diff 0.0, PSNR 30.003841 both"
+   },
+   "gopro_psnr": 29.0759,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DA-RCOT, mix weights",
+  "row_key": "DA-RCOT",
+  "source": "DA-RCOT",
+  "checkpoint": "model_allMRCNet128__30_1.0_5D.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DA-RCOT"
+  },
+  "all_models": [
+   "dbis-DA-RCOT"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 209453848,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.0759,
+   "dbis": 29.0759,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

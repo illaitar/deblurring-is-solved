@@ -1,0 +1,129 @@
+{
+ "models": {
+  "dbis-MLWNet-B": {
+   "kind": "dbis",
+   "source": "MLWNet-B",
+   "method": "MLWNet",
+   "venue": "CVPR 2024",
+   "paper": "Efficient Multi-Scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+   "code": "https://github.com/thqiu0419/MLWNet",
+   "trained_on": "GoPro",
+   "row": "MLWNet-B",
+   "file": "dbis-MLWNet-B.safetensors",
+   "store": "float32",
+   "sha256": "64bf53436f8aafb27b6f0d2892dfeda6a9e6a15a48ed0674b1a72c0487c02e57",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-B/dbis-MLWNet-B.safetensors",
+   "bytes": 380464728,
+   "authors_gopro_psnr": 33.3744,
+   "license": "MIT, Copyright (c) 2022 megvii-model (repository LICENSE)",
+   "port": "mlwnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0056,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.5260574077277,
+     "psnr_authors_report": 34.5260574077277,
+     "psnr_now": 34.52606,
+     "frames_used": "all",
+     "per_frame": [
+      34.4023,
+      34.2633,
+      34.9125
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.5260574077277,
+    "psnr_dbis": 34.5260574077277,
+    "frames": 3,
+    "preset": "MLWNet-B: whole frame, replicate pad to 16; MLWNet-B_TLC: whole frame, TLC (MLWNet_Local base_size 384, train 256 -> windows 384/192/96/48 at 1/1..1/8); fp32"
+   },
+   "gopro_psnr": 33.3744,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-MLWNet-BTLC": {
+   "kind": "dbis",
+   "source": "MLWNet-B",
+   "method": "MLWNet",
+   "venue": "CVPR 2024",
+   "paper": "Efficient Multi-Scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+   "code": "https://github.com/thqiu0419/MLWNet",
+   "trained_on": "GoPro",
+   "row": "MLWNet-B_TLC",
+   "file": "dbis-MLWNet-BTLC.safetensors",
+   "store": "float32",
+   "sha256": "01a685c11aa33e0a494319d8ab1bd4e7d1825cf970e713e4a3a6a26602e728e5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC/dbis-MLWNet-BTLC.safetensors",
+   "bytes": 380464728,
+   "authors_gopro_psnr": 33.8258,
+   "license": "MIT, Copyright (c) 2022 megvii-model (repository LICENSE)",
+   "port": "mlwnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0056,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.5260574077277,
+    "psnr_dbis": 34.5260574077277,
+    "frames": 3,
+    "preset": "MLWNet-B: whole frame, replicate pad to 16; MLWNet-B_TLC: whole frame, TLC (MLWNet_Local base_size 384, train 256 -> windows 384/192/96/48 at 1/1..1/8); fp32"
+   },
+   "gopro_psnr": 33.8258,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MLWNet, GoPro weights",
+  "row_key": "MLWNet-B",
+  "source": "MLWNet-B",
+  "checkpoint": "MLWNet_GoPro_width64.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MLWNet-B"
+  },
+  "all_models": [
+   "dbis-MLWNet-B",
+   "dbis-MLWNet-BTLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 380464728,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.3744,
+   "dbis": 33.3744,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

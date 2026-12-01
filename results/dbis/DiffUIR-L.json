@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DiffUIR-L": {
+   "kind": "dbis",
+   "source": "DiffUIR-L",
+   "method": "DiffUIR",
+   "venue": "CVPR 2024",
+   "paper": "Selective Hourglass Mapping for Universal Image Restoration Based on Diffusion Model",
+   "code": "https://github.com/iSEE-Laboratory/DiffUIR",
+   "trained_on": "mix",
+   "row": "DiffUIR-L",
+   "file": "dbis-DiffUIR-L.safetensors",
+   "store": "float32",
+   "sha256": "4f3f26fc510516e2e3c787237ebff4f977121d7a07de7ecac33fef149d7c89ce",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DiffUIR-L/dbis-DiffUIR-L.safetensors",
+   "bytes": 145071164,
+   "authors_gopro_psnr": 27.6895,
+   "license": "MIT, Copyright (c) 2024 iSEE",
+   "port": "diffuir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.6277,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 27.69858212959754,
+     "psnr_authors_report": 27.69858212959754,
+     "psnr_now": 27.69858,
+     "frames_used": "all",
+     "per_frame": [
+      28.097,
+      27.4599,
+      27.5389
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.69858212959754,
+    "psnr_dbis": 27.69858212959754,
+    "frames": 3,
+    "preset": "whole frame, replicate pad 16, 3 DDIM steps eta 0, seed 10 per frame, fp32"
+   },
+   "gopro_psnr": 27.6895,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DiffUIR, mix weights",
+  "row_key": "DiffUIR-L",
+  "source": "DiffUIR-L",
+  "checkpoint": "model-300.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DiffUIR-L"
+  },
+  "all_models": [
+   "dbis-DiffUIR-L"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 145071164,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 27.6895,
+   "dbis": 27.6895,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

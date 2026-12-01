@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-NAFNet64plain-REDSjpeg": {
+   "kind": "dbis",
+   "source": "NAFNet-64-REDS",
+   "method": "NAFNet",
+   "venue": "ECCV 2022",
+   "paper": "Simple Baselines for Image Restoration",
+   "code": "https://github.com/megvii-research/NAFNet",
+   "trained_on": "REDS (jpeg blur)",
+   "row": "NAFNet64_plain@REDSjpeg",
+   "file": "dbis-NAFNet64plain-REDSjpeg.safetensors",
+   "store": "float32",
+   "sha256": "aef07941025528e398999e74e972f6849edfe3cd881fd4f19b275f9b760ad7d7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet64plain-REDSjpeg/dbis-NAFNet64plain-REDSjpeg.safetensors",
+   "bytes": 271196564,
+   "authors_gopro_psnr": 26.9395,
+   "license": "MIT, Copyright (c) 2022 megvii-model",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.9844,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.6093254089355469e-06,
+    "psnr_authors": 34.530213404529356,
+    "psnr_dbis": 34.53021540950577,
+    "frames": 3,
+    "preset": "whole frame, fp32; TLC (NAFNetLocal, train 256) for NAFNet/NAFNet32 rows, global attention for *_plain and DCPT; DCPT replicate-pads to 16 (adapter), no-op at 720p"
+   },
+   "gopro_psnr": 26.9395,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-NAFNet-REDSjpeg": {
+   "kind": "dbis",
+   "source": "NAFNet-64-REDS",
+   "method": "NAFNet",
+   "venue": "ECCV 2022",
+   "paper": "Simple Baselines for Image Restoration",
+   "code": "https://github.com/megvii-research/NAFNet",
+   "trained_on": "REDS (jpeg blur)",
+   "row": "NAFNet@REDSjpeg",
+   "file": "dbis-NAFNet-REDSjpeg.safetensors",
+   "store": "float32",
+   "sha256": "1d93a5cc32ec3d54acf56faac9423a102cb5e8cebe7bb51aec417a858fa4ad5e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet-REDSjpeg/dbis-NAFNet-REDSjpeg.safetensors",
+   "bytes": 271196556,
+   "authors_gopro_psnr": 26.7602,
+   "license": "MIT, Copyright (c) 2022 megvii-model",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.9844,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.6093254089355469e-06,
+    "psnr_authors": 34.530213404529356,
+    "psnr_dbis": 34.53021540950577,
+    "frames": 3,
+    "preset": "whole frame, fp32; TLC (NAFNetLocal, train 256) for NAFNet/NAFNet32 rows, global attention for *_plain and DCPT; DCPT replicate-pads to 16 (adapter), no-op at 720p"
+   },
+   "gopro_psnr": 26.7602,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "NAFNet, REDS (jpeg blur) weights",
+  "row_key": "NAFNet64_plain@REDSjpeg",
+  "source": "NAFNet-64-REDS",
+  "checkpoint": "NAFNet-REDS-width64.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-NAFNet64plain-REDSjpeg"
+  },
+  "all_models": [
+   "dbis-NAFNet64plain-REDSjpeg",
+   "dbis-NAFNet-REDSjpeg"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 271196564,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.9395,
+   "dbis": 26.9395,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

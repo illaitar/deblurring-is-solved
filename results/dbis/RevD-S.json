@@ -1,0 +1,125 @@
+{
+ "models": {
+  "dbis-RevD-S": {
+   "kind": "dbis",
+   "source": "RevD-S",
+   "method": "AdaRevD",
+   "venue": "CVPR 2024",
+   "paper": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+   "code": "https://github.com/INVOKERer/AdaRevD",
+   "trained_on": "GoPro",
+   "row": "RevD-S",
+   "file": "dbis-RevD-S.safetensors",
+   "store": "float32",
+   "sha256": "f8373c966b3a3f566f5320c27ae6fd131a16e00ab8283d1023f3488187107a77",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RevD-S/dbis-RevD-S.safetensors",
+   "bytes": 433124440,
+   "authors_gopro_psnr": 33.3449,
+   "license": "Academic Public License (non-commercial only), Copyright the AdaRevD authors",
+   "port": "adarevd",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.4183,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.491168862592,
+    "psnr_dbis": 34.49116957682801,
+    "frames": 3,
+    "preset": "AdaRevD-B: whole frame, adaptive exit on one patch, plain UFPNet encoder; AdaRevD-Btiled: TLC encoder on the whole frame + decoders on 384/32 feature patches (internal, authors' val.py); RevD-S: whole frame, 2 decoders all run"
+   },
+   "gopro_psnr": 33.3449,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 395.20110189914703,
+   "authors_bytes": null
+  },
+  "dbisf-RevD-S": {
+   "kind": "dbisf",
+   "source": "RevD-S",
+   "method": "AdaRevD",
+   "venue": "CVPR 2024",
+   "paper": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+   "code": "https://github.com/INVOKERer/AdaRevD",
+   "trained_on": "GoPro",
+   "row": "RevD-S",
+   "file": "dbisf-RevD-S.wpk",
+   "store": "qc48",
+   "sha256": "8ff0ba892bca94d63f6732732c65d67fb15d31580f75d3b7e275a68c389de0c3",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-RevD-S/dbisf-RevD-S.wpk",
+   "bytes": 105121292,
+   "authors_gopro_psnr": 33.3449,
+   "license": "Academic Public License (non-commercial only), Copyright the AdaRevD authors",
+   "port": "adarevd",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.4151,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00207,
+   "gopro_psnr": 33.34283,
+   "sets_delta_db": {
+    "gopro": -0.00207,
+    "reds_val": 0.00276,
+    "bsd2": -0.0204,
+    "dvd": 0.01232,
+    "realblur_j": 0.00601,
+    "realblur_r": -0.0084,
+    "gsblur": 0.0039,
+    "miore": -0.01966
+   },
+   "latency_ms": 133.2474686205387,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 395.20110189914703,
+   "latency_source": "same node",
+   "authors_bytes": 866770000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "AdaRevD, GoPro weights",
+  "row_key": "RevD-S",
+  "source": "RevD-S",
+  "checkpoint": "RevD-S_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RevD-S",
+   "dbisf": "dbisf-RevD-S"
+  },
+  "all_models": [
+   "dbis-RevD-S",
+   "dbisf-RevD-S"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 395.20110189914703,
+   "dbis": null,
+   "dbisf": 133.2474686205387
+  },
+  "weights_bytes": {
+   "authors": 866770000,
+   "dbis": 433124440,
+   "dbisf": 105121292
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.3449,
+   "dbis": 33.3449,
+   "dbisf": 33.34283
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

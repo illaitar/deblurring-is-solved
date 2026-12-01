@@ -1,7 +1,87 @@
 {
+ "dbis-ALGNet": {
+  "bytes": 133195696,
+  "file": "dbis-ALGNet.safetensors"
+ },
+ "dbis-ALGNet-RealBlur": {
+  "bytes": 133195712,
+  "file": "dbis-ALGNet-RealBlur.safetensors"
+ },
+ "dbis-ALGNetTLC": {
+  "bytes": 133195696,
+  "file": "dbis-ALGNetTLC.safetensors"
+ },
+ "dbis-ALGNetTLC-RealBlur": {
+  "bytes": 133195712,
+  "file": "dbis-ALGNetTLC-RealBlur.safetensors"
+ },
+ "dbis-AdaIR": {
+  "bytes": 115200864,
+  "file": "dbis-AdaIR.safetensors"
+ },
+ "dbis-AdaRevD-B": {
+  "bytes": 609965896,
+  "file": "dbis-AdaRevD-B.safetensors"
+ },
+ "dbis-AdaRevD-Btiled": {
+  "bytes": 609965896,
+  "file": "dbis-AdaRevD-B.safetensors"
+ },
  "dbis-BSSTNet": {
   "bytes": 174980008,
   "file": "dbis-BSSTNet.safetensors"
+ },
+ "dbis-BaryIR": {
+  "bytes": 214280144,
+  "file": "dbis-BaryIR.safetensors"
+ },
+ "dbis-BasicVSRPlusPlus": {
+  "bytes": 39085388,
+  "file": "dbis-BasicVSRPlusPlus.safetensors"
+ },
+ "dbis-BasicVSRPlusPlus-DVD": {
+  "bytes": 39085388,
+  "file": "dbis-BasicVSRPlusPlus-DVD.safetensors"
+ },
+ "dbis-BioIR": {
+  "bytes": 63484888,
+  "file": "dbis-BioIR.safetensors"
+ },
+ "dbis-CATF-BSD1": {
+  "bytes": 90186748,
+  "file": "dbis-CATF-BSD1.safetensors"
+ },
+ "dbis-CATF-BSD3": {
+  "bytes": 90186748,
+  "file": "dbis-CATF-BSD3.safetensors"
+ },
+ "dbis-CATF-DVD": {
+  "bytes": 90186740,
+  "file": "dbis-CATF-DVD.safetensors"
+ },
+ "dbis-CDVD-TSP": {
+  "bytes": 64772884,
+  "file": "dbis-CDVD-TSP.safetensors"
+ },
+ "dbis-CDVD-TSP-DVD": {
+  "bytes": 64772892,
+  "file": "dbis-CDVD-TSP-DVD.safetensors"
+ },
+ "dbis-CDVD-TSPNL": {
+  "bytes": 22009244,
+  "file": "dbis-CDVD-TSPNL.safetensors"
+ },
+ "dbis-CDVD-TSPNL-BSD1": {
+  "bytes": 22009244,
+  "file": "dbis-CDVD-TSPNL-BSD1.safetensors"
+ },
+ "dbis-CDVD-TSPNL-DVD": {
+  "bytes": 22009244,
+  "file": "dbis-CDVD-TSPNL-DVD.safetensors"
+ },
+ "dbis-ChaIR": {
+  "bytes": 60162884,
+  "file": "dbis-ChaIR.safetensors"
  },
  "dbis-Concertormer": {
   "bytes": 202259424,
@@ -11,32 +91,1352 @@
   "bytes": 116005024,
   "file": "dbis-Concertormer-lite.safetensors"
  },
+ "dbis-ConvIR-L": {
+  "bytes": 59427708,
+  "file": "dbis-ConvIR-L.safetensors"
+ },
+ "dbis-ConvIR-L-RSBlur": {
+  "bytes": 59427716,
+  "file": "dbis-ConvIR-L-RSBlur.safetensors"
+ },
+ "dbis-DA-CLIP": {
+  "bytes": 927110556,
+  "file": "dbis-DA-CLIP.safetensors"
+ },
+ "dbis-DA-RCOT": {
+  "bytes": 209453848,
+  "file": "dbis-DA-RCOT.safetensors"
+ },
+ "dbis-DATPRL-IR": {
+  "bytes": 170341108,
+  "file": "dbis-DATPRL-IR.safetensors"
+ },
+ "dbis-DBGAN": {
+  "bytes": 46403444,
+  "file": "dbis-DBGAN.safetensors"
+ },
+ "dbis-DBN-DVD": {
+  "bytes": 61273292,
+  "file": "dbis-DBN-DVD.safetensors"
+ },
+ "dbis-DCPT-NAFNet": {
+  "bytes": 271196588,
+  "file": "dbis-DCPT-NAFNet.safetensors"
+ },
+ "dbis-DCPT-PromptIR": {
+  "bytes": 141564796,
+  "file": "dbis-DCPT-PromptIR.safetensors"
+ },
+ "dbis-DCPT-Restormer": {
+  "bytes": 104489544,
+  "file": "dbis-DCPT-Restormer.safetensors"
+ },
+ "dbis-DCPT-SwinIR": {
+  "bytes": 45876980,
+  "file": "dbis-DCPT-SwinIR.safetensors"
+ },
+ "dbis-DFPIR": {
+  "bytes": 124484300,
+  "file": "dbis-DFPIR.safetensors"
+ },
+ "dbis-DGUNet": {
+  "bytes": 69349296,
+  "file": "dbis-DGUNet.safetensors"
+ },
+ "dbis-DGUNet-plus": {
+  "bytes": 278361712,
+  "file": "dbis-DGUNet-plus.safetensors"
+ },
+ "dbis-DMPHN-1-2-4": {
+  "bytes": 21715228,
+  "file": "dbis-DMPHN-1-2-4.safetensors"
+ },
+ "dbis-DSTNet": {
+  "bytes": 29836044,
+  "file": "dbis-DSTNet.safetensors"
+ },
+ "dbis-DSTNet-BSD1": {
+  "bytes": 29836044,
+  "file": "dbis-DSTNet-BSD1.safetensors"
+ },
+ "dbis-DSTNet-DVD": {
+  "bytes": 29836044,
+  "file": "dbis-DSTNet-DVD.safetensors"
+ },
  "dbis-DSTNetPlus-L": {
   "bytes": 56392588,
   "file": "dbis-DSTNetPlus-L.safetensors"
+ },
+ "dbis-DSTNetPlus-L-BSD2": {
+  "bytes": 56392588,
+  "file": "dbis-DSTNetPlus-L-BSD2.safetensors"
+ },
+ "dbis-DSTNetPlus-L-DVD": {
+  "bytes": 56392588,
+  "file": "dbis-DSTNetPlus-L-DVD.safetensors"
+ },
+ "dbis-DSTNetPlus-base": {
+  "bytes": 15638260,
+  "file": "dbis-DSTNetPlus-base.safetensors"
+ },
+ "dbis-DSTNetPlus-base-BSD2": {
+  "bytes": 15638268,
+  "file": "dbis-DSTNetPlus-base-BSD2.safetensors"
+ },
+ "dbis-DSTNetPlus-base-DVD": {
+  "bytes": 15638268,
+  "file": "dbis-DSTNetPlus-base-DVD.safetensors"
+ },
+ "dbis-DeblurDiNAT-L": {
+  "bytes": 64630472,
+  "file": "dbis-DeblurDiNAT-L.safetensors"
+ },
+ "dbis-DeblurGANv2-Inception": {
+  "bytes": 143630092,
+  "file": "dbis-DeblurGANv2-Inception.safetensors"
+ },
+ "dbis-DeblurGANv2-MobileNet": {
+  "bytes": 8545564,
+  "file": "dbis-DeblurGANv2-MobileNet.safetensors"
+ },
+ "dbis-DeblurGANv2-MobileNet_bnfix": {
+  "bytes": 8545572,
+  "file": "dbis-DeblurGANv2-MobileNet_bnfix.safetensors"
+ },
+ "dbis-DeepDeblur": {
+  "bytes": 46910708,
+  "file": "dbis-DeepDeblur.safetensors"
+ },
+ "dbis-DeepDeblur-GoProREDS": {
+  "bytes": 46910716,
+  "file": "dbis-DeepDeblur-GoProREDS.safetensors"
+ },
+ "dbis-DeepDeblur-REDS": {
+  "bytes": 46910708,
+  "file": "dbis-DeepDeblur-REDS.safetensors"
+ },
+ "dbis-DeepRFT": {
+  "bytes": 38228368,
+  "file": "dbis-DeepRFT.safetensors"
+ },
+ "dbis-DeepRFT-S": {
+  "bytes": 20326304,
+  "file": "dbis-DeepRFT-S.safetensors"
+ },
+ "dbis-DeepRFT-Swin": {
+  "bytes": 20326312,
+  "file": "dbis-DeepRFT-Swin.safetensors"
+ },
+ "dbis-DeepRFTPlus": {
+  "bytes": 91934576,
+  "file": "dbis-DeepRFTPlus.safetensors"
+ },
+ "dbis-DeepRFTPlus-GoProRealBlurJ": {
+  "bytes": 91934600,
+  "file": "dbis-DeepRFTPlus-GoProRealBlurJ.safetensors"
+ },
+ "dbis-DeepRFTPlus-RealBlurJ": {
+  "bytes": 91934584,
+  "file": "dbis-DeepRFTPlus-RealBlurJ.safetensors"
+ },
+ "dbis-DeepRFTPlus-RealBlurR": {
+  "bytes": 91934584,
+  "file": "dbis-DeepRFTPlus-RealBlurR.safetensors"
+ },
+ "dbis-DeepRFTPluswin": {
+  "bytes": 91934576,
+  "file": "dbis-DeepRFTPluswin.safetensors"
+ },
+ "dbis-DeepRFTPluswin-GoProRealBlurJ": {
+  "bytes": 91934600,
+  "file": "dbis-DeepRFTPluswin-GoProRealBlurJ.safetensors"
+ },
+ "dbis-DeepRFTPluswin-RealBlurJ": {
+  "bytes": 91934592,
+  "file": "dbis-DeepRFTPluswin-RealBlurJ.safetensors"
+ },
+ "dbis-DeepRFTPluswin-RealBlurR": {
+  "bytes": 91934592,
+  "file": "dbis-DeepRFTPluswin-RealBlurR.safetensors"
+ },
+ "dbis-DeepRFTwin": {
+  "bytes": 38228376,
+  "file": "dbis-DeepRFTwin.safetensors"
+ },
+ "dbis-DiffIR": {
+  "bytes": 107705288,
+  "file": "dbis-DiffIR.safetensors"
+ },
+ "dbis-DiffUIR-L": {
+  "bytes": 145071164,
+  "file": "dbis-DiffUIR-L.safetensors"
+ },
+ "dbis-EAMamba": {
+  "bytes": 101354848,
+  "file": "dbis-EAMamba.safetensors"
+ },
+ "dbis-EDVR-REDS": {
+  "bytes": 94439156,
+  "file": "dbis-EDVR-REDS.safetensors"
+ },
+ "dbis-ESTRNN-BSD2": {
+  "bytes": 9889300,
+  "file": "dbis-ESTRNN-BSD2.safetensors"
+ },
+ "dbis-ESTRNN-GoPro": {
+  "bytes": 9889300,
+  "file": "dbis-ESTRNN-GoPro.safetensors"
+ },
+ "dbis-ESTRNN-REDS-ours": {
+  "bytes": 9889308,
+  "file": "dbis-ESTRNN-REDS-ours.safetensors"
+ },
+ "dbis-EVSSM": {
+  "bytes": 68627976,
+  "file": "dbis-EVSSM.safetensors"
+ },
+ "dbis-EVSSM-RealBlurJ": {
+  "bytes": 68627992,
+  "file": "dbis-EVSSM-RealBlurJ.safetensors"
+ },
+ "dbis-EVSSM-RealBlurR": {
+  "bytes": 68627992,
+  "file": "dbis-EVSSM-RealBlurR.safetensors"
+ },
+ "dbis-F-MIMO": {
+  "bytes": 32735584,
+  "file": "dbis-F-MIMO.safetensors"
+ },
+ "dbis-F-MIMO-RealBlurJ": {
+  "bytes": 32735600,
+  "file": "dbis-F-MIMO-RealBlurJ.safetensors"
+ },
+ "dbis-F-MIMO-RealBlurR": {
+  "bytes": 32735600,
+  "file": "dbis-F-MIMO-RealBlurR.safetensors"
+ },
+ "dbis-F-MIMO-S": {
+  "bytes": 17579896,
+  "file": "dbis-F-MIMO-S.safetensors"
+ },
+ "dbis-F-MIMO-Stiled": {
+  "bytes": 17579904,
+  "file": "dbis-F-MIMO-Stiled.safetensors"
+ },
+ "dbis-F-MIMOPlus": {
+  "bytes": 78202504,
+  "file": "dbis-F-MIMOPlus.safetensors"
+ },
+ "dbis-F-MIMOPlus-RealBlurJ": {
+  "bytes": 78202520,
+  "file": "dbis-F-MIMOPlus-RealBlurJ.safetensors"
+ },
+ "dbis-F-MIMOPlus-RealBlurR": {
+  "bytes": 78202520,
+  "file": "dbis-F-MIMOPlus-RealBlurR.safetensors"
+ },
+ "dbis-F-MIMOPlustiled": {
+  "bytes": 78202512,
+  "file": "dbis-F-MIMOPlustiled.safetensors"
+ },
+ "dbis-F-MIMOPlustiled-RealBlurJ": {
+  "bytes": 78202528,
+  "file": "dbis-F-MIMOPlustiled-RealBlurJ.safetensors"
+ },
+ "dbis-F-MIMOPlustiled-RealBlurR": {
+  "bytes": 78202528,
+  "file": "dbis-F-MIMOPlustiled-RealBlurR.safetensors"
+ },
+ "dbis-F-MIMOtiled": {
+  "bytes": 32735584,
+  "file": "dbis-F-MIMOtiled.safetensors"
+ },
+ "dbis-F-MIMOtiled-RealBlurJ": {
+  "bytes": 32735600,
+  "file": "dbis-F-MIMOtiled-RealBlurJ.safetensors"
+ },
+ "dbis-F-MIMOtiled-RealBlurR": {
+  "bytes": 32735600,
+  "file": "dbis-F-MIMOtiled-RealBlurR.safetensors"
+ },
+ "dbis-FFTformer": {
+  "bytes": 66298456,
+  "file": "dbis-FFTformer.safetensors"
+ },
+ "dbis-FFTformer-RealBlurJ": {
+  "bytes": 66298472,
+  "file": "dbis-FFTformer-RealBlurJ.safetensors"
+ },
+ "dbis-FFTformer-RealBlurR": {
+  "bytes": 66298472,
+  "file": "dbis-FFTformer-RealBlurR.safetensors"
+ },
+ "dbis-FGST": {
+  "bytes": 38784340,
+  "file": "dbis-FGST.safetensors"
+ },
+ "dbis-FGST-DVD": {
+  "bytes": 38784348,
+  "file": "dbis-FGST-DVD.safetensors"
+ },
+ "dbis-FNAFNet-32": {
+  "bytes": 71294900,
+  "file": "dbis-FNAFNet-32.safetensors"
+ },
+ "dbis-FNAFNet-64": {
+  "bytes": 272153276,
+  "file": "dbis-FNAFNet-64.safetensors"
+ },
+ "dbis-FSNet": {
+  "bytes": 53224252,
+  "file": "dbis-FSNet.safetensors"
+ },
+ "dbis-GRL-B": {
+  "bytes": 79381412,
+  "file": "dbis-GRL-B.safetensors"
+ },
+ "dbis-GRL-B-RealBlurJ": {
+  "bytes": 79381428,
+  "file": "dbis-GRL-B-RealBlurJ.safetensors"
+ },
+ "dbis-GRL-B-RealBlurR": {
+  "bytes": 79381428,
+  "file": "dbis-GRL-B-RealBlurR.safetensors"
+ },
+ "dbis-GRL-Btiled": {
+  "bytes": 79381420,
+  "file": "dbis-GRL-Btiled.safetensors"
+ },
+ "dbis-GRL-Btiled-RealBlurJ": {
+  "bytes": 79381428,
+  "file": "dbis-GRL-Btiled-RealBlurJ.safetensors"
+ },
+ "dbis-GRL-Btiled-RealBlurR": {
+  "bytes": 79381428,
+  "file": "dbis-GRL-Btiled-RealBlurR.safetensors"
+ },
+ "dbis-Ghost-DeblurGAN": {
+  "bytes": 6108168,
+  "file": "dbis-Ghost-DeblurGAN.safetensors"
+ },
+ "dbis-HI-Diff": {
+  "bytes": 114013392,
+  "file": "dbis-HI-Diff.safetensors"
+ },
+ "dbis-HI-Diff-RealBlurJ": {
+  "bytes": 96795588,
+  "file": "dbis-HI-Diff-RealBlurJ.safetensors"
+ },
+ "dbis-HI-Diff-RealBlurR": {
+  "bytes": 96795588,
+  "file": "dbis-HI-Diff-RealBlurR.safetensors"
+ },
+ "dbis-HINet": {
+  "bytes": 354694016,
+  "file": "dbis-HINet.safetensors"
+ },
+ "dbis-HINet-REDSjpeg": {
+  "bytes": 354694024,
+  "file": "dbis-HINet-REDSjpeg.safetensors"
+ },
+ "dbis-HOGformer": {
+  "bytes": 67032856,
+  "file": "dbis-HOGformer.safetensors"
+ },
+ "dbis-IDBlau-FFTformer": {
+  "bytes": 66298544,
+  "file": "dbis-IDBlau-FFTformer.safetensors"
+ },
+ "dbis-IDBlau-FFTformer-RealBlurJ": {
+  "bytes": 66298560,
+  "file": "dbis-IDBlau-FFTformer-RealBlurJ.safetensors"
+ },
+ "dbis-IDBlau-FFTformer-RealBlurR": {
+  "bytes": 66298560,
+  "file": "dbis-IDBlau-FFTformer-RealBlurR.safetensors"
+ },
+ "dbis-IDBlau-MIMO-UNetPlus": {
+  "bytes": 64488284,
+  "file": "dbis-IDBlau-MIMO-UNetPlus.safetensors"
+ },
+ "dbis-IDBlau-MIMO-UNetPlus-RealBlurJ": {
+  "bytes": 64488300,
+  "file": "dbis-IDBlau-MIMO-UNetPlus-RealBlurJ.safetensors"
+ },
+ "dbis-IDBlau-MIMO-UNetPlus-RealBlurR": {
+  "bytes": 64488300,
+  "file": "dbis-IDBlau-MIMO-UNetPlus-RealBlurR.safetensors"
+ },
+ "dbis-IDBlau-Restormer": {
+  "bytes": 104557552,
+  "file": "dbis-IDBlau-Restormer.safetensors"
+ },
+ "dbis-IDBlau-Restormer-RealBlurJ": {
+  "bytes": 104557568,
+  "file": "dbis-IDBlau-Restormer-RealBlurJ.safetensors"
+ },
+ "dbis-IDBlau-Restormer-RealBlurR": {
+  "bytes": 104557568,
+  "file": "dbis-IDBlau-Restormer-RealBlurR.safetensors"
+ },
+ "dbis-IDBlau-Stripformer": {
+  "bytes": 78871860,
+  "file": "dbis-IDBlau-Stripformer.safetensors"
+ },
+ "dbis-IDBlau-Stripformer-RealBlurJ": {
+  "bytes": 78871876,
+  "file": "dbis-IDBlau-Stripformer-RealBlurJ.safetensors"
+ },
+ "dbis-IDBlau-Stripformer-RealBlurR": {
+  "bytes": 78871876,
+  "file": "dbis-IDBlau-Stripformer-RealBlurR.safetensors"
+ },
+ "dbis-IR-SDE": {
+  "bytes": 548605036,
+  "file": "dbis-IR-SDE.safetensors"
+ },
+ "dbis-IRNeXt": {
+  "bytes": 52895220,
+  "file": "dbis-IRNeXt.safetensors"
+ },
+ "dbis-IRNeXt-N16": {
+  "bytes": 59100868,
+  "file": "dbis-IRNeXt-N16.safetensors"
+ },
+ "dbis-InstructIR-7D": {
+  "bytes": 63440228,
+  "file": "dbis-InstructIR-7D.safetensors"
+ },
+ "dbis-LaKDNet-L": {
+  "bytes": 150126360,
+  "file": "dbis-LaKDNet-L.safetensors"
+ },
+ "dbis-LaKDNet-L-RealBlurJ": {
+  "bytes": 150126376,
+  "file": "dbis-LaKDNet-L-RealBlurJ.safetensors"
+ },
+ "dbis-LaKDNet-L-RealBlurR": {
+  "bytes": 150126376,
+  "file": "dbis-LaKDNet-L-RealBlurR.safetensors"
+ },
+ "dbis-LaKDNet-S": {
+  "bytes": 68598520,
+  "file": "dbis-LaKDNet-S.safetensors"
+ },
+ "dbis-LaKDNet-S-RealBlurJ": {
+  "bytes": 68598528,
+  "file": "dbis-LaKDNet-S-RealBlurJ.safetensors"
+ },
+ "dbis-LaKDNet-S-RealBlurR": {
+  "bytes": 68598528,
+  "file": "dbis-LaKDNet-S-RealBlurR.safetensors"
+ },
+ "dbis-LoFormer-L": {
+  "bytes": 196245244,
+  "file": "dbis-LoFormer-L.safetensors"
+ },
+ "dbis-LoFormer-L-RealBlurJ": {
+  "bytes": 196245252,
+  "file": "dbis-LoFormer-L-RealBlurJ.safetensors"
+ },
+ "dbis-LoFormer-L-RealBlurR": {
+  "bytes": 196245252,
+  "file": "dbis-LoFormer-L-RealBlurR.safetensors"
+ },
+ "dbis-M3SNet-32": {
+  "bytes": 66780948,
+  "file": "dbis-M3SNet-32.safetensors"
+ },
+ "dbis-M3SNet-32-TLC": {
+  "bytes": 66780948,
+  "file": "dbis-M3SNet-32-TLC.safetensors"
+ },
+ "dbis-M3SNet-64": {
+  "bytes": 265078116,
+  "file": "dbis-M3SNet-64.safetensors"
+ },
+ "dbis-M3SNet-64-TLC": {
+  "bytes": 265078116,
+  "file": "dbis-M3SNet-64-TLC.safetensors"
+ },
+ "dbis-MAXIM-3S": {
+  "bytes": 89254364,
+  "file": "dbis-MAXIM-3S.safetensors"
+ },
+ "dbis-MAXIM-3S-REDSjpeg": {
+  "bytes": 89254372,
+  "file": "dbis-MAXIM-3S-REDSjpeg.safetensors"
+ },
+ "dbis-MAXIM-3S-RealBlurJ": {
+  "bytes": 89254372,
+  "file": "dbis-MAXIM-3S-RealBlurJ.safetensors"
+ },
+ "dbis-MAXIM-3S-RealBlurR": {
+  "bytes": 89254372,
+  "file": "dbis-MAXIM-3S-RealBlurR.safetensors"
+ },
+ "dbis-MIMO-UNet": {
+  "bytes": 27254700,
+  "file": "dbis-MIMO-UNet.safetensors"
+ },
+ "dbis-MIMO-UNetPlus": {
+  "bytes": 64488268,
+  "file": "dbis-MIMO-UNetPlus.safetensors"
+ },
+ "dbis-MIMO-UNetPlus-RealBlur": {
+  "bytes": 64488268,
+  "file": "dbis-MIMO-UNetPlus-RealBlur.safetensors"
+ },
+ "dbis-MIRAGE-S": {
+  "bytes": 38633156,
+  "file": "dbis-MIRAGE-S.safetensors"
+ },
+ "dbis-MIRAGE-T": {
+  "bytes": 24743872,
+  "file": "dbis-MIRAGE-T.safetensors"
+ },
+ "dbis-MISCFilter": {
+  "bytes": 59410320,
+  "file": "dbis-MISCFilter.safetensors"
+ },
+ "dbis-MISCFilter-RealBlurJ": {
+  "bytes": 59410336,
+  "file": "dbis-MISCFilter-RealBlurJ.safetensors"
+ },
+ "dbis-MISCFilter-RealBlurR": {
+  "bytes": 59410336,
+  "file": "dbis-MISCFilter-RealBlurR.safetensors"
+ },
+ "dbis-MISCFiltertiled": {
+  "bytes": 59410320,
+  "file": "dbis-MISCFiltertiled.safetensors"
+ },
+ "dbis-MISCFiltertiled-RealBlurJ": {
+  "bytes": 59410336,
+  "file": "dbis-MISCFiltertiled-RealBlurJ.safetensors"
+ },
+ "dbis-MISCFiltertiled-RealBlurR": {
+  "bytes": 59410336,
+  "file": "dbis-MISCFiltertiled-RealBlurR.safetensors"
+ },
+ "dbis-MLWNet-B": {
+  "bytes": 380464728,
+  "file": "dbis-MLWNet-B.safetensors"
+ },
+ "dbis-MLWNet-B-RealBlurJ": {
+  "bytes": 380464736,
+  "file": "dbis-MLWNet-B-RealBlurJ.safetensors"
+ },
+ "dbis-MLWNet-B-RealBlurR": {
+  "bytes": 380464736,
+  "file": "dbis-MLWNet-B-RealBlurR.safetensors"
+ },
+ "dbis-MLWNet-BTLC": {
+  "bytes": 380464728,
+  "file": "dbis-MLWNet-BTLC.safetensors"
+ },
+ "dbis-MLWNet-BTLC-RealBlurJ": {
+  "bytes": 380464736,
+  "file": "dbis-MLWNet-BTLC-RealBlurJ.safetensors"
+ },
+ "dbis-MLWNet-BTLC-RealBlurR": {
+  "bytes": 380464736,
+  "file": "dbis-MLWNet-BTLC-RealBlurR.safetensors"
+ },
+ "dbis-MMP-RNN-BSD2": {
+  "bytes": 16365880,
+  "file": "dbis-MMP-RNN-BSD2.safetensors"
+ },
+ "dbis-MMP-RNN-GoPro": {
+  "bytes": 16365880,
+  "file": "dbis-MMP-RNN-GoPro.safetensors"
+ },
+ "dbis-MMP-RNN-REDSours": {
+  "bytes": 16365936,
+  "file": "dbis-MMP-RNN-REDSours.safetensors"
+ },
+ "dbis-MPRNet": {
+  "bytes": 80545128,
+  "file": "dbis-MPRNet.safetensors"
+ },
+ "dbis-MSDI-Net": {
+  "bytes": 987509088,
+  "file": "dbis-MSDI-Net.safetensors"
+ },
+ "dbis-MSDI-Nettiled": {
+  "bytes": 987509088,
+  "file": "dbis-MSDI-Net.safetensors"
+ },
+ "dbis-MSFS-Net": {
+  "bytes": 86445540,
+  "file": "dbis-MSFS-Net.safetensors"
+ },
+ "dbis-MSFS-Net-RealBlurJ": {
+  "bytes": 86445556,
+  "file": "dbis-MSFS-Net-RealBlurJ.safetensors"
+ },
+ "dbis-MSFS-Net-RealBlurR": {
+  "bytes": 86445556,
+  "file": "dbis-MSFS-Net-RealBlurR.safetensors"
+ },
+ "dbis-MSFS-NetTLC": {
+  "bytes": 86445548,
+  "file": "dbis-MSFS-NetTLC.safetensors"
+ },
+ "dbis-MSFS-NetTLC-RealBlurJ": {
+  "bytes": 86445556,
+  "file": "dbis-MSFS-NetTLC-RealBlurJ.safetensors"
+ },
+ "dbis-MSFS-NetTLC-RealBlurR": {
+  "bytes": 86445556,
+  "file": "dbis-MSFS-NetTLC-RealBlurR.safetensors"
+ },
+ "dbis-MSSNet": {
+  "bytes": 62410452,
+  "file": "dbis-MSSNet.safetensors"
+ },
+ "dbis-MSSNet-RealBlurJ": {
+  "bytes": 62410468,
+  "file": "dbis-MSSNet-RealBlurJ.safetensors"
+ },
+ "dbis-MSSNet-RealBlurR": {
+  "bytes": 62410468,
+  "file": "dbis-MSSNet-RealBlurR.safetensors"
+ },
+ "dbis-MSSNet-small": {
+  "bytes": 27028356,
+  "file": "dbis-MSSNet-small.safetensors"
+ },
+ "dbis-MT-RNN": {
+  "bytes": 10550828,
+  "file": "dbis-MT-RNN.safetensors"
+ },
+ "dbis-MVSSM": {
+  "bytes": 51114348,
+  "file": "dbis-MVSSM.safetensors"
+ },
+ "dbis-MVSSM-BSD": {
+  "bytes": 51114348,
+  "file": "dbis-MVSSM-BSD.safetensors"
+ },
+ "dbis-MVSSM-DVD": {
+  "bytes": 51114348,
+  "file": "dbis-MVSSM-DVD.safetensors"
+ },
+ "dbis-MVSSM-L": {
+  "bytes": 120779148,
+  "file": "dbis-MVSSM-L.safetensors"
+ },
+ "dbis-MVSSM-L-BSD": {
+  "bytes": 120779148,
+  "file": "dbis-MVSSM-L-BSD.safetensors"
+ },
+ "dbis-MVSSM-L-DVD": {
+  "bytes": 120779148,
+  "file": "dbis-MVSSM-L-DVD.safetensors"
+ },
+ "dbis-MaIR": {
+  "bytes": 105280672,
+  "file": "dbis-MaIR.safetensors"
+ },
+ "dbis-MemDeblur": {
+  "bytes": 28042308,
+  "file": "dbis-MemDeblur.safetensors"
+ },
+ "dbis-MoCE-IR": {
+  "bytes": 101560384,
+  "file": "dbis-MoCE-IR.safetensors"
+ },
+ "dbis-MoCE-IR-S": {
+  "bytes": 46055480,
+  "file": "dbis-MoCE-IR-S.safetensors"
+ },
+ "dbis-Motion-ETR": {
+  "bytes": 26982944,
+  "file": "dbis-Motion-ETR.safetensors"
+ },
+ "dbis-NAFNet": {
+  "bytes": 271196548,
+  "file": "dbis-NAFNet.safetensors"
  },
  "dbis-NAFNet-64": {
   "bytes": 271196556,
   "file": "dbis-NAFNet-64.safetensors"
  },
+ "dbis-NAFNet-REDSjpeg": {
+  "bytes": 271196556,
+  "file": "dbis-NAFNet-REDSjpeg.safetensors"
+ },
+ "dbis-NAFNet32": {
+  "bytes": 68289228,
+  "file": "dbis-NAFNet32.safetensors"
+ },
+ "dbis-NAFNet32plain": {
+  "bytes": 68289228,
+  "file": "dbis-NAFNet32plain.safetensors"
+ },
+ "dbis-NAFNet64plain": {
+  "bytes": 271196556,
+  "file": "dbis-NAFNet64plain.safetensors"
+ },
+ "dbis-NAFNet64plain-REDSjpeg": {
+  "bytes": 271196564,
+  "file": "dbis-NAFNet64plain-REDSjpeg.safetensors"
+ },
+ "dbis-PSS-NSC": {
+  "bytes": 15499204,
+  "file": "dbis-PSS-NSC.safetensors"
+ },
+ "dbis-PVDNet": {
+  "bytes": 42089824,
+  "file": "dbis-PVDNet.safetensors"
+ },
+ "dbis-PVDNet-DVD": {
+  "bytes": 42089824,
+  "file": "dbis-PVDNet-DVD.safetensors"
+ },
+ "dbis-ProRes": {
+  "bytes": 1484974564,
+  "file": "dbis-ProRes.safetensors"
+ },
+ "dbis-R2R": {
+  "bytes": 118217764,
+  "file": "dbis-R2R.safetensors"
+ },
+ "dbis-R2R-TLC": {
+  "bytes": 118217772,
+  "file": "dbis-R2R-TLC.safetensors"
+ },
+ "dbis-RAMPlusPlus": {
+  "bytes": 2600133824,
+  "file": "dbis-RAMPlusPlus.safetensors"
+ },
+ "dbis-RNN-MBP": {
+  "bytes": 65498384,
+  "file": "dbis-RNN-MBP.safetensors"
+ },
+ "dbis-RT-Focuser": {
+  "bytes": 23644220,
+  "file": "dbis-RT-Focuser.safetensors"
+ },
+ "dbis-RealTimeVDBLR": {
+  "bytes": 4157900,
+  "file": "dbis-RealTimeVDBLR.safetensors"
+ },
+ "dbis-RealTimeVDBLR-DVD": {
+  "bytes": 4157900,
+  "file": "dbis-RealTimeVDBLR-DVD.safetensors"
+ },
+ "dbis-RealTimeVDBLR-REDS": {
+  "bytes": 4157908,
+  "file": "dbis-RealTimeVDBLR-REDS.safetensors"
+ },
+ "dbis-RestoreVAR": {
+  "bytes": 1624505064,
+  "file": "dbis-RestoreVAR.safetensors"
+ },
+ "dbis-Restormer": {
+  "bytes": 104557544,
+  "file": "dbis-Restormer.safetensors"
+ },
+ "dbis-RevD-S": {
+  "bytes": 433124440,
+  "file": "dbis-RevD-S.safetensors"
+ },
+ "dbis-SFNet": {
+  "bytes": 53203220,
+  "file": "dbis-SFNet.safetensors"
+ },
+ "dbis-SFNetTLC": {
+  "bytes": 53203220,
+  "file": "dbis-SFNetTLC.safetensors"
+ },
+ "dbis-SIUN": {
+  "bytes": 25242416,
+  "file": "dbis-SIUN.safetensors"
+ },
+ "dbis-SLAIR": {
+  "bytes": 3119288204,
+  "file": "dbis-SLAIR.safetensors"
+ },
+ "dbis-STDAN": {
+  "bytes": 55360932,
+  "file": "dbis-STDAN.safetensors"
+ },
+ "dbis-STDAN-BSD2": {
+  "bytes": 55360940,
+  "file": "dbis-STDAN-BSD2.safetensors"
+ },
+ "dbis-STDAN-DVD": {
+  "bytes": 55360932,
+  "file": "dbis-STDAN-DVD.safetensors"
+ },
+ "dbis-STDANetPP": {
+  "bytes": 46367428,
+  "file": "dbis-STDANetPP.safetensors"
+ },
+ "dbis-STDANetPP-BSD2": {
+  "bytes": 46367436,
+  "file": "dbis-STDANetPP-BSD2.safetensors"
+ },
+ "dbis-STDANetPP-DVD": {
+  "bytes": 46367436,
+  "file": "dbis-STDANetPP-DVD.safetensors"
+ },
+ "dbis-STDANetPPtiled": {
+  "bytes": 46367436,
+  "file": "dbis-STDANetPPtiled.safetensors"
+ },
+ "dbis-STDANetPPtiled-BSD2": {
+  "bytes": 46367436,
+  "file": "dbis-STDANetPPtiled-BSD2.safetensors"
+ },
+ "dbis-STDANetPPtiled-DVD": {
+  "bytes": 46367436,
+  "file": "dbis-STDANetPPtiled-DVD.safetensors"
+ },
+ "dbis-Shift-NetPlus": {
+  "bytes": 52247580,
+  "file": "dbis-Shift-NetPlus.safetensors"
+ },
+ "dbis-Shift-NetPlus-DVD": {
+  "bytes": 52247580,
+  "file": "dbis-Shift-NetPlus-DVD.safetensors"
+ },
+ "dbis-ShuffleFormer": {
+  "bytes": 203164392,
+  "file": "dbis-ShuffleFormer.safetensors"
+ },
+ "dbis-ShuffleFormerr1": {
+  "bytes": 203164392,
+  "file": "dbis-ShuffleFormer.safetensors"
+ },
+ "dbis-ShuffleFormertiled": {
+  "bytes": 203164392,
+  "file": "dbis-ShuffleFormer.safetensors"
+ },
+ "dbis-StarIR": {
+  "bytes": 74769480,
+  "file": "dbis-StarIR.safetensors"
+ },
+ "dbis-StarIR-TLC": {
+  "bytes": 74769488,
+  "file": "dbis-StarIR-TLC.safetensors"
+ },
+ "dbis-Stoformer": {
+  "bytes": 203260832,
+  "file": "dbis-Stoformer.safetensors"
+ },
+ "dbis-Stoformertiled": {
+  "bytes": 203260840,
+  "file": "dbis-Stoformertiled.safetensors"
+ },
+ "dbis-Stripformer": {
+  "bytes": 78871852,
+  "file": "dbis-Stripformer.safetensors"
+ },
+ "dbis-Stripformer-RealBlurJ": {
+  "bytes": 78871868,
+  "file": "dbis-Stripformer-RealBlurJ.safetensors"
+ },
+ "dbis-Stripformer-RealBlurR": {
+  "bytes": 78871868,
+  "file": "dbis-Stripformer-RealBlurR.safetensors"
+ },
+ "dbis-TSRN-RTVD": {
+  "bytes": 19628764,
+  "file": "dbis-TSRN-RTVD.safetensors"
+ },
+ "dbis-TUR-TransWeather": {
+  "bytes": 151055796,
+  "file": "dbis-TUR-TransWeather.safetensors"
+ },
  "dbis-Turtle": {
   "bytes": 236397016,
   "file": "dbis-Turtle.safetensors"
+ },
+ "dbis-UFPNet": {
+  "bytes": 321482948,
+  "file": "dbis-UFPNet.safetensors"
+ },
+ "dbis-UFPNet-RealBlurJ": {
+  "bytes": 321482964,
+  "file": "dbis-UFPNet-RealBlurJ.safetensors"
+ },
+ "dbis-UFPNet-RealBlurR": {
+  "bytes": 321482964,
+  "file": "dbis-UFPNet-RealBlurR.safetensors"
+ },
+ "dbis-UFPNetTLC": {
+  "bytes": 321482956,
+  "file": "dbis-UFPNetTLC.safetensors"
+ },
+ "dbis-UFPNetTLC-RealBlurJ": {
+  "bytes": 321482972,
+  "file": "dbis-UFPNetTLC-RealBlurJ.safetensors"
+ },
+ "dbis-UFPNetTLC-RealBlurR": {
+  "bytes": 321482972,
+  "file": "dbis-UFPNetTLC-RealBlurR.safetensors"
+ },
+ "dbis-VDTR": {
+  "bytes": 92602740,
+  "file": "dbis-VDTR.safetensors"
+ },
+ "dbis-VDTR-BSD2": {
+  "bytes": 92602748,
+  "file": "dbis-VDTR-BSD2.safetensors"
+ },
+ "dbis-VDTR-DVD": {
+  "bytes": 92602740,
+  "file": "dbis-VDTR-DVD.safetensors"
+ },
+ "dbis-VLU-Net": {
+  "bytes": 496072960,
+  "file": "dbis-VLU-Net.safetensors"
+ },
+ "dbis-VRT": {
+  "bytes": 106207204,
+  "file": "dbis-VRT.safetensors"
+ },
+ "dbis-VRT-DVD": {
+  "bytes": 106207212,
+  "file": "dbis-VRT-DVD.safetensors"
+ },
+ "dbis-VRT-REDS": {
+  "bytes": 106207212,
+  "file": "dbis-VRT-REDS.safetensors"
+ },
+ "dbis-X-Restormer": {
+  "bytes": 104233984,
+  "file": "dbis-X-Restormer.safetensors"
+ },
+ "dbis-XYScanNet": {
+  "bytes": 254128528,
+  "file": "dbis-XYScanNet.safetensors"
+ },
+ "dbis-XYScanNet-RealBlurJ": {
+  "bytes": 254128552,
+  "file": "dbis-XYScanNet-RealBlurJ.safetensors"
+ },
+ "dbis-XYScanNet-RealBlurR": {
+  "bytes": 254128552,
+  "file": "dbis-XYScanNet-RealBlurR.safetensors"
+ },
+ "dbis-rvrt": {
+  "bytes": 56584132,
+  "file": "dbis-rvrt.safetensors"
+ },
+ "dbis-rvrt-DVD": {
+  "bytes": 56584132,
+  "file": "dbis-rvrt-DVD.safetensors"
+ },
+ "dbisf-ALGNet": {
+  "bytes": 35100369,
+  "file": "dbisf-ALGNet.wpk"
+ },
+ "dbisf-ALGNetTLC": {
+  "bytes": 35100369,
+  "file": "dbisf-ALGNet.wpk"
+ },
+ "dbisf-AdaRevD-B": {
+  "bytes": 147814420,
+  "file": "dbisf-AdaRevD-B.wpk"
+ },
+ "dbisf-AdaRevD-Btiled": {
+  "bytes": 147814420,
+  "file": "dbisf-AdaRevD-B.wpk"
  },
  "dbisf-BSSTNet": {
   "bytes": 42380340,
   "file": "dbisf-BSSTNet.wpk"
  },
+ "dbisf-BasicVSRPlusPlus": {
+  "bytes": 8754167,
+  "file": "dbisf-BasicVSRPlusPlus.wpk"
+ },
+ "dbisf-CDVD-TSP": {
+  "bytes": 17830809,
+  "file": "dbisf-CDVD-TSP.wpk"
+ },
+ "dbisf-CDVD-TSPNL": {
+  "bytes": 5573842,
+  "file": "dbisf-CDVD-TSPNL.wpk"
+ },
+ "dbisf-ChaIR": {
+  "bytes": 15582662,
+  "file": "dbisf-ChaIR.wpk"
+ },
+ "dbisf-Concertormer": {
+  "bytes": 58694461,
+  "file": "dbisf-Concertormer.wpk"
+ },
+ "dbisf-Concertormer-TLC": {
+  "bytes": 58694461,
+  "file": "dbisf-Concertormer.wpk"
+ },
+ "dbisf-Concertormer-lite": {
+  "bytes": 33554195,
+  "file": "dbisf-Concertormer-lite.wpk"
+ },
+ "dbisf-Concertormer-lite-TLC": {
+  "bytes": 33554195,
+  "file": "dbisf-Concertormer-lite.wpk"
+ },
+ "dbisf-ConvIR-L": {
+  "bytes": 17234817,
+  "file": "dbisf-ConvIR-L.wpk"
+ },
+ "dbisf-DGUNet": {
+  "bytes": 16624144,
+  "file": "dbisf-DGUNet.wpk"
+ },
+ "dbisf-DGUNet-plus": {
+  "bytes": 70852985,
+  "file": "dbisf-DGUNet-plus.wpk"
+ },
+ "dbisf-DMPHN-1-2-4": {
+  "bytes": 6262547,
+  "file": "dbisf-DMPHN-1-2-4.wpk"
+ },
+ "dbisf-DSTNet": {
+  "bytes": 6811578,
+  "file": "dbisf-DSTNet.wpk"
+ },
  "dbisf-DSTNetPlus-L": {
   "bytes": 16189274,
   "file": "dbisf-DSTNetPlus-L.wpk"
+ },
+ "dbisf-DSTNetPlus-base": {
+  "bytes": 4041807,
+  "file": "dbisf-DSTNetPlus-base.wpk"
+ },
+ "dbisf-DeblurGANv2-Inception": {
+  "bytes": 36886893,
+  "file": "dbisf-DeblurGANv2-Inception.wpk"
+ },
+ "dbisf-DeblurGANv2-MobileNet": {
+  "bytes": 3685746,
+  "file": "dbisf-DeblurGANv2-MobileNet.wpk"
+ },
+ "dbisf-DeblurGANv2-MobileNet_bnfix": {
+  "bytes": 3685746,
+  "file": "dbisf-DeblurGANv2-MobileNet.wpk"
+ },
+ "dbisf-DeepDeblur": {
+  "bytes": 13444004,
+  "file": "dbisf-DeepDeblur.wpk"
+ },
+ "dbisf-DeepDeblur-GoProREDS": {
+  "bytes": 13424757,
+  "file": "dbisf-DeepDeblur-GoProREDS.wpk"
+ },
+ "dbisf-DeepRFT": {
+  "bytes": 9798754,
+  "file": "dbisf-DeepRFT.wpk"
+ },
+ "dbisf-DeepRFT-S": {
+  "bytes": 5207905,
+  "file": "dbisf-DeepRFT-S.wpk"
+ },
+ "dbisf-DeepRFT-Swin": {
+  "bytes": 5207905,
+  "file": "dbisf-DeepRFT-S.wpk"
+ },
+ "dbisf-DeepRFTPlus": {
+  "bytes": 23568495,
+  "file": "dbisf-DeepRFTPlus.wpk"
+ },
+ "dbisf-DeepRFTPlus-GoProRealBlurJ": {
+  "bytes": 23608188,
+  "file": "dbisf-DeepRFTPlus-GoProRealBlurJ.wpk"
+ },
+ "dbisf-DeepRFTPluswin": {
+  "bytes": 23568495,
+  "file": "dbisf-DeepRFTPlus.wpk"
+ },
+ "dbisf-DeepRFTPluswin-GoProRealBlurJ": {
+  "bytes": 23608188,
+  "file": "dbisf-DeepRFTPlus-GoProRealBlurJ.wpk"
+ },
+ "dbisf-DeepRFTwin": {
+  "bytes": 9798754,
+  "file": "dbisf-DeepRFT.wpk"
+ },
+ "dbisf-DiffIR": {
+  "bytes": 26511030,
+  "file": "dbisf-DiffIR.wpk"
+ },
+ "dbisf-EAMamba": {
+  "bytes": 29430069,
+  "file": "dbisf-EAMamba.wpk"
+ },
+ "dbisf-ESTRNN-GoPro": {
+  "bytes": 2246292,
+  "file": "dbisf-ESTRNN-GoPro.wpk"
+ },
+ "dbisf-EVSSM": {
+  "bytes": 29139322,
+  "file": "dbisf-EVSSM.wpk"
+ },
+ "dbisf-F-MIMO": {
+  "bytes": 8461097,
+  "file": "dbisf-F-MIMO.wpk"
+ },
+ "dbisf-F-MIMO-S": {
+  "bytes": 4542742,
+  "file": "dbisf-F-MIMO-S.wpk"
+ },
+ "dbisf-F-MIMO-Stiled": {
+  "bytes": 4542742,
+  "file": "dbisf-F-MIMO-Stiled.wpk"
+ },
+ "dbisf-F-MIMOPlus": {
+  "bytes": 20215532,
+  "file": "dbisf-F-MIMOPlus.wpk"
+ },
+ "dbisf-F-MIMOPlustiled": {
+  "bytes": 20215532,
+  "file": "dbisf-F-MIMOPlustiled.wpk"
+ },
+ "dbisf-F-MIMOtiled": {
+  "bytes": 8461097,
+  "file": "dbisf-F-MIMOtiled.wpk"
+ },
+ "dbisf-FFTformer": {
+  "bytes": 27746471,
+  "file": "dbisf-FFTformer.wpk"
+ },
+ "dbisf-FGST": {
+  "bytes": 16554878,
+  "file": "dbisf-FGST.wpk"
+ },
+ "dbisf-GRL-B": {
+  "bytes": 23804858,
+  "file": "dbisf-GRL-B.wpk"
+ },
+ "dbisf-GRL-Btiled": {
+  "bytes": 23804858,
+  "file": "dbisf-GRL-B.wpk"
+ },
+ "dbisf-Ghost-DeblurGAN": {
+  "bytes": 1516190,
+  "file": "dbisf-Ghost-DeblurGAN.wpk"
+ },
+ "dbisf-HI-Diff": {
+  "bytes": 28102211,
+  "file": "dbisf-HI-Diff.wpk"
+ },
+ "dbisf-HINet": {
+  "bytes": 78722867,
+  "file": "dbisf-HINet.wpk"
+ },
+ "dbisf-IDBlau-FFTformer": {
+  "bytes": 28075258,
+  "file": "dbisf-IDBlau-FFTformer.wpk"
+ },
+ "dbisf-IDBlau-MIMO-UNetPlus": {
+  "bytes": 14526470,
+  "file": "dbisf-IDBlau-MIMO-UNetPlus.wpk"
+ },
+ "dbisf-IDBlau-Restormer": {
+  "bytes": 25791384,
+  "file": "dbisf-IDBlau-Restormer.wpk"
+ },
+ "dbisf-IR-SDE": {
+  "bytes": 232324554,
+  "file": "dbisf-IR-SDE.wpk"
+ },
+ "dbisf-LaKDNet-L": {
+  "bytes": 43936689,
+  "file": "dbisf-LaKDNet-L.wpk"
+ },
+ "dbisf-LaKDNet-S": {
+  "bytes": 20409898,
+  "file": "dbisf-LaKDNet-S.wpk"
+ },
+ "dbisf-LoFormer-L": {
+  "bytes": 45441691,
+  "file": "dbisf-LoFormer-L.wpk"
+ },
+ "dbisf-M3SNet-32": {
+  "bytes": 28833888,
+  "file": "dbisf-M3SNet-32.wpk"
+ },
+ "dbisf-M3SNet-32-TLC": {
+  "bytes": 28833888,
+  "file": "dbisf-M3SNet-32.wpk"
+ },
+ "dbisf-M3SNet-64": {
+  "bytes": 113512390,
+  "file": "dbisf-M3SNet-64.wpk"
+ },
+ "dbisf-M3SNet-64-TLC": {
+  "bytes": 113512390,
+  "file": "dbisf-M3SNet-64.wpk"
+ },
+ "dbisf-MAXIM-3S": {
+  "bytes": 25628823,
+  "file": "dbisf-MAXIM-3S.wpk"
+ },
+ "dbisf-MIMO-UNet": {
+  "bytes": 6156778,
+  "file": "dbisf-MIMO-UNet.wpk"
+ },
+ "dbisf-MIMO-UNetPlus": {
+  "bytes": 14542409,
+  "file": "dbisf-MIMO-UNetPlus.wpk"
+ },
+ "dbisf-MISCFilter": {
+  "bytes": 16952116,
+  "file": "dbisf-MISCFilter.wpk"
+ },
+ "dbisf-MISCFiltertiled": {
+  "bytes": 16952116,
+  "file": "dbisf-MISCFilter.wpk"
+ },
+ "dbisf-MMP-RNN-GoPro": {
+  "bytes": 4231258,
+  "file": "dbisf-MMP-RNN-GoPro.wpk"
+ },
+ "dbisf-MSDI-Net": {
+  "bytes": 200783519,
+  "file": "dbisf-MSDI-Net.wpk"
+ },
+ "dbisf-MSDI-Nettiled": {
+  "bytes": 200783519,
+  "file": "dbisf-MSDI-Net.wpk"
+ },
+ "dbisf-MSSNet": {
+  "bytes": 13993994,
+  "file": "dbisf-MSSNet.wpk"
+ },
+ "dbisf-MSSNet-small": {
+  "bytes": 6968590,
+  "file": "dbisf-MSSNet-small.wpk"
+ },
+ "dbisf-MT-RNN": {
+  "bytes": 4484510,
+  "file": "dbisf-MT-RNN.wpk"
+ },
+ "dbisf-MVSSM": {
+  "bytes": 11719919,
+  "file": "dbisf-MVSSM.wpk"
+ },
+ "dbisf-MVSSM-L": {
+  "bytes": 27271631,
+  "file": "dbisf-MVSSM-L.wpk"
+ },
+ "dbisf-MaIR": {
+  "bytes": 31186564,
+  "file": "dbisf-MaIR.wpk"
+ },
+ "dbisf-MemDeblur": {
+  "bytes": 6409995,
+  "file": "dbisf-MemDeblur.wpk"
  },
  "dbisf-NAFNet-64": {
   "bytes": 65735362,
   "file": "dbisf-NAFNet-64.wpk"
  },
+ "dbisf-PSS-NSC": {
+  "bytes": 3496259,
+  "file": "dbisf-PSS-NSC.wpk"
+ },
+ "dbisf-PVDNet": {
+  "bytes": 10719310,
+  "file": "dbisf-PVDNet.wpk"
+ },
+ "dbisf-RNN-MBP": {
+  "bytes": 14694961,
+  "file": "dbisf-RNN-MBP.wpk"
+ },
+ "dbisf-RT-Focuser": {
+  "bytes": 6210286,
+  "file": "dbisf-RT-Focuser.wpk"
+ },
+ "dbisf-RealTimeVDBLR": {
+  "bytes": 1080526,
+  "file": "dbisf-RealTimeVDBLR.wpk"
+ },
+ "dbisf-Restormer": {
+  "bytes": 25768941,
+  "file": "dbisf-Restormer.wpk"
+ },
+ "dbisf-RevD-S": {
+  "bytes": 105121292,
+  "file": "dbisf-RevD-S.wpk"
+ },
+ "dbisf-SIUN": {
+  "bytes": 6127450,
+  "file": "dbisf-SIUN.wpk"
+ },
+ "dbisf-STDAN": {
+  "bytes": 15791652,
+  "file": "dbisf-STDAN.wpk"
+ },
+ "dbisf-STDANetPP": {
+  "bytes": 13320945,
+  "file": "dbisf-STDANetPP.wpk"
+ },
+ "dbisf-STDANetPPtiled": {
+  "bytes": 13320945,
+  "file": "dbisf-STDANetPP.wpk"
+ },
+ "dbisf-Shift-NetPlus": {
+  "bytes": 12962402,
+  "file": "dbisf-Shift-NetPlus.wpk"
+ },
+ "dbisf-ShuffleFormer": {
+  "bytes": 39850068,
+  "file": "dbisf-ShuffleFormer.wpk"
+ },
+ "dbisf-ShuffleFormerr1": {
+  "bytes": 39850068,
+  "file": "dbisf-ShuffleFormer.wpk"
+ },
+ "dbisf-ShuffleFormertiled": {
+  "bytes": 39850068,
+  "file": "dbisf-ShuffleFormer.wpk"
+ },
+ "dbisf-StarIR": {
+  "bytes": 31743784,
+  "file": "dbisf-StarIR.wpk"
+ },
+ "dbisf-StarIR-TLC": {
+  "bytes": 31743784,
+  "file": "dbisf-StarIR.wpk"
+ },
+ "dbisf-Stoformer": {
+  "bytes": 45930917,
+  "file": "dbisf-Stoformer.wpk"
+ },
+ "dbisf-Stoformertiled": {
+  "bytes": 45930917,
+  "file": "dbisf-Stoformer.wpk"
+ },
+ "dbisf-TSRN-RTVD": {
+  "bytes": 4531616,
+  "file": "dbisf-TSRN-RTVD.wpk"
+ },
  "dbisf-Turtle": {
   "bytes": 68422570,
   "file": "dbisf-Turtle.wpk"
+ },
+ "dbisf-VDTR": {
+  "bytes": 24065690,
+  "file": "dbisf-VDTR.wpk"
+ },
+ "dbisf-VRNN": {
+  "bytes": 4603686,
+  "file": "dbisf-VRNN.wpk"
+ },
+ "dbisf-XYScanNet": {
+  "bytes": 73453796,
+  "file": "dbisf-XYScanNet.wpk"
+ },
+ "dbisf-rvrt": {
+  "bytes": 15875198,
+  "file": "dbisf-rvrt.wpk"
  }
 }

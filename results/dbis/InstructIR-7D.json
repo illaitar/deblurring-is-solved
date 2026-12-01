@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-InstructIR-7D": {
+   "kind": "dbis",
+   "source": "InstructIR-7D",
+   "method": "InstructIR",
+   "venue": "ECCV 2024",
+   "paper": "InstructIR: High-Quality Image Restoration Following Human Instructions",
+   "code": "https://github.com/mv-lab/InstructIR",
+   "trained_on": "mix",
+   "row": "InstructIR-7D",
+   "file": "dbis-InstructIR-7D.safetensors",
+   "store": "float32",
+   "sha256": "0bac2f34c9e3bbd7836a7d86436537e01e9318ff0cb01bb7fd5787278ccec807",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-InstructIR-7D/dbis-InstructIR-7D.safetensors",
+   "bytes": 63440228,
+   "authors_gopro_psnr": 29.6043,
+   "license": "MIT, Copyright (c) 2024 Marcos V. Conde (NAFBlock: MIT, Copyright (c) 2022 megvii-model)",
+   "port": "instructir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.1196,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.211043268907915,
+     "psnr_authors_report": 30.211043268907915,
+     "psnr_now": 30.21104,
+     "frames_used": "all",
+     "per_frame": [
+      30.2864,
+      29.9325,
+      30.4142
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.211043268907915,
+    "psnr_dbis": 30.211043268907915,
+    "frames": 3,
+    "preset": "whole frame, fp32, replicate pad to 16"
+   },
+   "gopro_psnr": 29.6043,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "InstructIR, mix weights",
+  "row_key": "InstructIR-7D",
+  "source": "InstructIR-7D",
+  "checkpoint": "im_instructir-7d.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-InstructIR-7D"
+  },
+  "all_models": [
+   "dbis-InstructIR-7D"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 63440228,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.6043,
+   "dbis": 29.6043,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-RealTimeVDBLR": {
+   "kind": "dbis",
+   "source": "RealTime_VDBLR",
+   "method": "RT-VDBLR",
+   "venue": "Pacific Graphics 2022",
+   "paper": "Real-Time Video Deblurring via Lightweight Motion Compensation",
+   "code": "https://github.com/codeslake/RealTime_VDBLR",
+   "trained_on": "GoPro",
+   "row": "RealTime_VDBLR",
+   "file": "dbis-RealTimeVDBLR.safetensors",
+   "store": "float32",
+   "sha256": "79913e25438a32d48874c48e3494d0bd6f4f7016bf4c4b4b3d6530e70b4c9f8e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RealTimeVDBLR/dbis-RealTimeVDBLR.safetensors",
+   "bytes": 4157900,
+   "authors_gopro_psnr": 28.0389,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3.0)",
+   "port": "rtvdblr",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.129,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 28.944548934680974,
+     "psnr_authors_report": 28.944549053210658,
+     "psnr_now": 28.94455,
+     "frames_used": "all",
+     "per_frame": [
+      26.2853,
+      27.5722,
+      28.6405,
+      26.3841,
+      30.2819,
+      29.9333,
+      32.5821,
+      29.8771
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 9.500980377197266e-05,
+    "psnr_authors": 28.944549053210658,
+    "psnr_dbis": 28.944548934680974,
+    "frames": 8,
+    "preset": "whole frame, fp32, frame j from frames j-2..j+2 (clamped) + previous output, state from frame 0"
+   },
+   "gopro_psnr": 28.0389,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 83.896,
+   "authors_latency_ms": 11.522,
+   "authors_bytes": null
+  },
+  "dbisf-RealTimeVDBLR": {
+   "kind": "dbisf",
+   "source": "RealTime_VDBLR",
+   "method": "RT-VDBLR",
+   "venue": "Pacific Graphics 2022",
+   "paper": "Real-Time Video Deblurring via Lightweight Motion Compensation",
+   "code": "https://github.com/codeslake/RealTime_VDBLR",
+   "trained_on": "GoPro",
+   "row": "RealTime_VDBLR",
+   "file": "dbisf-RealTimeVDBLR.wpk",
+   "store": "qc64",
+   "sha256": "9ac8316a207c8697e5eb84986c10b89984b5aca4abcd2ed916b9664d3e87de36",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-RealTimeVDBLR/dbisf-RealTimeVDBLR.wpk",
+   "bytes": 1080526,
+   "authors_gopro_psnr": 28.0389,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3.0)",
+   "port": "rtvdblr",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.1115,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.00466,
+   "gopro_psnr": 28.03424,
+   "sets_delta_db": {
+    "gopro": -0.00466,
+    "reds_val": 0.00294,
+    "bsd2": -0.0221,
+    "dvd": 0.00082
+   },
+   "latency_ms": 6.204,
+   "dbis_latency_ms": 83.896,
+   "authors_latency_ms": 11.522,
+   "latency_source": "same node",
+   "authors_bytes": 4190000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RT-VDBLR, GoPro weights",
+  "row_key": "RealTime_VDBLR",
+  "source": "RealTime_VDBLR",
+  "checkpoint": "MTU2_GoPro.pytorch",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RealTimeVDBLR",
+   "dbisf": "dbisf-RealTimeVDBLR"
+  },
+  "all_models": [
+   "dbis-RealTimeVDBLR",
+   "dbisf-RealTimeVDBLR"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 11.522,
+   "dbis": 83.896,
+   "dbisf": 6.204
+  },
+  "weights_bytes": {
+   "authors": 4190000,
+   "dbis": 4157900,
+   "dbisf": 1080526
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.0389,
+   "dbis": 28.0389,
+   "dbisf": 28.03424
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

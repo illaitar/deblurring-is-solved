@@ -1,0 +1,207 @@
+{
+ "models": {
+  "dbis-DeepRFTPlus-GoProRealBlurJ": {
+   "kind": "dbis",
+   "source": "DeepRFT+-GoProRealBlurJ",
+   "method": "DeepRFT",
+   "venue": "arXiv 2111.11745v1, 2021",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring (Mao et al.)",
+   "code": "https://github.com/INVOKERer/DeepRFT",
+   "trained_on": "GoPro+RealBlur-J",
+   "row": "DeepRFT+@GoProRealBlurJ",
+   "file": "dbis-DeepRFTPlus-GoProRealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "df3e857f371d4b0d4061583ff2ed308c61f2bce3c1f03979b7c9edde7d632231",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTPlus-GoProRealBlurJ/dbis-DeepRFTPlus-GoProRealBlurJ.safetensors",
+   "bytes": 91934600,
+   "authors_gopro_psnr": 30.122,
+   "license": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.1881,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 33.20084518641681,
+    "psnr_dbis": 33.20084584129631,
+    "frames": 3,
+    "preset": "whole frame (replicate pad to 4) for dbis-DeepRFT*, authors' test.py 256 windows (one batch) for *win; fp32 (benchmark fix2311 forced fp32)"
+   },
+   "gopro_psnr": 30.122,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 288.242,
+   "authors_bytes": null
+  },
+  "dbis-DeepRFTPluswin-GoProRealBlurJ": {
+   "kind": "dbis",
+   "source": "DeepRFT+-GoProRealBlurJ",
+   "method": "DeepRFT",
+   "venue": "arXiv 2111.11745v1, 2021",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring (Mao et al.)",
+   "code": "https://github.com/INVOKERer/DeepRFT",
+   "trained_on": "GoPro+RealBlur-J",
+   "row": "DeepRFT+_win@GoProRealBlurJ",
+   "file": "dbis-DeepRFTPluswin-GoProRealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "bee4ac03e84b8a865c30d75b7ff5f515e31aa41ab5be6e7f7e86317e6a05902c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTPluswin-GoProRealBlurJ/dbis-DeepRFTPluswin-GoProRealBlurJ.safetensors",
+   "bytes": 91934600,
+   "authors_gopro_psnr": 31.4761,
+   "license": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.8793,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 33.20084518641681,
+    "psnr_dbis": 33.20084584129631,
+    "frames": 3,
+    "preset": "whole frame (replicate pad to 4) for dbis-DeepRFT*, authors' test.py 256 windows (one batch) for *win; fp32 (benchmark fix2311 forced fp32)"
+   },
+   "gopro_psnr": 31.4761,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 284.339,
+   "authors_bytes": null
+  },
+  "dbisf-DeepRFTPlus-GoProRealBlurJ": {
+   "kind": "dbisf",
+   "source": "DeepRFT+-GoProRealBlurJ",
+   "method": "DeepRFT",
+   "venue": "arXiv 2111.11745v1, 2021",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring (Mao et al.)",
+   "code": "https://github.com/INVOKERer/DeepRFT",
+   "trained_on": "GoPro+RealBlur-J",
+   "row": "DeepRFT+@GoProRealBlurJ",
+   "file": "dbisf-DeepRFTPlus-GoProRealBlurJ.wpk",
+   "store": "qc64",
+   "sha256": "300a532ef6667bb07ea41129fcdcd314f38befd63e379071603bae2aa1598c2a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeepRFTPlus-GoProRealBlurJ/dbisf-DeepRFTPlus-GoProRealBlurJ.wpk",
+   "bytes": 23608188,
+   "authors_gopro_psnr": 30.122,
+   "license": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.1801,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00296,
+   "gopro_psnr": 30.11904,
+   "sets_delta_db": {
+    "gopro": -0.00296,
+    "reds_val": -0.00462,
+    "bsd2": -0.00142,
+    "dvd": -0.0031,
+    "realblur_j": -0.00025,
+    "realblur_r": -0.00251,
+    "gsblur": -0.00614,
+    "miore": 0.0042
+   },
+   "latency_ms": 159.942,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 288.242,
+   "latency_source": "authors' adapter (bench_authors.py, mode d) on an A100 of cn32, 28.11; dbisf on an A100 of cn13 (holder 313553), 30.11; the leaderboard's ms_720p agrees within 1 %",
+   "authors_bytes": 104450000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-DeepRFTPluswin-GoProRealBlurJ": {
+   "kind": "dbisf",
+   "source": "DeepRFT+-GoProRealBlurJ",
+   "method": "DeepRFT",
+   "venue": "arXiv 2111.11745v1, 2021",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring (Mao et al.)",
+   "code": "https://github.com/INVOKERer/DeepRFT",
+   "trained_on": "GoPro+RealBlur-J",
+   "row": "DeepRFT+_win@GoProRealBlurJ",
+   "file": "dbisf-DeepRFTPlus-GoProRealBlurJ.wpk",
+   "store": "qc64",
+   "sha256": "300a532ef6667bb07ea41129fcdcd314f38befd63e379071603bae2aa1598c2a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeepRFTPluswin-GoProRealBlurJ/dbisf-DeepRFTPlus-GoProRealBlurJ.wpk",
+   "bytes": 23608188,
+   "authors_gopro_psnr": 31.4761,
+   "license": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.0368,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00432,
+   "gopro_psnr": 31.47178,
+   "sets_delta_db": {
+    "gopro": -0.00432,
+    "reds_val": -0.00572,
+    "bsd2": 0.00222,
+    "dvd": -0.00331,
+    "realblur_j": -0.00098,
+    "realblur_r": -0.00438,
+    "gsblur": -0.00576,
+    "miore": 0.00219
+   },
+   "latency_ms": 184.968,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 284.339,
+   "latency_source": "authors' adapter (bench_authors.py, mode d) on an A100 of cn32, 28.11; dbisf on an A100 of cn13 (holder 313553), 30.11; the leaderboard's ms_720p agrees within 1 %",
+   "authors_bytes": 104450000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DeepRFT, GoPro+RealBlur-J weights",
+  "row_key": "DeepRFT+@GoProRealBlurJ",
+  "source": "DeepRFT+-GoProRealBlurJ",
+  "checkpoint": "DeepRFT_PLUS/model_GoPro_RealBlurJ.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeepRFTPlus-GoProRealBlurJ",
+   "dbisf": "dbisf-DeepRFTPlus-GoProRealBlurJ"
+  },
+  "all_models": [
+   "dbis-DeepRFTPlus-GoProRealBlurJ",
+   "dbis-DeepRFTPluswin-GoProRealBlurJ",
+   "dbisf-DeepRFTPlus-GoProRealBlurJ",
+   "dbisf-DeepRFTPluswin-GoProRealBlurJ"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 288.242,
+   "dbis": null,
+   "dbisf": 159.942
+  },
+  "weights_bytes": {
+   "authors": 104450000,
+   "dbis": 91934600,
+   "dbisf": 23608188
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.122,
+   "dbis": 30.122,
+   "dbisf": 30.11904
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

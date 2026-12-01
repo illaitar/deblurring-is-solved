@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DBGAN": {
+   "kind": "dbis",
+   "source": "DBGAN",
+   "method": "DBGAN",
+   "venue": "CVPR 2020",
+   "paper": "Deblurring by Realistic Blurring",
+   "code": "https://github.com/HDCVLab/Deblurring-by-Realistic-Blurring",
+   "trained_on": "learned-reblur",
+   "row": "DBGAN",
+   "file": "dbis-DBGAN.safetensors",
+   "store": "float32",
+   "sha256": "77ab7b5f08fc703a81e5fce3c9ae41f6bb5efb9723d4ff957a1a394ac6696cfb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DBGAN/dbis-DBGAN.safetensors",
+   "bytes": 46403444,
+   "authors_gopro_psnr": 31.1812,
+   "license": "none stated in the repository (all rights reserved by the authors); generator code derived from ESRGAN/BasicSR",
+   "port": "dbgan",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.8762,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 31.809275488784277,
+     "psnr_authors_report": 31.809275488784277,
+     "psnr_now": 31.80927,
+     "frames_used": "all",
+     "per_frame": [
+      31.9935,
+      31.7512,
+      31.6831
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 31.809275488784277,
+    "psnr_dbis": 31.809275488784277,
+    "frames": 3,
+    "preset": "whole frame, fp32, no padding"
+   },
+   "gopro_psnr": 31.1812,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DBGAN, learned-reblur weights",
+  "row_key": "DBGAN",
+  "source": "DBGAN",
+  "checkpoint": "makeblur_test_code/experiments/G.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DBGAN"
+  },
+  "all_models": [
+   "dbis-DBGAN"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 46403444,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.1812,
+   "dbis": 31.1812,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

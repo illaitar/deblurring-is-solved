@@ -1,0 +1,96 @@
+{
+ "models": {
+  "dbis-EDVR-REDS": {
+   "kind": "dbis",
+   "source": "EDVR-REDS",
+   "method": "EDVR-L (deblur)",
+   "venue": "CVPR Workshops 2019",
+   "paper": "EDVR: Video Restoration with Enhanced Deformable Convolutional Networks",
+   "code": "https://github.com/XPixelGroup/BasicSR",
+   "trained_on": "REDS",
+   "row": "EDVR-REDS",
+   "file": "dbis-EDVR-REDS.safetensors",
+   "store": "float32",
+   "sha256": "f18e61f288ca64354e51b1469a5c9f85ba38bc1d6fd50d45465c810bebb5911c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-EDVR-REDS/dbis-EDVR-REDS.safetensors",
+   "bytes": 94439156,
+   "authors_gopro_psnr": 26.7964,
+   "license": "Apache License 2.0, Copyright 2018-2022 BasicSR Authors",
+   "port": "edvr",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 25.6696,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 27.499374389648438,
+     "psnr_authors_report": 27.499374389648438,
+     "psnr_now": 27.49937,
+     "frames_used": "all",
+     "per_frame": [
+      24.4967,
+      25.5256,
+      26.8742,
+      25.3813,
+      28.7341,
+      28.8737,
+      32.1268,
+      27.9826
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.499374389648438,
+    "psnr_dbis": 27.499374389648438,
+    "frames": 8,
+    "preset": "whole frame, 5-frame window [t-2..t+2] clamped (replicate), every frame, fp32"
+   },
+   "gopro_psnr": 26.7964,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "EDVR-L (deblur), REDS weights",
+  "row_key": "EDVR-REDS",
+  "source": "EDVR-REDS",
+  "checkpoint": "EDVR_L_deblur_REDS_official-ca46bd8c.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-EDVR-REDS"
+  },
+  "all_models": [
+   "dbis-EDVR-REDS"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 94439156,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.7964,
+   "dbis": 26.7964,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

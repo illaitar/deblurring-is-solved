@@ -1,0 +1,92 @@
+{
+ "models": {
+  "dbis-CATF-DVD": {
+   "kind": "dbis",
+   "source": "CATF-DVD",
+   "method": "CATF",
+   "venue": "Sensors 2026",
+   "paper": "CATF (Zhang et al.)",
+   "code": "https://github.com/ZHANGYW1/CATF",
+   "trained_on": "DVD",
+   "row": "CATF-DVD",
+   "file": "dbis-CATF-DVD.safetensors",
+   "store": "float32",
+   "sha256": "e1721b9c57fb1058a92b633217fbb78554e1fac44b61740ed54684e2c16ae5af",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-CATF-DVD/dbis-CATF-DVD.safetensors",
+   "bytes": 90186740,
+   "authors_gopro_psnr": 31.3929,
+   "license": "none stated by the repository (no LICENSE file); built on VDTR and NAFNet (MIT)",
+   "port": "catf",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 31.1797,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 32.519622445106506,
+     "psnr_authors_report": 32.519622445106506,
+     "psnr_now": 29.79847,
+     "frames_used": "all",
+     "per_frame": [
+      28.8612,
+      32.3017,
+      33.0329,
+      24.9981
+     ],
+     "match": false
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 32.519622445106506,
+    "psnr_dbis": 32.519622445106506,
+    "frames": 4,
+    "preset": "whole frame, replicate pad to 16, recurrent [B_t, B_t+1, B_t+2, previous output], fp32; GoPro GOPR0384_11_00 first 8 frames, frames 2..5 compared (the benchmark restores 2..n-3)"
+   },
+   "gopro_psnr": 31.3929,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "CATF, DVD weights",
+  "row_key": "CATF-DVD",
+  "source": "CATF-DVD",
+  "checkpoint": "DVD.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-CATF-DVD"
+  },
+  "all_models": [
+   "dbis-CATF-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 90186740,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.3929,
+   "dbis": 31.3929,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

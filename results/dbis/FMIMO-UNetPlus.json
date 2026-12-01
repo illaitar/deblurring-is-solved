@@ -1,0 +1,207 @@
+{
+ "models": {
+  "dbis-F-MIMOPlus": {
+   "kind": "dbis",
+   "source": "FMIMO-UNetPlus",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "GoPro",
+   "row": "F-MIMO+",
+   "file": "dbis-F-MIMOPlus.safetensors",
+   "store": "float32",
+   "sha256": "fdf7a4a0e962e98788d216e61cd350528ab6929bddb6bf43cfc07c588ed404de",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMOPlus/dbis-F-MIMOPlus.safetensors",
+   "bytes": 78202504,
+   "authors_gopro_psnr": 32.3782,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.2967,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 32.9400589317241,
+    "psnr_dbis": 32.94005982619088,
+    "frames": 3,
+    "preset": "F-MIMO*: whole frame (replicate pad to 4), fp32; F-MIMO*_tiled: authors' in-model grids 256/overlap 32 with their linear blend, fp32"
+   },
+   "gopro_psnr": 32.3782,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 328.642,
+   "authors_latency_ms": 338.335,
+   "authors_bytes": null
+  },
+  "dbis-F-MIMOPlustiled": {
+   "kind": "dbis",
+   "source": "FMIMO-UNetPlus",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "GoPro",
+   "row": "F-MIMO+_tiled",
+   "file": "dbis-F-MIMOPlustiled.safetensors",
+   "store": "float32",
+   "sha256": "a2443f78cd3be61eaf7b9898163946f04408f074db5f67766f46ba21f34bbf05",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMOPlustiled/dbis-F-MIMOPlustiled.safetensors",
+   "bytes": 78202512,
+   "authors_gopro_psnr": 33.5252,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 17.0143,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 32.9400589317241,
+    "psnr_dbis": 32.94005982619088,
+    "frames": 3,
+    "preset": "F-MIMO*: whole frame (replicate pad to 4), fp32; F-MIMO*_tiled: authors' in-model grids 256/overlap 32 with their linear blend, fp32"
+   },
+   "gopro_psnr": 33.5252,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 495.542,
+   "authors_latency_ms": 488.269,
+   "authors_bytes": null
+  },
+  "dbisf-F-MIMOPlus": {
+   "kind": "dbisf",
+   "source": "FMIMO-UNetPlus",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "GoPro",
+   "row": "F-MIMO+",
+   "file": "dbisf-F-MIMOPlus.wpk",
+   "store": "qc64",
+   "sha256": "c8f800b2dbc3ea9b192229c2d1c2d23102fd58e883566626dba9c1568ea42371",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-F-MIMOPlus/dbisf-F-MIMOPlus.wpk",
+   "bytes": 20215532,
+   "authors_gopro_psnr": 32.3782,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.2856,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00022,
+   "gopro_psnr": 32.37842,
+   "sets_delta_db": {
+    "gopro": 0.00022,
+    "reds_val": -0.0061,
+    "bsd2": -0.00357,
+    "dvd": -0.00315,
+    "realblur_j": 0.00021,
+    "realblur_r": -0.00216,
+    "gsblur": -0.00015,
+    "miore": -0.00082
+   },
+   "latency_ms": 151.323,
+   "dbis_latency_ms": 328.642,
+   "authors_latency_ms": 338.335,
+   "latency_source": "same node (mode d)",
+   "authors_bytes": 78440000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-F-MIMOPlustiled": {
+   "kind": "dbisf",
+   "source": "FMIMO-UNetPlus",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "GoPro",
+   "row": "F-MIMO+_tiled",
+   "file": "dbisf-F-MIMOPlustiled.wpk",
+   "store": "qc64",
+   "sha256": "c8f800b2dbc3ea9b192229c2d1c2d23102fd58e883566626dba9c1568ea42371",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-F-MIMOPlustiled/dbisf-F-MIMOPlustiled.wpk",
+   "bytes": 20215532,
+   "authors_gopro_psnr": 33.5252,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 17.0134,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00148,
+   "gopro_psnr": 33.52668,
+   "sets_delta_db": {
+    "gopro": 0.00148,
+    "reds_val": -0.00584,
+    "bsd2": -0.00434,
+    "dvd": -0.00211,
+    "realblur_j": 0.00032,
+    "realblur_r": -0.00182,
+    "gsblur": -0.00207,
+    "miore": 0.00146
+   },
+   "latency_ms": 226.949,
+   "dbis_latency_ms": 495.542,
+   "authors_latency_ms": 488.269,
+   "latency_source": "same node (mode e)",
+   "authors_bytes": 78440000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FMIMO-UNet, GoPro weights",
+  "row_key": "F-MIMO+",
+  "source": "FMIMO-UNetPlus",
+  "checkpoint": "model_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-F-MIMOPlus",
+   "dbisf": "dbisf-F-MIMOPlus"
+  },
+  "all_models": [
+   "dbis-F-MIMOPlus",
+   "dbis-F-MIMOPlustiled",
+   "dbisf-F-MIMOPlus",
+   "dbisf-F-MIMOPlustiled"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 338.335,
+   "dbis": 328.642,
+   "dbisf": 151.323
+  },
+  "weights_bytes": {
+   "authors": 78440000,
+   "dbis": 78202504,
+   "dbisf": 20215532
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.3782,
+   "dbis": 32.3782,
+   "dbisf": 32.37842
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

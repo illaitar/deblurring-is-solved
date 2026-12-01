@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-ESTRNN-REDS-ours": {
+   "kind": "dbis",
+   "source": "ESTRNN-REDS-ours",
+   "method": "ESTRNN",
+   "venue": "ECCV 2020",
+   "paper": "Efficient Spatio-Temporal Recurrent Neural Network for Video Deblurring",
+   "code": "https://github.com/zzh-tech/ESTRNN",
+   "trained_on": "REDS",
+   "row": null,
+   "file": "dbis-ESTRNN-REDS-ours.safetensors",
+   "store": "float32",
+   "sha256": "df55bdde17fa193a096ecdd9322fd5e479f019bd48cc209bc06e0fa34599950b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ESTRNN-REDS-ours/dbis-ESTRNN-REDS-ours.safetensors",
+   "bytes": 9889308,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2020 Zhihang Zhong",
+   "port": "estrnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 25.0101,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.430511474609375e-06,
+    "psnr_authors": 30.98023,
+    "psnr_dbis": 30.98023,
+    "frames": 8,
+    "preset": "whole frame, one streamed pass over the clip from a zero state (rnnfam.py); BGR fed to the net; outputs of frames 2..5 compared (frames 0, 1, 6, 7 have no 5-frame window)"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 8.523,
+   "authors_latency_ms": 9.056,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ESTRNN, REDS weights",
+  "row_key": null,
+  "source": "ESTRNN-REDS-ours",
+  "checkpoint": "ESTRNN_C80B15_REDS_last.tar",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ESTRNN-REDS-ours"
+  },
+  "all_models": [
+   "dbis-ESTRNN-REDS-ours"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 9.056,
+   "dbis": 8.523,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 9889308,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

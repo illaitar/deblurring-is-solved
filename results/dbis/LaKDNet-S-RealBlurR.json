@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-LaKDNet-S-RealBlurR": {
+   "kind": "dbis",
+   "source": "LaKDNet-S-RealBlurR",
+   "method": "LaKDNet",
+   "venue": "arXiv 2023 (2302.02234)",
+   "paper": "Revisiting Image Deblurring with an Efficient ConvNet",
+   "code": "https://github.com/lingyanruan/LaKDNet",
+   "trained_on": "RealBlur-R",
+   "row": "LaKDNet-S@RealBlurR",
+   "file": "dbis-LaKDNet-S-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "5aa2a3ed2ce67a2de51db215e5c96c4136fe4ad5118bada496573c6fb239d89c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-LaKDNet-S-RealBlurR/dbis-LaKDNet-S-RealBlurR.safetensors",
+   "bytes": 68598528,
+   "authors_gopro_psnr": 26.0221,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
+   "port": "lakdnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.6186,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.05199997201099,
+    "psnr_dbis": 34.05199997201099,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, batch 1, fp16 autocast (results/LaKDNet-*/meta.json precision fp16)"
+   },
+   "gopro_psnr": 26.0221,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "LaKDNet, RealBlur-R weights",
+  "row_key": "LaKDNet-S@RealBlurR",
+  "source": "LaKDNet-S-RealBlurR",
+  "checkpoint": "train_on_realr_s.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-LaKDNet-S-RealBlurR"
+  },
+  "all_models": [
+   "dbis-LaKDNet-S-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 68598528,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.0221,
+   "dbis": 26.0221,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

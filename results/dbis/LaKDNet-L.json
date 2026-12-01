@@ -1,0 +1,125 @@
+{
+ "models": {
+  "dbis-LaKDNet-L": {
+   "kind": "dbis",
+   "source": "LaKDNet-L",
+   "method": "LaKDNet",
+   "venue": "arXiv 2023 (2302.02234)",
+   "paper": "Revisiting Image Deblurring with an Efficient ConvNet",
+   "code": "https://github.com/lingyanruan/LaKDNet",
+   "trained_on": "GoPro",
+   "row": "LaKDNet-L",
+   "file": "dbis-LaKDNet-L.safetensors",
+   "store": "float32",
+   "sha256": "6ab0da40f6bb65d886a8d77746e1e21669d5399418950657d1644830ffb2490e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-LaKDNet-L/dbis-LaKDNet-L.safetensors",
+   "bytes": 150126360,
+   "authors_gopro_psnr": 33.7222,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
+   "port": "lakdnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.91,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.05199997201099,
+    "psnr_dbis": 34.05199997201099,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, batch 1, fp16 autocast (results/LaKDNet-*/meta.json precision fp16)"
+   },
+   "gopro_psnr": 33.7222,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 257.69,
+   "authors_bytes": null
+  },
+  "dbisf-LaKDNet-L": {
+   "kind": "dbisf",
+   "source": "LaKDNet-L",
+   "method": "LaKDNet",
+   "venue": "arXiv 2023 (2302.02234)",
+   "paper": "Revisiting Image Deblurring with an Efficient ConvNet",
+   "code": "https://github.com/lingyanruan/LaKDNet",
+   "trained_on": "GoPro",
+   "row": "LaKDNet-L",
+   "file": "dbisf-LaKDNet-L.wpk",
+   "store": "qc128",
+   "sha256": "fcf827f9ea9ed960e495438af0c8a4a3c2c9af335de698b05305a8d2a7272595",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-LaKDNet-L/dbisf-LaKDNet-L.wpk",
+   "bytes": 43936689,
+   "authors_gopro_psnr": 33.7222,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
+   "port": "lakdnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.9069,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00355,
+   "gopro_psnr": 33.71865,
+   "sets_delta_db": {
+    "gopro": -0.00355,
+    "reds_val": 0.00334,
+    "bsd2": 0.00848,
+    "dvd": 0.00386,
+    "realblur_j": 0.00284,
+    "realblur_r": 0.00169,
+    "gsblur": 0.00611,
+    "miore": 0.00731
+   },
+   "latency_ms": 193.97,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 257.69,
+   "latency_source": "same node",
+   "authors_bytes": 150340000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "LaKDNet, GoPro weights",
+  "row_key": "LaKDNet-L",
+  "source": "LaKDNet-L",
+  "checkpoint": "train_on_gopro_l.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-LaKDNet-L",
+   "dbisf": "dbisf-LaKDNet-L"
+  },
+  "all_models": [
+   "dbis-LaKDNet-L",
+   "dbisf-LaKDNet-L"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 257.69,
+   "dbis": null,
+   "dbisf": 193.97
+  },
+  "weights_bytes": {
+   "authors": 150340000,
+   "dbis": 150126360,
+   "dbisf": 43936689
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.7222,
+   "dbis": 33.7222,
+   "dbisf": 33.71865
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

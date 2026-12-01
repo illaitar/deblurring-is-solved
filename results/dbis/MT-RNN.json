@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-MT-RNN": {
+   "kind": "dbis",
+   "source": "MT-RNN",
+   "method": "MT-RNN",
+   "venue": "ECCV 2020",
+   "paper": "Multi-Temporal Recurrent Neural Networks for Progressive Non-Uniform Single Image Deblurring with Incremental Temporal Training",
+   "code": "https://github.com/Dong1P/MTRNN",
+   "trained_on": "GoPro",
+   "row": "MT-RNN",
+   "file": "dbis-MT-RNN.safetensors",
+   "store": "float32",
+   "sha256": "eea76a939d728eb181e9db733a26b3e44fb4171400ce032edcbb2cefea3b1f7c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MT-RNN/dbis-MT-RNN.safetensors",
+   "bytes": 10550828,
+   "authors_gopro_psnr": 31.1253,
+   "license": "none stated in the repository (all rights reserved by the authors)",
+   "port": "mtrnn",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.9997,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 31.38965571864718,
+     "psnr_authors_report": 31.38965523034805,
+     "psnr_now": 31.38966,
+     "frames_used": "all",
+     "per_frame": [
+      31.2953,
+      31.3808,
+      31.4929
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 7.152557373046875e-07,
+    "psnr_authors": 31.38965523034805,
+    "psnr_dbis": 31.38965571864718,
+    "frames": 3,
+    "preset": "whole frame, fp32, 6 iterations, replicate pad to 4"
+   },
+   "gopro_psnr": 31.1253,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 98.18829875439405,
+   "authors_latency_ms": 99.04523100703955,
+   "authors_bytes": 10561665
+  },
+  "dbisf-MT-RNN": {
+   "kind": "dbisf",
+   "source": "MT-RNN",
+   "method": "MT-RNN",
+   "venue": "ECCV 2020",
+   "paper": "Multi-Temporal Recurrent Neural Networks for Progressive Non-Uniform Single Image Deblurring with Incremental Temporal Training",
+   "code": "https://github.com/Dong1P/MTRNN",
+   "trained_on": "GoPro",
+   "row": "MT-RNN",
+   "file": "dbisf-MT-RNN.wpk",
+   "store": "f16",
+   "sha256": "796bf444478919d6aecf27323cba6c4b89f3696dec8c78c67dfbcb3479edf22a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MT-RNN/dbisf-MT-RNN.wpk",
+   "bytes": 4484510,
+   "authors_gopro_psnr": 31.1253,
+   "license": "none stated in the repository (all rights reserved by the authors)",
+   "port": "mtrnn",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.0015,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00096,
+   "gopro_psnr": 31.12626,
+   "sets_delta_db": {
+    "gopro": 0.00096,
+    "reds_val": 0.0008,
+    "bsd2": 0.00187,
+    "dvd": -0.0027,
+    "realblur_j": -5e-05,
+    "realblur_r": 0.00097,
+    "gsblur": -0.00195,
+    "miore": 0.0047
+   },
+   "latency_ms": 40.90290982276201,
+   "dbis_latency_ms": 98.18829875439405,
+   "authors_latency_ms": 99.04523100703955,
+   "latency_source": "same node",
+   "authors_bytes": 10560000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MT-RNN, GoPro weights",
+  "row_key": "MT-RNN",
+  "source": "MT-RNN",
+  "checkpoint": "model_best.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MT-RNN",
+   "dbisf": "dbisf-MT-RNN"
+  },
+  "all_models": [
+   "dbis-MT-RNN",
+   "dbisf-MT-RNN"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 99.04523100703955,
+   "dbis": 98.18829875439405,
+   "dbisf": 40.90290982276201
+  },
+  "weights_bytes": {
+   "authors": 10561665,
+   "dbis": 10550828,
+   "dbisf": 4484510
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.1253,
+   "dbis": 31.1253,
+   "dbisf": 31.12626
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

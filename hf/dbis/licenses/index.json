@@ -1,0 +1,402 @@
+{
+ "https://github.com/megvii-research/NAFNet": {
+  "file": "NAFNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/huicongzhang/BSSTNet": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/princeton-vl/RAFT": {
+  "file": null,
+  "why": "no checkout in ext/"
+ },
+ "https://github.com/sunny2109/DSTNet-plus": {
+  "file": "DSTNet-plus-LICENSE.txt",
+  "from": "LICENSE.txt"
+ },
+ "https://github.com/Ascend-Research/Turtle": {
+  "file": "Turtle-LICENSE.txt",
+  "from": "LICENSE.txt"
+ },
+ "https://github.com/setsunil/Concertormer": {
+  "file": "Concertormer-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/AdaIR": {
+  "file": "AdaIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/INVOKERer/AdaRevD": {
+  "file": "AdaRevD-LICENSE.txt",
+  "from": "LICENSE.md"
+ },
+ "https://github.com/Tombs98/ALGNet": {
+  "file": "ALGNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/xl-tang3/BaryIR": {
+  "file": "BaryIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/ckkelvinchan/BasicVSR_PlusPlus": {
+  "file": "BasicVSR_PlusPlus-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/BioIR": {
+  "file": "BioIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/ZHANGYW1/CATF": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/csbhr/CDVD-TSP": {
+  "file": "CDVD-TSP-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/xuboming8/CDVD-TSPNL": {
+  "file": "CDVD-TSPNL-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/ChaIR": {
+  "file": "ChaIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/ConvIR": {
+  "file": "ConvIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/Algolzw/daclip-uir": {
+  "file": null,
+  "why": "no checkout in ext/"
+ },
+ "https://github.com/xl-tang3/DA-RCOT": {
+  "file": "DA-RCOT-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/GuangluDong0728/DATPRL-IR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/HDCVLab/Deblurring-by-Realistic-Blurring": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/ljzycmd/SimDeblur": {
+  "file": "SimDeblur-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/HanzhouLiu/DeblurDiNAT": {
+  "file": "DeblurDiNAT-LICENSE.txt",
+  "from": "license"
+ },
+ "https://github.com/VITA-Group/DeblurGANv2": {
+  "file": "DeblurGANv2-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/SeungjunNah/DeepDeblur-PyTorch": {
+  "file": "DeepDeblur-PyTorch-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/INVOKERer/DeepRFT": {
+  "file": "DeepRFT-LICENSE.txt",
+  "from": "license.md"
+ },
+ "https://github.com/TxpHome/DFPIR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/MC-E/Deep-Generalized-Unfolding-Networks-for-Image-Restoration": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Zj-BinXia/DiffIR": {
+  "file": "DiffIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/iSEE-Laboratory/DiffUIR": {
+  "file": "DiffUIR-LICENSE.txt",
+  "from": "LICENSE.txt"
+ },
+ "https://github.com/HongguangZhang/DMPHN-cvpr19-master": {
+  "file": null,
+  "why": "no checkout in ext/"
+ },
+ "https://github.com/xuboming8/DSTNet": {
+  "file": "DSTNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/daidaijr/EAMamba": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/XPixelGroup/BasicSR": {
+  "file": null,
+  "why": "no checkout in ext/"
+ },
+ "https://github.com/zzh-tech/ESTRNN": {
+  "file": "ESTRNN-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/kkkls/EVSSM": {
+  "file": "EVSSM-LICENSE.txt",
+  "from": "license"
+ },
+ "https://github.com/kkkls/FFTformer": {
+  "file": "FFTformer-LICENSE.txt",
+  "from": "license"
+ },
+ "https://github.com/plusgood-steven/ID-Blau": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/linjing7/VR-Baseline": {
+  "file": "VR-Baseline-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023": {
+  "file": "DeepRFT-AAAI2023-LICENSE.txt",
+  "from": "license.md"
+ },
+ "https://github.com/c-yn/FSNet": {
+  "file": "FSNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/York-SDCNLab/Ghost-DeblurGAN": {
+  "file": "Ghost-DeblurGAN-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/ofsoundof/GRL-Image-Restoration": {
+  "file": "GRL-Image-Restoration-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/zhengchen1999/HI-Diff": {
+  "file": "HI-Diff-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/megvii-model/HINet": {
+  "file": "HINet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/Fire-friend/HOGformer": {
+  "file": "HOGformer-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/mv-lab/InstructIR": {
+  "file": "InstructIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/IRNeXt": {
+  "file": "IRNeXt-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/Algolzw/image-restoration-sde": {
+  "file": "image-restoration-sde-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/lingyanruan/LaKDNet": {
+  "file": "LaKDNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/INVOKERer/LoFormer": {
+  "file": "LoFormer-LICENSE.txt",
+  "from": "LICENSE.md"
+ },
+ "https://github.com/Tombs98/M3SNet": {
+  "file": "M3SNet-LICENSE.txt",
+  "from": "LICENSE.md"
+ },
+ "https://github.com/XLearning-SCU/2025-CVPR-MaIR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/google-research/maxim": {
+  "file": "maxim-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/jibo27/MemDeblur": {
+  "file": "MemDeblur-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/chosj95/MIMO-UNet": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Amazingren/MIRAGE": {
+  "file": "MIRAGE-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/ChengxuLiu/MISCFilter": {
+  "file": "MISCFilter-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/thqiu0419/MLWNet": {
+  "file": "MLWNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/sollynoay/MMP-RNN": {
+  "file": "MMP-RNN-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/eduardzamfir/MoCE-IR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/yjzhang96/Motion-ETR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/swz30/MPRNet": {
+  "file": "MPRNet-LICENSE.txt",
+  "from": "LICENSE.md"
+ },
+ "https://github.com/dasongli1/Learning_degradation": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/LiQiang0307/MSFS-Net": {
+  "file": "MSFS-Net-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/kky7/MSSNet": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Dong1P/MTRNN": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Frank-Zhou-01/MVSSM": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/MILab-PKU/dcpt": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/leonmakise/ProRes": {
+  "file": "ProRes-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/firenxygao/deblur": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/codeslake/PVDNet": {
+  "file": "PVDNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/cscxwang/R2R": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Dragonisss/RAM": {
+  "file": "RAM-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/facebookresearch/dinov2": {
+  "file": null,
+  "why": "no checkout in ext/"
+ },
+ "https://github.com/sudraj2002/RestoreVAR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/swz30/Restormer": {
+  "file": "Restormer-LICENSE.txt",
+  "from": "LICENSE.md"
+ },
+ "https://github.com/XJTU-CVLAB-LOWLEVEL/RNN-MBP": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/ReaganWu/RT-Focuser": {
+  "file": "RT-Focuser-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/codeslake/RealTime_VDBLR": {
+  "file": "RealTime_VDBLR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/JingyunLiang/RVRT": {
+  "file": "RVRT-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/SFNet": {
+  "file": "SFNet-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/dasongli1/Shift-Net": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/jiexiaou/ShuffleFormer": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/minyuanye/SIUN": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Fightforql/SLAIR": {
+  "file": "SLAIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/c-yn/StarIR": {
+  "file": "StarIR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/huicongzhang/STDAN": {
+  "file": "STDAN-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/huicongzhang/STDANetPP": {
+  "file": "STDANetPP-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/jiexiaou/Stoformer": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/pp00704831/Stripformer-ECCV-2022-": {
+  "file": null,
+  "why": "no checkout in ext/"
+ },
+ "https://github.com/msu-video-group/tsrn-rtvd": {
+  "file": "tsrn-rtvd-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/Aitical/TUR": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Fangzhenxuan/UFPDeblur": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/ljzycmd/VDTR": {
+  "file": "VDTR-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/xianggkl/VLU-Net": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/Ydo-W/Versatile-recurrent-neural-network": {
+  "file": null,
+  "why": "no LICENSE file in the repository"
+ },
+ "https://github.com/JingyunLiang/VRT": {
+  "file": "VRT-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/Andrew0613/X-Restormer": {
+  "file": "X-Restormer-LICENSE.txt",
+  "from": "LICENSE"
+ },
+ "https://github.com/HanzhouLiu/XYScanNet": {
+  "file": "XYScanNet-LICENSE.txt",
+  "from": "license"
+ }
+}

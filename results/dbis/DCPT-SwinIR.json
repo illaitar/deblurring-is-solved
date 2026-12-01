@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DCPT-SwinIR": {
+   "kind": "dbis",
+   "source": "DCPT-SwinIR",
+   "method": "SwinIR (DCPT all-in-one pre-training)",
+   "venue": "ICLR 2025",
+   "paper": "Universal Image Restoration Pre-training via Degradation Classification",
+   "code": "https://github.com/MILab-PKU/dcpt",
+   "trained_on": "mix",
+   "row": "DCPT-SwinIR",
+   "file": "dbis-DCPT-SwinIR.safetensors",
+   "store": "float32",
+   "sha256": "92a6ad6dcc8e4d33c622ab1e4ee5aa972829a9b16ea5d6869d1f43d3cb9f1f0e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DCPT-SwinIR/dbis-DCPT-SwinIR.safetensors",
+   "bytes": 45876980,
+   "authors_gopro_psnr": 26.4191,
+   "license": "none stated in the DCPT repository (SwinIR itself: Apache-2.0, JingyunLiang/SwinIR)",
+   "port": "swinir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.7618,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 25.78274388806513,
+     "psnr_authors_report": 25.78274388806513,
+     "psnr_now": 25.78274,
+     "frames_used": "all",
+     "per_frame": [
+      25.1271,
+      25.7496,
+      26.4715
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 25.78274388806513,
+    "psnr_dbis": 25.78274388806513,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8 (adapter nb_aio DCPT-SwinIR)"
+   },
+   "gopro_psnr": 26.4191,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "SwinIR (DCPT all-in-one pre-training), mix weights",
+  "row_key": "DCPT-SwinIR",
+  "source": "DCPT-SwinIR",
+  "checkpoint": "dcpt_swinir_5d.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DCPT-SwinIR"
+  },
+  "all_models": [
+   "dbis-DCPT-SwinIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 45876980,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.4191,
+   "dbis": 26.4191,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

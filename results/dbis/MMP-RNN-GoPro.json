@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-MMP-RNN-GoPro": {
+   "kind": "dbis",
+   "source": "MMP-RNN-GoPro",
+   "method": "MMP-RNN",
+   "venue": "ECCV 2022",
+   "paper": "Efficient Video Deblurring Guided by Motion Magnitude",
+   "code": "https://github.com/sollynoay/MMP-RNN",
+   "trained_on": "GoPro",
+   "row": "MMP-RNN-GoPro",
+   "file": "dbis-MMP-RNN-GoPro.safetensors",
+   "store": "float32",
+   "sha256": "49b1370aee9eca967c686380f8dfd2be7a48b348168d06767806acb980512acb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MMP-RNN-GoPro/dbis-MMP-RNN-GoPro.safetensors",
+   "bytes": 16365880,
+   "authors_gopro_psnr": 29.9521,
+   "license": "MIT, Copyright (c) 2022 Yusheng Wang",
+   "port": "mmprnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.9635,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.1376953125,
+     "psnr_authors_report": 30.137693405151367,
+     "psnr_now": 30.1377,
+     "frames_used": "no_edges_2",
+     "per_frame": [
+      25.2873,
+      28.4868,
+      30.1726,
+      26.7337,
+      32.0315,
+      31.613,
+      33.9631,
+      31.2316
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.0728836059570312e-06,
+    "psnr_authors": 30.137693405151367,
+    "psnr_dbis": 30.1376953125,
+    "frames": 8,
+    "preset": "whole frame, one pass over the sequence (window None), fp32"
+   },
+   "gopro_psnr": 29.9521,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 20.008,
+   "authors_latency_ms": 21.043,
+   "authors_bytes": null
+  },
+  "dbisf-MMP-RNN-GoPro": {
+   "kind": "dbisf",
+   "source": "MMP-RNN-GoPro",
+   "method": "MMP-RNN",
+   "venue": "ECCV 2022",
+   "paper": "Efficient Video Deblurring Guided by Motion Magnitude",
+   "code": "https://github.com/sollynoay/MMP-RNN",
+   "trained_on": "GoPro",
+   "row": "MMP-RNN-GoPro",
+   "file": "dbisf-MMP-RNN-GoPro.wpk",
+   "store": "qc64",
+   "sha256": "45248f70e0fff69b9cb7525c1c48f744451fe26db1a821cadf3bb9f5fd954a47",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MMP-RNN-GoPro/dbisf-MMP-RNN-GoPro.wpk",
+   "bytes": 4231258,
+   "authors_gopro_psnr": 29.9521,
+   "license": "MIT, Copyright (c) 2022 Yusheng Wang",
+   "port": "mmprnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.9669,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": 0.00445,
+   "gopro_psnr": 29.95655,
+   "sets_delta_db": {
+    "gopro": 0.00445,
+    "reds_val": 0.01583,
+    "bsd2": 0.0797,
+    "dvd": 0.00294
+   },
+   "latency_ms": 13.239,
+   "dbis_latency_ms": 20.008,
+   "authors_latency_ms": 21.043,
+   "latency_source": "same node",
+   "authors_bytes": 42460000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MMP-RNN, GoPro weights",
+  "row_key": "MMP-RNN-GoPro",
+  "source": "MMP-RNN-GoPro",
+  "checkpoint": "GoPro_model_best.pth.tar",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MMP-RNN-GoPro",
+   "dbisf": "dbisf-MMP-RNN-GoPro"
+  },
+  "all_models": [
+   "dbis-MMP-RNN-GoPro",
+   "dbisf-MMP-RNN-GoPro"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 21.043,
+   "dbis": 20.008,
+   "dbisf": 13.239
+  },
+  "weights_bytes": {
+   "authors": 42460000,
+   "dbis": 16365880,
+   "dbisf": 4231258
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.9521,
+   "dbis": 29.9521,
+   "dbisf": 29.95655
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

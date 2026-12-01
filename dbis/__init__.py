@@ -159,6 +159,13 @@ MODELS = {
                                "sha256": "3812049ef5acc78df2b00cac0d7d07faa7cee93508c112a93677dc2a0e344080"},
 }
 
+# 01.12: the methods of the mass port, one registry per port merged by tools/merge_ports.py into dbis/_ports.py. The
+# entries written above come first and are never replaced; HAND names them.
+HAND = (tuple(SOURCES), tuple(MODELS))
+from ._ports import PORT_MODELS as _PORT_MODELS, PORT_SOURCES as _PORT_SOURCES  # noqa: E402
+SOURCES.update({k: v for k, v in _PORT_SOURCES.items() if k not in SOURCES})
+MODELS.update({k: v for k, v in _PORT_MODELS.items() if k not in MODELS})
+
 
 def _module(name):
     return importlib.import_module(f".{SOURCES[MODELS[name]['source']]['arch']}", __name__)
@@ -168,8 +175,9 @@ def build(name, device="meta"):
     """The network of a model without weights (on the meta device by default: no memory, no random init)."""
     import torch
     m = MODELS[name]
+    mod = _module(name)         # imported outside the device context: module-level constants stay real tensors (DSTNet)
     with torch.device(device):
-        return getattr(_module(name), m["cls"])(**m["args"])
+        return getattr(mod, m["cls"])(**m["args"])
 
 
 def repo(name):
@@ -241,7 +249,13 @@ def load(name, weights_dir=None, device="cuda", fetch=True):
     """The network of a model with its weights, in eval mode, on `device` (a missing weight file is fetched from
     url(name) unless fetch is False)."""
     net = build(name)
-    net.load_state_dict(_weights(name, weights_dir, device, fetch), strict=True, assign=True)
+    sd = _weights(name, weights_dir, device, fetch)
+    ref = net.state_dict()          # 01.12: a tensor stored in another dtype than the network's (an index table written
+    sd = {k: v.to(ref[k].dtype) if k in ref and v.dtype != ref[k].dtype else v for k, v in sd.items()}   # as float)
+    net.load_state_dict(sd, strict=True, assign=True)
+    if any(t.is_meta for t in net.buffers()):          # 01.12: fixed tensors made in __init__ and not in the file (DSTNet)
+        net = build(name, device)
+        net.load_state_dict(sd, strict=True)
     return net.eval()
 
 

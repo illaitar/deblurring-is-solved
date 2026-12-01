@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-LoFormer-L": {
+   "kind": "dbis",
+   "source": "LoFormer-L",
+   "method": "LoFormer",
+   "venue": "ACM MM 2024",
+   "paper": "LoFormer: Local Frequency Transformer for Image Deblurring",
+   "code": "https://github.com/INVOKERer/LoFormer",
+   "trained_on": "GoPro",
+   "row": "LoFormer-L",
+   "file": "dbis-LoFormer-L.safetensors",
+   "store": "float32",
+   "sha256": "d8fb56f7f531d15804867aa3e6e4c3be0edc283f02c1cd43d177a5b7adfe0b00",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-LoFormer-L/dbis-LoFormer-L.safetensors",
+   "bytes": 196245244,
+   "authors_gopro_psnr": 33.3514,
+   "license": "Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice",
+   "port": "loformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0986,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.23240999682176,
+     "psnr_authors_report": 34.23240999682176,
+     "psnr_now": 34.23241,
+     "frames_used": "all",
+     "per_frame": [
+      34.3445,
+      33.8693,
+      34.4834
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.23240999682176,
+    "psnr_dbis": 34.23240999682176,
+    "frames": 3,
+    "preset": "whole frame (adapter fastbl.b_loformer sets train_size=None), replicate pad to 8, fp32, TF32 off"
+   },
+   "gopro_psnr": 33.3514,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 839.96,
+   "authors_bytes": null
+  },
+  "dbisf-LoFormer-L": {
+   "kind": "dbisf",
+   "source": "LoFormer-L",
+   "method": "LoFormer",
+   "venue": "ACM MM 2024",
+   "paper": "LoFormer: Local Frequency Transformer for Image Deblurring",
+   "code": "https://github.com/INVOKERer/LoFormer",
+   "trained_on": "GoPro",
+   "row": "LoFormer-L",
+   "file": "dbisf-LoFormer-L.wpk",
+   "store": "qc32",
+   "sha256": "810e613afe899bd77f6d366af57bba469d43261eb7ad687f1a4078e7f7da2150",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-LoFormer-L/dbisf-LoFormer-L.wpk",
+   "bytes": 45441691,
+   "authors_gopro_psnr": 33.3514,
+   "license": "Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice",
+   "port": "loformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0726,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.023,
+   "gopro_psnr": 33.3284,
+   "sets_delta_db": {
+    "gopro": -0.023,
+    "reds_val": 0.05527,
+    "bsd2": 0.07171,
+    "dvd": 0.00508,
+    "realblur_j": 0.03277,
+    "realblur_r": 0.02662,
+    "gsblur": 0.04891,
+    "miore": 0.00957
+   },
+   "latency_ms": 181.2,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 839.96,
+   "latency_source": "same node (cn13, GPU 2: the benchmark adapter's builder fastbl.b_loformer, mode d = the leaderboard headline; leaderboard 840.04 ms on cn19)",
+   "authors_bytes": 196540000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "LoFormer, GoPro weights",
+  "row_key": "LoFormer-L",
+  "source": "LoFormer-L",
+  "checkpoint": "net_g_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-LoFormer-L",
+   "dbisf": "dbisf-LoFormer-L"
+  },
+  "all_models": [
+   "dbis-LoFormer-L",
+   "dbisf-LoFormer-L"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 839.96,
+   "dbis": null,
+   "dbisf": 181.2
+  },
+  "weights_bytes": {
+   "authors": 196540000,
+   "dbis": 196245244,
+   "dbisf": 45441691
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.3514,
+   "dbis": 33.3514,
+   "dbisf": 33.3284
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

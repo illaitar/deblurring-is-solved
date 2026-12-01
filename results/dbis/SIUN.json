@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-SIUN": {
+   "kind": "dbis",
+   "source": "SIUN",
+   "method": "SIUN",
+   "venue": "IEEE Access 2020",
+   "paper": "Scale-Iterative Upscaling Network for Image Deblurring",
+   "code": "https://github.com/minyuanye/SIUN",
+   "trained_on": "GoPro",
+   "row": "SIUN",
+   "file": "dbis-SIUN.safetensors",
+   "store": "float32",
+   "sha256": "daa0b442960dadc65641517c3d0d754b8761c1cf5ccf4ca827d914f057afe74a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SIUN/dbis-SIUN.safetensors",
+   "bytes": 25242416,
+   "authors_gopro_psnr": 30.2669,
+   "license": "none stated in the repository (no LICENSE file); all rights with the authors",
+   "port": "siun",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.086,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.75665601603755,
+     "psnr_authors_report": 30.75665601603755,
+     "psnr_now": 30.75666,
+     "frames_used": "all",
+     "per_frame": [
+      30.5749,
+      30.5388,
+      31.1563
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.75665601603755,
+    "psnr_dbis": 30.75665601603755,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast (run meta.json precision fp16), replicate pad to 64, 4 scale iterations"
+   },
+   "gopro_psnr": 30.2669,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 24.77,
+   "authors_latency_ms": 24.75,
+   "authors_bytes": 25644624
+  },
+  "dbisf-SIUN": {
+   "kind": "dbisf",
+   "source": "SIUN",
+   "method": "SIUN",
+   "venue": "IEEE Access 2020",
+   "paper": "Scale-Iterative Upscaling Network for Image Deblurring",
+   "code": "https://github.com/minyuanye/SIUN",
+   "trained_on": "GoPro",
+   "row": "SIUN",
+   "file": "dbisf-SIUN.wpk",
+   "store": "qc48",
+   "sha256": "e9702ca29bce76c81332cd556693844229225e879c2edb64fb5cbe2dba8c0d95",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-SIUN/dbisf-SIUN.wpk",
+   "bytes": 6127450,
+   "authors_gopro_psnr": 30.2669,
+   "license": "none stated in the repository (no LICENSE file); all rights with the authors",
+   "port": "siun",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.0737,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00942,
+   "gopro_psnr": 30.25748,
+   "sets_delta_db": {
+    "gopro": -0.00942,
+    "reds_val": 0.05766,
+    "bsd2": 0.08157,
+    "dvd": -0.00301,
+    "realblur_j": 0.05038,
+    "realblur_r": 0.00023,
+    "gsblur": 0.0381,
+    "miore": -0.0327
+   },
+   "latency_ms": 20.29,
+   "dbis_latency_ms": 24.77,
+   "authors_latency_ms": 24.75,
+   "latency_source": "same node",
+   "authors_bytes": 25640000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "SIUN, GoPro weights",
+  "row_key": "SIUN",
+  "source": "SIUN",
+  "checkpoint": "generator.h5",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-SIUN",
+   "dbisf": "dbisf-SIUN"
+  },
+  "all_models": [
+   "dbis-SIUN",
+   "dbisf-SIUN"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 24.75,
+   "dbis": 24.77,
+   "dbisf": 20.29
+  },
+  "weights_bytes": {
+   "authors": 25644624,
+   "dbis": 25242416,
+   "dbisf": 6127450
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.2669,
+   "dbis": 30.2669,
+   "dbisf": 30.25748
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

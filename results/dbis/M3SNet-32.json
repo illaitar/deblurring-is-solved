@@ -1,0 +1,220 @@
+{
+ "models": {
+  "dbis-M3SNet-32": {
+   "kind": "dbis",
+   "source": "M3SNet-32",
+   "method": "M3SNet",
+   "venue": "arXiv 2305.05146, 2023",
+   "paper": "A Mountain-Shaped Single-Stage Network for Accurate Image Restoration (Gao et al.)",
+   "code": "https://github.com/Tombs98/M3SNet",
+   "trained_on": "GoPro",
+   "row": "M3SNet-32",
+   "file": "dbis-M3SNet-32.safetensors",
+   "store": "float32",
+   "sha256": "e67b9019ee5f1126e068dc457c689c4f6d5ae7c6be16764f938808ed6f1da8f5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-M3SNet-32/dbis-M3SNet-32.safetensors",
+   "bytes": 66780948,
+   "authors_gopro_psnr": 32.3243,
+   "license": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
+   "port": "m3snet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.0317,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.01189626235709,
+     "psnr_authors_report": 34.01189800490404,
+     "psnr_now": 33.18209,
+     "frames_used": "all",
+     "per_frame": [
+      32.9956,
+      32.7752,
+      33.7755
+     ],
+     "match": false
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 9.5367431640625e-07,
+    "psnr_authors": 34.01189800490404,
+    "psnr_dbis": 34.01189626235709,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 16 (adapter); TLC variants: authors' M3SNetLocal train_size 256 / base 384"
+   },
+   "gopro_psnr": 32.3243,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 54.64,
+   "authors_bytes": null
+  },
+  "dbis-M3SNet-32-TLC": {
+   "kind": "dbis",
+   "source": "M3SNet-32",
+   "method": "M3SNet",
+   "venue": "arXiv 2305.05146, 2023",
+   "paper": "A Mountain-Shaped Single-Stage Network for Accurate Image Restoration (Gao et al.)",
+   "code": "https://github.com/Tombs98/M3SNet",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbis-M3SNet-32-TLC.safetensors",
+   "store": "float32",
+   "sha256": "e0102616e8c33268e8ba2adc4884a5a4e7ba0dae1d02bdd271a96f9a6542abbe",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-M3SNet-32-TLC/dbis-M3SNet-32-TLC.safetensors",
+   "bytes": 66780948,
+   "authors_gopro_psnr": null,
+   "license": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
+   "port": "m3snet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.0317,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 9.5367431640625e-07,
+    "psnr_authors": 34.01189800490404,
+    "psnr_dbis": 34.01189626235709,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 16 (adapter); TLC variants: authors' M3SNetLocal train_size 256 / base 384"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 66.85,
+   "authors_bytes": null
+  },
+  "dbisf-M3SNet-32": {
+   "kind": "dbisf",
+   "source": "M3SNet-32",
+   "method": "M3SNet",
+   "venue": "arXiv 2305.05146, 2023",
+   "paper": "A Mountain-Shaped Single-Stage Network for Accurate Image Restoration (Gao et al.)",
+   "code": "https://github.com/Tombs98/M3SNet",
+   "trained_on": "GoPro",
+   "row": "M3SNet-32",
+   "file": "dbisf-M3SNet-32.wpk",
+   "store": "f16",
+   "sha256": "34690ea7c3c17be238423ced2544d4899e428010696253036477004fa6a26de4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-M3SNet-32/dbisf-M3SNet-32.wpk",
+   "bytes": 28833888,
+   "authors_gopro_psnr": 32.3243,
+   "license": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
+   "port": "m3snet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.0307,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00016,
+   "gopro_psnr": 32.32414,
+   "sets_delta_db": {
+    "gopro": -0.00016,
+    "reds_val": -0.00087,
+    "bsd2": -9e-05,
+    "dvd": 0.00011,
+    "realblur_j": -6e-05,
+    "realblur_r": -0.00014,
+    "gsblur": -0.00067,
+    "miore": 0.01063
+   },
+   "latency_ms": 14.47,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 54.64,
+   "latency_source": "same node",
+   "authors_bytes": 67190000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-M3SNet-32-TLC": {
+   "kind": "dbisf",
+   "source": "M3SNet-32",
+   "method": "M3SNet",
+   "venue": "arXiv 2305.05146, 2023",
+   "paper": "A Mountain-Shaped Single-Stage Network for Accurate Image Restoration (Gao et al.)",
+   "code": "https://github.com/Tombs98/M3SNet",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbisf-M3SNet-32.wpk",
+   "store": "f16",
+   "sha256": "34690ea7c3c17be238423ced2544d4899e428010696253036477004fa6a26de4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-M3SNet-32-TLC/dbisf-M3SNet-32.wpk",
+   "bytes": 28833888,
+   "authors_gopro_psnr": null,
+   "license": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
+   "port": "m3snet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.0306,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.0047,
+   "gopro_psnr": 32.9024,
+   "sets_delta_db": {
+    "gopro": 0.0047,
+    "reds_val": -0.02925,
+    "bsd2": 0.02181,
+    "dvd": 0.00221,
+    "realblur_j": -0.0047,
+    "realblur_r": -0.00127,
+    "gsblur": 0.00389,
+    "miore": -0.00481
+   },
+   "latency_ms": 15.7,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 66.85,
+   "latency_source": "same node",
+   "authors_bytes": 67190000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "M3SNet, GoPro weights",
+  "row_key": "M3SNet-32",
+  "source": "M3SNet-32",
+  "checkpoint": "deblur_model_best_32.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-M3SNet-32",
+   "dbisf": "dbisf-M3SNet-32"
+  },
+  "all_models": [
+   "dbis-M3SNet-32",
+   "dbis-M3SNet-32-TLC",
+   "dbisf-M3SNet-32",
+   "dbisf-M3SNet-32-TLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 54.64,
+   "dbis": null,
+   "dbisf": 14.47
+  },
+  "weights_bytes": {
+   "authors": 67190000,
+   "dbis": 66780948,
+   "dbisf": 28833888
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.3243,
+   "dbis": 32.3243,
+   "dbisf": 32.32414
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

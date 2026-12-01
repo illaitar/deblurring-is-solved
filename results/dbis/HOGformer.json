@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-HOGformer": {
+   "kind": "dbis",
+   "source": "HOGformer",
+   "method": "HOGformer",
+   "venue": "arXiv 2025",
+   "paper": "HOGformer (Wu et al., all-in-one image restoration, histogram-of-oriented-gradients guided transformer)",
+   "code": "https://github.com/Fire-friend/HOGformer",
+   "trained_on": "mix",
+   "row": "HOGformer",
+   "file": "dbis-HOGformer.safetensors",
+   "store": "float32",
+   "sha256": "d6be4784ea78f2b9e63406ce4b75a79714e1178393b03ff3bd6ec1a836664904",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-HOGformer/dbis-HOGformer.safetensors",
+   "bytes": 67032856,
+   "authors_gopro_psnr": 28.6162,
+   "license": "MIT, Copyright (c) 2025 Jiawei Wu",
+   "port": "hogformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 26.8064,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 29.245029286245938,
+     "psnr_authors_report": 29.245029286245938,
+     "psnr_now": 29.24503,
+     "frames_used": "all",
+     "per_frame": [
+      29.3314,
+      29.185,
+      29.2187
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 29.245029286245938,
+    "psnr_dbis": 29.245029286245938,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp16 autocast (leaderboard run meta.json), replicate pad to 16 (no-op at 1280x720)"
+   },
+   "gopro_psnr": 28.6162,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "HOGformer, mix weights",
+  "row_key": "HOGformer",
+  "source": "HOGformer",
+  "checkpoint": "adair5d.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-HOGformer"
+  },
+  "all_models": [
+   "dbis-HOGformer"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 67032856,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.6162,
+   "dbis": 28.6162,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

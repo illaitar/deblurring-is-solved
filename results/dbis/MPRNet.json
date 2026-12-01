@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-MPRNet": {
+   "kind": "dbis",
+   "source": "MPRNet",
+   "method": "MPRNet",
+   "venue": "CVPR 2021",
+   "paper": "Multi-Stage Progressive Image Restoration",
+   "code": "https://github.com/swz30/MPRNet",
+   "trained_on": "GoPro",
+   "row": "MPRNet",
+   "file": "dbis-MPRNet.safetensors",
+   "store": "float32",
+   "sha256": "8cd3c75ae6350a19862c66994831b4a3236d8d90e46e74c006bbb57446d3dab8",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MPRNet/dbis-MPRNet.safetensors",
+   "bytes": 80545128,
+   "authors_gopro_psnr": 32.658,
+   "license": "Academic Public License (non-commercial only, same-license redistribution), Copyright the MPRNet authors",
+   "port": "mprnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5395,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.82215372721354,
+     "psnr_authors_report": 33.82215372721354,
+     "psnr_now": 33.82207,
+     "frames_used": "all",
+     "per_frame": [
+      33.5906,
+      33.6484,
+      34.2272
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.82215372721354,
+    "psnr_dbis": 33.82215372721354,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, fp16 autocast (benchmark meta.json); fp32 also checked"
+   },
+   "gopro_psnr": 32.658,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 80517630
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MPRNet, GoPro weights",
+  "row_key": "MPRNet",
+  "source": "MPRNet",
+  "checkpoint": "model_deblurring.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MPRNet"
+  },
+  "all_models": [
+   "dbis-MPRNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 80517630,
+   "dbis": 80545128,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.658,
+   "dbis": 32.658,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

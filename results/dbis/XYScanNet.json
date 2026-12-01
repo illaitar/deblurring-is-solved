@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-XYScanNet": {
+   "kind": "dbis",
+   "source": "XYScanNet",
+   "method": "XYScanNet",
+   "venue": "CVPR 2025 Workshops (NTIRE)",
+   "paper": "XYScanNet: A State Space Model for Single Image Deblurring",
+   "code": "https://github.com/HanzhouLiu/XYScanNet",
+   "trained_on": "GoPro",
+   "row": "XYScanNet",
+   "file": "dbis-XYScanNet.safetensors",
+   "store": "float32",
+   "sha256": "ecacd2b85b1c24a0e000b4aa2205150be1c7cbf19945c75ad041c63bc6e61f84",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-XYScanNet/dbis-XYScanNet.safetensors",
+   "bytes": 254128528,
+   "authors_gopro_psnr": 33.9071,
+   "license": "MIT-style text restricted to non-commercial use, Copyright (c) 2025 Hanzhou Liu",
+   "port": "xyscannet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0939,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.68398646799527,
+     "psnr_authors_report": 34.68398607577479,
+     "psnr_now": 34.68399,
+     "frames_used": "all",
+     "per_frame": [
+      34.6017,
+      34.3193,
+      35.1309
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 34.68398607577479,
+    "psnr_dbis": 34.68398646799527,
+    "frames": 3,
+    "preset": "whole frame, fp32 (x - 0.5, replicate pad to 4, first output + 0.5)"
+   },
+   "gopro_psnr": 33.9071,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 424.55,
+   "authors_bytes": null
+  },
+  "dbisf-XYScanNet": {
+   "kind": "dbisf",
+   "source": "XYScanNet",
+   "method": "XYScanNet",
+   "venue": "CVPR 2025 Workshops (NTIRE)",
+   "paper": "XYScanNet: A State Space Model for Single Image Deblurring",
+   "code": "https://github.com/HanzhouLiu/XYScanNet",
+   "trained_on": "GoPro",
+   "row": "XYScanNet",
+   "file": "dbisf-XYScanNet.wpk",
+   "store": "qc128",
+   "sha256": "711690e10150911726b3b51bbf141c01ad23313843df8a83a2bbc25b76ecc573",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-XYScanNet/dbisf-XYScanNet.wpk",
+   "bytes": 73453796,
+   "authors_gopro_psnr": 33.9071,
+   "license": "MIT-style text restricted to non-commercial use, Copyright (c) 2025 Hanzhou Liu",
+   "port": "xyscannet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0898,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00033,
+   "gopro_psnr": 33.90677,
+   "sets_delta_db": {
+    "gopro": -0.00033,
+    "reds_val": -0.03443,
+    "bsd2": -0.02944,
+    "dvd": 0.00204,
+    "realblur_j": -0.01539,
+    "realblur_r": -0.00266,
+    "gsblur": -0.01426,
+    "miore": -0.01683
+   },
+   "latency_ms": 281.81,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 424.55,
+   "latency_source": "same node (cn13, GPU 2), mode a",
+   "authors_bytes": 254330000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "XYScanNet, GoPro weights",
+  "row_key": "XYScanNet",
+  "source": "XYScanNet",
+  "checkpoint": "best_XYScanNet_stage2.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-XYScanNet",
+   "dbisf": "dbisf-XYScanNet"
+  },
+  "all_models": [
+   "dbis-XYScanNet",
+   "dbisf-XYScanNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 424.55,
+   "dbis": null,
+   "dbisf": 281.81
+  },
+  "weights_bytes": {
+   "authors": 254330000,
+   "dbis": 254128528,
+   "dbisf": 73453796
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.9071,
+   "dbis": 33.9071,
+   "dbisf": 33.90677
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

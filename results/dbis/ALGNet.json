@@ -1,0 +1,220 @@
+{
+ "models": {
+  "dbis-ALGNet": {
+   "kind": "dbis",
+   "source": "ALGNet",
+   "method": "ALGNet",
+   "venue": "ACM MM 2024",
+   "paper": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+   "code": "https://github.com/Tombs98/ALGNet",
+   "trained_on": "GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md)",
+   "row": "ALGNet",
+   "file": "dbis-ALGNet.safetensors",
+   "store": "float32",
+   "sha256": "548536cd5963b48f38997c25b6a2f481f5fcecf388774aa919c53091c197969e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNet/dbis-ALGNet.safetensors",
+   "bytes": 133195696,
+   "authors_gopro_psnr": 32.8873,
+   "license": "Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu",
+   "port": "algnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5323,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 33.51031163518277,
+     "psnr_authors_report": 33.51033425058815,
+     "psnr_now": 33.5102,
+     "frames_used": "all",
+     "per_frame": [
+      33.3282,
+      33.2179,
+      33.9845
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.001220703125,
+    "psnr_authors": 33.51033425058815,
+    "psnr_dbis": 33.51031163518277,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (Mamba in fp32 as the authors force it); TLC variant: Llayer window mean base 384 at train 256 (window 384>>scale)"
+   },
+   "gopro_psnr": 32.8873,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 5296.1,
+   "authors_latency_ms": 152.17,
+   "authors_bytes": null
+  },
+  "dbis-ALGNetTLC": {
+   "kind": "dbis",
+   "source": "ALGNet",
+   "method": "ALGNet",
+   "venue": "ACM MM 2024",
+   "paper": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+   "code": "https://github.com/Tombs98/ALGNet",
+   "trained_on": "GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md)",
+   "row": "ALGNet_TLC",
+   "file": "dbis-ALGNetTLC.safetensors",
+   "store": "float32",
+   "sha256": "13721069df055041806f13a57dfd7af0802b19c70f95f86fc0841f7dcc5a8809",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNetTLC/dbis-ALGNetTLC.safetensors",
+   "bytes": 133195696,
+   "authors_gopro_psnr": 33.4942,
+   "license": "Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu",
+   "port": "algnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5323,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.001220703125,
+    "psnr_authors": 33.51033425058815,
+    "psnr_dbis": 33.51031163518277,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (Mamba in fp32 as the authors force it); TLC variant: Llayer window mean base 384 at train 256 (window 384>>scale)"
+   },
+   "gopro_psnr": 33.4942,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 5309.3,
+   "authors_latency_ms": 156.53,
+   "authors_bytes": null
+  },
+  "dbisf-ALGNet": {
+   "kind": "dbisf",
+   "source": "ALGNet",
+   "method": "ALGNet",
+   "venue": "ACM MM 2024",
+   "paper": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+   "code": "https://github.com/Tombs98/ALGNet",
+   "trained_on": "GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md)",
+   "row": "ALGNet",
+   "file": "dbisf-ALGNet.wpk",
+   "store": "qc64",
+   "sha256": "2a8c9a5650f70f7610404584b76b518591793bd22de7acdc0bc2353c40756b2f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ALGNet/dbisf-ALGNet.wpk",
+   "bytes": 35100369,
+   "authors_gopro_psnr": 32.8873,
+   "license": "Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu",
+   "port": "algnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5325,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00013,
+   "gopro_psnr": 32.88743,
+   "sets_delta_db": {
+    "gopro": 0.00013,
+    "reds_val": -0.0011,
+    "bsd2": 0.0036,
+    "dvd": -0.00497,
+    "realblur_j": -0.00464,
+    "realblur_r": -0.01456,
+    "gsblur": -0.00071,
+    "miore": 0.00926
+   },
+   "latency_ms": 86.01,
+   "dbis_latency_ms": 5296.1,
+   "authors_latency_ms": 152.17,
+   "latency_source": "same node",
+   "authors_bytes": 151250000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-ALGNetTLC": {
+   "kind": "dbisf",
+   "source": "ALGNet",
+   "method": "ALGNet",
+   "venue": "ACM MM 2024",
+   "paper": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+   "code": "https://github.com/Tombs98/ALGNet",
+   "trained_on": "GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md)",
+   "row": "ALGNet_TLC",
+   "file": "dbisf-ALGNet.wpk",
+   "store": "qc64",
+   "sha256": "2a8c9a5650f70f7610404584b76b518591793bd22de7acdc0bc2353c40756b2f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ALGNetTLC/dbisf-ALGNet.wpk",
+   "bytes": 35100369,
+   "authors_gopro_psnr": 33.4942,
+   "license": "Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu",
+   "port": "algnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5324,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00092,
+   "gopro_psnr": 33.49328,
+   "sets_delta_db": {
+    "gopro": -0.00092,
+    "reds_val": -0.0002,
+    "bsd2": 0.00373,
+    "dvd": -0.00458,
+    "realblur_j": -0.00449,
+    "realblur_r": -0.01467,
+    "gsblur": -0.00145,
+    "miore": 0.00913
+   },
+   "latency_ms": 90.08,
+   "dbis_latency_ms": 5309.3,
+   "authors_latency_ms": 156.53,
+   "latency_source": "same node",
+   "authors_bytes": 151250000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ALGNet, GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) weights",
+  "row_key": "ALGNet",
+  "source": "ALGNet",
+  "checkpoint": "deblur_model_best.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ALGNet",
+   "dbisf": "dbisf-ALGNet"
+  },
+  "all_models": [
+   "dbis-ALGNet",
+   "dbis-ALGNetTLC",
+   "dbisf-ALGNet",
+   "dbisf-ALGNetTLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 152.17,
+   "dbis": 5296.1,
+   "dbisf": 86.01
+  },
+  "weights_bytes": {
+   "authors": 151250000,
+   "dbis": 133195696,
+   "dbisf": 35100369
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.8873,
+   "dbis": 32.8873,
+   "dbisf": 32.88743
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

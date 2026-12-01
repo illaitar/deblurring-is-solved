@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-RAMPlusPlus": {
+   "kind": "dbis",
+   "source": "RAMPlusPlus",
+   "method": "RAM++",
+   "venue": "arXiv 2509.12039 (2025)",
+   "paper": "RAM++: Robust Representation Learning via Adaptive Mask for All-in-One Image Restoration",
+   "code": "https://github.com/Dragonisss/RAM",
+   "trained_on": "mix",
+   "row": "RAM++",
+   "file": "dbis-RAMPlusPlus.safetensors",
+   "store": "float32",
+   "sha256": "8dea7ff12584f6dc63d30bd1dce80e723435699f4e01850f87ac97193c02c773",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RAMPlusPlus/dbis-RAMPlusPlus.safetensors",
+   "bytes": 2600133824,
+   "authors_gopro_psnr": 28.3425,
+   "license": "Pi-Lab License 1.0, Copyright 2024 Pi-Lab (non-commercial use only)",
+   "port": "ram",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 26.6563,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 28.51260450139685,
+     "psnr_authors_report": 28.51260450139685,
+     "psnr_now": 28.51173,
+     "frames_used": "all",
+     "per_frame": [
+      28.8193,
+      28.4688,
+      28.2471
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 28.51260450139685,
+    "psnr_dbis": 28.51260450139685,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16, fp16 autocast (benchmark run precision fp16); DINOv2 float16 weights in either precision"
+   },
+   "gopro_psnr": 28.3425,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 4873237153
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RAM++, mix weights",
+  "row_key": "RAM++",
+  "source": "RAMPlusPlus",
+  "checkpoint": "RestormerRFR.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RAMPlusPlus"
+  },
+  "all_models": [
+   "dbis-RAMPlusPlus"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 4873237153,
+   "dbis": 2600133824,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.3425,
+   "dbis": 28.3425,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

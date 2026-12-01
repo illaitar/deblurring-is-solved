@@ -1,0 +1,220 @@
+{
+ "models": {
+  "dbis-AdaRevD-B": {
+   "kind": "dbis",
+   "source": "AdaRevD-B",
+   "method": "AdaRevD",
+   "venue": "CVPR 2024",
+   "paper": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+   "code": "https://github.com/INVOKERer/AdaRevD",
+   "trained_on": "GoPro",
+   "row": "AdaRevD-B",
+   "file": "dbis-AdaRevD-B.safetensors",
+   "store": "float32",
+   "sha256": "70f06a41fc4fefea0f5650a1b71a1225c3b52754c58be2f4f096eccc2835dbca",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-AdaRevD-B/dbis-AdaRevD-B.safetensors",
+   "bytes": 609965896,
+   "authors_gopro_psnr": 33.4447,
+   "license": "Academic Public License (non-commercial only), Copyright the AdaRevD authors",
+   "port": "adarevd",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.5804,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.49116957682801,
+     "psnr_authors_report": 34.491168862592,
+     "psnr_now": 34.49117,
+     "frames_used": "all",
+     "per_frame": [
+      34.3205,
+      34.163,
+      34.9901
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.491168862592,
+    "psnr_dbis": 34.49116957682801,
+    "frames": 3,
+    "preset": "AdaRevD-B: whole frame, adaptive exit on one patch, plain UFPNet encoder; AdaRevD-Btiled: TLC encoder on the whole frame + decoders on 384/32 feature patches (internal, authors' val.py); RevD-S: whole frame, 2 decoders all run"
+   },
+   "gopro_psnr": 33.4447,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 492.073536850512,
+   "authors_bytes": null
+  },
+  "dbis-AdaRevD-Btiled": {
+   "kind": "dbis",
+   "source": "AdaRevD-B",
+   "method": "AdaRevD",
+   "venue": "CVPR 2024",
+   "paper": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+   "code": "https://github.com/INVOKERer/AdaRevD",
+   "trained_on": "GoPro",
+   "row": "AdaRevD-B_tiled",
+   "file": "dbis-AdaRevD-B.safetensors",
+   "store": "float32",
+   "sha256": "70f06a41fc4fefea0f5650a1b71a1225c3b52754c58be2f4f096eccc2835dbca",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-AdaRevD-Btiled/dbis-AdaRevD-B.safetensors",
+   "bytes": 609965896,
+   "authors_gopro_psnr": 34.5014,
+   "license": "Academic Public License (non-commercial only), Copyright the AdaRevD authors",
+   "port": "adarevd",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.4661,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539062e-07,
+    "psnr_authors": 34.491168862592,
+    "psnr_dbis": 34.49116957682801,
+    "frames": 3,
+    "preset": "AdaRevD-B: whole frame, adaptive exit on one patch, plain UFPNet encoder; AdaRevD-Btiled: TLC encoder on the whole frame + decoders on 384/32 feature patches (internal, authors' val.py); RevD-S: whole frame, 2 decoders all run"
+   },
+   "gopro_psnr": 34.5014,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 932.7042866498232,
+   "authors_bytes": null
+  },
+  "dbisf-AdaRevD-B": {
+   "kind": "dbisf",
+   "source": "AdaRevD-B",
+   "method": "AdaRevD",
+   "venue": "CVPR 2024",
+   "paper": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+   "code": "https://github.com/INVOKERer/AdaRevD",
+   "trained_on": "GoPro",
+   "row": "AdaRevD-B",
+   "file": "dbisf-AdaRevD-B.wpk",
+   "store": "qc48",
+   "sha256": "cc3d5e219add2bf5a374b5a79095e9621959111d18953c599a71a13f025421db",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-AdaRevD-B/dbisf-AdaRevD-B.wpk",
+   "bytes": 147814420,
+   "authors_gopro_psnr": 33.4447,
+   "license": "Academic Public License (non-commercial only), Copyright the AdaRevD authors",
+   "port": "adarevd",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.5736,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00779,
+   "gopro_psnr": 33.43691,
+   "sets_delta_db": {
+    "gopro": -0.00779,
+    "reds_val": 0.00647,
+    "bsd2": -0.01348,
+    "dvd": 0.01614,
+    "realblur_j": 0.00807,
+    "realblur_r": -0.00829,
+    "gsblur": 0.0042,
+    "miore": -0.02021
+   },
+   "latency_ms": 167.42968186736107,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 492.073536850512,
+   "latency_source": "same node",
+   "authors_bytes": 1180580000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-AdaRevD-Btiled": {
+   "kind": "dbisf",
+   "source": "AdaRevD-B",
+   "method": "AdaRevD",
+   "venue": "CVPR 2024",
+   "paper": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+   "code": "https://github.com/INVOKERer/AdaRevD",
+   "trained_on": "GoPro",
+   "row": "AdaRevD-B_tiled",
+   "file": "dbisf-AdaRevD-B.wpk",
+   "store": "qc48",
+   "sha256": "cc3d5e219add2bf5a374b5a79095e9621959111d18953c599a71a13f025421db",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-AdaRevD-Btiled/dbisf-AdaRevD-B.wpk",
+   "bytes": 147814420,
+   "authors_gopro_psnr": 34.5014,
+   "license": "Academic Public License (non-commercial only), Copyright the AdaRevD authors",
+   "port": "adarevd",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.4677,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00791,
+   "gopro_psnr": 34.49349,
+   "sets_delta_db": {
+    "gopro": -0.00791,
+    "reds_val": 0.00269,
+    "bsd2": -0.01226,
+    "dvd": -0.00273,
+    "realblur_j": 0.00705,
+    "realblur_r": -0.01085,
+    "gsblur": -0.00241,
+    "miore": -0.01964
+   },
+   "latency_ms": 413.9602407813072,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 932.7042866498232,
+   "latency_source": "same node",
+   "authors_bytes": 1180580000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "AdaRevD, GoPro weights",
+  "row_key": "AdaRevD-B",
+  "source": "AdaRevD-B",
+  "checkpoint": "RevD-B_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-AdaRevD-B",
+   "dbisf": "dbisf-AdaRevD-B"
+  },
+  "all_models": [
+   "dbis-AdaRevD-B",
+   "dbis-AdaRevD-Btiled",
+   "dbisf-AdaRevD-B",
+   "dbisf-AdaRevD-Btiled"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 492.073536850512,
+   "dbis": null,
+   "dbisf": 167.42968186736107
+  },
+  "weights_bytes": {
+   "authors": 1180580000,
+   "dbis": 609965896,
+   "dbisf": 147814420
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.4447,
+   "dbis": 33.4447,
+   "dbisf": 33.43691
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

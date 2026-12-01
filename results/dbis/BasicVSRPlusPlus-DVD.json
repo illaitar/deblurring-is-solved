@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-BasicVSRPlusPlus-DVD": {
+   "kind": "dbis",
+   "source": "BasicVSRPlusPlus-DVD",
+   "method": "BasicVSR++",
+   "venue": "CVPR 2022",
+   "paper": "On the Generalization of BasicVSR++ to Video Deblurring and Denoising (arXiv 2204.05308); BasicVSR++ (CVPR 2022)",
+   "code": "https://github.com/ckkelvinchan/BasicVSR_PlusPlus",
+   "trained_on": "DVD",
+   "row": "BasicVSR++@DVD",
+   "file": "dbis-BasicVSRPlusPlus-DVD.safetensors",
+   "store": "float32",
+   "sha256": "4914402e6b089c29819871869e8ba2ddc8276b12be7595aaea218554e9647eff",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-BasicVSRPlusPlus-DVD/dbis-BasicVSRPlusPlus-DVD.safetensors",
+   "bytes": 39085388,
+   "authors_gopro_psnr": 31.3408,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors",
+   "port": "basicvsrpp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 31.2785,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.42130787838968,
+    "psnr_dbis": 34.42130787838968,
+    "frames": 8,
+    "preset": "whole sequence as one clip (window=None), replicate pad to a multiple of 4, fp16 autocast (the leaderboard runs' meta.json precision)"
+   },
+   "gopro_psnr": 31.3408,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 889.849,
+   "authors_latency_ms": 989.52,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "BasicVSR++, DVD weights",
+  "row_key": "BasicVSR++@DVD",
+  "source": "BasicVSRPlusPlus-DVD",
+  "checkpoint": "basicvsr_plusplus_deblur_dvd-ecd08b7f.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-BasicVSRPlusPlus-DVD"
+  },
+  "all_models": [
+   "dbis-BasicVSRPlusPlus-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 989.52,
+   "dbis": 889.849,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 39085388,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.3408,
+   "dbis": 31.3408,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

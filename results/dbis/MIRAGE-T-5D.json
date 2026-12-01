@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-MIRAGE-T": {
+   "kind": "dbis",
+   "source": "MIRAGE-T-5D",
+   "method": "MIRAGE",
+   "venue": "ICLR 2026",
+   "paper": "MIRAGE: Efficient Degradation-agnostic Image Restoration via Channel-Wise Functional Decomposition and Manifold Regularization",
+   "code": "https://github.com/Amazingren/MIRAGE",
+   "trained_on": "mix",
+   "row": "MIRAGE-T",
+   "file": "dbis-MIRAGE-T.safetensors",
+   "store": "float32",
+   "sha256": "3f6198a3d6fe5eac0a595ea3709785b75eb3387f215a6d920ab8b8dd61903176",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MIRAGE-T/dbis-MIRAGE-T.safetensors",
+   "bytes": 24743872,
+   "authors_gopro_psnr": 27.8718,
+   "license": "MIT, Copyright (c) 2026 BinRen",
+   "port": "mirage",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 26.182,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 28.883663,
+    "psnr_dbis": 28.883663,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16, fp16 autocast (leaderboard runs' meta.json precision fp16); batch 1"
+   },
+   "gopro_psnr": 27.8718,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MIRAGE, mix weights",
+  "row_key": "MIRAGE-T",
+  "source": "MIRAGE-T-5D",
+  "checkpoint": "5Deg_tiny.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MIRAGE-T"
+  },
+  "all_models": [
+   "dbis-MIRAGE-T"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 24743872,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 27.8718,
+   "dbis": 27.8718,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

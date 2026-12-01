@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-DeepDeblur-REDS": {
+   "kind": "dbis",
+   "source": "DeepDeblur-REDS",
+   "method": "DeepDeblur",
+   "venue": "CVPR 2017",
+   "paper": "Deep Multi-scale Convolutional Neural Network for Dynamic Scene Deblurring",
+   "code": "https://github.com/SeungjunNah/DeepDeblur-PyTorch",
+   "trained_on": "REDS",
+   "row": "DeepDeblur@REDS",
+   "file": "dbis-DeepDeblur-REDS.safetensors",
+   "store": "float32",
+   "sha256": "fbde762728ab2d1ce69a092e1ba8dee7d0e8f44cde8aa1cd5bbadf668ed5eb20",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepDeblur-REDS/dbis-DeepDeblur-REDS.safetensors",
+   "bytes": 46910708,
+   "authors_gopro_psnr": 25.9503,
+   "license": "MIT, Copyright (c) 2018 Seungjun Nah",
+   "port": "deepdeblur",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.0686,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.388492920833908,
+    "psnr_dbis": 27.388492920833908,
+    "frames": 3,
+    "preset": "whole frame, fp32 (replicate pad to 4, skimage Gaussian pyramid)"
+   },
+   "gopro_psnr": 25.9503,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DeepDeblur, REDS weights",
+  "row_key": "DeepDeblur@REDS",
+  "source": "DeepDeblur-REDS",
+  "checkpoint": "model-200.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeepDeblur-REDS"
+  },
+  "all_models": [
+   "dbis-DeepDeblur-REDS"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 46910708,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 25.9503,
+   "dbis": 25.9503,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

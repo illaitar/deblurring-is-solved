@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-MVSSM": {
+   "kind": "dbis",
+   "source": "MVSSM",
+   "method": "MVSSM",
+   "venue": "CVPR 2026 Findings",
+   "paper": "Motion-aware Visual State Space Model for Efficient Video Deblurring",
+   "code": "https://github.com/Frank-Zhou-01/MVSSM",
+   "trained_on": "GoPro",
+   "row": "MVSSM",
+   "file": "dbis-MVSSM.safetensors",
+   "store": "float32",
+   "sha256": "9a93c5f42d69633556125cbea0001d28cf986c649034f4bce8a277043b01d6fd",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MVSSM/dbis-MVSSM.safetensors",
+   "bytes": 51114348,
+   "authors_gopro_psnr": 34.2687,
+   "license": "MIT (stated in the README; no LICENSE file, no copyright line)",
+   "port": "mvssm",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.6634,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.924415588378906,
+     "psnr_authors_report": 34.92441177368164,
+     "psnr_now": 34.92441,
+     "frames_used": "all",
+     "per_frame": [
+      33.6142,
+      33.981,
+      34.6303,
+      32.654,
+      35.8625,
+      35.9243,
+      37.0799,
+      35.649
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 4.470348358154297e-06,
+    "psnr_authors": 34.92441177368164,
+    "psnr_dbis": 34.924415588378906,
+    "frames": 8,
+    "preset": "whole frame, 35-frame clips without overlap (last clip end-aligned, its new frames kept), replicate pad to 64, fp32"
+   },
+   "gopro_psnr": 34.2687,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 24750.0,
+   "authors_latency_ms": 4947.6,
+   "authors_bytes": null
+  },
+  "dbisf-MVSSM": {
+   "kind": "dbisf",
+   "source": "MVSSM",
+   "method": "MVSSM",
+   "venue": "CVPR 2026 Findings",
+   "paper": "Motion-aware Visual State Space Model for Efficient Video Deblurring",
+   "code": "https://github.com/Frank-Zhou-01/MVSSM",
+   "trained_on": "GoPro",
+   "row": "MVSSM",
+   "file": "dbisf-MVSSM.wpk",
+   "store": "qc32",
+   "sha256": "d7941142aeb08bf66f654668bfd0ad57ad6846329a724c69840a799a049fda35",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MVSSM/dbisf-MVSSM.wpk",
+   "bytes": 11719919,
+   "authors_gopro_psnr": 34.2687,
+   "license": "MIT (stated in the README; no LICENSE file, no copyright line)",
+   "port": "mvssm",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.6302,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.01144,
+   "gopro_psnr": 34.25726,
+   "sets_delta_db": {
+    "gopro": -0.01144,
+    "reds_val": -0.00111,
+    "bsd2": 0.00485,
+    "dvd": -0.00986
+   },
+   "latency_ms": 502.1,
+   "dbis_latency_ms": 24750.0,
+   "authors_latency_ms": 4947.6,
+   "latency_source": "same node",
+   "authors_bytes": 51290000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MVSSM, GoPro weights",
+  "row_key": "MVSSM",
+  "source": "MVSSM",
+  "checkpoint": "GOPRO.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MVSSM",
+   "dbisf": "dbisf-MVSSM"
+  },
+  "all_models": [
+   "dbis-MVSSM",
+   "dbisf-MVSSM"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 4947.6,
+   "dbis": 24750.0,
+   "dbisf": 502.1
+  },
+  "weights_bytes": {
+   "authors": 51290000,
+   "dbis": 51114348,
+   "dbisf": 11719919
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 34.2687,
+   "dbis": 34.2687,
+   "dbisf": 34.25726
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

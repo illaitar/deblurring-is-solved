@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-STDAN": {
+   "kind": "dbis",
+   "source": "STDAN",
+   "method": "STDAN",
+   "venue": "ECCV 2022",
+   "paper": "Spatio-Temporal Deformable Attention Network for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDAN",
+   "trained_on": "GoPro",
+   "row": "STDAN",
+   "file": "dbis-STDAN.safetensors",
+   "store": "float32",
+   "sha256": "2868dd680d9b54e88730d56389ad8fb14eb7c30621519be844abfaab0c15a870",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-STDAN/dbis-STDAN.safetensors",
+   "bytes": 55360932,
+   "authors_gopro_psnr": 32.5114,
+   "license": "MIT, Copyright (c) 2022 huicong zhang (multi-scale deformable attention: Deformable DETR, Apache-2.0, SenseTime)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 28.5066,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 30.24756357829607,
+     "psnr_authors_report": 30.24790862450879,
+     "psnr_now": 30.24458,
+     "frames_used": "first_n-1",
+     "per_frame": [
+      27.5929,
+      29.5166,
+      30.3669,
+      26.8382,
+      32.0209,
+      31.5722,
+      33.8044,
+      31.1986
+     ],
+     "match": false
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0157470703125,
+    "psnr_authors": 30.24790862450879,
+    "psnr_dbis": 30.24756357829607,
+    "frames": 8,
+    "preset": "STDAN: 5-frame window per output frame, stride 1, end frames repeated, whole frame, fp16 (input blur_gamma on GoPro); STDANet++: 100-frame clips (last end-aligned, overwrites), mirror-extended to even length, whole frame (dbis-STDANetPP) or 256 px patches overlap 20 (dbis-STDANetPPtiled), fp16"
+   },
+   "gopro_psnr": 32.5114,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 436.62,
+   "authors_latency_ms": 252.953,
+   "authors_bytes": null
+  },
+  "dbisf-STDAN": {
+   "kind": "dbisf",
+   "source": "STDAN",
+   "method": "STDAN",
+   "venue": "ECCV 2022",
+   "paper": "Spatio-Temporal Deformable Attention Network for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDAN",
+   "trained_on": "GoPro",
+   "row": "STDAN",
+   "file": "dbisf-STDAN.wpk",
+   "store": "qc128",
+   "sha256": "279664c586703d62db97a575d5671389690e4f185a6b9a2a6d57202f1e478c2a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-STDAN/dbisf-STDAN.wpk",
+   "bytes": 15791652,
+   "authors_gopro_psnr": 32.5114,
+   "license": "MIT, Copyright (c) 2022 huicong zhang (multi-scale deformable attention: Deformable DETR, Apache-2.0, SenseTime)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 28.5055,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": 0.00364,
+   "gopro_psnr": 32.51504,
+   "sets_delta_db": {
+    "gopro": 0.00364,
+    "reds_val": 0.00081,
+    "bsd2": -0.00457,
+    "dvd": 0.00372
+   },
+   "latency_ms": 44.67,
+   "dbis_latency_ms": 436.62,
+   "authors_latency_ms": 252.953,
+   "latency_source": "leaderboard (the authors' code on this node, mode c: 7040.94 ms on a CPU-contended node, load ~35; not used)",
+   "authors_bytes": 55400000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "STDAN, GoPro weights",
+  "row_key": "STDAN",
+  "source": "STDAN",
+  "checkpoint": "GOPRO_release.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-STDAN",
+   "dbisf": "dbisf-STDAN"
+  },
+  "all_models": [
+   "dbis-STDAN",
+   "dbisf-STDAN"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 252.953,
+   "dbis": 436.62,
+   "dbisf": 44.67
+  },
+  "weights_bytes": {
+   "authors": 55400000,
+   "dbis": 55360932,
+   "dbisf": 15791652
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.5114,
+   "dbis": 32.5114,
+   "dbisf": 32.51504
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

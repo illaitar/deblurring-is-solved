@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-ESTRNN-GoPro": {
+   "kind": "dbis",
+   "source": "ESTRNN-GoPro",
+   "method": "ESTRNN",
+   "venue": "ECCV 2020",
+   "paper": "Efficient Spatio-Temporal Recurrent Neural Network for Video Deblurring",
+   "code": "https://github.com/zzh-tech/ESTRNN",
+   "trained_on": "GoPro",
+   "row": "ESTRNN-GoPro",
+   "file": "dbis-ESTRNN-GoPro.safetensors",
+   "store": "float32",
+   "sha256": "fbc4291a64a5b49093ad217ec1b5f0b1ff869b899888a47f0d2a48cff8b86860",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ESTRNN-GoPro/dbis-ESTRNN-GoPro.safetensors",
+   "bytes": 9889300,
+   "authors_gopro_psnr": 30.8977,
+   "license": "MIT, Copyright (c) 2020 Zhihang Zhong",
+   "port": "estrnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.1534,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.98023,
+     "psnr_authors_report": 30.98023,
+     "psnr_now": 30.98023,
+     "frames_used": "no_edges_2",
+     "per_frame": [
+      24.05,
+      24.5963,
+      31.8413,
+      26.6241,
+      32.8009,
+      32.6546,
+      30.2662,
+      26.8294
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.430511474609375e-06,
+    "psnr_authors": 30.98023,
+    "psnr_dbis": 30.98023,
+    "frames": 8,
+    "preset": "whole frame, one streamed pass over the clip from a zero state (rnnfam.py); BGR fed to the net; outputs of frames 2..5 compared (frames 0, 1, 6, 7 have no 5-frame window)"
+   },
+   "gopro_psnr": 30.8977,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 8.523,
+   "authors_latency_ms": 9.056,
+   "authors_bytes": null
+  },
+  "dbisf-ESTRNN-GoPro": {
+   "kind": "dbisf",
+   "source": "ESTRNN-GoPro",
+   "method": "ESTRNN",
+   "venue": "ECCV 2020",
+   "paper": "Efficient Spatio-Temporal Recurrent Neural Network for Video Deblurring",
+   "code": "https://github.com/zzh-tech/ESTRNN",
+   "trained_on": "GoPro",
+   "row": "ESTRNN-GoPro",
+   "file": "dbisf-ESTRNN-GoPro.wpk",
+   "store": "qc32",
+   "sha256": "51190770adfadb3910426f4b11c7c5af34c5e71f9c9331833afce88707cc0dfb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ESTRNN-GoPro/dbisf-ESTRNN-GoPro.wpk",
+   "bytes": 2246292,
+   "authors_gopro_psnr": 30.8977,
+   "license": "MIT, Copyright (c) 2020 Zhihang Zhong",
+   "port": "estrnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 27.1692,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.01323,
+   "gopro_psnr": 30.88447,
+   "sets_delta_db": {
+    "gopro": -0.01323,
+    "reds_val": -0.00056,
+    "bsd2": -0.00249,
+    "dvd": -0.01002
+   },
+   "latency_ms": 6.006,
+   "dbis_latency_ms": 8.523,
+   "authors_latency_ms": 9.056,
+   "latency_source": "same node",
+   "authors_bytes": 29870000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ESTRNN, GoPro weights",
+  "row_key": "ESTRNN-GoPro",
+  "source": "ESTRNN-GoPro",
+  "checkpoint": "ESTRNN_C80B15_GoPro_last.tar",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ESTRNN-GoPro",
+   "dbisf": "dbisf-ESTRNN-GoPro"
+  },
+  "all_models": [
+   "dbis-ESTRNN-GoPro",
+   "dbisf-ESTRNN-GoPro"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 9.056,
+   "dbis": 8.523,
+   "dbisf": 6.006
+  },
+  "weights_bytes": {
+   "authors": 29870000,
+   "dbis": 9889300,
+   "dbisf": 2246292
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.8977,
+   "dbis": 30.8977,
+   "dbisf": 30.88447
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

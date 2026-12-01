@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-VDTR-BSD2": {
+   "kind": "dbis",
+   "source": "VDTR-BSD2",
+   "method": "VDTR",
+   "venue": "IEEE TCSVT 2022",
+   "paper": "VDTR: Video Deblurring with Transformer",
+   "code": "https://github.com/ljzycmd/VDTR",
+   "trained_on": "BSD 2ms-16ms",
+   "row": "VDTR@BSD2",
+   "file": "dbis-VDTR-BSD2.safetensors",
+   "store": "float32",
+   "sha256": "5dbd7da450e8c2763bc77d9ebda8901511bf4301f6652a1be89a40adb3d352a5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-VDTR-BSD2/dbis-VDTR-BSD2.safetensors",
+   "bytes": 92602748,
+   "authors_gopro_psnr": 25.8804,
+   "license": "MIT, Copyright (c) 2024 Mingdeng",
+   "port": "vdtr",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 24.9523,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 32.79877286189288,
+    "psnr_dbis": 32.79877286189288,
+    "frames": 4,
+    "preset": "5-frame window [t-2..t+2] -> t, stride 1, whole frame, replicate pad to 16, fp32"
+   },
+   "gopro_psnr": 25.8804,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 121.894,
+   "authors_latency_ms": 118.3,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "VDTR, BSD 2ms-16ms weights",
+  "row_key": "VDTR@BSD2",
+  "source": "VDTR-BSD2",
+  "checkpoint": "000_VDTR_BSD2ms.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-VDTR-BSD2"
+  },
+  "all_models": [
+   "dbis-VDTR-BSD2"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 118.3,
+   "dbis": 121.894,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 92602748,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 25.8804,
+   "dbis": 25.8804,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-rvrt": {
+   "kind": "dbis",
+   "source": "RVRT",
+   "method": "RVRT",
+   "venue": "NeurIPS 2022",
+   "paper": "Recurrent Video Restoration Transformer with Guided Deformable Attention",
+   "code": "https://github.com/JingyunLiang/RVRT",
+   "trained_on": "GoPro",
+   "row": "rvrt",
+   "file": "dbis-rvrt.safetensors",
+   "store": "float32",
+   "sha256": "b94af8e446b10dfb54c98ccd4f2f12321de722bb9d42b75feefd712984d9afe2",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-rvrt/dbis-rvrt.safetensors",
+   "bytes": 56584132,
+   "authors_gopro_psnr": 34.9174,
+   "license": "CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International), non-commercial use only; source headers say Copyright (c) Facebook, Inc. and its affiliates, BSD",
+   "port": "rvrt",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.5281,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 35.14523696899414,
+     "psnr_authors_report": 35.14523696899414,
+     "psnr_now": 35.14524,
+     "frames_used": "all",
+     "per_frame": [
+      35.0304,
+      35.7408,
+      35.7124,
+      27.9553,
+      36.6947,
+      36.2634,
+      37.4313,
+      36.3335
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 2.2649765014648438e-06,
+    "psnr_authors": 35.14523696899414,
+    "psnr_dbis": 35.14523696899414,
+    "frames": 8,
+    "preset": "whole clip as one window (mirror-padded to even length), tile 256/20 (authors' test_clip band dropping), fp32"
+   },
+   "gopro_psnr": 34.9174,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 3867.181,
+   "authors_latency_ms": 6941.114,
+   "authors_bytes": null
+  },
+  "dbisf-rvrt": {
+   "kind": "dbisf",
+   "source": "RVRT",
+   "method": "RVRT",
+   "venue": "NeurIPS 2022",
+   "paper": "Recurrent Video Restoration Transformer with Guided Deformable Attention",
+   "code": "https://github.com/JingyunLiang/RVRT",
+   "trained_on": "GoPro",
+   "row": "rvrt",
+   "file": "dbisf-rvrt.wpk",
+   "store": "qc128",
+   "sha256": "bdfee606b1f6cf1ada3d0a5df55f2a50f2afeead3b899a29b6250c241ac9d185",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-rvrt/dbisf-rvrt.wpk",
+   "bytes": 15875198,
+   "authors_gopro_psnr": 34.9174,
+   "license": "CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International), non-commercial use only; source headers say Copyright (c) Facebook, Inc. and its affiliates, BSD",
+   "port": "rvrt",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.523,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.00152,
+   "gopro_psnr": 34.91588,
+   "sets_delta_db": {
+    "gopro": -0.00152,
+    "reds_val": -0.00522,
+    "bsd2": 0.00077,
+    "dvd": -0.00074
+   },
+   "latency_ms": 423.084,
+   "dbis_latency_ms": 3867.181,
+   "authors_latency_ms": 6941.114,
+   "latency_source": "same node",
+   "authors_bytes": 56910000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RVRT, GoPro weights",
+  "row_key": "rvrt",
+  "source": "RVRT",
+  "checkpoint": "005_RVRT_videodeblurring_GoPro_16frames.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-rvrt",
+   "dbisf": "dbisf-rvrt"
+  },
+  "all_models": [
+   "dbis-rvrt",
+   "dbisf-rvrt"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 6941.114,
+   "dbis": 3867.181,
+   "dbisf": 423.084
+  },
+  "weights_bytes": {
+   "authors": 56910000,
+   "dbis": 56584132,
+   "dbisf": 15875198
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 34.9174,
+   "dbis": 34.9174,
+   "dbisf": 34.91588
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

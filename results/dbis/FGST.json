@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-FGST": {
+   "kind": "dbis",
+   "source": "FGST",
+   "method": "FGST",
+   "venue": "ICML 2022",
+   "paper": "Flow-Guided Sparse Transformer for Video Deblurring",
+   "code": "https://github.com/linjing7/VR-Baseline",
+   "trained_on": "GoPro",
+   "row": "FGST",
+   "file": "dbis-FGST.safetensors",
+   "store": "float32",
+   "sha256": "9a85894f7e6abefce04f7c6f198c3205d42b1685f1669a0efac535123f3bbc86",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-FGST/dbis-FGST.safetensors",
+   "bytes": 38784340,
+   "authors_gopro_psnr": 33.0336,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors",
+   "port": "fgst",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 32.0187,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.7518345411178,
+     "psnr_authors_report": 33.7518345411178,
+     "psnr_now": 33.75184,
+     "frames_used": "all",
+     "per_frame": [
+      32.5675,
+      34.199,
+      32.2131,
+      29.9531,
+      34.1184,
+      35.4603,
+      35.8273,
+      35.6761
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.7518345411178,
+    "psnr_dbis": 33.7518345411178,
+    "frames": 8,
+    "preset": "whole video in one forward pass (window=None), whole frames, replicate pad to 12, fp32"
+   },
+   "gopro_psnr": 33.0336,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 1940.125,
+   "authors_latency_ms": 2062.85,
+   "authors_bytes": null
+  },
+  "dbisf-FGST": {
+   "kind": "dbisf",
+   "source": "FGST",
+   "method": "FGST",
+   "venue": "ICML 2022",
+   "paper": "Flow-Guided Sparse Transformer for Video Deblurring",
+   "code": "https://github.com/linjing7/VR-Baseline",
+   "trained_on": "GoPro",
+   "row": "FGST",
+   "file": "dbisf-FGST.wpk",
+   "store": "f16",
+   "sha256": "553def0fd286ef37743f9d9e2a324412f0a4e0a275b064c327969cf27872f814",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-FGST/dbisf-FGST.wpk",
+   "bytes": 16554878,
+   "authors_gopro_psnr": 33.0336,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors",
+   "port": "fgst",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 32.0194,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": 6e-05,
+   "gopro_psnr": 33.03366,
+   "sets_delta_db": {
+    "gopro": 6e-05,
+    "reds_val": -0.0065,
+    "bsd2": 0.01072,
+    "dvd": 0.00397
+   },
+   "latency_ms": 216.203,
+   "dbis_latency_ms": 1940.125,
+   "authors_latency_ms": 2062.85,
+   "latency_source": "leaderboard",
+   "authors_bytes": 116590000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FGST, GoPro weights",
+  "row_key": "FGST",
+  "source": "FGST",
+  "checkpoint": "FGST_gopro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-FGST",
+   "dbisf": "dbisf-FGST"
+  },
+  "all_models": [
+   "dbis-FGST",
+   "dbisf-FGST"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 2062.85,
+   "dbis": 1940.125,
+   "dbisf": 216.203
+  },
+  "weights_bytes": {
+   "authors": 116590000,
+   "dbis": 38784340,
+   "dbisf": 16554878
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.0336,
+   "dbis": 33.0336,
+   "dbisf": 33.03366
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

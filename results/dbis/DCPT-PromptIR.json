@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DCPT-PromptIR": {
+   "kind": "dbis",
+   "source": "DCPT-PromptIR",
+   "method": "PromptIR + DCPT pre-training",
+   "venue": "ICLR 2025 (DCPT); NeurIPS 2023 (PromptIR)",
+   "paper": "Universal Image Restoration Pre-training via Degradation Classification (DCPT); PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "code": "https://github.com/MILab-PKU/dcpt",
+   "trained_on": "mix",
+   "row": "DCPT-PromptIR",
+   "file": "dbis-DCPT-PromptIR.safetensors",
+   "store": "float32",
+   "sha256": "aadaf4f4e1c68c09cab506b7c305805c9558438584c3dddc624e081047f2d4fb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DCPT-PromptIR/dbis-DCPT-PromptIR.safetensors",
+   "bytes": 141564796,
+   "authors_gopro_psnr": 28.8436,
+   "license": "none stated (the DCPT repository has no LICENSE); PromptIR architecture: MIT, Copyright (c) 2023 Vaishnav Potlapalli",
+   "port": "promptir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 27.2269,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 29.85573737118368,
+     "psnr_authors_report": 29.85573737118368,
+     "psnr_now": 29.85574,
+     "frames_used": "all",
+     "per_frame": [
+      29.9914,
+      29.7296,
+      29.8462
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 29.85573737118368,
+    "psnr_dbis": 29.85573737118368,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 8, fp16 autocast (leaderboard run precision); fp32 also checked"
+   },
+   "gopro_psnr": 28.8436,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "PromptIR + DCPT pre-training, mix weights",
+  "row_key": "DCPT-PromptIR",
+  "source": "DCPT-PromptIR",
+  "checkpoint": "dcpt_promptir_5d.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DCPT-PromptIR"
+  },
+  "all_models": [
+   "dbis-DCPT-PromptIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 141564796,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.8436,
+   "dbis": 28.8436,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

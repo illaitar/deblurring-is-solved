@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-ConvIR-L": {
+   "kind": "dbis",
+   "source": "ConvIR-L",
+   "method": "ConvIR-L",
+   "venue": "IEEE TPAMI 2024",
+   "paper": "Revitalizing Convolutional Network for Image Restoration",
+   "code": "https://github.com/c-yn/ConvIR",
+   "trained_on": "GoPro",
+   "row": "ConvIR-L",
+   "file": "dbis-ConvIR-L.safetensors",
+   "store": "float32",
+   "sha256": "1b543e1497b7e5a19b860b5194d6395de3d411838f1089f371eee645388834fa",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ConvIR-L/dbis-ConvIR-L.safetensors",
+   "bytes": 59427708,
+   "authors_gopro_psnr": 33.2165,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "convir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4718,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.97861288195927,
+     "psnr_authors_report": 33.97861288195927,
+     "psnr_now": 33.97861,
+     "frames_used": "all",
+     "per_frame": [
+      33.7931,
+      33.6489,
+      34.4938
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.97861288195927,
+    "psnr_dbis": 33.97861288195927,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32, fp16 autocast (benchmark meta.json precision fp16)"
+   },
+   "gopro_psnr": 33.2165,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 45.316604897379875,
+   "authors_latency_ms": 45.02254817634821,
+   "authors_bytes": null
+  },
+  "dbisf-ConvIR-L": {
+   "kind": "dbisf",
+   "source": "ConvIR-L",
+   "method": "ConvIR-L",
+   "venue": "IEEE TPAMI 2024",
+   "paper": "Revitalizing Convolutional Network for Image Restoration",
+   "code": "https://github.com/c-yn/ConvIR",
+   "trained_on": "GoPro",
+   "row": "ConvIR-L",
+   "file": "dbisf-ConvIR-L.wpk",
+   "store": "qc128",
+   "sha256": "ba7b0f90bb1a80370c6fb4661324003ba8991569e017bf6360a13ff0d6ed785c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ConvIR-L/dbisf-ConvIR-L.wpk",
+   "bytes": 17234817,
+   "authors_gopro_psnr": 33.2165,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "convir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4678,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00013,
+   "gopro_psnr": 33.21637,
+   "sets_delta_db": {
+    "gopro": -0.00013,
+    "reds_val": -0.00229,
+    "bsd2": 0.00112,
+    "dvd": 0.00257,
+    "realblur_j": -0.00181,
+    "realblur_r": -0.00145,
+    "gsblur": 0.00041,
+    "miore": 0.00528
+   },
+   "latency_ms": 39.122584741562605,
+   "dbis_latency_ms": 45.316604897379875,
+   "authors_latency_ms": 45.02254817634821,
+   "latency_source": "same node",
+   "authors_bytes": 59690000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ConvIR-L, GoPro weights",
+  "row_key": "ConvIR-L",
+  "source": "ConvIR-L",
+  "checkpoint": "convir_gopro.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ConvIR-L",
+   "dbisf": "dbisf-ConvIR-L"
+  },
+  "all_models": [
+   "dbis-ConvIR-L",
+   "dbisf-ConvIR-L"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 45.02254817634821,
+   "dbis": 45.316604897379875,
+   "dbisf": 39.122584741562605
+  },
+  "weights_bytes": {
+   "authors": 59690000,
+   "dbis": 59427708,
+   "dbisf": 17234817
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.2165,
+   "dbis": 33.2165,
+   "dbisf": 33.21637
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-F-MIMOPlus-RealBlurR": {
+   "kind": "dbis",
+   "source": "FMIMO-UNetPlus-RealBlurR",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "RealBlurR",
+   "row": "F-MIMO+@RealBlurR",
+   "file": "dbis-F-MIMOPlus-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "8dcbd5f1bde92524d7f6d54f2c704fa7dda07a02061c691ab657a5949846d16c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMOPlus-RealBlurR/dbis-F-MIMOPlus-RealBlurR.safetensors",
+   "bytes": 78202520,
+   "authors_gopro_psnr": 23.6999,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 23.2372,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 32.9400589317241,
+    "psnr_dbis": 32.94005982619088,
+    "frames": 3,
+    "preset": "F-MIMO*: whole frame (replicate pad to 4), fp32; F-MIMO*_tiled: authors' in-model grids 256/overlap 32 with their linear blend, fp32"
+   },
+   "gopro_psnr": 23.6999,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-F-MIMOPlustiled-RealBlurR": {
+   "kind": "dbis",
+   "source": "FMIMO-UNetPlus-RealBlurR",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "RealBlurR",
+   "row": "F-MIMO+_tiled@RealBlurR",
+   "file": "dbis-F-MIMOPlustiled-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "30f713b723a5ae1616aec482cc33b627f8e1fad2399f4160729991dc988fef2b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMOPlustiled-RealBlurR/dbis-F-MIMOPlustiled-RealBlurR.safetensors",
+   "bytes": 78202528,
+   "authors_gopro_psnr": 24.6249,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 16.2689,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 32.9400589317241,
+    "psnr_dbis": 32.94005982619088,
+    "frames": 3,
+    "preset": "F-MIMO*: whole frame (replicate pad to 4), fp32; F-MIMO*_tiled: authors' in-model grids 256/overlap 32 with their linear blend, fp32"
+   },
+   "gopro_psnr": 24.6249,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FMIMO-UNet, RealBlurR weights",
+  "row_key": "F-MIMO+@RealBlurR",
+  "source": "FMIMO-UNetPlus-RealBlurR",
+  "checkpoint": "model_RealBlur_R.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-F-MIMOPlus-RealBlurR"
+  },
+  "all_models": [
+   "dbis-F-MIMOPlus-RealBlurR",
+   "dbis-F-MIMOPlustiled-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 78202520,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.6999,
+   "dbis": 23.6999,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -50,12 +50,16 @@ class ConcertormerEncoder(nn.Module):
     def prepare(self, h, w, device):
         """The shifted-window masks for an input of h x w, built now, outside any compiled graph (torch.compile would
         otherwise trace their CPU construction)."""
-        from .blocks.csa import CSAttention, shift_mask
+        from .blocks.csa import CSAttention, grid_boxes, inv_count, shift_mask
         hp, wp = h + (-h % self.padder_size), w + (-w % self.padder_size)
         for m in self.modules():
             if isinstance(m, CSAttention) and m.shift:
                 mh, mw = hp >> m.level, wp >> m.level
                 shift_mask(*((min(mh, m.grid[0]), min(mw, m.grid[1])) if m.grid else (mh, mw)), device)
+            if isinstance(m, CSAttention) and m.grid and m.fast:      # dbisf: the window counts of merge_boxes
+                hw = (hp >> m.level, wp >> m.level)
+                boxes, size = grid_boxes(hw, m.grid)
+                inv_count(hw, size, boxes, device)
 
     def check_image_size(self, x):
         """Reflect padding of H and W to a multiple of 64 (the authors' check_image_size)."""

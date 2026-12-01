@@ -1,0 +1,220 @@
+{
+ "models": {
+  "dbis-GRL-B": {
+   "kind": "dbis",
+   "source": "GRL-B",
+   "method": "GRL",
+   "venue": "CVPR 2023",
+   "paper": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+   "code": "https://github.com/ofsoundof/GRL-Image-Restoration",
+   "trained_on": "GoPro",
+   "row": "GRL-B",
+   "file": "dbis-GRL-B.safetensors",
+   "store": "float32",
+   "sha256": "6fa39da2832332823d0605c6a51bd9a02b4b2a36da9fa4475b53a54b5bca08d0",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-B/dbis-GRL-B.safetensors",
+   "bytes": 79381412,
+   "authors_gopro_psnr": 33.6588,
+   "license": "MIT, Copyright (c) 2023 Yawei Li",
+   "port": "grl",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5195,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.23740768432617,
+     "psnr_authors_report": 34.23740768432617,
+     "psnr_now": 34.23741,
+     "frames_used": "all",
+     "per_frame": [
+      34.1037,
+      33.953,
+      34.6554
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.23740768432617,
+    "psnr_dbis": 34.23740768432617,
+    "frames": 3,
+    "preset": "whole frame (self reflect-pad to 96), fp32; *tiled models: tile 480 / overlap 48, uniform average, fp32"
+   },
+   "gopro_psnr": 33.6588,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 4140.2,
+   "authors_bytes": 79832955
+  },
+  "dbis-GRL-Btiled": {
+   "kind": "dbis",
+   "source": "GRL-B",
+   "method": "GRL",
+   "venue": "CVPR 2023",
+   "paper": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+   "code": "https://github.com/ofsoundof/GRL-Image-Restoration",
+   "trained_on": "GoPro",
+   "row": "GRL-B_tiled",
+   "file": "dbis-GRL-Btiled.safetensors",
+   "store": "float32",
+   "sha256": "4c6e55d58b8b1d7505ebb5b60c0313e35b0db7c8ab1bcf3ca9512fb243ea2cf0",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-Btiled/dbis-GRL-Btiled.safetensors",
+   "bytes": 79381420,
+   "authors_gopro_psnr": 33.9263,
+   "license": "MIT, Copyright (c) 2023 Yawei Li",
+   "port": "grl",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5195,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.23740768432617,
+    "psnr_dbis": 34.23740768432617,
+    "frames": 3,
+    "preset": "whole frame (self reflect-pad to 96), fp32; *tiled models: tile 480 / overlap 48, uniform average, fp32"
+   },
+   "gopro_psnr": 33.9263,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 10970.0,
+   "authors_bytes": 79832955
+  },
+  "dbisf-GRL-B": {
+   "kind": "dbisf",
+   "source": "GRL-B",
+   "method": "GRL",
+   "venue": "CVPR 2023",
+   "paper": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+   "code": "https://github.com/ofsoundof/GRL-Image-Restoration",
+   "trained_on": "GoPro",
+   "row": "GRL-B",
+   "file": "dbisf-GRL-B.wpk",
+   "store": "qc128",
+   "sha256": "ebe47482f9c7c4eb88bf3e54792e9b34f3ed167c75de808dbfd03f4c4920f3e6",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-GRL-B/dbisf-GRL-B.wpk",
+   "bytes": 23804858,
+   "authors_gopro_psnr": 33.6588,
+   "license": "MIT, Copyright (c) 2023 Yawei Li",
+   "port": "grl",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5203,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00117,
+   "gopro_psnr": 33.65763,
+   "sets_delta_db": {
+    "gopro": -0.00117,
+    "reds_val": -0.00264,
+    "bsd2": -0.00253,
+    "dvd": -0.0025,
+    "realblur_j": -0.00286,
+    "realblur_r": 0.00126,
+    "gsblur": -0.00524,
+    "miore": -0.0042
+   },
+   "latency_ms": 1303.1,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 4140.2,
+   "latency_source": "leaderboard",
+   "authors_bytes": 79830000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-GRL-Btiled": {
+   "kind": "dbisf",
+   "source": "GRL-B",
+   "method": "GRL",
+   "venue": "CVPR 2023",
+   "paper": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+   "code": "https://github.com/ofsoundof/GRL-Image-Restoration",
+   "trained_on": "GoPro",
+   "row": "GRL-B_tiled",
+   "file": "dbisf-GRL-B.wpk",
+   "store": "qc128",
+   "sha256": "ebe47482f9c7c4eb88bf3e54792e9b34f3ed167c75de808dbfd03f4c4920f3e6",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-GRL-Btiled/dbisf-GRL-B.wpk",
+   "bytes": 23804858,
+   "authors_gopro_psnr": 33.9263,
+   "license": "MIT, Copyright (c) 2023 Yawei Li",
+   "port": "grl",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.3371,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00133,
+   "gopro_psnr": 33.92497,
+   "sets_delta_db": {
+    "gopro": -0.00133,
+    "reds_val": -0.0027,
+    "bsd2": -0.01019,
+    "dvd": -0.00197,
+    "realblur_j": -0.0028,
+    "realblur_r": 0.00141,
+    "gsblur": -0.00651,
+    "miore": -0.00185
+   },
+   "latency_ms": 1827.2,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 10970.0,
+   "latency_source": "same node",
+   "authors_bytes": 79830000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "GRL, GoPro weights",
+  "row_key": "GRL-B",
+  "source": "GRL-B",
+  "checkpoint": "db_motion_grl_base_gopro.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-GRL-B",
+   "dbisf": "dbisf-GRL-B"
+  },
+  "all_models": [
+   "dbis-GRL-B",
+   "dbis-GRL-Btiled",
+   "dbisf-GRL-B",
+   "dbisf-GRL-Btiled"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 4140.2,
+   "dbis": null,
+   "dbisf": 1303.1
+  },
+  "weights_bytes": {
+   "authors": 79832955,
+   "dbis": 79381412,
+   "dbisf": 23804858
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.6588,
+   "dbis": 33.6588,
+   "dbisf": 33.65763
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

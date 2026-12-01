@@ -45,3 +45,302 @@ dbis/bsst/
 dbis/losses.py
     the training losses of the benchmark's methods, written to give the values of their authors' code; the reference
     code of each loss is named in the file
+
+<!-- ports:begin -->
+
+Ported 28.11-01.12 (one folder per method; the license as the authors' repository states it, the text in hf/dbis/licenses/ where the repository has a license file):
+
+dbis/adair/
+    https://github.com/c-yn/AdaIR
+    MIT, Copyright (c) 2024 Yuning Cui
+dbis/adarevd/
+    https://github.com/INVOKERer/AdaRevD
+    Academic Public License (non-commercial only), Copyright the AdaRevD authors [NON-COMMERCIAL]
+dbis/algnet/
+    https://github.com/Tombs98/ALGNet
+    Apache-2.0 (LICENSE file of the repository, no copyright line); Mamba part after mamba_ssm, Apache-2.0, Copyright (c) 2023 Tri Dao, Albert Gu
+dbis/baryir/
+    https://github.com/xl-tang3/BaryIR
+    MIT, Copyright (c) 2026 Xiaole Tang
+dbis/basicvsrpp/
+    https://github.com/ckkelvinchan/BasicVSR_PlusPlus
+    Apache-2.0, Copyright (c) MMEditing Authors
+dbis/bioir/
+    https://github.com/c-yn/BioIR
+    MIT, Copyright (c) 2025 Yuning Cui
+dbis/catf/
+    https://github.com/ZHANGYW1/CATF
+    none stated by the repository (no LICENSE file); built on VDTR and NAFNet (MIT) [NO LICENSE STATED: all rights with the authors]
+dbis/cdvdtsp/
+    https://github.com/csbhr/CDVD-TSP
+    MIT, Copyright (c) 2020 Haoran Bai (PWC-Net part from sniklaus/pytorch-pwc)
+    https://github.com/xuboming8/CDVD-TSPNL
+    MIT, Copyright (c) 2022 hippopmonkey
+dbis/chair/
+    https://github.com/c-yn/ChaIR
+    MIT, Copyright (c) 2023 Yuning Cui
+dbis/convir/
+    https://github.com/c-yn/ConvIR
+    MIT, Copyright (c) 2024 Yuning Cui
+dbis/daclip/
+    https://github.com/Algolzw/daclip-uir
+    MIT, Copyright (c) 2023 Ziwei Luo
+dbis/darcot/
+    https://github.com/xl-tang3/DA-RCOT
+    MIT, Copyright (c) 2025 Xiaole Tang
+dbis/datprlir/
+    https://github.com/GuangluDong0728/DATPRL-IR
+    MIT, Copyright (c) 2024 Yuning Cui (All_in_One/LICENSE)
+dbis/dbgan/
+    https://github.com/HDCVLab/Deblurring-by-Realistic-Blurring
+    none stated in the repository (all rights reserved by the authors); generator code derived from ESRGAN/BasicSR [NO LICENSE STATED: all rights with the authors]
+dbis/dbn/
+    https://github.com/ljzycmd/SimDeblur
+    MIT, Copyright (c) 2021 Mingdeng Cao (SimDeblur re-implementation and checkpoint); original code https://github.com/shuochsu/DeepVideoDeblurring c23eeac
+dbis/deblurdinat/
+    https://github.com/HanzhouLiu/DeblurDiNAT
+    MIT, Copyright (c) 2024 Hanzhou Liu
+dbis/deblurganv2/
+    https://github.com/VITA-Group/DeblurGANv2
+    BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang
+dbis/deepdeblur/
+    https://github.com/SeungjunNah/DeepDeblur-PyTorch
+    MIT, Copyright (c) 2018 Seungjun Nah
+dbis/deeprft/
+    https://github.com/INVOKERer/DeepRFT
+    ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors [NON-COMMERCIAL]
+dbis/dfpir/
+    https://github.com/TxpHome/DFPIR
+    none stated in the repository (all rights reserved by the authors); Restormer parts under Restormer's non-commercial Academic Public License [NO LICENSE STATED: all rights with the authors]
+dbis/dgunet/
+    https://github.com/MC-E/Deep-Generalized-Unfolding-Networks-for-Image-Restoration
+    none stated by the repository (no LICENSE file); all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
+dbis/diffir/
+    https://github.com/Zj-BinXia/DiffIR
+    Apache-2.0 (repository LICENSE)
+dbis/diffuir/
+    https://github.com/iSEE-Laboratory/DiffUIR
+    MIT, Copyright (c) 2024 iSEE
+dbis/dmphn/
+    https://github.com/HongguangZhang/DMPHN-cvpr19-master
+    none stated (no LICENSE file in the repository; all rights reserved by the authors) [NO LICENSE STATED: all rights with the authors]
+dbis/dstnet/
+    https://github.com/xuboming8/DSTNet
+    MIT, Copyright (c) 2023 hippopmonkey
+dbis/eamamba/
+    https://github.com/daidaijr/EAMamba
+    none stated (no LICENSE file in the repository; all rights reserved by the authors) [NO LICENSE STATED: all rights with the authors]
+dbis/edvr/
+    https://github.com/XPixelGroup/BasicSR
+    Apache License 2.0, Copyright 2018-2022 BasicSR Authors
+dbis/estrnn/
+    https://github.com/zzh-tech/ESTRNN
+    MIT, Copyright (c) 2020 Zhihang Zhong
+dbis/evssm/
+    https://github.com/kkkls/EVSSM
+    MIT, Copyright (c) 2023 kkkls
+dbis/fftformer/
+    https://github.com/kkkls/FFTformer
+    MIT, Copyright (c) 2023 kkkls
+    https://github.com/plusgood-steven/ID-Blau
+    not stated (no license file in the ID-Blau repository); architecture MIT, Copyright (c) 2023 kkkls [NO LICENSE STATED: all rights with the authors]
+dbis/fgst/
+    https://github.com/linjing7/VR-Baseline
+    Apache-2.0, Copyright (c) MMEditing Authors
+dbis/fmimo/
+    https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023
+    Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed [NON-COMMERCIAL]
+dbis/fnafnet/
+    https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023
+    Academic Public License (non-commercial only), DeepRFT authors; builds on NAFNet (MIT, Copyright (c) 2022 megvii-model) [NON-COMMERCIAL]
+dbis/fsnet/
+    https://github.com/c-yn/FSNet
+    MIT, Copyright (c) 2023 Yuning Cui
+dbis/ghostdeblurgan/
+    https://github.com/York-SDCNLab/Ghost-DeblurGAN
+    MIT, Copyright (c) 2021 York-SDCNLab
+dbis/grl/
+    https://github.com/ofsoundof/GRL-Image-Restoration
+    MIT, Copyright (c) 2023 Yawei Li
+dbis/hidiff/
+    https://github.com/zhengchen1999/HI-Diff
+    Apache-2.0 (repository LICENSE)
+dbis/hinet/
+    https://github.com/megvii-model/HINet
+    MIT, Copyright (c) 2021 megvii-model
+dbis/hogformer/
+    https://github.com/Fire-friend/HOGformer
+    MIT, Copyright (c) 2025 Jiawei Wu
+dbis/instructir/
+    https://github.com/mv-lab/InstructIR
+    MIT, Copyright (c) 2024 Marcos V. Conde (NAFBlock: MIT, Copyright (c) 2022 megvii-model)
+dbis/irnext/
+    https://github.com/c-yn/IRNeXt
+    MIT, Copyright (c) 2023 Yuning Cui
+dbis/irsde/
+    https://github.com/Algolzw/image-restoration-sde
+    MIT, Copyright (c) 2023 Ziwei Luo
+dbis/lakdnet/
+    https://github.com/lingyanruan/LaKDNet
+    AGPL-3.0 (GNU Affero General Public License v3), as the repository's LICENSE states
+dbis/loformer/
+    https://github.com/INVOKERer/LoFormer
+    Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice [NON-COMMERCIAL]
+dbis/m3snet/
+    https://github.com/Tombs98/M3SNet
+    ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use [NON-COMMERCIAL]
+dbis/mair/
+    https://github.com/XLearning-SCU/2025-CVPR-MaIR
+    none stated (no LICENSE file in the repository; all rights reserved by the authors) [NO LICENSE STATED: all rights with the authors]
+dbis/maxim/
+    https://github.com/google-research/maxim
+    Apache-2.0, Copyright 2022 Google LLC
+dbis/memdeblur/
+    https://github.com/jibo27/MemDeblur
+    MIT, Copyright (c) 2020 Zhihang Zhong (LICENSE of the repository, inherited from ESTRNN)
+dbis/mimounet/
+    https://github.com/chosj95/MIMO-UNet
+    none stated (no LICENSE file in the repository): all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
+    https://github.com/plusgood-steven/ID-Blau
+    none stated (no LICENSE file in the repository): all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
+dbis/mirage/
+    https://github.com/Amazingren/MIRAGE
+    MIT, Copyright (c) 2026 BinRen
+dbis/miscfilter/
+    https://github.com/ChengxuLiu/MISCFilter
+    MIT, Copyright (c) 2024 Chengxu Liu
+dbis/mlwnet/
+    https://github.com/thqiu0419/MLWNet
+    MIT, Copyright (c) 2022 megvii-model (repository LICENSE)
+dbis/mmprnn/
+    https://github.com/sollynoay/MMP-RNN
+    MIT, Copyright (c) 2022 Yusheng Wang
+    https://github.com/sollynoay/MMP-RNN
+    MIT, Copyright (c) 2022 Yusheng Wang (architecture and code); weights: our retraining
+dbis/moceir/
+    https://github.com/eduardzamfir/MoCE-IR
+    CC BY-NC-SA 4.0 (non-commercial, share-alike), as stated in the repository README [NON-COMMERCIAL]
+dbis/motionetr/
+    https://github.com/yjzhang96/Motion-ETR
+    none stated in the repository (no LICENSE file); DCN_v2 part BSD-3-Clause (CharlesShang/DCNv2), replaced by torchvision [NO LICENSE STATED: all rights with the authors]
+dbis/mprnet/
+    https://github.com/swz30/MPRNet
+    Academic Public License (non-commercial only, same-license redistribution), Copyright the MPRNet authors [NON-COMMERCIAL]
+dbis/msdinet/
+    https://github.com/dasongli1/Learning_degradation
+    none stated (no LICENSE file); SPADE-derived parts: CC BY-NC-SA 4.0, Copyright (C) 2019 NVIDIA Corporation [NO LICENSE STATED: all rights with the authors]
+dbis/msfsnet/
+    https://github.com/LiQiang0307/MSFS-Net
+    Apache-2.0 (LICENSE of the repository)
+dbis/mssnet/
+    https://github.com/kky7/MSSNet
+    none stated by the repository (no LICENSE file; code based on MPRNet, MIT); all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
+dbis/mtrnn/
+    https://github.com/Dong1P/MTRNN
+    none stated in the repository (all rights reserved by the authors) [NO LICENSE STATED: all rights with the authors]
+dbis/mvssm/
+    https://github.com/Frank-Zhou-01/MVSSM
+    MIT (stated in the README; no LICENSE file, no copyright line)
+dbis/promptir/
+    https://github.com/MILab-PKU/dcpt
+    none stated (the DCPT repository has no LICENSE); PromptIR architecture: MIT, Copyright (c) 2023 Vaishnav Potlapalli [NO LICENSE STATED: all rights with the authors]
+dbis/prores/
+    https://github.com/leonmakise/ProRes
+    MIT, Copyright (c) 2023 Jiaqi Ma (vitdet_utils.py from detectron2, Apache-2.0)
+dbis/pssnsc/
+    https://github.com/firenxygao/deblur
+    none stated (no LICENSE file in the repository; all rights reserved by the authors) [NO LICENSE STATED: all rights with the authors]
+dbis/pvdnet/
+    https://github.com/codeslake/PVDNet
+    AGPL-3.0 (GNU Affero General Public License v3.0), Copyright the authors
+dbis/r2r/
+    https://github.com/cscxwang/R2R
+    none stated (no license file in the repository; all rights reserved by the authors) [NO LICENSE STATED: all rights with the authors]
+dbis/ram/
+    https://github.com/Dragonisss/RAM
+    Pi-Lab License 1.0, Copyright 2024 Pi-Lab (non-commercial use only) [NON-COMMERCIAL]
+dbis/restorevar/
+    https://github.com/sudraj2002/RestoreVAR
+    none stated in the repository (all rights reserved by the authors); based on VAR, MIT, Copyright (c) 2024 FoundationVision [NO LICENSE STATED: all rights with the authors]
+dbis/restormer/
+    https://github.com/swz30/Restormer
+    MIT, Copyright (c) 2022 Syed Waqas Zamir and contributors
+    https://github.com/plusgood-steven/ID-Blau
+    none stated in the repository (architecture MIT, Restormer) [NO LICENSE STATED: all rights with the authors]
+    https://github.com/MILab-PKU/dcpt
+    none stated in the repository (architecture MIT, Restormer) [NO LICENSE STATED: all rights with the authors]
+dbis/rnnmbp/
+    https://github.com/XJTU-CVLAB-LOWLEVEL/RNN-MBP
+    none stated (no LICENSE file in the repository): all rights reserved by the authors, research use only [NO LICENSE STATED: all rights with the authors]
+dbis/rtfocuser/
+    https://github.com/ReaganWu/RT-Focuser
+    MIT, Copyright (c) 2025 ReaganWu
+dbis/rtvdblr/
+    https://github.com/codeslake/RealTime_VDBLR
+    AGPL-3.0 (GNU Affero General Public License v3.0)
+dbis/rvrt/
+    https://github.com/JingyunLiang/RVRT
+    CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International), non-commercial use only; source headers say Copyright (c) Facebook, Inc. and its affiliates, BSD [NON-COMMERCIAL]
+dbis/sfnet/
+    https://github.com/c-yn/SFNet
+    MIT, Copyright (c) 2023 Yuning Cui
+dbis/shiftnet/
+    https://github.com/dasongli1/Shift-Net
+    none stated (the repository has no LICENSE file) [NO LICENSE STATED: all rights with the authors]
+dbis/shuffleformer/
+    https://github.com/jiexiaou/ShuffleFormer
+    none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT) [NO LICENSE STATED: all rights with the authors]
+dbis/siun/
+    https://github.com/minyuanye/SIUN
+    none stated in the repository (no LICENSE file); all rights with the authors [NO LICENSE STATED: all rights with the authors]
+dbis/slair/
+    https://github.com/Fightforql/SLAIR
+    MIT, Copyright (c) 2024 HUST Vision Lab (repository LICENSE); HF weights ash1313/SLAIR state no license
+dbis/starir/
+    https://github.com/c-yn/StarIR
+    MIT, Copyright (c) 2024 Yuning Cui
+dbis/stdan/
+    https://github.com/huicongzhang/STDAN
+    MIT, Copyright (c) 2022 huicong zhang (multi-scale deformable attention: Deformable DETR, Apache-2.0, SenseTime)
+    https://github.com/huicongzhang/STDANetPP
+    MIT, Copyright (c) 2023 huicong zhang (Swin/RVRT parts and Deformable DETR attention as included in that repo)
+dbis/stoformer/
+    https://github.com/jiexiaou/Stoformer
+    none stated (the repository has no LICENSE file); all rights with the authors [NO LICENSE STATED: all rights with the authors]
+dbis/stripformer/
+    https://github.com/pp00704831/Stripformer-ECCV-2022-
+    MIT-style, non-commercial use only, Copyright (c) 2022 Fu-Jen Tsai [NON-COMMERCIAL]
+    https://github.com/plusgood-steven/ID-Blau
+    none stated in the ID-Blau repository (network: Stripformer, non-commercial) [NO LICENSE STATED: all rights with the authors]
+dbis/swinir/
+    https://github.com/MILab-PKU/dcpt
+    none stated in the DCPT repository (SwinIR itself: Apache-2.0, JingyunLiang/SwinIR) [NO LICENSE STATED: all rights with the authors]
+dbis/tsrnrtvd/
+    https://github.com/msu-video-group/tsrn-rtvd
+    BSD 3-Clause, Copyright (c) 2026, MSU Graphics & Media Lab
+dbis/tur/
+    https://github.com/Aitical/TUR
+    TUR repository states no license; weights CC BY 4.0 (HF model card GWu/TUR); TransWeather architecture MIT, Copyright (c) 2021 Jeya Maria Jose
+dbis/ufpnet/
+    https://github.com/Fangzhenxuan/UFPDeblur
+    none stated in the repository (no LICENSE file); built on NAFNet (MIT, Copyright (c) 2022 megvii-model) and FKP [NO LICENSE STATED: all rights with the authors]
+dbis/vdtr/
+    https://github.com/ljzycmd/VDTR
+    MIT, Copyright (c) 2024 Mingdeng
+dbis/vlunet/
+    https://github.com/xianggkl/VLU-Net
+    none stated in the repository (no LICENSE file); CLIP part from open_clip (MIT) [NO LICENSE STATED: all rights with the authors]
+dbis/vrnn/
+    https://github.com/Ydo-W/Versatile-recurrent-neural-network
+    none stated by the repository (no LICENSE file): all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
+dbis/vrt/
+    https://github.com/JingyunLiang/VRT
+    CC BY-NC 4.0 (repository LICENSE), non-commercial use only; network_vrt.py header: Copyright (c) Facebook, Inc. and its affiliates, BSD license [NON-COMMERCIAL]
+dbis/xrestormer/
+    https://github.com/Andrew0613/X-Restormer
+    MIT, Copyright (c) 2021 Xintao Wang and BasicSR-examples contributors
+dbis/xyscannet/
+    https://github.com/HanzhouLiu/XYScanNet
+    MIT-style text restricted to non-commercial use, Copyright (c) 2025 Hanzhou Liu [NON-COMMERCIAL]
+
+<!-- ports:end -->

@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-ProRes": {
+   "kind": "dbis",
+   "source": "ProRes",
+   "method": "ProRes",
+   "venue": "arXiv 2306.13653 (2023)",
+   "paper": "ProRes: Exploring Degradation-aware Visual Prompt for Universal Image Restoration",
+   "code": "https://github.com/leonmakise/ProRes",
+   "trained_on": "mix",
+   "row": "ProRes",
+   "file": "dbis-ProRes.safetensors",
+   "store": "float32",
+   "sha256": "f68c9cef42304887a84a3967f0baa62dc5f98dd6225334993b23e4ba2713c2e6",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ProRes/dbis-ProRes.safetensors",
+   "bytes": 1484974564,
+   "authors_gopro_psnr": 27.007,
+   "license": "MIT, Copyright (c) 2023 Jiaqi Ma (vitdet_utils.py from detectron2, Apache-2.0)",
+   "port": "prores",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.2803,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 26.98507690617447,
+     "psnr_authors_report": 26.98507690617447,
+     "psnr_now": 26.98517,
+     "frames_used": "all",
+     "per_frame": [
+      26.4246,
+      26.8415,
+      27.6895
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 26.98507690617447,
+    "psnr_dbis": 26.98507690617447,
+    "frames": 3,
+    "preset": "whole frame resized to 448x448 (Pillow bicubic), bicubic back; fp16 autocast (benchmark precision)"
+   },
+   "gopro_psnr": 27.007,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 4450342439
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ProRes, mix weights",
+  "row_key": "ProRes",
+  "source": "ProRes",
+  "checkpoint": "prores_vitl_pretrained_sl1_mprnetprompt_add/checkpoint-49.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ProRes"
+  },
+  "all_models": [
+   "dbis-ProRes"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 4450342439,
+   "dbis": 1484974564,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 27.007,
+   "dbis": 27.007,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

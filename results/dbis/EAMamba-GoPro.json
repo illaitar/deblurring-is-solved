@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-EAMamba": {
+   "kind": "dbis",
+   "source": "EAMamba-GoPro",
+   "method": "EAMamba",
+   "venue": "ICCV 2025",
+   "paper": "EAMamba: Efficient All-Around Vision State Space Model for Image Restoration",
+   "code": "https://github.com/daidaijr/EAMamba",
+   "trained_on": "GoPro",
+   "row": "EAMamba",
+   "file": "dbis-EAMamba.safetensors",
+   "store": "float32",
+   "sha256": "e06e4aeddffb0a9cbb5577ee8b835ed7248a3ca0e1a1dd945c2988e90a18d4b4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-EAMamba/dbis-EAMamba.safetensors",
+   "bytes": 101354848,
+   "authors_gopro_psnr": 33.5754,
+   "license": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "port": "eamamba",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8952,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.368918100992836,
+     "psnr_authors_report": 34.368902842203774,
+     "psnr_now": 34.36892,
+     "frames_used": "all",
+     "per_frame": [
+      34.332,
+      33.9857,
+      34.7891
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 2.4616718292236328e-05,
+    "psnr_authors": 34.368902842203774,
+    "psnr_dbis": 34.368918100992836,
+    "frames": 3,
+    "preset": "whole frame, fp32, replicate pad to 8 (none needed at 1280x720)"
+   },
+   "gopro_psnr": 33.5754,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 771.81,
+   "authors_bytes": null
+  },
+  "dbisf-EAMamba": {
+   "kind": "dbisf",
+   "source": "EAMamba-GoPro",
+   "method": "EAMamba",
+   "venue": "ICCV 2025",
+   "paper": "EAMamba: Efficient All-Around Vision State Space Model for Image Restoration",
+   "code": "https://github.com/daidaijr/EAMamba",
+   "trained_on": "GoPro",
+   "row": "EAMamba",
+   "file": "dbisf-EAMamba.wpk",
+   "store": "qc128",
+   "sha256": "1303e8dfea8d4680e40b6ddaa6e21665da4d60dcbb10e10ae6ef1e96113e2291",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-EAMamba/dbisf-EAMamba.wpk",
+   "bytes": 29430069,
+   "authors_gopro_psnr": 33.5754,
+   "license": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "port": "eamamba",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8775,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00188,
+   "gopro_psnr": 33.57352,
+   "sets_delta_db": {
+    "gopro": -0.00188,
+    "reds_val": -0.0043,
+    "bsd2": -0.00235,
+    "dvd": 0.00028,
+    "realblur_j": -0.00492,
+    "realblur_r": -0.00599,
+    "gsblur": 0.00045,
+    "miore": -0.00381
+   },
+   "latency_ms": 166.894,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 771.81,
+   "latency_source": "same node",
+   "authors_bytes": 406300000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "EAMamba, GoPro weights",
+  "row_key": "EAMamba",
+  "source": "EAMamba-GoPro",
+  "checkpoint": "gopro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-EAMamba",
+   "dbisf": "dbisf-EAMamba"
+  },
+  "all_models": [
+   "dbis-EAMamba",
+   "dbisf-EAMamba"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 771.81,
+   "dbis": null,
+   "dbisf": 166.894
+  },
+  "weights_bytes": {
+   "authors": 406300000,
+   "dbis": 101354848,
+   "dbisf": 29430069
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.5754,
+   "dbis": 33.5754,
+   "dbisf": 33.57352
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

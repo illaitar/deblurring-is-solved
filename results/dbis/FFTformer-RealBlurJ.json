@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-FFTformer-RealBlurJ": {
+   "kind": "dbis",
+   "source": "FFTformer-RealBlurJ",
+   "method": "FFTformer",
+   "venue": "CVPR 2023",
+   "paper": "Efficient Frequency Domain-based Transformers for High-Quality Image Deblurring",
+   "code": "https://github.com/kkkls/FFTformer",
+   "trained_on": "RealBlur-J",
+   "row": "FFTformer@RealBlurJ",
+   "file": "dbis-FFTformer-RealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "3918ddc2ec2ed246869cb0c42d770607431bffac60118c0a9fba6aac0672a6ac",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-FFTformer-RealBlurJ/dbis-FFTformer-RealBlurJ.safetensors",
+   "bytes": 66298472,
+   "authors_gopro_psnr": 24.0838,
+   "license": "MIT, Copyright (c) 2023 kkkls",
+   "port": "fftformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 21.4405,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.76257461228436,
+    "psnr_dbis": 34.76257461228436,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32 (adapter fastbl.b_fftformer / nb_special.b_idblau), fp32; ID-Blau: input-0.5 / output+0.5 (offset=0.5)"
+   },
+   "gopro_psnr": 24.0838,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 732.013,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FFTformer, RealBlur-J weights",
+  "row_key": "FFTformer@RealBlurJ",
+  "source": "FFTformer-RealBlurJ",
+  "checkpoint": "net_g_Realblur_J.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-FFTformer-RealBlurJ"
+  },
+  "all_models": [
+   "dbis-FFTformer-RealBlurJ"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 732.013,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 66298472,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.0838,
+   "dbis": 24.0838,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

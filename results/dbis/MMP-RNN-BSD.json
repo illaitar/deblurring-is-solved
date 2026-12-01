@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-MMP-RNN-BSD2": {
+   "kind": "dbis",
+   "source": "MMP-RNN-BSD",
+   "method": "MMP-RNN",
+   "venue": "ECCV 2022",
+   "paper": "Efficient Video Deblurring Guided by Motion Magnitude",
+   "code": "https://github.com/sollynoay/MMP-RNN",
+   "trained_on": "BSD2",
+   "row": "MMP-RNN@BSD2",
+   "file": "dbis-MMP-RNN-BSD2.safetensors",
+   "store": "float32",
+   "sha256": "6170c69820ef947fb27c13b28abe8f38eda410850bc3d8bfb1f447aaaa15d73f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MMP-RNN-BSD2/dbis-MMP-RNN-BSD2.safetensors",
+   "bytes": 16365880,
+   "authors_gopro_psnr": 25.8731,
+   "license": "MIT, Copyright (c) 2022 Yusheng Wang",
+   "port": "mmprnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 24.4427,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.0728836059570312e-06,
+    "psnr_authors": 30.137693405151367,
+    "psnr_dbis": 30.1376953125,
+    "frames": 8,
+    "preset": "whole frame, one pass over the sequence (window None), fp32"
+   },
+   "gopro_psnr": 25.8731,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 20.008,
+   "authors_latency_ms": 21.043,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MMP-RNN, BSD2 weights",
+  "row_key": "MMP-RNN@BSD2",
+  "source": "MMP-RNN-BSD",
+  "checkpoint": "BSD_model_best.pth.tar",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MMP-RNN-BSD2"
+  },
+  "all_models": [
+   "dbis-MMP-RNN-BSD2"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 21.043,
+   "dbis": 20.008,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 16365880,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 25.8731,
+   "dbis": 25.8731,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

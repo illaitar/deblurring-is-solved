@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-ConvIR-L-RSBlur": {
+   "kind": "dbis",
+   "source": "ConvIR-L-RSBlur",
+   "method": "ConvIR-L",
+   "venue": "IEEE TPAMI 2024",
+   "paper": "Revitalizing Convolutional Network for Image Restoration",
+   "code": "https://github.com/c-yn/ConvIR",
+   "trained_on": "RSBlur",
+   "row": "ConvIR-L@RSBlur",
+   "file": "dbis-ConvIR-L-RSBlur.safetensors",
+   "store": "float32",
+   "sha256": "716102ec17239a8f886262f6887cf9285dc141152141ccdc41917586e97d522b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ConvIR-L-RSBlur/dbis-ConvIR-L-RSBlur.safetensors",
+   "bytes": 59427716,
+   "authors_gopro_psnr": 27.8099,
+   "license": "MIT, Copyright (c) 2024 Yuning Cui",
+   "port": "convir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.4981,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.97861288195927,
+    "psnr_dbis": 33.97861288195927,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32, fp16 autocast (benchmark meta.json precision fp16)"
+   },
+   "gopro_psnr": 27.8099,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 45.316604897379875,
+   "authors_latency_ms": 45.02254817634821,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ConvIR-L, RSBlur weights",
+  "row_key": "ConvIR-L@RSBlur",
+  "source": "ConvIR-L-RSBlur",
+  "checkpoint": "convir_rsblur.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ConvIR-L-RSBlur"
+  },
+  "all_models": [
+   "dbis-ConvIR-L-RSBlur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 45.02254817634821,
+   "dbis": 45.316604897379875,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 59427716,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 27.8099,
+   "dbis": 27.8099,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

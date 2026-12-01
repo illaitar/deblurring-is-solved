@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-MVSSM-DVD": {
+   "kind": "dbis",
+   "source": "MVSSM-DVD",
+   "method": "MVSSM",
+   "venue": "CVPR 2026 Findings",
+   "paper": "Motion-aware Visual State Space Model for Efficient Video Deblurring",
+   "code": "https://github.com/Frank-Zhou-01/MVSSM",
+   "trained_on": "DVD",
+   "row": "MVSSM@DVD",
+   "file": "dbis-MVSSM-DVD.safetensors",
+   "store": "float32",
+   "sha256": "9065d456e27f6de50544fb9d4a48602f3debb9b49793203cf2fbb5668cc22438",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MVSSM-DVD/dbis-MVSSM-DVD.safetensors",
+   "bytes": 51114348,
+   "authors_gopro_psnr": 29.8804,
+   "license": "MIT (stated in the README; no LICENSE file, no copyright line)",
+   "port": "mvssm",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 30.171,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 4.470348358154297e-06,
+    "psnr_authors": 34.92441177368164,
+    "psnr_dbis": 34.924415588378906,
+    "frames": 8,
+    "preset": "whole frame, 35-frame clips without overlap (last clip end-aligned, its new frames kept), replicate pad to 64, fp32"
+   },
+   "gopro_psnr": 29.8804,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MVSSM, DVD weights",
+  "row_key": "MVSSM@DVD",
+  "source": "MVSSM-DVD",
+  "checkpoint": "DVD.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MVSSM-DVD"
+  },
+  "all_models": [
+   "dbis-MVSSM-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 51114348,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.8804,
+   "dbis": 29.8804,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

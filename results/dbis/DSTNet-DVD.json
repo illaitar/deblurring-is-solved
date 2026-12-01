@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-DSTNet-DVD": {
+   "kind": "dbis",
+   "source": "DSTNet-DVD",
+   "method": "DSTNet",
+   "venue": "CVPR 2023",
+   "paper": "Deep Discriminative Spatial and Temporal Network for Efficient Video Deblurring",
+   "code": "https://github.com/xuboming8/DSTNet",
+   "trained_on": "DVD",
+   "row": null,
+   "file": "dbis-DSTNet-DVD.safetensors",
+   "store": "float32",
+   "sha256": "6fe15682b3fdc3a9aaaaa1bf9c43d416d633aee98d4769f03b25ef96ebbc967c",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DSTNet-DVD/dbis-DSTNet-DVD.safetensors",
+   "bytes": 29836044,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2023 hippopmonkey",
+   "port": "dstnetplus",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 31.0186,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.872414033748676,
+    "psnr_dbis": 34.872414033748676,
+    "frames": 8,
+    "preset": "whole frame, float32, non-overlapping clips: DSTNet 30 (DVD weights 25); DSTNet+ GoPro 50 with frame_chunk 10, BSD 30, DVD 25"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DSTNet, DVD weights",
+  "row_key": null,
+  "source": "DSTNet-DVD",
+  "checkpoint": "DVD.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DSTNet-DVD"
+  },
+  "all_models": [
+   "dbis-DSTNet-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 29836044,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

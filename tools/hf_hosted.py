@@ -17,8 +17,12 @@ sys.path.insert(0, str(ROOT))
 import dbis  # noqa: E402
 
 url = f"https://huggingface.co/api/models/{dbis.HF_REPO}/tree/main?recursive=true"
-with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "dbis-site-builder"}), timeout=60) as r:
-    tree = json.load(r)
+tree = []
+while url:                      # 01.12: the listing comes in pages (about 1,000 entries); the next one is in the Link header
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "dbis-site-builder"}), timeout=60) as r:
+        tree += json.load(r)
+        nxt = [p.split(";")[0].strip(" <>") for p in (r.headers.get("Link") or "").split(",") if 'rel="next"' in p]
+    url = nxt[0] if nxt else None
 size = {x["path"]: (x.get("lfs") or {}).get("size", x.get("size")) for x in tree if x.get("type") == "file"}
 hosted = {}
 for name, m in sorted(dbis.MODELS.items()):

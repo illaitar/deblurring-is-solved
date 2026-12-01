@@ -10,8 +10,9 @@ name = "deblurring-is-solved"
 version = "0.3.0"
 description = "Deblurring networks of the 'deblurring is solved?' benchmark in plain PyTorch: dbis gives the authors' outputs, dbisf runs faster"
 readme = "PACKAGE.md"
-# our code MIT; the ported parts keep their terms (NOTICE): BSSTNet's ProPainter blocks are non-commercial
-license = "MIT AND Apache-2.0 AND BSD-3-Clause AND LicenseRef-S-Lab-1.0"
+# our code MIT; every ported network keeps the terms of its authors' code (NOTICE, hf/dbis/licenses/): permissive,
+# GPL/AGPL, non-commercial (CC BY-NC, Academic Public License, S-Lab, Pi-Lab) and code with no license stated
+license = "MIT AND LicenseRef-dbis-ported-networks"
 license-files = ["LICENSE", "NOTICE", "hf/dbis/licenses/*.txt"]
 requires-python = ">=3.9"
 dependencies = ["torch", "numpy", "safetensors", "zstandard", "pillow"]
@@ -37,7 +38,7 @@ include = ["dbis*"]
 exclude = ["*.__pycache__"]
 
 [tool.setuptools.package-data]
-dbis = ["train_configs.json"]
+dbis = ["train_configs.json", "dfpir/*.pt"]    # 01.12: DFPIR's text code (CLIP embedding of its deblur prompt)
 
 [tool.pytest.ini_options]
 pythonpath = ["."]          # `pytest tests/test_losses.py` from the repository root imports dbis from here

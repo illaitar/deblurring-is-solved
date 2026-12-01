@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-RealTimeVDBLR-DVD": {
+   "kind": "dbis",
+   "source": "RealTime_VDBLR-DVD",
+   "method": "RT-VDBLR",
+   "venue": "Pacific Graphics 2022",
+   "paper": "Real-Time Video Deblurring via Lightweight Motion Compensation",
+   "code": "https://github.com/codeslake/RealTime_VDBLR",
+   "trained_on": "DVD",
+   "row": "RealTime_VDBLR@DVD",
+   "file": "dbis-RealTimeVDBLR-DVD.safetensors",
+   "store": "float32",
+   "sha256": "88fa968ee18d77fed3a56702f5b6ae0ba1a949103b88d55b4239676b89fa58ff",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RealTimeVDBLR-DVD/dbis-RealTimeVDBLR-DVD.safetensors",
+   "bytes": 4157900,
+   "authors_gopro_psnr": 28.4136,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3.0)",
+   "port": "rtvdblr",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 28.0654,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 9.500980377197266e-05,
+    "psnr_authors": 28.944549053210658,
+    "psnr_dbis": 28.944548934680974,
+    "frames": 8,
+    "preset": "whole frame, fp32, frame j from frames j-2..j+2 (clamped) + previous output, state from frame 0"
+   },
+   "gopro_psnr": 28.4136,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 83.896,
+   "authors_latency_ms": 11.522,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RT-VDBLR, DVD weights",
+  "row_key": "RealTime_VDBLR@DVD",
+  "source": "RealTime_VDBLR-DVD",
+  "checkpoint": "MTU2_DVD.pytorch",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RealTimeVDBLR-DVD"
+  },
+  "all_models": [
+   "dbis-RealTimeVDBLR-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 11.522,
+   "dbis": 83.896,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 4157900,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.4136,
+   "dbis": 28.4136,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

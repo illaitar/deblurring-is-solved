@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-RestoreVAR": {
+   "kind": "dbis",
+   "source": "RestoreVAR",
+   "method": "RestoreVAR",
+   "venue": "ICLR 2026",
+   "paper": "RestoreVAR: Visual Autoregressive Generation for All-in-One Image Restoration",
+   "code": "https://github.com/sudraj2002/RestoreVAR",
+   "trained_on": "mix",
+   "row": "RestoreVAR",
+   "file": "dbis-RestoreVAR.safetensors",
+   "store": "float32",
+   "sha256": "85b3c4325a5373e1bda6d2f9012ec1c1e265ae2cabe07d2447e6f92d0f783e3a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RestoreVAR/dbis-RestoreVAR.safetensors",
+   "bytes": 1624505064,
+   "authors_gopro_psnr": 23.6382,
+   "license": "none stated in the repository (all rights reserved by the authors); based on VAR, MIT, Copyright (c) 2024 FoundationVision",
+   "port": "restorevar",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.3219,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 24.055486783925748,
+     "psnr_authors_report": 24.05548916220607,
+     "psnr_now": 24.05549,
+     "frames_used": "all",
+     "per_frame": [
+      23.8121,
+      24.0161,
+      24.3383
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.943941116333008e-06,
+    "psnr_authors": 24.05548916220607,
+    "psnr_dbis": 24.055486783925748,
+    "frames": 3,
+    "preset": "whole frame: PIL Lanczos to 512x512 (8-bit), greedy VAR + refiner, PIL Lanczos (float) back; fp32"
+   },
+   "gopro_psnr": 23.6382,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "RestoreVAR, mix weights",
+  "row_key": "RestoreVAR",
+  "source": "RestoreVAR",
+  "checkpoint": "restorevar.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RestoreVAR"
+  },
+  "all_models": [
+   "dbis-RestoreVAR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 1624505064,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.6382,
+   "dbis": 23.6382,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

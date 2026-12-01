@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-MaIR": {
+   "kind": "dbis",
+   "source": "MaIR-GoPro",
+   "method": "MaIR",
+   "venue": "CVPR 2025",
+   "paper": "MaIR: A Locality- and Continuity-Preserving Mamba for Image Restoration",
+   "code": "https://github.com/XLearning-SCU/2025-CVPR-MaIR",
+   "trained_on": "GoPro",
+   "row": "MaIR",
+   "file": "dbis-MaIR.safetensors",
+   "store": "float32",
+   "sha256": "bdc02f187371d05563dc36d5ad898100e7db319197fb4ceb237593f008986e76",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MaIR/dbis-MaIR.safetensors",
+   "bytes": 105280672,
+   "authors_gopro_psnr": 33.6856,
+   "license": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "port": "mair",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7542,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 34.3487803141276,
+     "psnr_authors_report": 34.34886932373047,
+     "psnr_now": 34.34878,
+     "frames_used": "all",
+     "per_frame": [
+      34.2459,
+      34.0026,
+      34.7979
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.000732421875,
+    "psnr_authors": 34.34886932373047,
+    "psnr_dbis": 34.3487803141276,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (benchmark precision; Mamba scan in fp32 as the authors cast it), replicate pad to 8 (none at 1280x720)"
+   },
+   "gopro_psnr": 33.6856,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 19870.0,
+   "authors_latency_ms": 14540.7,
+   "authors_bytes": null
+  },
+  "dbisf-MaIR": {
+   "kind": "dbisf",
+   "source": "MaIR-GoPro",
+   "method": "MaIR",
+   "venue": "CVPR 2025",
+   "paper": "MaIR: A Locality- and Continuity-Preserving Mamba for Image Restoration",
+   "code": "https://github.com/XLearning-SCU/2025-CVPR-MaIR",
+   "trained_on": "GoPro",
+   "row": "MaIR",
+   "file": "dbisf-MaIR.wpk",
+   "store": "qc128",
+   "sha256": "53d756055479f68b0e3e143112e0754e593ec0e198a01dddc11bbd12da8cb517",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MaIR/dbisf-MaIR.wpk",
+   "bytes": 31186564,
+   "authors_gopro_psnr": 33.6856,
+   "license": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "port": "mair",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7558,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00111,
+   "gopro_psnr": 33.68671,
+   "sets_delta_db": {
+    "gopro": 0.00111,
+    "reds_val": -0.0022,
+    "bsd2": 0.00269,
+    "dvd": 0.00063,
+    "realblur_j": 0.00011,
+    "realblur_r": -0.00076,
+    "gsblur": -0.00014,
+    "miore": 0.00886
+   },
+   "latency_ms": 622.7,
+   "dbis_latency_ms": 19870.0,
+   "authors_latency_ms": 14540.7,
+   "latency_source": "same node",
+   "authors_bytes": 105540000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MaIR, GoPro weights",
+  "row_key": "MaIR",
+  "source": "MaIR-GoPro",
+  "checkpoint": "MaIR_MotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MaIR",
+   "dbisf": "dbisf-MaIR"
+  },
+  "all_models": [
+   "dbis-MaIR",
+   "dbisf-MaIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 14540.7,
+   "dbis": 19870.0,
+   "dbisf": 622.7
+  },
+  "weights_bytes": {
+   "authors": 105540000,
+   "dbis": 105280672,
+   "dbisf": 31186564
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.6856,
+   "dbis": 33.6856,
+   "dbisf": 33.68671
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

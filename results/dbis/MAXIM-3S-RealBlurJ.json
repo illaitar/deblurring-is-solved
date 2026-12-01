@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-MAXIM-3S-RealBlurJ": {
+   "kind": "dbis",
+   "source": "MAXIM-3S-RealBlurJ",
+   "method": "MAXIM",
+   "venue": "CVPR 2022",
+   "paper": "MAXIM: Multi-Axis MLP for Image Processing",
+   "code": "https://github.com/google-research/maxim",
+   "trained_on": "RealBlur-J",
+   "row": "MAXIM-3S@RealBlurJ",
+   "file": "dbis-MAXIM-3S-RealBlurJ.safetensors",
+   "store": "float32",
+   "sha256": "bcbbff3ac5743db84e56a4246c35635ad6020f29eda91bccb3f522d458e7dff5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MAXIM-3S-RealBlurJ/dbis-MAXIM-3S-RealBlurJ.safetensors",
+   "bytes": 89254372,
+   "authors_gopro_psnr": 24.5367,
+   "license": "Apache-2.0, Copyright 2022 Google LLC",
+   "port": "maxim",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.4553,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 2.5510787963867188e-05,
+    "psnr_authors": 34.074606654892044,
+    "psnr_dbis": 34.07460310147866,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32; run_eval.py size handling: reflect pad to even, symmetric reflect pad to a multiple of 64, last stage / full scale output, centre crop"
+   },
+   "gopro_psnr": 24.5367,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 148.706,
+   "authors_latency_ms": 427.56,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MAXIM, RealBlur-J weights",
+  "row_key": "MAXIM-3S@RealBlurJ",
+  "source": "MAXIM-3S-RealBlurJ",
+  "checkpoint": "checkpoint.npz",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MAXIM-3S-RealBlurJ"
+  },
+  "all_models": [
+   "dbis-MAXIM-3S-RealBlurJ"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 427.56,
+   "dbis": 148.706,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 89254372,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.5367,
+   "dbis": 24.5367,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

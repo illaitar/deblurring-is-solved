@@ -1,0 +1,125 @@
+{
+ "models": {
+  "dbis-MIMO-UNetPlus": {
+   "kind": "dbis",
+   "source": "MIMO-UNetPlus",
+   "method": "MIMO-UNet+",
+   "venue": "ICCV 2021",
+   "paper": "Rethinking Coarse-to-Fine Approach in Single Image Deblurring",
+   "code": "https://github.com/chosj95/MIMO-UNet",
+   "trained_on": "GoPro",
+   "row": "MIMO-UNetPlus",
+   "file": "dbis-MIMO-UNetPlus.safetensors",
+   "store": "float32",
+   "sha256": "d476a6b366a85a057f8b3947f37e5978f3951df48e79118677ceaf43186bea23",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MIMO-UNetPlus/dbis-MIMO-UNetPlus.safetensors",
+   "bytes": 64488268,
+   "authors_gopro_psnr": 32.4428,
+   "license": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
+   "port": "mimounet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.6003,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 32.29928202260793,
+    "psnr_dbis": 32.29928202260793,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (benchmark precision for all rows), replicate pad to 4"
+   },
+   "gopro_psnr": 32.4428,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 46.544374024961144,
+   "authors_latency_ms": 46.084599453024566,
+   "authors_bytes": null
+  },
+  "dbisf-MIMO-UNetPlus": {
+   "kind": "dbisf",
+   "source": "MIMO-UNetPlus",
+   "method": "MIMO-UNet+",
+   "venue": "ICCV 2021",
+   "paper": "Rethinking Coarse-to-Fine Approach in Single Image Deblurring",
+   "code": "https://github.com/chosj95/MIMO-UNet",
+   "trained_on": "GoPro",
+   "row": "MIMO-UNetPlus",
+   "file": "dbisf-MIMO-UNetPlus.wpk",
+   "store": "qc32",
+   "sha256": "07de7a83ac7f088bab64fb310d0ad7bd9b76550a17b52c202679e569b2117052",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MIMO-UNetPlus/dbisf-MIMO-UNetPlus.wpk",
+   "bytes": 14542409,
+   "authors_gopro_psnr": 32.4428,
+   "license": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
+   "port": "mimounet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.5455,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00477,
+   "gopro_psnr": 32.43803,
+   "sets_delta_db": {
+    "gopro": -0.00477,
+    "reds_val": 0.02027,
+    "bsd2": 0.06622,
+    "dvd": 0.00377,
+    "realblur_j": 0.01502,
+    "realblur_r": 0.00285,
+    "gsblur": 0.04467,
+    "miore": 0.05052
+   },
+   "latency_ms": 38.76429999945685,
+   "dbis_latency_ms": 46.544374024961144,
+   "authors_latency_ms": 46.084599453024566,
+   "latency_source": "same node",
+   "authors_bytes": 64590000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MIMO-UNet+, GoPro weights",
+  "row_key": "MIMO-UNetPlus",
+  "source": "MIMO-UNetPlus",
+  "checkpoint": "MIMO-UNetPlus.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MIMO-UNetPlus",
+   "dbisf": "dbisf-MIMO-UNetPlus"
+  },
+  "all_models": [
+   "dbis-MIMO-UNetPlus",
+   "dbisf-MIMO-UNetPlus"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 46.084599453024566,
+   "dbis": 46.544374024961144,
+   "dbisf": 38.76429999945685
+  },
+  "weights_bytes": {
+   "authors": 64590000,
+   "dbis": 64488268,
+   "dbisf": 14542409
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.4428,
+   "dbis": 32.4428,
+   "dbisf": 32.43803
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

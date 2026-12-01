@@ -1,0 +1,125 @@
+{
+ "models": {
+  "dbis-IDBlau-MIMO-UNetPlus": {
+   "kind": "dbis",
+   "source": "IDBlau-MIMO-UNetPlus",
+   "method": "MIMO-UNet+ + ID-Blau",
+   "venue": "CVPR 2024",
+   "paper": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+   "code": "https://github.com/plusgood-steven/ID-Blau",
+   "trained_on": "GoPro",
+   "row": "IDBlau-MIMO-UNetPlus",
+   "file": "dbis-IDBlau-MIMO-UNetPlus.safetensors",
+   "store": "float32",
+   "sha256": "e4d0a39c5da15c8f5fb3769e84b8fb961ad8221d0a25cfcf8d85f92d1080ce45",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-IDBlau-MIMO-UNetPlus/dbis-IDBlau-MIMO-UNetPlus.safetensors",
+   "bytes": 64488284,
+   "authors_gopro_psnr": 32.9309,
+   "license": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
+   "port": "mimounet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.1414,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 32.29928202260793,
+    "psnr_dbis": 32.29928202260793,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (benchmark precision for all rows), replicate pad to 4"
+   },
+   "gopro_psnr": 32.9309,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 46.558556030504405,
+   "authors_latency_ms": 45.9184650098905,
+   "authors_bytes": null
+  },
+  "dbisf-IDBlau-MIMO-UNetPlus": {
+   "kind": "dbisf",
+   "source": "IDBlau-MIMO-UNetPlus",
+   "method": "MIMO-UNet+ + ID-Blau",
+   "venue": "CVPR 2024",
+   "paper": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+   "code": "https://github.com/plusgood-steven/ID-Blau",
+   "trained_on": "GoPro",
+   "row": "IDBlau-MIMO-UNetPlus",
+   "file": "dbisf-IDBlau-MIMO-UNetPlus.wpk",
+   "store": "qc32",
+   "sha256": "b928368fe9d65f3f3c3c7c0aad28782aa93ab38ecad232abd2c47c508fa6afa3",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-IDBlau-MIMO-UNetPlus/dbisf-IDBlau-MIMO-UNetPlus.wpk",
+   "bytes": 14526470,
+   "authors_gopro_psnr": 32.9309,
+   "license": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
+   "port": "mimounet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.1038,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00996,
+   "gopro_psnr": 32.92094,
+   "sets_delta_db": {
+    "gopro": -0.00996,
+    "reds_val": -0.01197,
+    "bsd2": -0.01907,
+    "dvd": -0.0166,
+    "realblur_j": 0.01684,
+    "realblur_r": -0.00781,
+    "gsblur": 0.02213,
+    "miore": 0.0214
+   },
+   "latency_ms": 38.822006434202194,
+   "dbis_latency_ms": 46.558556030504405,
+   "authors_latency_ms": 45.9184650098905,
+   "latency_source": "same node",
+   "authors_bytes": 64690000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MIMO-UNet+ + ID-Blau, GoPro weights",
+  "row_key": "IDBlau-MIMO-UNetPlus",
+  "source": "IDBlau-MIMO-UNetPlus",
+  "checkpoint": "MIMO_UNetPlus_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-IDBlau-MIMO-UNetPlus",
+   "dbisf": "dbisf-IDBlau-MIMO-UNetPlus"
+  },
+  "all_models": [
+   "dbis-IDBlau-MIMO-UNetPlus",
+   "dbisf-IDBlau-MIMO-UNetPlus"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 45.9184650098905,
+   "dbis": 46.558556030504405,
+   "dbisf": 38.822006434202194
+  },
+  "weights_bytes": {
+   "authors": 64690000,
+   "dbis": 64488284,
+   "dbisf": 14526470
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.9309,
+   "dbis": 32.9309,
+   "dbisf": 32.92094
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

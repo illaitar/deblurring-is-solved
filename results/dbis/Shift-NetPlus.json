@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-Shift-NetPlus": {
+   "kind": "dbis",
+   "source": "Shift-NetPlus",
+   "method": "Shift-Net+",
+   "venue": "CVPR 2023",
+   "paper": "A Simple Baseline for Video Restoration with Grouped Spatial-temporal Shift",
+   "code": "https://github.com/dasongli1/Shift-Net",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbis-Shift-NetPlus.safetensors",
+   "store": "float32",
+   "sha256": "490e2a78269691bc7e663cf918a8a93db300849f41730124b50d0b96a2e8b0ed",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Shift-NetPlus/dbis-Shift-NetPlus.safetensors",
+   "bytes": 52247580,
+   "authors_gopro_psnr": null,
+   "license": "none stated (the repository has no LICENSE file)",
+   "port": "shiftnet",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.4152,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.87904739379883,
+     "psnr_authors_report": 34.87904739379883,
+     "psnr_now": 34.87905,
+     "frames_used": "all",
+     "per_frame": [
+      32.8248,
+      36.2812,
+      35.8213,
+      28.2508,
+      36.7947,
+      36.4424,
+      38.0876,
+      34.5297
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.87904739379883,
+    "psnr_dbis": 34.87904739379883,
+    "frames": 8,
+    "preset": "fp16 (net.half()), whole frame, windows of 52 inputs -> 48 outputs, edge frame repeated 2x in time"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 3049.767,
+   "authors_bytes": null
+  },
+  "dbisf-Shift-NetPlus": {
+   "kind": "dbisf",
+   "source": "Shift-NetPlus",
+   "method": "Shift-Net+",
+   "venue": "CVPR 2023",
+   "paper": "A Simple Baseline for Video Restoration with Grouped Spatial-temporal Shift",
+   "code": "https://github.com/dasongli1/Shift-Net",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbisf-Shift-NetPlus.wpk",
+   "store": "qc32",
+   "sha256": "31fa9b3b0812cc52ac5821e5add15576f69c89009d1c7da468f3868ed82f53d3",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Shift-NetPlus/dbisf-Shift-NetPlus.wpk",
+   "bytes": 12962402,
+   "authors_gopro_psnr": null,
+   "license": "none stated (the repository has no LICENSE file)",
+   "port": "shiftnet",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.3919,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.00985,
+   "gopro_psnr": 35.63562,
+   "sets_delta_db": {
+    "gopro": -0.00985,
+    "reds_val": 0.00068,
+    "bsd2": -0.00283,
+    "dvd": 0.0062
+   },
+   "latency_ms": 1183.84,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 3049.767,
+   "latency_source": "leaderboard",
+   "authors_bytes": 53060000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "Shift-Net+, GoPro weights",
+  "row_key": null,
+  "source": "Shift-NetPlus",
+  "checkpoint": "net_gopro_deblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-Shift-NetPlus",
+   "dbisf": "dbisf-Shift-NetPlus"
+  },
+  "all_models": [
+   "dbis-Shift-NetPlus",
+   "dbisf-Shift-NetPlus"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 3049.767,
+   "dbis": null,
+   "dbisf": 1183.84
+  },
+  "weights_bytes": {
+   "authors": 53060000,
+   "dbis": 52247580,
+   "dbisf": 12962402
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": 35.63562
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

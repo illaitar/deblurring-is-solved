@@ -71,8 +71,14 @@ def main(argv=None):
         path = a.out / m["file"]
         if m["store"] == "float32":
             from safetensors.torch import save_file
+            # 01.12: a tensor that several modules share (MPRNet's one PReLU in many blocks) is written once per name
+            seen, flat = set(), {}
+            for k, v in sd.items():
+                ptr = v.untyped_storage().data_ptr() if v.numel() else None
+                flat[k] = v.clone().contiguous() if ptr in seen else v
+                seen.add(ptr)
             # one metadata key: safetensors keeps metadata in a hash map, so several keys come out in a random order
-            save_file(sd, str(path), metadata={"dbis": json.dumps({**meta, "model": name}, sort_keys=True)})
+            save_file(flat, str(path), metadata={"dbis": json.dumps({**meta, "model": name}, sort_keys=True)})
         elif re.fullmatch(r"(qc|q)\d+|f16", m["store"]):
             from . import wpack   # zstandard is needed only here (dbisf files)
             tier, s = ("f16", 128) if m["store"] == "f16" else re.fullmatch(r"(qc|q)(\d+)", m["store"]).groups()

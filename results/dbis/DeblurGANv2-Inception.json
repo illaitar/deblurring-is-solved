@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-DeblurGANv2-Inception": {
+   "kind": "dbis",
+   "source": "DeblurGANv2-Inception",
+   "method": "DeblurGAN-v2",
+   "venue": "ICCV 2019",
+   "paper": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "code": "https://github.com/VITA-Group/DeblurGANv2",
+   "trained_on": "GoPro+DVD+NFS (mix)",
+   "row": "DeblurGANv2-Inception",
+   "file": "dbis-DeblurGANv2-Inception.safetensors",
+   "store": "float32",
+   "sha256": "cb333cb4b293120570fe6ed61c187daa1679548f34840b4290b5756794f9e2af",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeblurGANv2-Inception/dbis-DeblurGANv2-Inception.safetensors",
+   "bytes": 143630092,
+   "authors_gopro_psnr": 29.2134,
+   "license": "BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang",
+   "port": "deblurganv2",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.9344,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 29.809147173313317,
+     "psnr_authors_report": 29.809147173313317,
+     "psnr_now": 29.80915,
+     "frames_used": "all",
+     "per_frame": [
+      29.5997,
+      29.2458,
+      30.582
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 29.809147173313317,
+    "psnr_dbis": 29.809147173313317,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32, fp32, batch 1"
+   },
+   "gopro_psnr": 29.2134,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 7.93872307986021,
+   "authors_latency_ms": 7.907658815383911,
+   "authors_bytes": 244480361
+  },
+  "dbisf-DeblurGANv2-Inception": {
+   "kind": "dbisf",
+   "source": "DeblurGANv2-Inception",
+   "method": "DeblurGAN-v2",
+   "venue": "ICCV 2019",
+   "paper": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "code": "https://github.com/VITA-Group/DeblurGANv2",
+   "trained_on": "GoPro+DVD+NFS (mix)",
+   "row": "DeblurGANv2-Inception",
+   "file": "dbisf-DeblurGANv2-Inception.wpk",
+   "store": "qc64",
+   "sha256": "4ae9a4bf0e72882ff96747aa12b2a8691fa38a9582933f8b3e426e51e28601ac",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeblurGANv2-Inception/dbisf-DeblurGANv2-Inception.wpk",
+   "bytes": 36886893,
+   "authors_gopro_psnr": 29.2134,
+   "license": "BSD 3-Clause, Copyright (c) 2019, Orest Kupyn, Tetiana Martyniuk, Junru Wu and Zhangyang Wang",
+   "port": "deblurganv2",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 25.9227,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00567,
+   "gopro_psnr": 29.21907,
+   "sets_delta_db": {
+    "gopro": 0.00567,
+    "reds_val": 0.00325,
+    "bsd2": 0.00259,
+    "dvd": 0.00321,
+    "realblur_j": 0.00267,
+    "realblur_r": 0.01704,
+    "gsblur": 0.00157,
+    "miore": 0.01616
+   },
+   "latency_ms": 6.628925912082195,
+   "dbis_latency_ms": 7.93872307986021,
+   "authors_latency_ms": 7.907658815383911,
+   "latency_source": "same node",
+   "authors_bytes": 244480000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DeblurGAN-v2, GoPro+DVD+NFS (mix) weights",
+  "row_key": "DeblurGANv2-Inception",
+  "source": "DeblurGANv2-Inception",
+  "checkpoint": "fpn_inception.h5",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeblurGANv2-Inception",
+   "dbisf": "dbisf-DeblurGANv2-Inception"
+  },
+  "all_models": [
+   "dbis-DeblurGANv2-Inception",
+   "dbisf-DeblurGANv2-Inception"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 7.907658815383911,
+   "dbis": 7.93872307986021,
+   "dbisf": 6.628925912082195
+  },
+  "weights_bytes": {
+   "authors": 244480361,
+   "dbis": 143630092,
+   "dbisf": 36886893
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.2134,
+   "dbis": 29.2134,
+   "dbisf": 29.21907
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

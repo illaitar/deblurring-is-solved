@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-F-MIMO-RealBlurR": {
+   "kind": "dbis",
+   "source": "FMIMO-UNet-RealBlurR",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "RealBlurR",
+   "row": "F-MIMO@RealBlurR",
+   "file": "dbis-F-MIMO-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "c42b17f898d4ed577bc6a318c6dbd0071f8ab722d9fb4b98b706ccd61a66ebdb",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMO-RealBlurR/dbis-F-MIMO-RealBlurR.safetensors",
+   "bytes": 32735600,
+   "authors_gopro_psnr": 23.3437,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.3728,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 32.9400589317241,
+    "psnr_dbis": 32.94005982619088,
+    "frames": 3,
+    "preset": "F-MIMO*: whole frame (replicate pad to 4), fp32; F-MIMO*_tiled: authors' in-model grids 256/overlap 32 with their linear blend, fp32"
+   },
+   "gopro_psnr": 23.3437,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-F-MIMOtiled-RealBlurR": {
+   "kind": "dbis",
+   "source": "FMIMO-UNet-RealBlurR",
+   "method": "FMIMO-UNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "RealBlurR",
+   "row": "F-MIMO_tiled@RealBlurR",
+   "file": "dbis-F-MIMOtiled-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "5fac4348cd2ef8de5e1182730abd95f9756b82c23e0e56fd645a8099dc2eeb9d",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMOtiled-RealBlurR/dbis-F-MIMOtiled-RealBlurR.safetensors",
+   "bytes": 32735600,
+   "authors_gopro_psnr": 23.634,
+   "license": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "port": "fmimo",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 16.4555,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 32.9400589317241,
+    "psnr_dbis": 32.94005982619088,
+    "frames": 3,
+    "preset": "F-MIMO*: whole frame (replicate pad to 4), fp32; F-MIMO*_tiled: authors' in-model grids 256/overlap 32 with their linear blend, fp32"
+   },
+   "gopro_psnr": 23.634,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FMIMO-UNet, RealBlurR weights",
+  "row_key": "F-MIMO@RealBlurR",
+  "source": "FMIMO-UNet-RealBlurR",
+  "checkpoint": "model_RealBlur_R.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-F-MIMO-RealBlurR"
+  },
+  "all_models": [
+   "dbis-F-MIMO-RealBlurR",
+   "dbis-F-MIMOtiled-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 32735600,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 23.3437,
+   "dbis": 23.3437,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-FGST-DVD": {
+   "kind": "dbis",
+   "source": "FGST-DVD",
+   "method": "FGST",
+   "venue": "ICML 2022",
+   "paper": "Flow-Guided Sparse Transformer for Video Deblurring",
+   "code": "https://github.com/linjing7/VR-Baseline",
+   "trained_on": "DVD",
+   "row": "FGST@DVD",
+   "file": "dbis-FGST-DVD.safetensors",
+   "store": "float32",
+   "sha256": "dead74d8b97d564761b1a580affb6b052cf757e1b974b05330f15a1ce78eded4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-FGST-DVD/dbis-FGST-DVD.safetensors",
+   "bytes": 38784348,
+   "authors_gopro_psnr": 31.0616,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors",
+   "port": "fgst",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 30.7424,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.7518345411178,
+    "psnr_dbis": 33.7518345411178,
+    "frames": 8,
+    "preset": "whole video in one forward pass (window=None), whole frames, replicate pad to 12, fp32"
+   },
+   "gopro_psnr": 31.0616,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 1940.125,
+   "authors_latency_ms": 2062.85,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FGST, DVD weights",
+  "row_key": "FGST@DVD",
+  "source": "FGST-DVD",
+  "checkpoint": "FGST_dvd.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-FGST-DVD"
+  },
+  "all_models": [
+   "dbis-FGST-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 2062.85,
+   "dbis": 1940.125,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 38784348,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.0616,
+   "dbis": 31.0616,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "models": {
+  "dbis-STDANetPP": {
+   "kind": "dbis",
+   "source": "STDANetPP",
+   "method": "STDANet++",
+   "venue": "TCSVT 2025",
+   "paper": "Patch-Based Spatio-Temporal Deformable Attention BiRNN for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDANetPP",
+   "trained_on": "GoPro",
+   "row": "STDANetPP",
+   "file": "dbis-STDANetPP.safetensors",
+   "store": "float32",
+   "sha256": "8e7c92f5ae14bd6ea7ba7d8a552512788e605e12c16da1e73694bac4e97bdff1",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-STDANetPP/dbis-STDANetPP.safetensors",
+   "bytes": 46367428,
+   "authors_gopro_psnr": 28.3592,
+   "license": "MIT, Copyright (c) 2023 huicong zhang (Swin/RVRT parts and Deformable DETR attention as included in that repo)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.4737,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0157470703125,
+    "psnr_authors": 30.24790862450879,
+    "psnr_dbis": 30.24756357829607,
+    "frames": 8,
+    "preset": "STDAN: 5-frame window per output frame, stride 1, end frames repeated, whole frame, fp16 (input blur_gamma on GoPro); STDANet++: 100-frame clips (last end-aligned, overwrites), mirror-extended to even length, whole frame (dbis-STDANetPP) or 256 px patches overlap 20 (dbis-STDANetPPtiled), fp16"
+   },
+   "gopro_psnr": 28.3592,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 35904.494,
+   "authors_bytes": null
+  },
+  "dbis-STDANetPPtiled": {
+   "kind": "dbis",
+   "source": "STDANetPP",
+   "method": "STDANet++",
+   "venue": "TCSVT 2025",
+   "paper": "Patch-Based Spatio-Temporal Deformable Attention BiRNN for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDANetPP",
+   "trained_on": "GoPro",
+   "row": "STDANetPP_tiled",
+   "file": "dbis-STDANetPPtiled.safetensors",
+   "store": "float32",
+   "sha256": "31a57b8df53b63cc80739195b7c97576b57c006a8dd4436bca9ad856cc7524f5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-STDANetPPtiled/dbis-STDANetPPtiled.safetensors",
+   "bytes": 46367436,
+   "authors_gopro_psnr": 35.2865,
+   "license": "MIT, Copyright (c) 2023 huicong zhang (Swin/RVRT parts and Deformable DETR attention as included in that repo)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.4838,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0157470703125,
+    "psnr_authors": 30.24790862450879,
+    "psnr_dbis": 30.24756357829607,
+    "frames": 8,
+    "preset": "STDAN: 5-frame window per output frame, stride 1, end frames repeated, whole frame, fp16 (input blur_gamma on GoPro); STDANet++: 100-frame clips (last end-aligned, overwrites), mirror-extended to even length, whole frame (dbis-STDANetPP) or 256 px patches overlap 20 (dbis-STDANetPPtiled), fp16"
+   },
+   "gopro_psnr": 35.2865,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 40347.276,
+   "authors_bytes": null
+  },
+  "dbisf-STDANetPP": {
+   "kind": "dbisf",
+   "source": "STDANetPP",
+   "method": "STDANet++",
+   "venue": "TCSVT 2025",
+   "paper": "Patch-Based Spatio-Temporal Deformable Attention BiRNN for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDANetPP",
+   "trained_on": "GoPro",
+   "row": "STDANetPP",
+   "file": "dbisf-STDANetPP.wpk",
+   "store": "qc128",
+   "sha256": "b352390c5f1dc0aed516d577ec2a2ea2d92a423bbfad31778e5bd10d72e03b15",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-STDANetPP/dbisf-STDANetPP.wpk",
+   "bytes": 13320945,
+   "authors_gopro_psnr": 28.3592,
+   "license": "MIT, Copyright (c) 2023 huicong zhang (Swin/RVRT parts and Deformable DETR attention as included in that repo)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.4373,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": 0.03917,
+   "gopro_psnr": 28.39837,
+   "sets_delta_db": {
+    "gopro": 0.03917,
+    "reds_val": 0.01213,
+    "bsd2": -0.00737,
+    "dvd": -0.00029
+   },
+   "latency_ms": 5775.61,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 35904.494,
+   "latency_source": "leaderboard",
+   "authors_bytes": 46920000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-STDANetPPtiled": {
+   "kind": "dbisf",
+   "source": "STDANetPP",
+   "method": "STDANet++",
+   "venue": "TCSVT 2025",
+   "paper": "Patch-Based Spatio-Temporal Deformable Attention BiRNN for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDANetPP",
+   "trained_on": "GoPro",
+   "row": "STDANetPP_tiled",
+   "file": "dbisf-STDANetPP.wpk",
+   "store": "qc128",
+   "sha256": "b352390c5f1dc0aed516d577ec2a2ea2d92a423bbfad31778e5bd10d72e03b15",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-STDANetPPtiled/dbisf-STDANetPP.wpk",
+   "bytes": 13320945,
+   "authors_gopro_psnr": 35.2865,
+   "license": "MIT, Copyright (c) 2023 huicong zhang (Swin/RVRT parts and Deformable DETR attention as included in that repo)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.4496,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.00259,
+   "gopro_psnr": 35.28391,
+   "sets_delta_db": {
+    "gopro": -0.00259,
+    "reds_val": -0.00046,
+    "bsd2": -0.00436,
+    "dvd": 0.00104
+   },
+   "latency_ms": 7134.51,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 40347.276,
+   "latency_source": "leaderboard",
+   "authors_bytes": 46920000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "STDANet++, GoPro weights",
+  "row_key": "STDANetPP",
+  "source": "STDANetPP",
+  "checkpoint": "GOPRO.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-STDANetPP",
+   "dbisf": "dbisf-STDANetPP"
+  },
+  "all_models": [
+   "dbis-STDANetPP",
+   "dbis-STDANetPPtiled",
+   "dbisf-STDANetPP",
+   "dbisf-STDANetPPtiled"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 35904.494,
+   "dbis": null,
+   "dbisf": 5775.61
+  },
+  "weights_bytes": {
+   "authors": 46920000,
+   "dbis": 46367428,
+   "dbisf": 13320945
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.3592,
+   "dbis": 28.3592,
+   "dbisf": 28.39837
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

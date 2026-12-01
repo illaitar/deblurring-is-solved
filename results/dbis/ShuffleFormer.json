@@ -1,0 +1,302 @@
+{
+ "models": {
+  "dbis-ShuffleFormer": {
+   "kind": "dbis",
+   "source": "ShuffleFormer",
+   "method": "ShuffleFormer",
+   "venue": "ICML 2023",
+   "paper": "Random Shuffle Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/ShuffleFormer",
+   "trained_on": "GoPro",
+   "row": "ShuffleFormer",
+   "file": "dbis-ShuffleFormer.safetensors",
+   "store": "float32",
+   "sha256": "f498a50bdbee8c6022f29d07d38d3a9019e11d6b5b34b3e83ccf91ac9de66ee4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormer/dbis-ShuffleFormer.safetensors",
+   "bytes": 203164392,
+   "authors_gopro_psnr": 32.9025,
+   "license": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "port": "shuffleformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7913,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.96359174039575,
+     "psnr_authors_report": 33.96359174039575,
+     "psnr_now": 33.96359,
+     "frames_used": "all",
+     "per_frame": [
+      33.8965,
+      33.6419,
+      34.3524
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.96359174039575,
+    "psnr_dbis": 33.96359174039575,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 128, fp16 autocast, repeat 16, seed 0 per frame (dbis-ShuffleFormer); tile 512/32 split-merge, seed once per frame, batch 1 (tiled); repeat 1 (r1)"
+   },
+   "gopro_psnr": 32.9025,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 551.554,
+   "authors_latency_ms": 580.206,
+   "authors_bytes": null
+  },
+  "dbis-ShuffleFormertiled": {
+   "kind": "dbis",
+   "source": "ShuffleFormer",
+   "method": "ShuffleFormer",
+   "venue": "ICML 2023",
+   "paper": "Random Shuffle Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/ShuffleFormer",
+   "trained_on": "GoPro",
+   "row": "ShuffleFormer_tiled",
+   "file": "dbis-ShuffleFormer.safetensors",
+   "store": "float32",
+   "sha256": "f498a50bdbee8c6022f29d07d38d3a9019e11d6b5b34b3e83ccf91ac9de66ee4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormertiled/dbis-ShuffleFormer.safetensors",
+   "bytes": 203164392,
+   "authors_gopro_psnr": 33.3825,
+   "license": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "port": "shuffleformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.8876,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.96359174039575,
+    "psnr_dbis": 33.96359174039575,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 128, fp16 autocast, repeat 16, seed 0 per frame (dbis-ShuffleFormer); tile 512/32 split-merge, seed once per frame, batch 1 (tiled); repeat 1 (r1)"
+   },
+   "gopro_psnr": 33.3825,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 1101.671,
+   "authors_latency_ms": 1333.267,
+   "authors_bytes": null
+  },
+  "dbis-ShuffleFormerr1": {
+   "kind": "dbis",
+   "source": "ShuffleFormer",
+   "method": "ShuffleFormer",
+   "venue": "ICML 2023",
+   "paper": "Random Shuffle Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/ShuffleFormer",
+   "trained_on": "GoPro",
+   "row": "ShuffleFormer_r1",
+   "file": "dbis-ShuffleFormer.safetensors",
+   "store": "float32",
+   "sha256": "f498a50bdbee8c6022f29d07d38d3a9019e11d6b5b34b3e83ccf91ac9de66ee4",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormerr1/dbis-ShuffleFormer.safetensors",
+   "bytes": 203164392,
+   "authors_gopro_psnr": 32.8646,
+   "license": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "port": "shuffleformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7142,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.96359174039575,
+    "psnr_dbis": 33.96359174039575,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 128, fp16 autocast, repeat 16, seed 0 per frame (dbis-ShuffleFormer); tile 512/32 split-merge, seed once per frame, batch 1 (tiled); repeat 1 (r1)"
+   },
+   "gopro_psnr": 32.8646,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 123.435,
+   "authors_latency_ms": 125.832,
+   "authors_bytes": null
+  },
+  "dbisf-ShuffleFormer": {
+   "kind": "dbisf",
+   "source": "ShuffleFormer",
+   "method": "ShuffleFormer",
+   "venue": "ICML 2023",
+   "paper": "Random Shuffle Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/ShuffleFormer",
+   "trained_on": "GoPro",
+   "row": "ShuffleFormer",
+   "file": "dbisf-ShuffleFormer.wpk",
+   "store": "qc16",
+   "sha256": "1725f01dc8b725176a85a4458036d41e9aec614b880bddbc89fd88f608d17494",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ShuffleFormer/dbisf-ShuffleFormer.wpk",
+   "bytes": 39850068,
+   "authors_gopro_psnr": 32.9025,
+   "license": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "port": "shuffleformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7862,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00727,
+   "gopro_psnr": 32.89523,
+   "sets_delta_db": {
+    "gopro": -0.00727,
+    "reds_val": 0.00378,
+    "bsd2": 0.02756,
+    "dvd": 0.00474,
+    "realblur_j": 0.00637,
+    "realblur_r": 0.00141,
+    "gsblur": -0.00315,
+    "miore": -0.00274
+   },
+   "latency_ms": 65.378,
+   "dbis_latency_ms": 551.554,
+   "authors_latency_ms": 580.206,
+   "latency_source": "same node",
+   "authors_bytes": 609520000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-ShuffleFormertiled": {
+   "kind": "dbisf",
+   "source": "ShuffleFormer",
+   "method": "ShuffleFormer",
+   "venue": "ICML 2023",
+   "paper": "Random Shuffle Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/ShuffleFormer",
+   "trained_on": "GoPro",
+   "row": "ShuffleFormer_tiled",
+   "file": "dbisf-ShuffleFormer.wpk",
+   "store": "qc16",
+   "sha256": "1725f01dc8b725176a85a4458036d41e9aec614b880bddbc89fd88f608d17494",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ShuffleFormertiled/dbisf-ShuffleFormer.wpk",
+   "bytes": 39850068,
+   "authors_gopro_psnr": 33.3825,
+   "license": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "port": "shuffleformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.8754,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00982,
+   "gopro_psnr": 33.37268,
+   "sets_delta_db": {
+    "gopro": -0.00982,
+    "reds_val": 0.00171,
+    "bsd2": 0.02769,
+    "dvd": 0.01471,
+    "realblur_j": 0.00575,
+    "realblur_r": 0.00163,
+    "gsblur": -0.00087,
+    "miore": -0.0034
+   },
+   "latency_ms": 99.165,
+   "dbis_latency_ms": 1101.671,
+   "authors_latency_ms": 1333.267,
+   "latency_source": "same node",
+   "authors_bytes": 609520000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-ShuffleFormerr1": {
+   "kind": "dbisf",
+   "source": "ShuffleFormer",
+   "method": "ShuffleFormer",
+   "venue": "ICML 2023",
+   "paper": "Random Shuffle Transformer for Image Restoration",
+   "code": "https://github.com/jiexiaou/ShuffleFormer",
+   "trained_on": "GoPro",
+   "row": "ShuffleFormer_r1",
+   "file": "dbisf-ShuffleFormer.wpk",
+   "store": "qc16",
+   "sha256": "1725f01dc8b725176a85a4458036d41e9aec614b880bddbc89fd88f608d17494",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-ShuffleFormerr1/dbisf-ShuffleFormer.wpk",
+   "bytes": 39850068,
+   "authors_gopro_psnr": 32.8646,
+   "license": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "port": "shuffleformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7064,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00756,
+   "gopro_psnr": 32.85704,
+   "sets_delta_db": {
+    "gopro": -0.00756,
+    "reds_val": 0.00395,
+    "bsd2": 0.02787,
+    "dvd": 0.00763,
+    "realblur_j": 0.00645,
+    "realblur_r": 0.00108,
+    "gsblur": -0.00223,
+    "miore": -0.00343
+   },
+   "latency_ms": 43.303,
+   "dbis_latency_ms": 123.435,
+   "authors_latency_ms": 125.832,
+   "latency_source": "same node",
+   "authors_bytes": 609520000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "ShuffleFormer, GoPro weights",
+  "row_key": "ShuffleFormer",
+  "source": "ShuffleFormer",
+  "checkpoint": "ShuffleFormer_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-ShuffleFormer",
+   "dbisf": "dbisf-ShuffleFormer"
+  },
+  "all_models": [
+   "dbis-ShuffleFormer",
+   "dbis-ShuffleFormertiled",
+   "dbis-ShuffleFormerr1",
+   "dbisf-ShuffleFormer",
+   "dbisf-ShuffleFormertiled",
+   "dbisf-ShuffleFormerr1"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 580.206,
+   "dbis": 551.554,
+   "dbisf": 65.378
+  },
+  "weights_bytes": {
+   "authors": 609520000,
+   "dbis": 203164392,
+   "dbisf": 39850068
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.9025,
+   "dbis": 32.9025,
+   "dbisf": 32.89523
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

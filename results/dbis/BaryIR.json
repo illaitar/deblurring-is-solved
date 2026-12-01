@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-BaryIR": {
+   "kind": "dbis",
+   "source": "BaryIR",
+   "method": "BaryIR",
+   "venue": "TPAMI 2026",
+   "paper": "Learning Continuous Wasserstein Barycenter Space for Generalized All-in-One Image Restoration",
+   "code": "https://github.com/xl-tang3/BaryIR",
+   "trained_on": "mix",
+   "row": "BaryIR",
+   "file": "dbis-BaryIR.safetensors",
+   "store": "float32",
+   "sha256": "e59d9fd7dbe41a5e1b662fc3a3ee47020ecf9d15edd08c7c85a0203a7b046abd",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-BaryIR/dbis-BaryIR.safetensors",
+   "bytes": 214280144,
+   "authors_gopro_psnr": 29.4847,
+   "license": "MIT, Copyright (c) 2026 Xiaole Tang",
+   "port": "baryir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.6564,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.52712645657171,
+     "psnr_authors_report": 30.52712645657171,
+     "psnr_now": 30.52713,
+     "frames_used": "all",
+     "per_frame": [
+      30.9403,
+      30.207,
+      30.4341
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.52712645657171,
+    "psnr_dbis": 30.52712645657171,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 8, fp32"
+   },
+   "gopro_psnr": 29.4847,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "BaryIR, mix weights",
+  "row_key": "BaryIR",
+  "source": "BaryIR",
+  "checkpoint": "model_allBaryNet__61_1.0_5D.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-BaryIR"
+  },
+  "all_models": [
+   "dbis-BaryIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 214280144,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.4847,
+   "dbis": 29.4847,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

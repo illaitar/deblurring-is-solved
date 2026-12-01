@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-DA-CLIP": {
+   "kind": "dbis",
+   "source": "DA-CLIP",
+   "method": "DA-CLIP (IR-SDE ConditionalUNet, universal 10-degradation model)",
+   "venue": "ICLR 2024",
+   "paper": "Controlling Vision-Language Models for Multi-Task Image Restoration",
+   "code": "https://github.com/Algolzw/daclip-uir",
+   "trained_on": "mix",
+   "row": "DA-CLIP",
+   "file": "dbis-DA-CLIP.safetensors",
+   "store": "float32",
+   "sha256": "89d521c904fea0c3b2f34d601f9b5d32ba7303e58b56b0d2853d60310f43f053",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DA-CLIP/dbis-DA-CLIP.safetensors",
+   "bytes": 927110556,
+   "authors_gopro_psnr": 26.6835,
+   "license": "MIT, Copyright (c) 2023 Ziwei Luo",
+   "port": "daclip",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 24.1612,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 27.21271996673073,
+     "psnr_authors_report": 27.21271996673073,
+     "psnr_now": 27.21272,
+     "frames_used": "all",
+     "per_frame": [
+      26.8755,
+      27.2656,
+      27.497
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.21271996673073,
+    "psnr_dbis": 27.21271996673073,
+    "frames": 3,
+    "preset": "whole frame, replicate pad 16, IR-SDE T=100 posterior sampling, seed 0 per frame, fp32 (CLIP towers under fp16 autocast as in test.py)"
+   },
+   "gopro_psnr": 26.6835,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 1940716158
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DA-CLIP (IR-SDE ConditionalUNet, universal 10-degradation model), mix weights",
+  "row_key": "DA-CLIP",
+  "source": "DA-CLIP",
+  "checkpoint": "universal-ir.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DA-CLIP"
+  },
+  "all_models": [
+   "dbis-DA-CLIP"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 1940716158,
+   "dbis": 927110556,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.6835,
+   "dbis": 26.6835,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

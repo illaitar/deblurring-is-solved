@@ -1,0 +1,129 @@
+{
+ "models": {
+  "dbis-MSFS-Net": {
+   "kind": "dbis",
+   "source": "MSFS-Net",
+   "method": "MSFS-Net",
+   "venue": "IEEE TCSVT 2023",
+   "paper": "Multi-scale frequency separation network for image deblurring (Li et al.)",
+   "code": "https://github.com/LiQiang0307/MSFS-Net",
+   "trained_on": "GoPro",
+   "row": "MSFS-Net",
+   "file": "dbis-MSFS-Net.safetensors",
+   "store": "float32",
+   "sha256": "d3e63f2c13beb95adc99300a4fef7b483248f81dc3036ec167c623b9c1efda22",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MSFS-Net/dbis-MSFS-Net.safetensors",
+   "bytes": 86445540,
+   "authors_gopro_psnr": 32.7166,
+   "license": "Apache-2.0 (LICENSE of the repository)",
+   "port": "msfsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4944,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 33.34780891160966,
+     "psnr_authors_report": 33.34782453868018,
+     "psnr_now": 33.34781,
+     "frames_used": "all",
+     "per_frame": [
+      33.3791,
+      32.9265,
+      33.7379
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.00098419189453125,
+    "psnr_authors": 33.34782453868018,
+    "psnr_dbis": 33.34780891160966,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 4, fp16 autocast (benchmark quality precision); _TLC: TLC windows 96 px at 1/4, 192 px at 1/2 (base 384, train 256)"
+   },
+   "gopro_psnr": 32.7166,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbis-MSFS-NetTLC": {
+   "kind": "dbis",
+   "source": "MSFS-Net",
+   "method": "MSFS-Net",
+   "venue": "IEEE TCSVT 2023",
+   "paper": "Multi-scale frequency separation network for image deblurring (Li et al.)",
+   "code": "https://github.com/LiQiang0307/MSFS-Net",
+   "trained_on": "GoPro",
+   "row": "MSFS-Net_TLC",
+   "file": "dbis-MSFS-NetTLC.safetensors",
+   "store": "float32",
+   "sha256": "95bc331ddea88735ee97ce77fc28828da449fdc365da842f2bcc464c149ae630",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MSFS-NetTLC/dbis-MSFS-NetTLC.safetensors",
+   "bytes": 86445548,
+   "authors_gopro_psnr": 33.4439,
+   "license": "Apache-2.0 (LICENSE of the repository)",
+   "port": "msfsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4945,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.00098419189453125,
+    "psnr_authors": 33.34782453868018,
+    "psnr_dbis": 33.34780891160966,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad to 4, fp16 autocast (benchmark quality precision); _TLC: TLC windows 96 px at 1/4, 192 px at 1/2 (base 384, train 256)"
+   },
+   "gopro_psnr": 33.4439,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MSFS-Net, GoPro weights",
+  "row_key": "MSFS-Net",
+  "source": "MSFS-Net",
+  "checkpoint": "model.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MSFS-Net"
+  },
+  "all_models": [
+   "dbis-MSFS-Net",
+   "dbis-MSFS-NetTLC"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 86445540,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.7166,
+   "dbis": 32.7166,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

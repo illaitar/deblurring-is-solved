@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-CDVD-TSP": {
+   "kind": "dbis",
+   "source": "CDVD-TSP",
+   "method": "CDVD-TSP",
+   "venue": "CVPR 2020",
+   "paper": "Cascaded Deep Video Deblurring Using Temporal Sharpness Prior",
+   "code": "https://github.com/csbhr/CDVD-TSP",
+   "trained_on": "GoPro",
+   "row": "CDVD-TSP",
+   "file": "dbis-CDVD-TSP.safetensors",
+   "store": "float32",
+   "sha256": "dfd064c35072bc86ecbaa00ea096e7c07794e9180529e34c6ede0440494c3d48",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-CDVD-TSP/dbis-CDVD-TSP.safetensors",
+   "bytes": 64772884,
+   "authors_gopro_psnr": 31.6083,
+   "license": "MIT, Copyright (c) 2020 Haoran Bai (PWC-Net part from sniklaus/pytorch-pwc)",
+   "port": "cdvdtsp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 30.7657,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "close",
+     "psnr_dbis_report": 32.62724070778805,
+     "psnr_authors_report": 32.627354219940564,
+     "psnr_now": 32.62724,
+     "frames_used": "no_edges_2",
+     "per_frame": [
+      30.5398,
+      32.6905,
+      32.3818,
+      30.3096,
+      33.7406,
+      34.0771,
+      34.9016,
+      33.1518
+     ],
+     "match": true
+    }
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.02001953125,
+    "psnr_authors": 32.627354219940564,
+    "psnr_dbis": 32.62724070778805,
+    "frames": 8,
+    "preset": "CDVD-TSP: 5-frame windows [t-2..t+2] -> t, whole frame, fp16 autocast (cost volume fp32); CDVD-TSPNL: 10-frame clips without overlap, last clip end-aligned, whole frame padded to 16, fp16 autocast"
+   },
+   "gopro_psnr": 31.6083,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 127.437,
+   "authors_bytes": null
+  },
+  "dbisf-CDVD-TSP": {
+   "kind": "dbisf",
+   "source": "CDVD-TSP",
+   "method": "CDVD-TSP",
+   "venue": "CVPR 2020",
+   "paper": "Cascaded Deep Video Deblurring Using Temporal Sharpness Prior",
+   "code": "https://github.com/csbhr/CDVD-TSP",
+   "trained_on": "GoPro",
+   "row": "CDVD-TSP",
+   "file": "dbisf-CDVD-TSP.wpk",
+   "store": "qc128",
+   "sha256": "69c84e5bb90ccfd724ce2ddf6f14a19210263819f2a77504ad0e07d036a8d42f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-CDVD-TSP/dbisf-CDVD-TSP.wpk",
+   "bytes": 17830809,
+   "authors_gopro_psnr": 31.6083,
+   "license": "MIT, Copyright (c) 2020 Haoran Bai (PWC-Net part from sniklaus/pytorch-pwc)",
+   "port": "cdvdtsp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 30.7616,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.00933,
+   "gopro_psnr": 31.59897,
+   "sets_delta_db": {
+    "gopro": -0.00933,
+    "reds_val": -0.03383,
+    "bsd2": -0.03606,
+    "dvd": -0.01373
+   },
+   "latency_ms": 47.354,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 127.437,
+   "latency_source": "same node",
+   "authors_bytes": 64800000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "CDVD-TSP, GoPro weights",
+  "row_key": "CDVD-TSP",
+  "source": "CDVD-TSP",
+  "checkpoint": "CDVD_TSP_GOPRO.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-CDVD-TSP",
+   "dbisf": "dbisf-CDVD-TSP"
+  },
+  "all_models": [
+   "dbis-CDVD-TSP",
+   "dbisf-CDVD-TSP"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 127.437,
+   "dbis": null,
+   "dbisf": 47.354
+  },
+  "weights_bytes": {
+   "authors": 64800000,
+   "dbis": 64772884,
+   "dbisf": 17830809
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.6083,
+   "dbis": 31.6083,
+   "dbisf": 31.59897
+  },
+  "status": {
+   "dbis": "close",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

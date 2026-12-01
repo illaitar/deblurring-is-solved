@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-PVDNet-DVD": {
+   "kind": "dbis",
+   "source": "PVDNet-DVD",
+   "method": "PVDNet",
+   "venue": "ACM TOG 2021",
+   "paper": "Recurrent Video Deblurring with Blur-Invariant Motion Estimation and Pixel Volumes",
+   "code": "https://github.com/codeslake/PVDNet",
+   "trained_on": "DVD",
+   "row": "PVDNet@DVD",
+   "file": "dbis-PVDNet-DVD.safetensors",
+   "store": "float32",
+   "sha256": "09a337df95ea24df6b264f49894dcdb3eb1020eb65c03ac24ce01dc6f9d263a2",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-PVDNet-DVD/dbis-PVDNet-DVD.safetensors",
+   "bytes": 42089824,
+   "authors_gopro_psnr": 29.1009,
+   "license": "AGPL-3.0 (GNU Affero General Public License v3.0), Copyright the authors",
+   "port": "pvdnet",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 28.3201,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.001511901617050171,
+    "psnr_authors": 29.56978983277989,
+    "psnr_dbis": 29.56979121245552,
+    "frames": 8,
+    "preset": "whole frame, causal over the whole clip (window None), k = 1 look-ahead, fp32 (TF32 off)"
+   },
+   "gopro_psnr": 29.1009,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 62.45,
+   "authors_latency_ms": 46.306,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "PVDNet, DVD weights",
+  "row_key": "PVDNet@DVD",
+  "source": "PVDNet-DVD",
+  "checkpoint": "PVDNet_DVD.pytorch",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-PVDNet-DVD"
+  },
+  "all_models": [
+   "dbis-PVDNet-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 46.306,
+   "dbis": 62.45,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 42089824,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.1009,
+   "dbis": 29.1009,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

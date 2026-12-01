@@ -1,0 +1,139 @@
+{
+ "models": {
+  "dbis-BasicVSRPlusPlus": {
+   "kind": "dbis",
+   "source": "BasicVSRPlusPlus-GoPro",
+   "method": "BasicVSR++",
+   "venue": "CVPR 2022",
+   "paper": "On the Generalization of BasicVSR++ to Video Deblurring and Denoising (arXiv 2204.05308); BasicVSR++ (CVPR 2022)",
+   "code": "https://github.com/ckkelvinchan/BasicVSR_PlusPlus",
+   "trained_on": "GoPro",
+   "row": "BasicVSR++",
+   "file": "dbis-BasicVSRPlusPlus.safetensors",
+   "store": "float32",
+   "sha256": "cfe68603395f4ee28f088c58b49bcac0306f0046114f5e43801429e35ca0ad71",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-BasicVSRPlusPlus/dbis-BasicVSRPlusPlus.safetensors",
+   "bytes": 39085388,
+   "authors_gopro_psnr": 34.0376,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors",
+   "port": "basicvsrpp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 32.7373,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.42130787838968,
+     "psnr_authors_report": 34.42130787838968,
+     "psnr_now": 34.42125,
+     "frames_used": "all",
+     "per_frame": [
+      33.7743,
+      35.2092,
+      34.7532,
+      27.8868,
+      35.6412,
+      35.6454,
+      36.8077,
+      35.6522
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.42130787838968,
+    "psnr_dbis": 34.42130787838968,
+    "frames": 8,
+    "preset": "whole sequence as one clip (window=None), replicate pad to a multiple of 4, fp16 autocast (the leaderboard runs' meta.json precision)"
+   },
+   "gopro_psnr": 34.0376,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 889.849,
+   "authors_latency_ms": 989.52,
+   "authors_bytes": null
+  },
+  "dbisf-BasicVSRPlusPlus": {
+   "kind": "dbisf",
+   "source": "BasicVSRPlusPlus-GoPro",
+   "method": "BasicVSR++",
+   "venue": "CVPR 2022",
+   "paper": "On the Generalization of BasicVSR++ to Video Deblurring and Denoising (arXiv 2204.05308); BasicVSR++ (CVPR 2022)",
+   "code": "https://github.com/ckkelvinchan/BasicVSR_PlusPlus",
+   "trained_on": "GoPro",
+   "row": "BasicVSR++",
+   "file": "dbisf-BasicVSRPlusPlus.wpk",
+   "store": "qc32",
+   "sha256": "006a6f3fafb7499526778e6b38fa5342d687f54f94ec3aff3a08eb43753a65e7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-BasicVSRPlusPlus/dbisf-BasicVSRPlusPlus.wpk",
+   "bytes": 8754167,
+   "authors_gopro_psnr": 34.0376,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors",
+   "port": "basicvsrpp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 32.7281,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.00882,
+   "gopro_psnr": 34.02878,
+   "sets_delta_db": {
+    "gopro": -0.00882,
+    "reds_val": -0.01728,
+    "bsd2": 0.03215,
+    "dvd": -0.00701
+   },
+   "latency_ms": 247.51,
+   "dbis_latency_ms": 889.849,
+   "authors_latency_ms": 989.52,
+   "latency_source": "same node",
+   "authors_bytes": 39150000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "BasicVSR++, GoPro weights",
+  "row_key": "BasicVSR++",
+  "source": "BasicVSRPlusPlus-GoPro",
+  "checkpoint": "basicvsr_plusplus_deblur_gopro-3c5bb9b5.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-BasicVSRPlusPlus",
+   "dbisf": "dbisf-BasicVSRPlusPlus"
+  },
+  "all_models": [
+   "dbis-BasicVSRPlusPlus",
+   "dbisf-BasicVSRPlusPlus"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 989.52,
+   "dbis": 889.849,
+   "dbisf": 247.51
+  },
+  "weights_bytes": {
+   "authors": 39150000,
+   "dbis": 39085388,
+   "dbisf": 8754167
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 34.0376,
+   "dbis": 34.0376,
+   "dbisf": 34.02878
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "models": {
+  "dbis-IDBlau-FFTformer": {
+   "kind": "dbis",
+   "source": "IDBlau-FFTformer",
+   "method": "FFTformer + ID-Blau",
+   "venue": "CVPR 2024",
+   "paper": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+   "code": "https://github.com/plusgood-steven/ID-Blau",
+   "trained_on": "GoPro",
+   "row": "IDBlau-FFTformer",
+   "file": "dbis-IDBlau-FFTformer.safetensors",
+   "store": "float32",
+   "sha256": "804e2f0e7df4b070724c3f28c6b716cb003cb60181a6c903bf62fd0e938e26e8",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-IDBlau-FFTformer/dbis-IDBlau-FFTformer.safetensors",
+   "bytes": 66298544,
+   "authors_gopro_psnr": 34.2936,
+   "license": "not stated (no license file in the ID-Blau repository); architecture MIT, Copyright (c) 2023 kkkls",
+   "port": "fftformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.56,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.76257461228436,
+    "psnr_dbis": 34.76257461228436,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 32 (adapter fastbl.b_fftformer / nb_special.b_idblau), fp32; ID-Blau: input-0.5 / output+0.5 (offset=0.5)"
+   },
+   "gopro_psnr": 34.2936,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 726.862,
+   "authors_bytes": null
+  },
+  "dbisf-IDBlau-FFTformer": {
+   "kind": "dbisf",
+   "source": "IDBlau-FFTformer",
+   "method": "FFTformer + ID-Blau",
+   "venue": "CVPR 2024",
+   "paper": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+   "code": "https://github.com/plusgood-steven/ID-Blau",
+   "trained_on": "GoPro",
+   "row": "IDBlau-FFTformer",
+   "file": "dbisf-IDBlau-FFTformer.wpk",
+   "store": "f16",
+   "sha256": "b97e96ee3f6d7a5bb8f47148232af77bff8062fa778757233fde5ce8cb22678b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-IDBlau-FFTformer/dbisf-IDBlau-FFTformer.wpk",
+   "bytes": 28075258,
+   "authors_gopro_psnr": 34.2936,
+   "license": "not stated (no license file in the ID-Blau repository); architecture MIT, Copyright (c) 2023 kkkls",
+   "port": "fftformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.5602,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00013,
+   "gopro_psnr": 34.29347,
+   "sets_delta_db": {
+    "gopro": -0.00013,
+    "reds_val": -0.00109,
+    "bsd2": -0.00162,
+    "dvd": -0.00072,
+    "realblur_j": -0.00254,
+    "realblur_r": -0.0023,
+    "gsblur": -0.00019,
+    "miore": -0.00534
+   },
+   "latency_ms": 196.945,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 726.862,
+   "latency_source": "same node",
+   "authors_bytes": 66450000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "FFTformer + ID-Blau, GoPro weights",
+  "row_key": "IDBlau-FFTformer",
+  "source": "IDBlau-FFTformer",
+  "checkpoint": "FFTformer_GoPro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-IDBlau-FFTformer",
+   "dbisf": "dbisf-IDBlau-FFTformer"
+  },
+  "all_models": [
+   "dbis-IDBlau-FFTformer",
+   "dbisf-IDBlau-FFTformer"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 726.862,
+   "dbis": null,
+   "dbisf": 196.945
+  },
+  "weights_bytes": {
+   "authors": 66450000,
+   "dbis": 66298544,
+   "dbisf": 28075258
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 34.2936,
+   "dbis": 34.2936,
+   "dbisf": 34.29347
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

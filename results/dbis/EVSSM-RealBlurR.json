@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-EVSSM-RealBlurR": {
+   "kind": "dbis",
+   "source": "EVSSM-RealBlurR",
+   "method": "EVSSM",
+   "venue": "CVPR 2025",
+   "paper": "Efficient Visual State Space Model for Image Deblurring",
+   "code": "https://github.com/kkkls/EVSSM",
+   "trained_on": "RealBlur-R",
+   "row": "EVSSM@RealBlurR",
+   "file": "dbis-EVSSM-RealBlurR.safetensors",
+   "store": "float32",
+   "sha256": "f7caf388ff7f61d284504cc2d249de9218f96b19d73952c5f04e9e7a4bddc41a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-EVSSM-RealBlurR/dbis-EVSSM-RealBlurR.safetensors",
+   "bytes": 68627992,
+   "authors_gopro_psnr": 24.3062,
+   "license": "MIT, Copyright (c) 2023 kkkls",
+   "port": "evssm",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 22.8089,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0021209716796875,
+    "psnr_authors": 35.093191699118535,
+    "psnr_dbis": 35.09316966756904,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (benchmark meta.json), replicate pad to 8"
+   },
+   "gopro_psnr": 24.3062,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 2662.939,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "EVSSM, RealBlur-R weights",
+  "row_key": "EVSSM@RealBlurR",
+  "source": "EVSSM-RealBlurR",
+  "checkpoint": "net_g_realblur_r.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-EVSSM-RealBlurR"
+  },
+  "all_models": [
+   "dbis-EVSSM-RealBlurR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 2662.939,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 68627992,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 24.3062,
+   "dbis": 24.3062,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

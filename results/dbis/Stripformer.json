@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-Stripformer": {
+   "kind": "dbis",
+   "source": "Stripformer",
+   "method": "Stripformer",
+   "venue": "ECCV 2022",
+   "paper": "Stripformer: Strip Transformer for Fast Image Deblurring",
+   "code": "https://github.com/pp00704831/Stripformer-ECCV-2022-",
+   "trained_on": "GoPro",
+   "row": "Stripformer",
+   "file": "dbis-Stripformer.safetensors",
+   "store": "float32",
+   "sha256": "ff5516ebdccb0ae5cd7be9ba4bba34a788652ec4728087c041fb6c6666b8ca2b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Stripformer/dbis-Stripformer.safetensors",
+   "bytes": 78871852,
+   "authors_gopro_psnr": 33.0833,
+   "license": "MIT-style, non-commercial use only, Copyright (c) 2022 Fu-Jen Tsai",
+   "port": "stripformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.2689,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.86085129515455,
+     "psnr_authors_report": 33.86085129515455,
+     "psnr_now": 33.86085,
+     "frames_used": "all",
+     "per_frame": [
+      33.7524,
+      33.4584,
+      34.3717
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.86085129515455,
+    "psnr_dbis": 33.86085129515455,
+    "frames": 3,
+    "preset": "whole frame, fp16 autocast (fastbl/nb_special fp16_decision chose fp16 for both GoPro rows), x-0.5, replicate pad 4 (no-op at 1280x720), +0.5"
+   },
+   "gopro_psnr": 33.0833,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "Stripformer, GoPro weights",
+  "row_key": "Stripformer",
+  "source": "Stripformer",
+  "checkpoint": "Stripformer_gopro.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-Stripformer"
+  },
+  "all_models": [
+   "dbis-Stripformer"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 78871852,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.0833,
+   "dbis": 33.0833,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

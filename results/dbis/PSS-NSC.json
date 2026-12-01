@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-PSS-NSC": {
+   "kind": "dbis",
+   "source": "PSS-NSC",
+   "method": "PSS-NSC",
+   "venue": "CVPR 2019",
+   "paper": "Dynamic Scene Deblurring with Parameter Selective Sharing and Nested Skip Connections",
+   "code": "https://github.com/firenxygao/deblur",
+   "trained_on": "GoPro",
+   "row": "PSS-NSC",
+   "file": "dbis-PSS-NSC.safetensors",
+   "store": "float32",
+   "sha256": "01aa883a25f7666fb559082b789b102380f380eb8430532b9e5688dcbc7086bc",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-PSS-NSC/dbis-PSS-NSC.safetensors",
+   "bytes": 15499204,
+   "authors_gopro_psnr": 30.9914,
+   "license": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "port": "pssnsc",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.7908,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 31.555296729799608,
+     "psnr_authors_report": 31.55529786285476,
+     "psnr_now": 31.5553,
+     "frames_used": "all",
+     "per_frame": [
+      31.1189,
+      31.3659,
+      32.1811
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 9.238719940185547e-07,
+    "psnr_authors": 31.55529786285476,
+    "psnr_dbis": 31.555296729799608,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16, fp32"
+   },
+   "gopro_psnr": 30.9914,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 76.48597750812769,
+   "authors_latency_ms": 76.51018351316452,
+   "authors_bytes": null
+  },
+  "dbisf-PSS-NSC": {
+   "kind": "dbisf",
+   "source": "PSS-NSC",
+   "method": "PSS-NSC",
+   "venue": "CVPR 2019",
+   "paper": "Dynamic Scene Deblurring with Parameter Selective Sharing and Nested Skip Connections",
+   "code": "https://github.com/firenxygao/deblur",
+   "trained_on": "GoPro",
+   "row": "PSS-NSC",
+   "file": "dbisf-PSS-NSC.wpk",
+   "store": "qc32",
+   "sha256": "53f7fca197173bf41020d5f609b970ddbce77d5ed247cd233f7fbd27417d5609",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-PSS-NSC/dbisf-PSS-NSC.wpk",
+   "bytes": 3496259,
+   "authors_gopro_psnr": 30.9914,
+   "license": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "port": "pssnsc",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.7597,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00251,
+   "gopro_psnr": 30.99391,
+   "sets_delta_db": {
+    "gopro": 0.00251,
+    "reds_val": 0.01434,
+    "bsd2": 0.01665,
+    "dvd": 0.01188,
+    "realblur_j": 0.01127,
+    "realblur_r": 0.02576,
+    "gsblur": -0.00259,
+    "miore": 0.01789
+   },
+   "latency_ms": 54.81607373803854,
+   "dbis_latency_ms": 76.48597750812769,
+   "authors_latency_ms": 76.51018351316452,
+   "latency_source": "same node",
+   "authors_bytes": 15520000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "PSS-NSC, GoPro weights",
+  "row_key": "PSS-NSC",
+  "source": "PSS-NSC",
+  "checkpoint": "deblur_model_default.npz",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-PSS-NSC",
+   "dbisf": "dbisf-PSS-NSC"
+  },
+  "all_models": [
+   "dbis-PSS-NSC",
+   "dbisf-PSS-NSC"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 76.51018351316452,
+   "dbis": 76.48597750812769,
+   "dbisf": 54.81607373803854
+  },
+  "weights_bytes": {
+   "authors": 15520000,
+   "dbis": 15499204,
+   "dbisf": 3496259
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.9914,
+   "dbis": 30.9914,
+   "dbisf": 30.99391
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

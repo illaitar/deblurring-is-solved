@@ -1,0 +1,80 @@
+{
+ "models": {
+  "dbisf-VRNN": {
+   "kind": "dbisf",
+   "source": "VRNN",
+   "method": "VRNN",
+   "venue": "Pattern Recognition 2023",
+   "paper": "Versatile recurrent neural network for wide types of video restoration",
+   "code": "https://github.com/Ydo-W/Versatile-recurrent-neural-network",
+   "trained_on": "GoPro (released demo checkpoint; full train set or the 2-sequence demo subset not stated)",
+   "row": "VRNN",
+   "file": "dbisf-VRNN.wpk",
+   "store": "qc32",
+   "sha256": "99d4a34750f525253b84e4530a475ded0341a9a7abe794049c8e94f547dc411b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-VRNN/dbisf-VRNN.wpk",
+   "bytes": 4603686,
+   "authors_gopro_psnr": 31.812,
+   "license": "none stated by the repository (no LICENSE file): all rights reserved by the authors",
+   "port": "vrnn",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 26.2537,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": -0.01032,
+   "gopro_psnr": 31.80168,
+   "sets_delta_db": {
+    "gopro": -0.01032,
+    "reds_val": -0.03618,
+    "bsd2": 0.03008,
+    "dvd": 0.01022
+   },
+   "latency_ms": 62.233,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 178.899,
+   "latency_source": "same node",
+   "authors_bytes": 20290000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "VRNN, GoPro (released demo checkpoint; full train set or the 2-sequence demo subset not stated) weights",
+  "row_key": "VRNN",
+  "source": "VRNN",
+  "checkpoint": "VRNN_GOPRO.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbisf": "dbisf-VRNN"
+  },
+  "all_models": [
+   "dbisf-VRNN"
+  ],
+  "ext": {
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 178.899,
+   "dbis": null,
+   "dbisf": 62.233
+  },
+  "weights_bytes": {
+   "authors": 20290000,
+   "dbis": null,
+   "dbisf": 4603686
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.812,
+   "dbis": null,
+   "dbisf": 31.80168
+  },
+  "status": {
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

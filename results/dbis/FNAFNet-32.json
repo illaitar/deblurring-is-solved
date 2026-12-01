@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-FNAFNet-32": {
+   "kind": "dbis",
+   "source": "FNAFNet-32",
+   "method": "F-NAFNet",
+   "venue": "AAAI 2023",
+   "paper": "Intriguing Findings of Frequency Selection for Image Deblurring",
+   "code": "https://github.com/DeepMed-Lab-ECNU/DeepRFT-AAAI2023",
+   "trained_on": "GoPro",
+   "row": "FNAFNet-32",
+   "file": "dbis-FNAFNet-32.safetensors",
+   "store": "float32",
+   "sha256": "9a7ca1fbe962d93ad9ad47c42efcec5673d6dba709b6359c039d64d52a6d84f7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-FNAFNet-32/dbis-FNAFNet-32.safetensors",
+   "bytes": 71294900,
+   "authors_gopro_psnr": 33.1235,
+   "license": "Academic Public License (non-commercial only), DeepRFT authors; builds on NAFNet (MIT, Copyright (c) 2022 megvii-model)",
+   "port": "fnafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.9756,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.47942751840744,
+     "psnr_authors_report": 34.47942751840744,
+     "psnr_now": 33.56092,
+     "frames_used": "all",
+     "per_frame": [
+      33.422,
+      33.2271,
+      34.0337
+     ],
+     "match": false
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.47942751840744,
+    "psnr_dbis": 34.47942751840744,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 16, fp16 autocast (benchmark gopro_inmem precision fp16 for both widths)"
+   },
+   "gopro_psnr": 33.1235,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "F-NAFNet, GoPro weights",
+  "row_key": "FNAFNet-32",
+  "source": "FNAFNet-32",
+  "checkpoint": "FNAFNet32.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-FNAFNet-32"
+  },
+  "all_models": [
+   "dbis-FNAFNet-32"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 71294900,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.1235,
+   "dbis": 33.1235,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

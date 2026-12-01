@@ -1,0 +1,75 @@
+"""The full network of VDTR (the per-frame encoder of encoder.py, temporal fusion, the 20-layer reconstructor, pixel
+shuffle up, global residual on the centre frame) and fold(). See dbis/vdtr/__init__.py."""
+import torch
+import torch.nn as nn
+
+from ..restore import Restorer
+from .blocks.temporal_transformer import TemporalFusion
+from .blocks.trans_unet import EncoderBlock
+from .encoder import VDTREncoder
+
+
+class VDTR(Restorer, VDTREncoder):
+    """forward(x (b, 5, 3, h, w) in [0, 1], h and w multiples of 16) -> the restored centre frame (b, 3, h, w), not
+    clamped. restore(frames): every frame t from the window [t-2 .. t+2] (the authors' SimDeblur test, stride 1); at the
+    clip ends the missing neighbours are the edge frame repeated (the benchmark restores only frames 2 .. n-3, where
+    this never applies). window = frames per chunk the clip is cut into (chunks overlap by 4), batch = centre windows
+    per network call. H and W are replicate-padded to a multiple of 16 (the adapter's padding) and cropped."""
+    kind = "video"
+    min_frames = 1
+    train_checkpoint = ("LocalAttnLayer", "TemporalTransformer")
+
+    def __init__(self, in_channels=3, inner_channels=256, num_frames=5, patch_size=4, patch_embedding_size=4,
+                 temporal_patchsize=4, temporal_two_layer=True, num_layer_rec=20, num_heads=8, dropout=0.0,
+                 ms_fuse=True, window=12, batch=1, precision="fp32"):
+        super().__init__(in_channels, inner_channels, patch_embedding_size, num_heads, dropout, ms_fuse)
+        self.num_frames = num_frames
+        self.temporal_fusion = TemporalFusion(inner_channels, num_frames, temporal_patchsize, num_heads, dropout,
+                                              temporal_two_layer)
+        self.reconstructor = nn.Sequential(EncoderBlock(inner_channels, inner_channels, down_times=1,
+                                                        patch_size=patch_size, num_layers=num_layer_rec,
+                                                        num_heads=num_heads, dropout=dropout))
+        self.upsample = nn.Sequential(nn.Conv2d(inner_channels, inner_channels * 4, 1), nn.PixelShuffle(2),
+                                      nn.Conv2d(inner_channels, inner_channels * 4, 1), nn.PixelShuffle(2))
+        self.out_proj = nn.Sequential(nn.Conv2d(inner_channels, 3, 1))
+        self.window, self.batch, self.precision = window, batch, precision
+
+    def forward(self, x):
+        B, N, C, H, W = x.shape
+        feats = self.encode(x.flatten(0, 1)).reshape(B, N, -1, H // self.down_times, W // self.down_times)
+        out = self.reconstructor(self.temporal_fusion(feats))
+        out = self.out_proj(self.upsample(out))
+        return out + x[:, self.num_frames // 2]
+
+    # ------------------------------------------------------------ restore() (dbis/restore.py)
+    def _defaults(self):
+        return {"tile": None, "tile_overlap": 0, "window": self.window, "batch": self.batch,
+                "precision": self.precision}
+
+    def _check(self, o):
+        if o["tile"] is not None:
+            raise ValueError("VDTR runs on whole frames (tile=None)")
+
+    def _pad(self, x):
+        return 16, 16
+
+    def _window(self, x, o):
+        """A chunk (b, t, 3, h, w) -> (b, t, 3, h, w): frame c from frames clamp(c-2 .. c+2) of the chunk (chunks overlap
+        by 4, so only frames at the clip ends use the clamped neighbours)."""
+        b, t = x.shape[:2]
+        k = self.num_frames // 2
+        idx = [[min(max(c + d, 0), t - 1) for d in range(-k, k + 1)] for c in range(t)]
+        outs, step = [], max(1, int(o["batch"]))
+        with torch.autocast(x.device.type, dtype=torch.float16, enabled=o["precision"] == "fp16"):
+            for i in range(0, t, step):
+                win = torch.stack([x[:, j] for c in idx[i:i + step] for j in c], 1)   # (b, s*5, 3, h, w)
+                s = len(idx[i:i + step])
+                win = win.view(b, s, self.num_frames, *x.shape[2:]).flatten(0, 1)
+                outs.append(self(win).float().view(b, s, *x.shape[2:]))
+        return torch.cat(outs, 1)
+
+
+def fold(sd):
+    """The authors' checkpoint (key "model" of *_VDTR_*.pth) -> the state dict of VDTR: the same names (without
+    "module."), float32."""
+    return {(k[7:] if k.startswith("module.") else k): v.float().contiguous() for k, v in sd.items()}

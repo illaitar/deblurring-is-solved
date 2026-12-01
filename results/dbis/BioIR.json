@@ -1,0 +1,91 @@
+{
+ "models": {
+  "dbis-BioIR": {
+   "kind": "dbis",
+   "source": "BioIR",
+   "method": "BioIR",
+   "venue": "NeurIPS 2025",
+   "paper": "Bio-inspired image restoration",
+   "code": "https://github.com/c-yn/BioIR",
+   "trained_on": "mix",
+   "row": "BioIR",
+   "file": "dbis-BioIR.safetensors",
+   "store": "float32",
+   "sha256": "1eed615b522c6f4a8bbdf2aa518b0e8f87413967d4f8990efb59bb93d7c9b1d6",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-BioIR/dbis-BioIR.safetensors",
+   "bytes": 63484888,
+   "authors_gopro_psnr": 29.6069,
+   "license": "MIT, Copyright (c) 2025 Yuning Cui",
+   "port": "bioir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 27.5681,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 30.339897658895865,
+     "psnr_authors_report": 30.339897658895865,
+     "psnr_now": 30.3399,
+     "frames_used": "all",
+     "per_frame": [
+      30.2275,
+      30.4688,
+      30.3233
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.339897658895865,
+    "psnr_dbis": 30.339897658895865,
+    "frames": 3,
+    "preset": "whole frame, batch 1, replicate pad 16, fp16 autocast (benchmark precision)"
+   },
+   "gopro_psnr": 29.6069,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "BioIR, mix weights",
+  "row_key": "BioIR",
+  "source": "BioIR",
+  "checkpoint": "BioIR5D.ckpt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-BioIR"
+  },
+  "all_models": [
+   "dbis-BioIR"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 63484888,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.6069,
+   "dbis": 29.6069,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

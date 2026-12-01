@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-MAXIM-3S": {
+   "kind": "dbis",
+   "source": "MAXIM-3S",
+   "method": "MAXIM",
+   "venue": "CVPR 2022",
+   "paper": "MAXIM: Multi-Axis MLP for Image Processing",
+   "code": "https://github.com/google-research/maxim",
+   "trained_on": "GoPro",
+   "row": "MAXIM-3S",
+   "file": "dbis-MAXIM-3S.safetensors",
+   "store": "float32",
+   "sha256": "de98eca1a419f11c101d5dfbb94a4138ccad249a817bda67321017fc1fa1709f",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MAXIM-3S/dbis-MAXIM-3S.safetensors",
+   "bytes": 89254364,
+   "authors_gopro_psnr": 32.9002,
+   "license": "Apache-2.0, Copyright 2022 Google LLC",
+   "port": "maxim",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8828,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.07460310147866,
+     "psnr_authors_report": 34.074606654892044,
+     "psnr_now": 34.0746,
+     "frames_used": "all",
+     "per_frame": [
+      33.7881,
+      33.9465,
+      34.4893
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 2.5510787963867188e-05,
+    "psnr_authors": 34.074606654892044,
+    "psnr_dbis": 34.07460310147866,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32; run_eval.py size handling: reflect pad to even, symmetric reflect pad to a multiple of 64, last stage / full scale output, centre crop"
+   },
+   "gopro_psnr": 32.9002,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 148.706,
+   "authors_latency_ms": 427.56,
+   "authors_bytes": null
+  },
+  "dbisf-MAXIM-3S": {
+   "kind": "dbisf",
+   "source": "MAXIM-3S",
+   "method": "MAXIM",
+   "venue": "CVPR 2022",
+   "paper": "MAXIM: Multi-Axis MLP for Image Processing",
+   "code": "https://github.com/google-research/maxim",
+   "trained_on": "GoPro",
+   "row": "MAXIM-3S",
+   "file": "dbisf-MAXIM-3S.wpk",
+   "store": "qc128",
+   "sha256": "cf604a121ec7f89e77d03dfe8e071c4a7efeb8e0f20e50a669422650590c3198",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MAXIM-3S/dbisf-MAXIM-3S.wpk",
+   "bytes": 25628823,
+   "authors_gopro_psnr": 32.9002,
+   "license": "Apache-2.0, Copyright 2022 Google LLC",
+   "port": "maxim",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8876,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00518,
+   "gopro_psnr": 32.89502,
+   "sets_delta_db": {
+    "gopro": -0.00518,
+    "reds_val": -0.00184,
+    "bsd2": -0.01202,
+    "dvd": -0.00012,
+    "realblur_j": 0.00308,
+    "realblur_r": 0.00146,
+    "gsblur": -0.00405,
+    "miore": -0.0101
+   },
+   "latency_ms": 108.728,
+   "dbis_latency_ms": 148.706,
+   "authors_latency_ms": 427.56,
+   "latency_source": "same node",
+   "authors_bytes": 270180000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "MAXIM, GoPro weights",
+  "row_key": "MAXIM-3S",
+  "source": "MAXIM-3S",
+  "checkpoint": "checkpoint.npz",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MAXIM-3S",
+   "dbisf": "dbisf-MAXIM-3S"
+  },
+  "all_models": [
+   "dbis-MAXIM-3S",
+   "dbisf-MAXIM-3S"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 427.56,
+   "dbis": 148.706,
+   "dbisf": 108.728
+  },
+  "weights_bytes": {
+   "authors": 270180000,
+   "dbis": 89254364,
+   "dbisf": 25628823
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.9002,
+   "dbis": 32.9002,
+   "dbisf": 32.89502
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

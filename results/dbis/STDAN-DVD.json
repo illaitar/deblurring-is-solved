@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-STDAN-DVD": {
+   "kind": "dbis",
+   "source": "STDAN-DVD",
+   "method": "STDAN",
+   "venue": "ECCV 2022",
+   "paper": "Spatio-Temporal Deformable Attention Network for Video Deblurring",
+   "code": "https://github.com/huicongzhang/STDAN",
+   "trained_on": "DVD",
+   "row": "STDAN@DVD",
+   "file": "dbis-STDAN-DVD.safetensors",
+   "store": "float32",
+   "sha256": "4d857bc4cc0d3ee1349c70ad64e28b0d8d1c4abbfd1218a169c6c6e879b138ba",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-STDAN-DVD/dbis-STDAN-DVD.safetensors",
+   "bytes": 55360932,
+   "authors_gopro_psnr": 29.9222,
+   "license": "MIT, Copyright (c) 2022 huicong zhang (multi-scale deformable attention: Deformable DETR, Apache-2.0, SenseTime)",
+   "port": "stdan",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 29.3905,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0157470703125,
+    "psnr_authors": 30.24790862450879,
+    "psnr_dbis": 30.24756357829607,
+    "frames": 8,
+    "preset": "STDAN: 5-frame window per output frame, stride 1, end frames repeated, whole frame, fp16 (input blur_gamma on GoPro); STDANet++: 100-frame clips (last end-aligned, overwrites), mirror-extended to even length, whole frame (dbis-STDANetPP) or 256 px patches overlap 20 (dbis-STDANetPPtiled), fp16"
+   },
+   "gopro_psnr": 29.9222,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "STDAN, DVD weights",
+  "row_key": "STDAN@DVD",
+  "source": "STDAN-DVD",
+  "checkpoint": "DVD_release.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-STDAN-DVD"
+  },
+  "all_models": [
+   "dbis-STDAN-DVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 55360932,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.9222,
+   "dbis": 29.9222,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

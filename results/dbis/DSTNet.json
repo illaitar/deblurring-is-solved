@@ -1,0 +1,137 @@
+{
+ "models": {
+  "dbis-DSTNet": {
+   "kind": "dbis",
+   "source": "DSTNet",
+   "method": "DSTNet",
+   "venue": "CVPR 2023",
+   "paper": "Deep Discriminative Spatial and Temporal Network for Efficient Video Deblurring",
+   "code": "https://github.com/xuboming8/DSTNet",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbis-DSTNet.safetensors",
+   "store": "float32",
+   "sha256": "cd89a82a6e989f035496732bc4fec82f4330f1a2070c7a6f01c2f3c934fabe06",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DSTNet/dbis-DSTNet.safetensors",
+   "bytes": 29836044,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2023 hippopmonkey",
+   "port": "dstnetplus",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.3951,
+    "crop_psnr_input": 24.5158,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 34.872414033748676,
+     "psnr_authors_report": 34.872414033748676,
+     "psnr_now": 34.87241,
+     "frames_used": "all",
+     "per_frame": [
+      34.6426,
+      35.2662,
+      34.4085,
+      28.5651,
+      36.1957,
+      35.9458,
+      37.6588,
+      36.2966
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.872414033748676,
+    "psnr_dbis": 34.872414033748676,
+    "frames": 8,
+    "preset": "whole frame, float32, non-overlapping clips: DSTNet 30 (DVD weights 25); DSTNet+ GoPro 50 with frame_chunk 10, BSD 30, DVD 25"
+   },
+   "gopro_psnr": null,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": null
+  },
+  "dbisf-DSTNet": {
+   "kind": "dbisf",
+   "source": "DSTNet",
+   "method": "DSTNet",
+   "venue": "CVPR 2023",
+   "paper": "Deep Discriminative Spatial and Temporal Network for Efficient Video Deblurring",
+   "code": "https://github.com/xuboming8/DSTNet",
+   "trained_on": "GoPro",
+   "row": null,
+   "file": "dbisf-DSTNet.wpk",
+   "store": "qc32",
+   "sha256": "48a3688c917c19597df14c10b113db4c6accb40737f339529ecda183de4f5d1e",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DSTNet/dbisf-DSTNet.wpk",
+   "bytes": 6811578,
+   "authors_gopro_psnr": null,
+   "license": "MIT, Copyright (c) 2023 hippopmonkey",
+   "port": "dstnetplus",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 33.3906,
+    "crop_psnr_input": 24.5158
+   },
+   "gopro_delta_db": null,
+   "gopro_psnr": null,
+   "sets_delta_db": {
+    "dbisf-DSTNet": null,
+    "dbisf-DSTNetPlus-base": null
+   },
+   "latency_ms": null,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": null,
+   "latency_source": null,
+   "authors_bytes": null,
+   "status": "partial",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DSTNet, GoPro weights",
+  "row_key": null,
+  "source": "DSTNet",
+  "checkpoint": "GOPRO.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DSTNet",
+   "dbisf": "dbisf-DSTNet"
+  },
+  "all_models": [
+   "dbis-DSTNet",
+   "dbisf-DSTNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": null,
+   "dbis": 29836044,
+   "dbisf": 6811578
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "partial"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

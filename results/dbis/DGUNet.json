@@ -1,0 +1,138 @@
+{
+ "models": {
+  "dbis-DGUNet": {
+   "kind": "dbis",
+   "source": "DGUNet",
+   "method": "DGUNet",
+   "venue": "CVPR 2022",
+   "paper": "Deep Generalized Unfolding Networks for Image Restoration",
+   "code": "https://github.com/MC-E/Deep-Generalized-Unfolding-Networks-for-Image-Restoration",
+   "trained_on": "GoPro",
+   "row": "DGUNet",
+   "file": "dbis-DGUNet.safetensors",
+   "store": "float32",
+   "sha256": "e667d3394088bf8edfd83364588776543b882e8f9b112d058204140383aa85ca",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DGUNet/dbis-DGUNet.safetensors",
+   "bytes": 69349296,
+   "authors_gopro_psnr": 32.7076,
+   "license": "none stated by the repository (no LICENSE file); all rights reserved by the authors",
+   "port": "dgunet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4731,
+    "crop_psnr_input": 21.4279,
+    "equal": {
+     "report_status": "exact",
+     "psnr_dbis_report": 33.853804647151,
+     "psnr_authors_report": 33.853804647151,
+     "psnr_now": 33.8538,
+     "frames_used": "all",
+     "per_frame": [
+      33.6605,
+      33.5697,
+      34.3312
+     ],
+     "match": true
+    }
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.853804647151,
+    "psnr_dbis": 33.853804647151,
+    "frames": 3,
+    "preset": "whole frame, replicate pad to 8, last-stage output (restored[0]), fp32 (benchmark fp16 check gave NaN)"
+   },
+   "gopro_psnr": 32.7076,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 424.51,
+   "authors_bytes": 69400001
+  },
+  "dbisf-DGUNet": {
+   "kind": "dbisf",
+   "source": "DGUNet",
+   "method": "DGUNet",
+   "venue": "CVPR 2022",
+   "paper": "Deep Generalized Unfolding Networks for Image Restoration",
+   "code": "https://github.com/MC-E/Deep-Generalized-Unfolding-Networks-for-Image-Restoration",
+   "trained_on": "GoPro",
+   "row": "DGUNet",
+   "file": "dbisf-DGUNet.wpk",
+   "store": "qc48",
+   "sha256": "f3ea90a68e55da9abb0534a49d18861791f7d95a5cc2f0e6472c8f62a456eb4b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DGUNet/dbisf-DGUNet.wpk",
+   "bytes": 16624144,
+   "authors_gopro_psnr": 32.7076,
+   "license": "none stated by the repository (no LICENSE file); all rights reserved by the authors",
+   "port": "dgunet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4713,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00247,
+   "gopro_psnr": 32.70513,
+   "sets_delta_db": {
+    "gopro": -0.00247,
+    "reds_val": 0.00259,
+    "bsd2": 0.00493,
+    "dvd": -0.00199,
+    "realblur_j": 0.00765,
+    "realblur_r": 0.00653,
+    "gsblur": 0.00487,
+    "miore": -0.00885
+   },
+   "latency_ms": 187.089,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 424.51,
+   "latency_source": "same node",
+   "authors_bytes": 69400000,
+   "status": "done",
+   "report_status": "done"
+  }
+ },
+ "date": "2026-12-01",
+ "site": {
+  "title": "DGUNet, GoPro weights",
+  "row_key": "DGUNet",
+  "source": "DGUNet",
+  "checkpoint": "DGUNet.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DGUNet",
+   "dbisf": "dbisf-DGUNet"
+  },
+  "all_models": [
+   "dbis-DGUNet",
+   "dbisf-DGUNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
+  },
+  "latency_ms": {
+   "authors": 424.51,
+   "dbis": null,
+   "dbisf": 187.089
+  },
+  "weights_bytes": {
+   "authors": 69400001,
+   "dbis": 69349296,
+   "dbisf": 16624144
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.7076,
+   "dbis": 32.7076,
+   "dbisf": 32.70513
+  },
+  "status": {
+   "dbis": "exact",
+   "dbisf": "done"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}
