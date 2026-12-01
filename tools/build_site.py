@@ -1,6 +1,7 @@
 """Build the project site and the README tables from the result tables.
 
-    python tools/build_site.py                 # docs/index.html + docs/leaderboard.csv (GitHub Pages, /docs folder)
+    python tools/build_site.py                 # docs/{index,benchmarks,visualizations,download}.html + docs/leaderboard.csv
+                                               # (GitHub Pages, /docs folder; the pages come from tools/pages.py)
     python tools/build_site.py --fragment F    # also write the page without the <html>/<head>/<body> wrapper
 
 Inputs (all under results/):
@@ -413,7 +414,9 @@ if COLLAGE.is_dir():
     (out / "collage").mkdir(exist_ok=True)
     for p in sorted(COLLAGE.glob("*.jpg")):
         shutil.copyfile(p, out / "collage" / p.name)
-(out / "index.html").write_text(page, encoding="utf-8")
+import pages as SITEPAGES  # noqa: E402  (01.12: home page + Benchmarks, Visualizations, Download, made from the one page)
+for _name, _html in SITEPAGES.split(page).items():
+    (out / _name).write_text(_html, encoding="utf-8")
 (out / ".nojekyll").write_text("", encoding="utf-8")
 for name in ("logo.svg", "logo-dark.svg", "favicon.svg", "wordmark.svg", "wordmark-dark.svg"):
     if (ROOT / "site" / name).exists():

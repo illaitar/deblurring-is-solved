@@ -590,19 +590,118 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 .an-detail b { color: var(--ink); font-weight: 600; }
 .an-note { font-size: var(--t-s); color: var(--ink-72); max-width: var(--read); margin: 0 0 .5rem; }
 </style>
+<style>
+main#top { display: flex; flex-direction: column; }   /* so each page can order its sections */
+main#top > * { min-width: 0; }
+.bar nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+/* the home text: a real subtitle, then the problem, then "We do" as a plain list with the words that carry it in orange */
+.tagline { font: 600 clamp(1.25rem, 1.05rem + .9vw, 1.7rem)/1.2 var(--display); letter-spacing: -.02em; color: var(--ink);
+  text-wrap: balance; }
+.hero-main .problem { max-width: 34rem; }
+.wedo { display: grid; gap: .45rem; }
+.wedo-h { font: 600 1.15rem/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.wedo ul { margin: 0; padding-left: 1.25rem; display: grid; gap: .25rem; font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
+.wedo li::marker { color: var(--ink-40); }
+/* the orange of our versions, its darker shade (4.7:1 on white) */
+.wedo em { font-style: normal; font-weight: 600; color: var(--fast); white-space: nowrap; }
+/* phone cloud (the desktop cloud scatters ~100 names over 17rem there): three drifting rows, edge to edge */
+.mcloud { display: none; }
+@media (max-width: 40rem) {
+  .hero .cloud { display: none; }
+  .mcloud { display: grid; gap: .6rem; min-width: 0; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+  .mcloud .cloud-cap { position: static; min-height: 2.9rem; padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+.mc-rows { display: grid; gap: .15rem; }
+.mc-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.mc-track { display: flex; align-items: baseline; width: max-content; animation: mc-x var(--t, 60s) linear infinite; }
+.mc-track.rev { animation-direction: reverse; }
+.mcloud.off .mc-track { animation-play-state: paused; }
+@keyframes mc-x { to { transform: translateX(-50%); } }
+.mc-track > span { padding: .1rem .55rem; white-space: nowrap; font: 500 var(--fs)/1.25 var(--display); letter-spacing: -.01em;
+  color: var(--c); opacity: .55; cursor: pointer; transition: opacity .6s cubic-bezier(.45, 0, .55, 1); }
+.mc-track > span.front { font-weight: 600; opacity: .85; }
+.mcloud.hl .mc-track > span { opacity: .28; }
+.mcloud.hl .mc-track > span.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .mc-track { animation: none; }
+  .mc-row { overflow-x: auto; scrollbar-width: none; }
+  .mc-row::-webkit-scrollbar { display: none; }
+}
+/* the top bar on phones: the page links take a row of their own under the wordmark */
+@media (max-width: 40rem) {
+  .bar .wrap { flex-wrap: wrap; height: auto; row-gap: .1rem; padding-block: .6rem .5rem; }
+  .bar nav { order: 3; width: 100%; gap: 1.4rem; }
+  .bar nav a { font-size: .95rem; padding-block: .3rem; }
+  html { scroll-padding-top: 6.5rem; }
+}
+/* doors: one pattern for all three. A picture of what is inside, the title with an arrow (the whole door is the link),
+   one line, then the same row of three links into the page */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: 1.5rem 1rem; }
+.door { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: .45rem; padding: .7rem .7rem 1.05rem;
+  border-radius: 18px; background: var(--paper-2); transition: box-shadow .25s var(--ease); min-width: 0; }
+.door:hover { box-shadow: inset 0 0 0 1px var(--ink-16); }
+.door:has(.door-a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.door-a:focus-visible { outline: none; }
+.door-fig { height: 9.5rem; border-radius: 12px; background: var(--paper); overflow: hidden; margin-bottom: .5rem; }
+.door-fig > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: scale .6s var(--ease); }
+.door:hover .door-fig > img { scale: 1.04; }
+.door-fig > svg { display: block; width: 100%; height: 100%; }
+.door-pareto text { font: 400 9.5px var(--mono); fill: var(--ink-56); }
+.door-fig > pre.code { height: 100%; display: flex; flex-direction: column; justify-content: center; background: none; border-radius: 0;
+  padding: .9rem 1.1rem; font-size: .78rem; line-height: 1.7; white-space: pre; overflow: hidden; }
+.door-fig > pre.code .c { color: var(--ink-56); }
+.door-t { margin: 0; padding-inline: .45rem; font: 600 var(--t-h2)/1.15 var(--display); letter-spacing: -.02em; }
+.door-a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: baseline; gap: .5rem; width: fit-content; }
+.door-a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.door-a .arr { font-weight: 400; color: var(--ink-40); transition: translate .25s var(--ease), color .25s var(--ease); }
+.door:hover .door-a .arr { translate: .3rem 0; color: var(--ink); }
+.door-d { padding-inline: .45rem; color: var(--ink-72); font-size: var(--t-s); line-height: 1.5; }
+.door-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; font: 500 var(--t-s)/1.3 var(--sans); }
+.door .door-links { margin: .3rem .45rem 0; padding-top: .8rem; border-top: 1px solid var(--ink-8); }
+.door-links a { position: relative; z-index: 1; color: var(--ink-72); text-decoration: none; }
+.door-links a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-40); }
+@media (max-width: 60rem) { .doors { grid-template-columns: minmax(0, 1fr); } .door-fig { height: 8rem; } }
+/* the head of every page: the door's title, line and links again */
+.pagehead { padding-block: clamp(2.25rem, 5vw, 3.5rem) .25rem; display: grid; gap: .75rem; }
+.pagehead h1 { font: 700 clamp(2.2rem, 1.5rem + 2.8vw, 3.4rem)/1 var(--display); letter-spacing: -.035em; width: fit-content; }
+.pagehead .lede { max-width: 40rem; }
+.pagehead .door-links { font-size: 1rem; gap: .4rem 1.6rem; }
+.sh .k { display: none; }   /* the 01-06 numbers belonged to the one long page */
+/* moving between pages: the bar stays, the door title grows into the page title, the rest cross-fades */
+@view-transition { navigation: auto; }
+.bar { view-transition-name: bar; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.25, .1, .25, 1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+main > .hero { order: 0; }
+main > .why { display: none; }
+main > #doors { order: 1; }
+main > #data { display: none; }
+main > #methods { display: none; }
+main > #protocol { display: none; }
+main > #sets { display: none; }
+main > #pairs { display: none; }
+main > #method { display: none; }
+main > #frames { display: none; }
+main > #dbis { display: none; }
+main > #start { display: none; }
+</style>
+<script>
+  /* links to the old one-page site (README, papers, model cards) point at #section: send them on to its page */
+  (function () { var m = {"top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html", "analysis": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pairs": "visualizations.html", "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html", "dbis": "download.html", "start": "download.html"}, h = location.hash.slice(1); if (m[h] && m[h] !== "index.html") location.replace(m[h] + "#" + h); })();
+</script>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="sr">d</span><svg class="dletter" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1950 1319 2500" style="width:0.6595em;height:1.2500em;vertical-align:-0.2750em;margin-right:-0.01em;overflow:visible" aria-hidden="true" focusable="false"><defs><filter id="lbt" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="41.3"/></filter></defs><path d="M563.0 30Q417.0 30 303.5 -37.5Q190.0 -105 124.5 -226.0Q59.0 -347 59.0 -505Q59.0 -618 96.5 -715.0Q134.0 -812 202.0 -885.0Q270.0 -958 363.0 -999.0Q456.0 -1040 568.0 -1040Q691.0 -1040 786.5 -991.5Q882.0 -943 951.0 -850L885.0 -783V-1440H1177.0V0H923.0V-256L963.0 -190Q916.0 -93 814.0 -31.5Q712.0 30 563.0 30ZM617.0 -223Q694.0 -223 755.0 -257.5Q816.0 -292 851.0 -355.0Q886.0 -418 886.0 -505Q886.0 -592 851.5 -655.0Q817.0 -718 756.0 -752.5Q695.0 -787 617.0 -787Q539.0 -787 478.0 -752.5Q417.0 -718 382.0 -655.0Q347.0 -592 347.0 -505Q347.0 -418 382.0 -355.0Q417.0 -292 478.0 -257.5Q539.0 -223 617.0 -223Z" transform="translate(-208.8 -155.5)" opacity="0.28" style="fill:var(--logo-ghost)"/><path d="M563.0 30Q417.0 30 303.5 -37.5Q190.0 -105 124.5 -226.0Q59.0 -347 59.0 -505Q59.0 -618 96.5 -715.0Q134.0 -812 202.0 -885.0Q270.0 -958 363.0 -999.0Q456.0 -1040 568.0 -1040Q691.0 -1040 786.5 -991.5Q882.0 -943 951.0 -850L885.0 -783V-1440H1177.0V0H923.0V-256L963.0 -190Q916.0 -93 814.0 -31.5Q712.0 30 563.0 30ZM617.0 -223Q694.0 -223 755.0 -257.5Q816.0 -292 851.0 -355.0Q886.0 -418 886.0 -505Q886.0 -592 851.5 -655.0Q817.0 -718 756.0 -752.5Q695.0 -787 617.0 -787Q539.0 -787 478.0 -752.5Q417.0 -718 382.0 -655.0Q347.0 -592 347.0 -505Q347.0 -418 382.0 -355.0Q417.0 -292 478.0 -257.5Q539.0 -223 617.0 -223Z" transform="translate(-103.7 -77.8)" opacity="0.5" style="fill:var(--logo-ghost)"/><g transform="translate(-103.7 -77.8)" opacity=".5" filter="url(#lbt)"><circle cx="616.5" cy="-505.0" r="261.4" fill="#eb6834"/><polygon points="762.7,-465.8 655.7,-358.8 509.5,-398.0 470.3,-544.2 577.3,-651.2 723.5,-612.0" style="fill:var(--paper)"/><line x1="762.7" y1="-465.8" x2="549.2" y2="-252.4" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="655.7" y1="-358.8" x2="364.1" y2="-436.9" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="509.5" y1="-398.0" x2="431.4" y2="-689.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="470.3" y1="-544.2" x2="683.8" y2="-757.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="577.3" y1="-651.2" x2="868.9" y2="-573.1" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="723.5" y1="-612.0" x2="801.6" y2="-320.4" style="stroke:var(--paper)" stroke-width="24.8"/></g><path d="M563.0 30Q417.0 30 303.5 -37.5Q190.0 -105 124.5 -226.0Q59.0 -347 59.0 -505Q59.0 -618 96.5 -715.0Q134.0 -812 202.0 -885.0Q270.0 -958 363.0 -999.0Q456.0 -1040 568.0 -1040Q691.0 -1040 786.5 -991.5Q882.0 -943 951.0 -850L885.0 -783V-1440H1177.0V0H923.0V-256L963.0 -190Q916.0 -93 814.0 -31.5Q712.0 30 563.0 30ZM617.0 -223Q694.0 -223 755.0 -257.5Q816.0 -292 851.0 -355.0Q886.0 -418 886.0 -505Q886.0 -592 851.5 -655.0Q817.0 -718 756.0 -752.5Q695.0 -787 617.0 -787Q539.0 -787 478.0 -752.5Q417.0 -718 382.0 -655.0Q347.0 -592 347.0 -505Q347.0 -418 382.0 -355.0Q417.0 -292 478.0 -257.5Q539.0 -223 617.0 -223Z" style="fill:var(--ink)"/><circle cx="616.5" cy="-505.0" r="261.4" fill="#eb6834"/><polygon points="762.7,-465.8 655.7,-358.8 509.5,-398.0 470.3,-544.2 577.3,-651.2 723.5,-612.0" style="fill:var(--paper)"/><line x1="762.7" y1="-465.8" x2="549.2" y2="-252.4" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="655.7" y1="-358.8" x2="364.1" y2="-436.9" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="509.5" y1="-398.0" x2="431.4" y2="-689.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="470.3" y1="-544.2" x2="683.8" y2="-757.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="577.3" y1="-651.2" x2="868.9" y2="-573.1" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="723.5" y1="-612.0" x2="801.6" y2="-320.4" style="stroke:var(--paper)" stroke-width="24.8"/></svg>eblurring is solved?</a>
-    <nav aria-label="Sections">
-      <a href="#data">Data</a>
-      <a href="#methods">Methods</a>
-      <a href="#protocol">Protocol</a>
-      <a href="#analysis">Analysis</a>
-      <a href="#dbis" class="navtag" aria-label="dbis: our versions of the methods"><svg class="dtag" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1469 4319 1498" role="img" aria-label="dbis"><title>dbis</title><path d="M591.05 30.0Q445.3 30.0 330.55 -37.25Q215.8 -104.5 149.925 -226.125Q84.05 -347.75 84.05 -510.0Q84.05 -624.5 121.67500000000001 -722.625Q159.3 -820.75 227.925 -894.25Q296.55 -967.75 390.425 -1008.875Q484.3 -1050.0 597.05 -1050.0Q714.05 -1050.0 807.925 -1004.0Q901.8 -958 971.55 -866.5L896.55 -791.5V-1440.0H1224.55V0.0H941.55V-264.5L986.55 -190.5Q942.8 -92.75 839.925 -31.375Q737.05 30.0 591.05 30.0ZM651.55 -252.0Q721.8 -252 777.675 -283.5Q833.55 -315.0 865.8 -372.75Q898.05 -430.5 898.05 -510.0Q898.05 -589.5 866.175 -647.375Q834.3 -705.25 778.425 -736.625Q722.55 -768.0 651.55 -768.0Q580.55 -768.0 524.675 -736.625Q468.8 -705.25 436.925 -647.375Q405.05 -589.5 405.05 -510.0Q405.05 -430.5 437.3 -372.75Q469.55 -315.0 525.425 -283.5Q581.3 -252.0 651.55 -252.0Z" fill="var(--ink, #0d0e11)"/><circle cx="651.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="785.3,-474.2 687.4,-376.3 553.7,-412.1 517.8,-545.8 615.7,-643.7 749.4,-607.9" fill="var(--paper, #ffffff)"/><line x1="785.3" y1="-474.2" x2="590.0" y2="-278.9" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="687.4" y1="-376.3" x2="420.7" y2="-447.7" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="553.7" y1="-412.1" x2="482.2" y2="-678.8" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="517.8" y1="-545.8" x2="713.1" y2="-741.1" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="615.7" y1="-643.7" x2="882.4" y2="-572.3" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="749.4" y1="-607.9" x2="820.9" y2="-341.2" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><g fill="var(--ink, #0d0e11)"><path d="M2110.55 30.0Q2015.3 30.0 1936.425 1.875Q1857.55 -26.25 1800.925 -76.875Q1744.3 -127.5 1715.05 -194.5L1760.05 -268.0V0.0H1477.05V-1440.0H1803.55V-789.5L1730.05 -864.5Q1799.8 -956 1893.675 -1003.0Q1987.55 -1050.0 2104.55 -1050.0Q2254.8 -1050 2370.675 -978.625Q2486.55 -907.25 2552.05 -784.875Q2617.55 -662.5 2617.55 -510.0Q2617.55 -388.75 2579.55 -289.125Q2541.55 -189.5 2473.3 -118.25Q2405.05 -47.0 2312.675 -8.5Q2220.3 30.0 2110.55 30.0ZM2050.05 -252.0Q2120.3 -252.0 2176.175 -283.5Q2232.05 -315.0 2264.3 -372.75Q2296.55 -430.5 2296.55 -510.0Q2296.55 -589.5 2264.675 -647.375Q2232.8 -705.25 2176.925 -736.625Q2121.05 -768.0 2050.05 -768.0Q1979.05 -768.0 1923.175 -736.625Q1867.3 -705.25 1835.425 -647.375Q1803.55 -589.5 1803.55 -510.0Q1803.55 -430.5 1835.8 -372.75Q1868.05 -315.0 1923.925 -283.5Q1979.8 -252 2050.05 -252.0Z"/><path d="M2789.05 0.0V-1020.0H3117.05V0.0ZM2953.05 -1171.0Q2873.55 -1171.0 2815.3 -1220.25Q2757.05 -1269.5 2757.05 -1353.5Q2757.05 -1437.5 2815.3 -1486.75Q2873.55 -1536.0 2953.05 -1536.0Q3032.55 -1536.0 3090.8 -1486.75Q3149.05 -1437.5 3149.05 -1353.5Q3149.05 -1269.5 3090.8 -1220.25Q3032.55 -1171.0 2953.05 -1171.0Z"/><path d="M3753.05 28.5Q3611.05 28.5 3493.55 -6.75Q3376.05 -42.0 3290.55 -106.0L3393.05 -331.0Q3476.05 -278.25 3570.925 -247.375Q3665.8 -216.5 3750.55 -216.5Q3828.3 -216.5 3869.425 -238.125Q3910.55 -259.75 3910.55 -300.5Q3910.55 -337.25 3873.175 -354.0Q3835.8 -370.75 3726.55 -391.0Q3520.3 -426.0 3424.925 -506.25Q3329.55 -586.5 3329.55 -727.0Q3329.55 -827.0 3384.8 -901.875Q3440.05 -976.75 3537.3 -1018.375Q3634.55 -1060.0 3761.55 -1060.0Q3885.3 -1060.0 3995.925 -1026.75Q4106.55 -993.5 4185.55 -935.0L4087.05 -709.5Q4045.3 -741.25 3992.175 -765.0Q3939.05 -788.75 3881.8 -801.875Q3824.55 -815.0 3771.05 -815.0Q3703.3 -815.0 3662.175 -794.625Q3621.05 -774.25 3621.05 -737.5Q3621.05 -700.75 3656.925 -683.0Q3692.8 -665.25 3801.05 -642.0Q4018.3 -597.5 4109.675 -523.125Q4201.05 -448.75 4201.05 -314.5Q4201.05 -211.0 4144.425 -133.875Q4087.8 -56.75 3987.05 -14.125Q3886.3 28.5 3753.05 28.5Z"/></g></svg></a>
-      <a href="#start">Get started</a>
+    <a class="mark" href="index.html"><span class="sr">d</span><svg class="dletter" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1950 1319 2500" style="width:0.6595em;height:1.2500em;vertical-align:-0.2750em;margin-right:-0.01em;overflow:visible" aria-hidden="true" focusable="false"><defs><filter id="lbt" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="41.3"/></filter></defs><path d="M563.0 30Q417.0 30 303.5 -37.5Q190.0 -105 124.5 -226.0Q59.0 -347 59.0 -505Q59.0 -618 96.5 -715.0Q134.0 -812 202.0 -885.0Q270.0 -958 363.0 -999.0Q456.0 -1040 568.0 -1040Q691.0 -1040 786.5 -991.5Q882.0 -943 951.0 -850L885.0 -783V-1440H1177.0V0H923.0V-256L963.0 -190Q916.0 -93 814.0 -31.5Q712.0 30 563.0 30ZM617.0 -223Q694.0 -223 755.0 -257.5Q816.0 -292 851.0 -355.0Q886.0 -418 886.0 -505Q886.0 -592 851.5 -655.0Q817.0 -718 756.0 -752.5Q695.0 -787 617.0 -787Q539.0 -787 478.0 -752.5Q417.0 -718 382.0 -655.0Q347.0 -592 347.0 -505Q347.0 -418 382.0 -355.0Q417.0 -292 478.0 -257.5Q539.0 -223 617.0 -223Z" transform="translate(-208.8 -155.5)" opacity="0.28" style="fill:var(--logo-ghost)"/><path d="M563.0 30Q417.0 30 303.5 -37.5Q190.0 -105 124.5 -226.0Q59.0 -347 59.0 -505Q59.0 -618 96.5 -715.0Q134.0 -812 202.0 -885.0Q270.0 -958 363.0 -999.0Q456.0 -1040 568.0 -1040Q691.0 -1040 786.5 -991.5Q882.0 -943 951.0 -850L885.0 -783V-1440H1177.0V0H923.0V-256L963.0 -190Q916.0 -93 814.0 -31.5Q712.0 30 563.0 30ZM617.0 -223Q694.0 -223 755.0 -257.5Q816.0 -292 851.0 -355.0Q886.0 -418 886.0 -505Q886.0 -592 851.5 -655.0Q817.0 -718 756.0 -752.5Q695.0 -787 617.0 -787Q539.0 -787 478.0 -752.5Q417.0 -718 382.0 -655.0Q347.0 -592 347.0 -505Q347.0 -418 382.0 -355.0Q417.0 -292 478.0 -257.5Q539.0 -223 617.0 -223Z" transform="translate(-103.7 -77.8)" opacity="0.5" style="fill:var(--logo-ghost)"/><g transform="translate(-103.7 -77.8)" opacity=".5" filter="url(#lbt)"><circle cx="616.5" cy="-505.0" r="261.4" fill="#eb6834"/><polygon points="762.7,-465.8 655.7,-358.8 509.5,-398.0 470.3,-544.2 577.3,-651.2 723.5,-612.0" style="fill:var(--paper)"/><line x1="762.7" y1="-465.8" x2="549.2" y2="-252.4" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="655.7" y1="-358.8" x2="364.1" y2="-436.9" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="509.5" y1="-398.0" x2="431.4" y2="-689.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="470.3" y1="-544.2" x2="683.8" y2="-757.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="577.3" y1="-651.2" x2="868.9" y2="-573.1" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="723.5" y1="-612.0" x2="801.6" y2="-320.4" style="stroke:var(--paper)" stroke-width="24.8"/></g><path d="M563.0 30Q417.0 30 303.5 -37.5Q190.0 -105 124.5 -226.0Q59.0 -347 59.0 -505Q59.0 -618 96.5 -715.0Q134.0 -812 202.0 -885.0Q270.0 -958 363.0 -999.0Q456.0 -1040 568.0 -1040Q691.0 -1040 786.5 -991.5Q882.0 -943 951.0 -850L885.0 -783V-1440H1177.0V0H923.0V-256L963.0 -190Q916.0 -93 814.0 -31.5Q712.0 30 563.0 30ZM617.0 -223Q694.0 -223 755.0 -257.5Q816.0 -292 851.0 -355.0Q886.0 -418 886.0 -505Q886.0 -592 851.5 -655.0Q817.0 -718 756.0 -752.5Q695.0 -787 617.0 -787Q539.0 -787 478.0 -752.5Q417.0 -718 382.0 -655.0Q347.0 -592 347.0 -505Q347.0 -418 382.0 -355.0Q417.0 -292 478.0 -257.5Q539.0 -223 617.0 -223Z" style="fill:var(--ink)"/><circle cx="616.5" cy="-505.0" r="261.4" fill="#eb6834"/><polygon points="762.7,-465.8 655.7,-358.8 509.5,-398.0 470.3,-544.2 577.3,-651.2 723.5,-612.0" style="fill:var(--paper)"/><line x1="762.7" y1="-465.8" x2="549.2" y2="-252.4" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="655.7" y1="-358.8" x2="364.1" y2="-436.9" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="509.5" y1="-398.0" x2="431.4" y2="-689.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="470.3" y1="-544.2" x2="683.8" y2="-757.6" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="577.3" y1="-651.2" x2="868.9" y2="-573.1" style="stroke:var(--paper)" stroke-width="24.8"/><line x1="723.5" y1="-612.0" x2="801.6" y2="-320.4" style="stroke:var(--paper)" stroke-width="24.8"/></svg>eblurring is solved?</a>
+    <nav aria-label="Pages">
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="visualizations.html">Visualizations</a>
+      <a href="download.html">Download</a>
     </nav>
     <button type="button" class="theme" id="theme" aria-label="Switch to the dark theme" title="Light or dark theme">
       <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -614,23 +713,34 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 <main id="top">
   <section class="wrap hero" aria-label="Benchmark">
     <div class="hero-main">
-    <p class="eyebrow">Motion deblurring framework</p>
     <h1 class="wordmark"><span class="sr">d</span><svg class="dletter" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1950 1332 2500" style="width:0.6660em;height:1.2500em;vertical-align:-0.2750em;margin-right:-0.035em;overflow:visible" aria-hidden="true" focusable="false"><defs><filter id="lht" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="37.8"/></filter></defs><path d="M562.0 30Q417.0 30 302.0 -37.5Q187.0 -105 121.0 -226.5Q55.0 -348 55.0 -510Q55.0 -625 93.0 -723.0Q131.0 -821 199.5 -894.5Q268.0 -968 362.0 -1009.0Q456.0 -1050 568.0 -1050Q685.0 -1050 779.0 -1004.0Q873.0 -958 943.0 -867L868.0 -792V-1440H1196.0V0H913.0V-265L958.0 -191Q914.0 -93 811.0 -31.5Q708.0 30 562.0 30ZM623.0 -252Q693.0 -252 749.0 -283.5Q805.0 -315 837.0 -373.0Q869.0 -431 869.0 -510Q869.0 -590 837.5 -647.5Q806.0 -705 750.0 -736.5Q694.0 -768 623.0 -768Q552.0 -768 496.0 -736.5Q440.0 -705 408.0 -647.5Q376.0 -590 376.0 -510Q376.0 -431 408.5 -373.0Q441.0 -315 497.0 -283.5Q553.0 -252 623.0 -252Z" transform="translate(-208.8 -155.5)" opacity="0.28" style="fill:var(--logo-ghost)"/><path d="M562.0 30Q417.0 30 302.0 -37.5Q187.0 -105 121.0 -226.5Q55.0 -348 55.0 -510Q55.0 -625 93.0 -723.0Q131.0 -821 199.5 -894.5Q268.0 -968 362.0 -1009.0Q456.0 -1050 568.0 -1050Q685.0 -1050 779.0 -1004.0Q873.0 -958 943.0 -867L868.0 -792V-1440H1196.0V0H913.0V-265L958.0 -191Q914.0 -93 811.0 -31.5Q708.0 30 562.0 30ZM623.0 -252Q693.0 -252 749.0 -283.5Q805.0 -315 837.0 -373.0Q869.0 -431 869.0 -510Q869.0 -590 837.5 -647.5Q806.0 -705 750.0 -736.5Q694.0 -768 623.0 -768Q552.0 -768 496.0 -736.5Q440.0 -705 408.0 -647.5Q376.0 -590 376.0 -510Q376.0 -431 408.5 -373.0Q441.0 -315 497.0 -283.5Q553.0 -252 623.0 -252Z" transform="translate(-103.7 -77.8)" opacity="0.5" style="fill:var(--logo-ghost)"/><g transform="translate(-103.7 -77.8)" opacity=".5" filter="url(#lht)"><circle cx="622.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="756.2,-474.2 658.3,-376.3 524.6,-412.1 488.8,-545.8 586.7,-643.7 720.4,-607.9" style="fill:var(--paper)"/><line x1="756.2" y1="-474.2" x2="561.0" y2="-278.9" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="658.3" y1="-376.3" x2="391.6" y2="-447.7" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="524.6" y1="-412.1" x2="453.2" y2="-678.8" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="488.8" y1="-545.8" x2="684.0" y2="-741.1" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="586.7" y1="-643.7" x2="853.4" y2="-572.3" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="720.4" y1="-607.9" x2="791.8" y2="-341.2" style="stroke:var(--paper)" stroke-width="22.7"/></g><path d="M562.0 30Q417.0 30 302.0 -37.5Q187.0 -105 121.0 -226.5Q55.0 -348 55.0 -510Q55.0 -625 93.0 -723.0Q131.0 -821 199.5 -894.5Q268.0 -968 362.0 -1009.0Q456.0 -1050 568.0 -1050Q685.0 -1050 779.0 -1004.0Q873.0 -958 943.0 -867L868.0 -792V-1440H1196.0V0H913.0V-265L958.0 -191Q914.0 -93 811.0 -31.5Q708.0 30 562.0 30ZM623.0 -252Q693.0 -252 749.0 -283.5Q805.0 -315 837.0 -373.0Q869.0 -431 869.0 -510Q869.0 -590 837.5 -647.5Q806.0 -705 750.0 -736.5Q694.0 -768 623.0 -768Q552.0 -768 496.0 -736.5Q440.0 -705 408.0 -647.5Q376.0 -590 376.0 -510Q376.0 -431 408.5 -373.0Q441.0 -315 497.0 -283.5Q553.0 -252 623.0 -252Z" style="fill:var(--ink)"/><circle cx="622.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="756.2,-474.2 658.3,-376.3 524.6,-412.1 488.8,-545.8 586.7,-643.7 720.4,-607.9" style="fill:var(--paper)"/><line x1="756.2" y1="-474.2" x2="561.0" y2="-278.9" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="658.3" y1="-376.3" x2="391.6" y2="-447.7" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="524.6" y1="-412.1" x2="453.2" y2="-678.8" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="488.8" y1="-545.8" x2="684.0" y2="-741.1" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="586.7" y1="-643.7" x2="853.4" y2="-572.3" style="stroke:var(--paper)" stroke-width="22.7"/><line x1="720.4" y1="-607.9" x2="791.8" y2="-341.2" style="stroke:var(--paper)" stroke-width="22.7"/></svg><span class="smear">eblurring</span> is solved?</h1>
-    <p class="authors"><span class="au">Nikita Alutis</span><span class="au">Egor Chistov</span><a class="stars" href="https://github.com/illaitar/deblurring-is-solved" target="_blank" rel="noopener" title="Stars of the repository on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.3.5-3.2 2.9.9 4.3L8 11.1 4.1 13.3l.9-4.3L1.8 6.1l4.3-.5z" fill="currentColor"/></svg><span data-stars>1</span><span class="sr"> stars on GitHub</span></a></p>
-    <p class="lede">Motion deblurring is spread over dozens of datasets, codebases and ways to score results. This framework puts it in one place, so the question above can be answered.</p>
+    <p class="authors"><span class="au">Nikita Alutis</span><span class="au">Egor Chistov</span><a class="stars" href="https://github.com/illaitar/deblurring-is-solved" target="_blank" rel="noopener" title="Stars of the repository on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.3.5-3.2 2.9.9 4.3L8 11.1 4.1 13.3l.9-4.3L1.8 6.1l4.3-.5z" fill="currentColor"/></svg><span data-stars>2</span><span class="sr"> stars on GitHub</span></a></p>
+    <p class="tagline">Universal Deblurring Framework</p>
+    <p class="lede problem">Deblurring papers mostly use the old GoPro dataset, different implementations and different metrics.</p>
+    <div class="wedo"><h2 class="wedo-h">We do</h2><ul><li><em>Pure PyTorch</em> code</li><li>Much <em>smaller weights</em>, with <em>parity</em> in results</li><li>Performance tweaks: <em>up to 5.6&times; faster</em></li><li>A <em>unified protocol</em>: 8 test sets, 10 metrics, one GPU</li></ul></div>
     </div>
     <div class="cloud" id="cloud" aria-hidden="true"><div class="cloud-in" id="cloud-in"></div><p class="cloud-cap" id="cloud-cap"></p></div>
+    <div class="mcloud" id="mcloud"><div class="mc-rows" id="mc-rows" aria-hidden="true"></div><p class="cloud-cap" id="mc-cap" aria-live="off"></p></div>
   </section>
+  <section class="wrap doors" id="doors" aria-label="Pages">
+    <article class="door"><div class="door-fig"><svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg></div><h2 class="door-t"><a class="door-a" href="benchmarks.html" style="view-transition-name: vt-bench">Benchmarks<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.</p><ul class="door-links"><li><a href="benchmarks.html#methods">Methods</a></li><li><a href="benchmarks.html#protocol">Protocol</a></li><li><a href="benchmarks.html#leaderboard">Leaderboard</a></li></ul></article>
+    <article class="door"><div class="door-fig"><img src="collage/gopro.jpg" alt="" loading="lazy" decoding="async"></div><h2 class="door-t"><a class="door-a" href="visualizations.html" style="view-transition-name: vt-vis">Visualizations<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">How the networks are built, two methods frame by frame, and the test sets.</p><ul class="door-links"><li><a href="visualizations.html#anatomy">Anatomy</a></li><li><a href="visualizations.html#pairs">Side by side</a></li><li><a href="visualizations.html#data">Datasets</a></li></ul></article>
+    <article class="door"><div class="door-fig"><pre class="code"><code><span class="c"># every model the same way</span>
+import dbis
+net = dbis.load("dbisf-Turtle")
+out = net.restore(frames)</code></pre></div><h2 class="door-t"><a class="door-a" href="download.html" style="view-transition-name: vt-dl">Download<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">dbis and dbisf weights in plain PyTorch, one call for every model, and how to start.</p><ul class="door-links"><li><a href="download.html#dbis">Models</a></li><li><a href="download.html#start">Get started</a></li><li><a href="https://huggingface.co/Illaitar/dbis" target="_blank" rel="noopener">Hugging Face&nbsp;&nearr;</a></li></ul></article>
+  </section>
+
 
   <section class="wrap why" aria-label="What the framework gives">
     <div class="scroll whybox"><table class="why-t">
       <thead><tr><th scope="col">What you get</th><th scope="col">Today</th><th scope="col">With the framework</th><th scope="col"><span class="sr">Section</span></th></tr></thead>
       <tbody>
-        <tr><td>Clean, unified method code<span class="tg"><svg class="dtag" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1469 4319 1498" role="img" aria-label="dbis"><title>dbis</title><path d="M591.05 30.0Q445.3 30.0 330.55 -37.25Q215.8 -104.5 149.925 -226.125Q84.05 -347.75 84.05 -510.0Q84.05 -624.5 121.67500000000001 -722.625Q159.3 -820.75 227.925 -894.25Q296.55 -967.75 390.425 -1008.875Q484.3 -1050.0 597.05 -1050.0Q714.05 -1050.0 807.925 -1004.0Q901.8 -958 971.55 -866.5L896.55 -791.5V-1440.0H1224.55V0.0H941.55V-264.5L986.55 -190.5Q942.8 -92.75 839.925 -31.375Q737.05 30.0 591.05 30.0ZM651.55 -252.0Q721.8 -252 777.675 -283.5Q833.55 -315.0 865.8 -372.75Q898.05 -430.5 898.05 -510.0Q898.05 -589.5 866.175 -647.375Q834.3 -705.25 778.425 -736.625Q722.55 -768.0 651.55 -768.0Q580.55 -768.0 524.675 -736.625Q468.8 -705.25 436.925 -647.375Q405.05 -589.5 405.05 -510.0Q405.05 -430.5 437.3 -372.75Q469.55 -315.0 525.425 -283.5Q581.3 -252.0 651.55 -252.0Z" fill="var(--ink, #0d0e11)"/><circle cx="651.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="785.3,-474.2 687.4,-376.3 553.7,-412.1 517.8,-545.8 615.7,-643.7 749.4,-607.9" fill="var(--paper, #ffffff)"/><line x1="785.3" y1="-474.2" x2="590.0" y2="-278.9" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="687.4" y1="-376.3" x2="420.7" y2="-447.7" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="553.7" y1="-412.1" x2="482.2" y2="-678.8" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="517.8" y1="-545.8" x2="713.1" y2="-741.1" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="615.7" y1="-643.7" x2="882.4" y2="-572.3" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="749.4" y1="-607.9" x2="820.9" y2="-341.2" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><g fill="var(--ink, #0d0e11)"><path d="M2110.55 30.0Q2015.3 30.0 1936.425 1.875Q1857.55 -26.25 1800.925 -76.875Q1744.3 -127.5 1715.05 -194.5L1760.05 -268.0V0.0H1477.05V-1440.0H1803.55V-789.5L1730.05 -864.5Q1799.8 -956 1893.675 -1003.0Q1987.55 -1050.0 2104.55 -1050.0Q2254.8 -1050 2370.675 -978.625Q2486.55 -907.25 2552.05 -784.875Q2617.55 -662.5 2617.55 -510.0Q2617.55 -388.75 2579.55 -289.125Q2541.55 -189.5 2473.3 -118.25Q2405.05 -47.0 2312.675 -8.5Q2220.3 30.0 2110.55 30.0ZM2050.05 -252.0Q2120.3 -252.0 2176.175 -283.5Q2232.05 -315.0 2264.3 -372.75Q2296.55 -430.5 2296.55 -510.0Q2296.55 -589.5 2264.675 -647.375Q2232.8 -705.25 2176.925 -736.625Q2121.05 -768.0 2050.05 -768.0Q1979.05 -768.0 1923.175 -736.625Q1867.3 -705.25 1835.425 -647.375Q1803.55 -589.5 1803.55 -510.0Q1803.55 -430.5 1835.8 -372.75Q1868.05 -315.0 1923.925 -283.5Q1979.8 -252 2050.05 -252.0Z"/><path d="M2789.05 0.0V-1020.0H3117.05V0.0ZM2953.05 -1171.0Q2873.55 -1171.0 2815.3 -1220.25Q2757.05 -1269.5 2757.05 -1353.5Q2757.05 -1437.5 2815.3 -1486.75Q2873.55 -1536.0 2953.05 -1536.0Q3032.55 -1536.0 3090.8 -1486.75Q3149.05 -1437.5 3149.05 -1353.5Q3149.05 -1269.5 3090.8 -1220.25Q3032.55 -1171.0 2953.05 -1171.0Z"/><path d="M3753.05 28.5Q3611.05 28.5 3493.55 -6.75Q3376.05 -42.0 3290.55 -106.0L3393.05 -331.0Q3476.05 -278.25 3570.925 -247.375Q3665.8 -216.5 3750.55 -216.5Q3828.3 -216.5 3869.425 -238.125Q3910.55 -259.75 3910.55 -300.5Q3910.55 -337.25 3873.175 -354.0Q3835.8 -370.75 3726.55 -391.0Q3520.3 -426.0 3424.925 -506.25Q3329.55 -586.5 3329.55 -727.0Q3329.55 -827.0 3384.8 -901.875Q3440.05 -976.75 3537.3 -1018.375Q3634.55 -1060.0 3761.55 -1060.0Q3885.3 -1060.0 3995.925 -1026.75Q4106.55 -993.5 4185.55 -935.0L4087.05 -709.5Q4045.3 -741.25 3992.175 -765.0Q3939.05 -788.75 3881.8 -801.875Q3824.55 -815.0 3771.05 -815.0Q3703.3 -815.0 3662.175 -794.625Q3621.05 -774.25 3621.05 -737.5Q3621.05 -700.75 3656.925 -683.0Q3692.8 -665.25 3801.05 -642.0Q4018.3 -597.5 4109.675 -523.125Q4201.05 -448.75 4201.05 -314.5Q4201.05 -211.0 4144.425 -133.875Q4087.8 -56.75 3987.05 -14.125Q3886.3 28.5 3753.05 28.5Z"/></g></svg></span></td><td class="m">every method in its own repository, training framework and custom layers</td><td>plain PyTorch with <b>the authors' outputs</b>, every method in the same layout (network, encoder, blocks) and called the same way; NAFNet-64 imports in 6 ms instead of 1.6 s</td><td><a href="#dbis">dbis</a></td></tr>
-        <tr><td>Compact test sets</td><td class="m">&asymp;82 GB of archives on several hosts, each in its own layout</td><td><b>6.9 GB</b> for GoPro, REDS and RealBlur in one lossless format, only the frames that are scored, a CRC on every frame: <a href="https://huggingface.co/datasets/Illaitar/deblurring-test-sets">on Hugging Face</a></td><td><a href="#data">Data</a></td></tr>
-        <tr><td>Same harness and requirements</td><td class="m">own dependencies and versions for every method</td><td><b>96 methods</b> run from one harness on pinned environments</td><td><a href="#methods">Methods</a></td></tr>
-        <tr><td>Unified benchmarking protocol</td><td class="m">own crops, padding, metrics and hardware in every paper</td><td><b>268 variants &times; 8 test sets &times; 10 metrics</b>, latency on one A100</td><td><a href="#protocol">Protocol</a></td></tr>
-        <tr><td>Our versions with small patches<span class="tg"><svg class="dtag" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1469 5136 1498" role="img" aria-label="dbisf"><title>dbisf</title><path d="M591.05 30.0Q445.3 30.0 330.55 -37.25Q215.8 -104.5 149.925 -226.125Q84.05 -347.75 84.05 -510.0Q84.05 -624.5 121.67500000000001 -722.625Q159.3 -820.75 227.925 -894.25Q296.55 -967.75 390.425 -1008.875Q484.3 -1050.0 597.05 -1050.0Q714.05 -1050.0 807.925 -1004.0Q901.8 -958 971.55 -866.5L896.55 -791.5V-1440.0H1224.55V0.0H941.55V-264.5L986.55 -190.5Q942.8 -92.75 839.925 -31.375Q737.05 30.0 591.05 30.0ZM651.55 -252.0Q721.8 -252 777.675 -283.5Q833.55 -315.0 865.8 -372.75Q898.05 -430.5 898.05 -510.0Q898.05 -589.5 866.175 -647.375Q834.3 -705.25 778.425 -736.625Q722.55 -768.0 651.55 -768.0Q580.55 -768.0 524.675 -736.625Q468.8 -705.25 436.925 -647.375Q405.05 -589.5 405.05 -510.0Q405.05 -430.5 437.3 -372.75Q469.55 -315.0 525.425 -283.5Q581.3 -252.0 651.55 -252.0Z" fill="var(--ink, #0d0e11)"/><circle cx="651.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="785.3,-474.2 687.4,-376.3 553.7,-412.1 517.8,-545.8 615.7,-643.7 749.4,-607.9" fill="var(--paper, #ffffff)"/><line x1="785.3" y1="-474.2" x2="590.0" y2="-278.9" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="687.4" y1="-376.3" x2="420.7" y2="-447.7" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="553.7" y1="-412.1" x2="482.2" y2="-678.8" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="517.8" y1="-545.8" x2="713.1" y2="-741.1" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="615.7" y1="-643.7" x2="882.4" y2="-572.3" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="749.4" y1="-607.9" x2="820.9" y2="-341.2" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><g fill="var(--ink, #0d0e11)"><path d="M2110.55 30.0Q2015.3 30.0 1936.425 1.875Q1857.55 -26.25 1800.925 -76.875Q1744.3 -127.5 1715.05 -194.5L1760.05 -268.0V0.0H1477.05V-1440.0H1803.55V-789.5L1730.05 -864.5Q1799.8 -956 1893.675 -1003.0Q1987.55 -1050.0 2104.55 -1050.0Q2254.8 -1050 2370.675 -978.625Q2486.55 -907.25 2552.05 -784.875Q2617.55 -662.5 2617.55 -510.0Q2617.55 -388.75 2579.55 -289.125Q2541.55 -189.5 2473.3 -118.25Q2405.05 -47.0 2312.675 -8.5Q2220.3 30.0 2110.55 30.0ZM2050.05 -252.0Q2120.3 -252.0 2176.175 -283.5Q2232.05 -315.0 2264.3 -372.75Q2296.55 -430.5 2296.55 -510.0Q2296.55 -589.5 2264.675 -647.375Q2232.8 -705.25 2176.925 -736.625Q2121.05 -768.0 2050.05 -768.0Q1979.05 -768.0 1923.175 -736.625Q1867.3 -705.25 1835.425 -647.375Q1803.55 -589.5 1803.55 -510.0Q1803.55 -430.5 1835.8 -372.75Q1868.05 -315.0 1923.925 -283.5Q1979.8 -252 2050.05 -252.0Z"/><path d="M2789.05 0.0V-1020.0H3117.05V0.0ZM2953.05 -1171.0Q2873.55 -1171.0 2815.3 -1220.25Q2757.05 -1269.5 2757.05 -1353.5Q2757.05 -1437.5 2815.3 -1486.75Q2873.55 -1536.0 2953.05 -1536.0Q3032.55 -1536.0 3090.8 -1486.75Q3149.05 -1437.5 3149.05 -1353.5Q3149.05 -1269.5 3090.8 -1220.25Q3032.55 -1171.0 2953.05 -1171.0Z"/><path d="M3753.05 28.5Q3611.05 28.5 3493.55 -6.75Q3376.05 -42.0 3290.55 -106.0L3393.05 -331.0Q3476.05 -278.25 3570.925 -247.375Q3665.8 -216.5 3750.55 -216.5Q3828.3 -216.5 3869.425 -238.125Q3910.55 -259.75 3910.55 -300.5Q3910.55 -337.25 3873.175 -354.0Q3835.8 -370.75 3726.55 -391.0Q3520.3 -426.0 3424.925 -506.25Q3329.55 -586.5 3329.55 -727.0Q3329.55 -827.0 3384.8 -901.875Q3440.05 -976.75 3537.3 -1018.375Q3634.55 -1060.0 3761.55 -1060.0Q3885.3 -1060.0 3995.925 -1026.75Q4106.55 -993.5 4185.55 -935.0L4087.05 -709.5Q4045.3 -741.25 3992.175 -765.0Q3939.05 -788.75 3881.8 -801.875Q3824.55 -815.0 3771.05 -815.0Q3703.3 -815.0 3662.175 -794.625Q3621.05 -774.25 3621.05 -737.5Q3621.05 -700.75 3656.925 -683.0Q3692.8 -665.25 3801.05 -642.0Q4018.3 -597.5 4109.675 -523.125Q4201.05 -448.75 4201.05 -314.5Q4201.05 -211.0 4144.425 -133.875Q4087.8 -56.75 3987.05 -14.125Q3886.3 28.5 3753.05 28.5Z"/><path d="M4479.55 0.0V-1112.5Q4479.55 -1276.0 4577.05 -1373.0Q4674.55 -1470.0 4855.55 -1470.0Q4914.55 -1470.0 4969.675 -1458.125Q5024.8 -1446.25 5078.05 -1420.0L5029.55 -1170.5Q5001.05 -1187.0 4974.55 -1192.75Q4948.05 -1198.5 4923.55 -1198.5Q4869.55 -1198.5 4838.3 -1173.5Q4807.05 -1148.5 4807.05 -1095.5V-1020.0H5056.05V-760.0H4807.05V0.0ZM4301.55 -760.0V-1020.0H4510.05V-760.0Z"/></g></svg></span></td><td class="m">released once and never updated, though simple fixes would help</td><td>faster and lighter, never more than 0.05&nbsp;dB below the authors' PSNR: NAFNet-64 <b>24&nbsp;% faster, weights 4.1&times; smaller</b>, BSSTNet <b>5.6&times; faster, weights 4.9&times; smaller</b>, DSTNet+ L <b>5.2&times; faster, weights 3.5&times; smaller</b>, Turtle <b>3.8&times; faster, weights 3.5&times; smaller</b></td><td><a href="#dbis">dbisf</a></td></tr>
+        <tr><td>Clean, unified method code<span class="tg"><svg class="dtag" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1469 4319 1498" role="img" aria-label="dbis"><title>dbis</title><path d="M591.05 30.0Q445.3 30.0 330.55 -37.25Q215.8 -104.5 149.925 -226.125Q84.05 -347.75 84.05 -510.0Q84.05 -624.5 121.67500000000001 -722.625Q159.3 -820.75 227.925 -894.25Q296.55 -967.75 390.425 -1008.875Q484.3 -1050.0 597.05 -1050.0Q714.05 -1050.0 807.925 -1004.0Q901.8 -958 971.55 -866.5L896.55 -791.5V-1440.0H1224.55V0.0H941.55V-264.5L986.55 -190.5Q942.8 -92.75 839.925 -31.375Q737.05 30.0 591.05 30.0ZM651.55 -252.0Q721.8 -252 777.675 -283.5Q833.55 -315.0 865.8 -372.75Q898.05 -430.5 898.05 -510.0Q898.05 -589.5 866.175 -647.375Q834.3 -705.25 778.425 -736.625Q722.55 -768.0 651.55 -768.0Q580.55 -768.0 524.675 -736.625Q468.8 -705.25 436.925 -647.375Q405.05 -589.5 405.05 -510.0Q405.05 -430.5 437.3 -372.75Q469.55 -315.0 525.425 -283.5Q581.3 -252.0 651.55 -252.0Z" fill="var(--ink, #0d0e11)"/><circle cx="651.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="785.3,-474.2 687.4,-376.3 553.7,-412.1 517.8,-545.8 615.7,-643.7 749.4,-607.9" fill="var(--paper, #ffffff)"/><line x1="785.3" y1="-474.2" x2="590.0" y2="-278.9" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="687.4" y1="-376.3" x2="420.7" y2="-447.7" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="553.7" y1="-412.1" x2="482.2" y2="-678.8" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="517.8" y1="-545.8" x2="713.1" y2="-741.1" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="615.7" y1="-643.7" x2="882.4" y2="-572.3" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="749.4" y1="-607.9" x2="820.9" y2="-341.2" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><g fill="var(--ink, #0d0e11)"><path d="M2110.55 30.0Q2015.3 30.0 1936.425 1.875Q1857.55 -26.25 1800.925 -76.875Q1744.3 -127.5 1715.05 -194.5L1760.05 -268.0V0.0H1477.05V-1440.0H1803.55V-789.5L1730.05 -864.5Q1799.8 -956 1893.675 -1003.0Q1987.55 -1050.0 2104.55 -1050.0Q2254.8 -1050 2370.675 -978.625Q2486.55 -907.25 2552.05 -784.875Q2617.55 -662.5 2617.55 -510.0Q2617.55 -388.75 2579.55 -289.125Q2541.55 -189.5 2473.3 -118.25Q2405.05 -47.0 2312.675 -8.5Q2220.3 30.0 2110.55 30.0ZM2050.05 -252.0Q2120.3 -252.0 2176.175 -283.5Q2232.05 -315.0 2264.3 -372.75Q2296.55 -430.5 2296.55 -510.0Q2296.55 -589.5 2264.675 -647.375Q2232.8 -705.25 2176.925 -736.625Q2121.05 -768.0 2050.05 -768.0Q1979.05 -768.0 1923.175 -736.625Q1867.3 -705.25 1835.425 -647.375Q1803.55 -589.5 1803.55 -510.0Q1803.55 -430.5 1835.8 -372.75Q1868.05 -315.0 1923.925 -283.5Q1979.8 -252 2050.05 -252.0Z"/><path d="M2789.05 0.0V-1020.0H3117.05V0.0ZM2953.05 -1171.0Q2873.55 -1171.0 2815.3 -1220.25Q2757.05 -1269.5 2757.05 -1353.5Q2757.05 -1437.5 2815.3 -1486.75Q2873.55 -1536.0 2953.05 -1536.0Q3032.55 -1536.0 3090.8 -1486.75Q3149.05 -1437.5 3149.05 -1353.5Q3149.05 -1269.5 3090.8 -1220.25Q3032.55 -1171.0 2953.05 -1171.0Z"/><path d="M3753.05 28.5Q3611.05 28.5 3493.55 -6.75Q3376.05 -42.0 3290.55 -106.0L3393.05 -331.0Q3476.05 -278.25 3570.925 -247.375Q3665.8 -216.5 3750.55 -216.5Q3828.3 -216.5 3869.425 -238.125Q3910.55 -259.75 3910.55 -300.5Q3910.55 -337.25 3873.175 -354.0Q3835.8 -370.75 3726.55 -391.0Q3520.3 -426.0 3424.925 -506.25Q3329.55 -586.5 3329.55 -727.0Q3329.55 -827.0 3384.8 -901.875Q3440.05 -976.75 3537.3 -1018.375Q3634.55 -1060.0 3761.55 -1060.0Q3885.3 -1060.0 3995.925 -1026.75Q4106.55 -993.5 4185.55 -935.0L4087.05 -709.5Q4045.3 -741.25 3992.175 -765.0Q3939.05 -788.75 3881.8 -801.875Q3824.55 -815.0 3771.05 -815.0Q3703.3 -815.0 3662.175 -794.625Q3621.05 -774.25 3621.05 -737.5Q3621.05 -700.75 3656.925 -683.0Q3692.8 -665.25 3801.05 -642.0Q4018.3 -597.5 4109.675 -523.125Q4201.05 -448.75 4201.05 -314.5Q4201.05 -211.0 4144.425 -133.875Q4087.8 -56.75 3987.05 -14.125Q3886.3 28.5 3753.05 28.5Z"/></g></svg></span></td><td class="m">every method in its own repository, training framework and custom layers</td><td>plain PyTorch with <b>the authors' outputs</b>, every method in the same layout (network, encoder, blocks) and called the same way; NAFNet-64 imports in 6 ms instead of 1.6 s</td><td><a href="download.html#dbis">dbis</a></td></tr>
+        <tr><td>Compact test sets</td><td class="m">&asymp;82 GB of archives on several hosts, each in its own layout</td><td><b>6.9 GB</b> for GoPro, REDS and RealBlur in one lossless format, only the frames that are scored, a CRC on every frame: <a href="https://huggingface.co/datasets/Illaitar/deblurring-test-sets">on Hugging Face</a></td><td><a href="visualizations.html#data">Data</a></td></tr>
+        <tr><td>Same harness and requirements</td><td class="m">own dependencies and versions for every method</td><td><b>96 methods</b> run from one harness on pinned environments</td><td><a href="benchmarks.html#methods">Methods</a></td></tr>
+        <tr><td>Unified benchmarking protocol</td><td class="m">own crops, padding, metrics and hardware in every paper</td><td><b>268 variants &times; 8 test sets &times; 10 metrics</b>, latency on one A100</td><td><a href="benchmarks.html#protocol">Protocol</a></td></tr>
+        <tr><td>Our versions with small patches<span class="tg"><svg class="dtag" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1469 5136 1498" role="img" aria-label="dbisf"><title>dbisf</title><path d="M591.05 30.0Q445.3 30.0 330.55 -37.25Q215.8 -104.5 149.925 -226.125Q84.05 -347.75 84.05 -510.0Q84.05 -624.5 121.67500000000001 -722.625Q159.3 -820.75 227.925 -894.25Q296.55 -967.75 390.425 -1008.875Q484.3 -1050.0 597.05 -1050.0Q714.05 -1050.0 807.925 -1004.0Q901.8 -958 971.55 -866.5L896.55 -791.5V-1440.0H1224.55V0.0H941.55V-264.5L986.55 -190.5Q942.8 -92.75 839.925 -31.375Q737.05 30.0 591.05 30.0ZM651.55 -252.0Q721.8 -252 777.675 -283.5Q833.55 -315.0 865.8 -372.75Q898.05 -430.5 898.05 -510.0Q898.05 -589.5 866.175 -647.375Q834.3 -705.25 778.425 -736.625Q722.55 -768.0 651.55 -768.0Q580.55 -768.0 524.675 -736.625Q468.8 -705.25 436.925 -647.375Q405.05 -589.5 405.05 -510.0Q405.05 -430.5 437.3 -372.75Q469.55 -315.0 525.425 -283.5Q581.3 -252.0 651.55 -252.0Z" fill="var(--ink, #0d0e11)"/><circle cx="651.5" cy="-510.0" r="239.1" fill="#eb6834"/><polygon points="785.3,-474.2 687.4,-376.3 553.7,-412.1 517.8,-545.8 615.7,-643.7 749.4,-607.9" fill="var(--paper, #ffffff)"/><line x1="785.3" y1="-474.2" x2="590.0" y2="-278.9" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="687.4" y1="-376.3" x2="420.7" y2="-447.7" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="553.7" y1="-412.1" x2="482.2" y2="-678.8" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="517.8" y1="-545.8" x2="713.1" y2="-741.1" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="615.7" y1="-643.7" x2="882.4" y2="-572.3" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><line x1="749.4" y1="-607.9" x2="820.9" y2="-341.2" stroke="var(--paper, #ffffff)" stroke-width="22.7"/><g fill="var(--ink, #0d0e11)"><path d="M2110.55 30.0Q2015.3 30.0 1936.425 1.875Q1857.55 -26.25 1800.925 -76.875Q1744.3 -127.5 1715.05 -194.5L1760.05 -268.0V0.0H1477.05V-1440.0H1803.55V-789.5L1730.05 -864.5Q1799.8 -956 1893.675 -1003.0Q1987.55 -1050.0 2104.55 -1050.0Q2254.8 -1050 2370.675 -978.625Q2486.55 -907.25 2552.05 -784.875Q2617.55 -662.5 2617.55 -510.0Q2617.55 -388.75 2579.55 -289.125Q2541.55 -189.5 2473.3 -118.25Q2405.05 -47.0 2312.675 -8.5Q2220.3 30.0 2110.55 30.0ZM2050.05 -252.0Q2120.3 -252.0 2176.175 -283.5Q2232.05 -315.0 2264.3 -372.75Q2296.55 -430.5 2296.55 -510.0Q2296.55 -589.5 2264.675 -647.375Q2232.8 -705.25 2176.925 -736.625Q2121.05 -768.0 2050.05 -768.0Q1979.05 -768.0 1923.175 -736.625Q1867.3 -705.25 1835.425 -647.375Q1803.55 -589.5 1803.55 -510.0Q1803.55 -430.5 1835.8 -372.75Q1868.05 -315.0 1923.925 -283.5Q1979.8 -252 2050.05 -252.0Z"/><path d="M2789.05 0.0V-1020.0H3117.05V0.0ZM2953.05 -1171.0Q2873.55 -1171.0 2815.3 -1220.25Q2757.05 -1269.5 2757.05 -1353.5Q2757.05 -1437.5 2815.3 -1486.75Q2873.55 -1536.0 2953.05 -1536.0Q3032.55 -1536.0 3090.8 -1486.75Q3149.05 -1437.5 3149.05 -1353.5Q3149.05 -1269.5 3090.8 -1220.25Q3032.55 -1171.0 2953.05 -1171.0Z"/><path d="M3753.05 28.5Q3611.05 28.5 3493.55 -6.75Q3376.05 -42.0 3290.55 -106.0L3393.05 -331.0Q3476.05 -278.25 3570.925 -247.375Q3665.8 -216.5 3750.55 -216.5Q3828.3 -216.5 3869.425 -238.125Q3910.55 -259.75 3910.55 -300.5Q3910.55 -337.25 3873.175 -354.0Q3835.8 -370.75 3726.55 -391.0Q3520.3 -426.0 3424.925 -506.25Q3329.55 -586.5 3329.55 -727.0Q3329.55 -827.0 3384.8 -901.875Q3440.05 -976.75 3537.3 -1018.375Q3634.55 -1060.0 3761.55 -1060.0Q3885.3 -1060.0 3995.925 -1026.75Q4106.55 -993.5 4185.55 -935.0L4087.05 -709.5Q4045.3 -741.25 3992.175 -765.0Q3939.05 -788.75 3881.8 -801.875Q3824.55 -815.0 3771.05 -815.0Q3703.3 -815.0 3662.175 -794.625Q3621.05 -774.25 3621.05 -737.5Q3621.05 -700.75 3656.925 -683.0Q3692.8 -665.25 3801.05 -642.0Q4018.3 -597.5 4109.675 -523.125Q4201.05 -448.75 4201.05 -314.5Q4201.05 -211.0 4144.425 -133.875Q4087.8 -56.75 3987.05 -14.125Q3886.3 28.5 3753.05 28.5Z"/><path d="M4479.55 0.0V-1112.5Q4479.55 -1276.0 4577.05 -1373.0Q4674.55 -1470.0 4855.55 -1470.0Q4914.55 -1470.0 4969.675 -1458.125Q5024.8 -1446.25 5078.05 -1420.0L5029.55 -1170.5Q5001.05 -1187.0 4974.55 -1192.75Q4948.05 -1198.5 4923.55 -1198.5Q4869.55 -1198.5 4838.3 -1173.5Q4807.05 -1148.5 4807.05 -1095.5V-1020.0H5056.05V-760.0H4807.05V0.0ZM4301.55 -760.0V-1020.0H4510.05V-760.0Z"/></g></svg></span></td><td class="m">released once and never updated, though simple fixes would help</td><td>faster and lighter, never more than 0.05&nbsp;dB below the authors' PSNR: NAFNet-64 <b>24&nbsp;% faster, weights 4.1&times; smaller</b>, BSSTNet <b>5.6&times; faster, weights 4.9&times; smaller</b>, DSTNet+ L <b>5.2&times; faster, weights 3.5&times; smaller</b>, Turtle <b>3.8&times; faster, weights 3.5&times; smaller</b></td><td><a href="download.html#dbis">dbisf</a></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -874,7 +984,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
 <footer>
   <div class="wrap">
     <span>deblurring is solved? &middot; Nikita Alutis and Egor Chistov</span>
-    <span>Numbers as of 2026-11-27. 267 of 268 variants scored on all their sets.</span>
+    <span>Numbers as of 2026-12-01. 267 of 268 variants scored on all their sets.</span>
   </div>
 </footer>
 
@@ -2388,7 +2498,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         el.style.left = x.toFixed(1) + "px";
         el.style.top = y.toFixed(1) + "px";
         el.style.visibility = "";
-        el.addEventListener("click", function () { DBIS.sel(it.key); var lb = document.getElementById("leaderboard"); if (lb) lb.scrollIntoView(); });
+        el.addEventListener("click", function () { DBIS.sel(it.key); location.href = "benchmarks.html#leaderboard"; });
         el.addEventListener("mouseenter", function () { light(it); });
         spans.push({ el: el, it: it });
       });
@@ -2600,6 +2710,150 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     function render() { syncM(); syncC(); syncW(); share(); strips(); }
     render();
     if (window.ResizeObserver) new ResizeObserver(function () { strips(); }).observe(document.getElementById("an-strips"));
+  })();
+</script>
+
+<script>
+  /* phone cloud: the names of the desktop cloud (best GoPro-trained variant per method, GoPro PSNR rank -> size),
+     dealt round-robin into three rows that drift in turn left and right; the front lights up in turn as above */
+  (function () {
+    var box = document.getElementById("mcloud"), rows = document.getElementById("mc-rows"), cap = document.getElementById("mc-cap");
+    if (!box || !rows || !window.DBIS) return;
+    var best = {};
+    DBIS.rows.forEach(function (r) {
+      var c = r.gopro_trained && r.s.gopro;
+      if (!c || !c.ok || c.psnr == null) return;
+      var b = best[r.name];
+      if (!b || c.psnr > b.psnr) best[r.name] = { name: r.name, psnr: c.psnr, ms: r.ms, task: r.task };
+    });
+    var items = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.psnr - a.psnr; });
+    var front = [], top = -1, inFront = {};
+    items.filter(function (i) { return i.ms; }).sort(function (a, b) { return a.ms - b.ms; })
+      .forEach(function (i) { if (i.psnr > top) { front.push(i); top = i.psnr; } });
+    front.forEach(function (i) { inFront[i.name] = 1; });
+    var ms = function (v) { return v == null ? "?" : v < 100 ? v.toFixed(1) + " ms" : v < 1000 ? Math.round(v) + " ms" : (v / 1000).toFixed(1) + " s"; };
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var R = 3, n = items.length, tracks = [];
+    for (var r = 0; r < R; r++) {
+      var row = document.createElement("div"), tr = document.createElement("div");
+      row.className = "mc-row"; tr.className = "mc-track" + (r % 2 ? " rev" : "");
+      row.append(tr); rows.append(row); tracks.push(tr);
+    }
+    function name(it, i, copy) {
+      var el = document.createElement("span");
+      el.textContent = it.name;
+      el.dataset.n = it.name;
+      el.style.setProperty("--fs", (inFront[it.name] ? Math.max(17, 13 + 9 * Math.pow(1 - i / Math.max(1, n - 1), 2))
+        : 12.5 + 8 * Math.pow(1 - i / Math.max(1, n - 1), 2)).toFixed(1) + "px");
+      el.style.setProperty("--c", it.task === "video" ? "var(--vid)" : "var(--img)");
+      if (inFront[it.name]) el.className = "front";
+      if (copy) el.setAttribute("aria-hidden", "true");
+      el.addEventListener("click", function () { hold = Date.now(); light(it); });
+      return el;
+    }
+    items.forEach(function (it, i) { tracks[i % R].append(name(it, i, false)); });
+    /* a second copy of each row makes the drift seamless (the track moves by half its width) */
+    if (!reduce) tracks.forEach(function (tr) {
+      Array.prototype.slice.call(tr.children).forEach(function (el) {
+        var it = best[el.dataset.n]; tr.append(name(it, items.indexOf(it), true));
+      });
+    });
+    function speed() {
+      tracks.forEach(function (tr, r) {
+        if (tr.scrollWidth > 0) tr.style.setProperty("--t", (tr.scrollWidth / 2 / (22 + 5 * r)).toFixed(1) + "s");
+      });
+    }
+    speed();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(speed);
+    window.addEventListener("resize", speed);
+    var cur = null, pend = null, hold = 0;
+    function light(it) {
+      if (cur === it.name) return;
+      cur = it.name;
+      clearTimeout(pend);
+      var d = box.classList.contains("hl") ? 400 : 0;
+      rows.querySelectorAll(".on").forEach(function (e) { e.classList.remove("on"); });
+      box.classList.add("hl");
+      if (d) cap.classList.add("out");
+      pend = setTimeout(function () {
+        rows.querySelectorAll("span").forEach(function (e) { if (e.dataset.n === it.name) e.classList.add("on"); });
+        cap.replaceChildren(DBIS.h("b", {}, it.name), (inFront[it.name] ? " is on the GoPro Pareto front: " : ": ")
+          + it.psnr.toFixed(2) + " dB at " + ms(it.ms) + " per 720p frame" + (inFront[it.name] ? "" : ", not on the front"));
+        cap.classList.remove("out");
+      }, d);
+    }
+    var idx = 0;
+    function tick() {
+      if (box.offsetParent === null || document.hidden || Date.now() - hold < 6000 || !front.length) return;
+      /* the next name of the front that is on screen now (rows drift, so a lit name off screen would light nothing) */
+      var W = document.documentElement.clientWidth, pick = null;
+      for (var k = 0; k < front.length && !pick; k++) {
+        var f = front[(idx + k) % front.length];
+        rows.querySelectorAll("span").forEach(function (e) {
+          if (pick || e.dataset.n !== f.name) return;
+          var b = e.getBoundingClientRect();
+          var c = (b.left + b.right) / 2;
+          if (c > W * .22 && c < W * .78) pick = f;
+        });
+        if (pick) idx += k;
+      }
+      if (pick) { light(pick); idx++; return; }
+      /* none of the front on screen: light the name nearest the middle instead (its caption says it is off the front) */
+      var bestD = 1e9;
+      rows.querySelectorAll("span").forEach(function (e) {
+        var b = e.getBoundingClientRect(), d = Math.abs((b.left + b.right) / 2 - W / 2);
+        if (d < bestD && e.dataset.n !== cur) { bestD = d; pick = best[e.dataset.n]; }
+      });
+      if (pick) light(pick);
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { box.classList.toggle("off", !es[0].isIntersecting); }).observe(box);
+    tick();
+    setInterval(tick, reduce ? 6000 : 2400);
+  })();
+</script>
+
+<script>
+  /* the Benchmarks door: every method's best GoPro-trained variant, GoPro PSNR against latency (log), the Pareto front as a step line */
+  (function () {
+    var svg = document.getElementById("door-pareto");
+    if (!svg || !window.DBIS) return;
+    var best = {};
+    DBIS.rows.forEach(function (r) {
+      var c = r.gopro_trained && r.s.gopro;
+      if (!c || !c.ok || c.psnr == null || !r.ms) return;
+      var b = best[r.name];
+      if (!b || c.psnr > b.psnr) best[r.name] = { psnr: c.psnr, ms: r.ms, task: r.task };
+    });
+    var pts = Object.keys(best).map(function (k) { return best[k]; });
+    var front = [], top = -1;
+    pts.slice().sort(function (a, b) { return a.ms - b.ms; }).forEach(function (p) { if (p.psnr > top) { front.push(p); top = p.psnr; } });
+    var NS = "http://www.w3.org/2000/svg";
+    function el(t, a) { var e = document.createElementNS(NS, t); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); return e; }
+    var col = function (p) { return p.task === "video" ? "var(--vid)" : "var(--img)"; };
+    function draw() {
+      var W = svg.clientWidth, H = svg.clientHeight;
+      if (W < 40 || H < 40 || !pts.length) return;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.replaceChildren();
+      var lx = pts.map(function (p) { return Math.log10(p.ms); });
+      var x0 = Math.min.apply(null, lx), x1 = Math.max.apply(null, lx);
+      var ys = pts.map(function (p) { return p.psnr; }).sort(function (a, b) { return a - b; });
+      var y0 = ys[Math.floor(ys.length * .08)], y1 = ys[ys.length - 1];
+      var L = 14, R = 14, T = 22, B = 24;
+      var X = function (m) { return (L + (Math.log10(m) - x0) / (x1 - x0) * (W - L - R)).toFixed(1); };
+      var Y = function (v) { return (T + (1 - (Math.max(v, y0) - y0) / (y1 - y0)) * (H - T - B)).toFixed(1); };
+      /* the weakest 8 % stay out of the picture instead of piling up on its lower edge */
+      pts.forEach(function (p) { if (p.psnr >= y0) svg.append(el("circle", { cx: X(p.ms), cy: Y(p.psnr), r: 2.4, style: "fill:" + col(p) + ";fill-opacity:.4" })); });
+      var d = "";
+      front.forEach(function (p, i) { d += i ? " H" + X(p.ms) + " V" + Y(p.psnr) : "M" + X(p.ms) + " " + Y(p.psnr); });
+      svg.append(el("path", { d: d, style: "fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round" }));
+      front.forEach(function (p) { svg.append(el("circle", { cx: X(p.ms), cy: Y(p.psnr), r: 3.2, style: "fill:" + col(p) + ";stroke:var(--paper);stroke-width:1.5" })); });
+      var a = el("text", { x: L, y: 13 }), b = el("text", { x: W - R, y: H - 8, "text-anchor": "end" });
+      a.textContent = "PSNR on GoPro"; b.textContent = "ms per 720p frame";
+      svg.append(a, b);
+    }
+    draw();
+    if ("ResizeObserver" in window) new ResizeObserver(draw).observe(svg); else window.addEventListener("resize", draw);
   })();
 </script>
 </body>
