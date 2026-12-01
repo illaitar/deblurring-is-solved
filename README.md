@@ -18,7 +18,7 @@
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
 <p align="center"><a href="https://github.com/illaitar/deblurring-is-solved/stargazers"><img src="https://img.shields.io/github/stars/illaitar/deblurring-is-solved?style=flat&amp;label=stars" alt="GitHub stars"></a></p>
 
-<p align="center"><b>17,863 of 18,760 measurements done (95 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 96 methods, 268 variants, 8 test sets, 10 metrics, as of 2026-12-01</p>
+<p align="center"><b>20,244 of 20,680 measurements done (98 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 293 variants, 8 test sets, 10 metrics, as of 2026-12-01</p>
 <!-- progress:end -->
 
 <p align="center">
@@ -68,7 +68,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 
 <!-- generated:start (tools/build_site.py writes this block; edit the script, not the text) -->
 > [!NOTE]
-> Numbers as of 2026-12-01: 267 of 268 variants scored on all their sets (eight for image methods, four for video methods), 0 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://illaitar.github.io/deblurring-is-solved/).
+> Numbers as of 2026-12-01: 289 of 293 variants scored on all their sets (eight for image methods, four for video methods), 4 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://illaitar.github.io/deblurring-is-solved/).
 
 ### GoPro
 
@@ -86,7 +86,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **AdaRevD-B** <sub>tiled, CVPR 2024</sub> | image | 152.4 | 34.50 | 0.954 | 0.073 |
 
 <details>
-<summary>All 116 rows on GoPro</summary>
+<summary>All 118 rows on GoPro</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -190,22 +190,24 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 98 | **CDVD-TSP** <sub>window, CVPR 2020</sub> | video | 16.2 | 31.61 | 0.927 | 0.114 |
 | 99 | **DeepRFT-S** <sub>whole, small, arXiv 2021</sub> | image | 5.1 | 31.36 | 0.918 | 0.115 |
 | 100 | **F-MIMO-S** <sub>whole, small, AAAI 2023</sub> | image | 4.4 | 31.20 | 0.915 | 0.119 |
-| 101 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 31.18 | 0.916 | 0.110 |
-| 102 | **MT-RNN** <sub>whole, ECCV 2020</sub> | image | 2.6 | 31.13 | 0.915 | 0.123 |
-| 103 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 31.07 | 0.913 | 0.117 |
-| 104 | **PSS-NSC** <sub>whole, CVPR 2019</sub> | image | 3.9 | 30.99 | 0.913 | 0.122 |
-| 105 | **ESTRNN** <sub>recurrent, ECCV 2020</sub> | video | 2.5 | 30.90 | 0.908 | 0.143 |
-| 106 | **SIUN** <sub>whole, Access 2020</sub> | image | 6.3 | 30.27 | 0.902 | 0.127 |
-| 107 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 30.21 | 0.899 | 0.133 |
-| 108 | **TSRN-RTVD** <sub>recurrent, arXiv 2026</sub> | video | 4.9 | 30.07 | 0.897 | 0.141 |
-| 109 | **MMP-RNN** <sub>recurrent, ECCV 2022</sub> | video | 4.1 | 29.95 | 0.922 | 0.111 |
-| 110 | **PVDNet** <sub>window+prev out, TOG 2021</sub> | video | 10.5 | 28.81 | 0.898 | 0.130 |
-| 111 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 28.36 | 0.859 | 0.197 |
-| 112 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 28.30 | 0.880 | 0.161 |
-| 113 | **RT-VDBLR** <sub>recurrent, CGF 2022</sub> | video | 1.0 | 28.04 | 0.874 | 0.165 |
-| 114 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 27.98 | 0.867 | 0.089 |
-| 115 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 27.83 | 0.871 | 0.157 |
-| 116 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 27.56 | 0.843 | 0.161 |
+| 101 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 31.19 | 0.925 | 0.118 |
+| 102 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 31.18 | 0.916 | 0.110 |
+| 103 | **MT-RNN** <sub>whole, ECCV 2020</sub> | image | 2.6 | 31.13 | 0.915 | 0.123 |
+| 104 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 31.07 | 0.913 | 0.117 |
+| 105 | **PSS-NSC** <sub>whole, CVPR 2019</sub> | image | 3.9 | 30.99 | 0.913 | 0.122 |
+| 106 | **ESTRNN** <sub>recurrent, ECCV 2020</sub> | video | 2.5 | 30.90 | 0.908 | 0.143 |
+| 107 | **SIUN** <sub>whole, Access 2020</sub> | image | 6.3 | 30.27 | 0.902 | 0.127 |
+| 108 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 30.21 | 0.899 | 0.133 |
+| 109 | **TSRN-RTVD** <sub>recurrent, arXiv 2026</sub> | video | 4.9 | 30.07 | 0.897 | 0.141 |
+| 110 | **MMP-RNN** <sub>recurrent, ECCV 2022</sub> | video | 4.1 | 29.95 | 0.922 | 0.111 |
+| 111 | **PVDNet** <sub>window+prev out, TOG 2021</sub> | video | 10.5 | 28.81 | 0.898 | 0.130 |
+| 112 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 28.36 | 0.859 | 0.197 |
+| 113 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 28.30 | 0.880 | 0.161 |
+| 114 | **RT-VDBLR** <sub>recurrent, CGF 2022</sub> | video | 1.0 | 28.04 | 0.874 | 0.165 |
+| 115 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 27.98 | 0.867 | 0.089 |
+| 116 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 27.83 | 0.871 | 0.157 |
+| 117 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 27.56 | 0.843 | 0.161 |
+| 118 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 22.88 | 0.695 | 0.233 |
 
 </details>
 
@@ -225,7 +227,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **RVRT** <sub>clip, NeurIPS 2022</sub> | video | 13.6 | 27.69 | 0.884 | 0.139 |
 
 <details>
-<summary>All 116 rows on REDS</summary>
+<summary>All 118 rows on REDS</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -331,20 +333,22 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 100 | **MSDI-Net** <sub>whole, ECCV 2022</sub> | image | 246.9 | 26.61 | 0.808 | 0.196 |
 | 101 | **F-NAFNet-32** <sub>whole, small, AAAI 2023</sub> | image | 17.8 | 26.48 | 0.834 | 0.193 |
 | 102 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 26.42 | 0.810 | 0.214 |
-| 103 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 26.31 | 0.802 | 0.218 |
-| 104 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 26.25 | 0.801 | 0.232 |
-| 105 | **NAFNet-32** <sub>whole, small, ECCV 2022</sub> | image | 17.1 | 25.97 | 0.796 | 0.242 |
-| 106 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 25.93 | 0.779 | 0.246 |
-| 107 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 25.88 | 0.819 | 0.219 |
-| 108 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 25.85 | 0.810 | 0.226 |
-| 109 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 25.71 | 0.779 | 0.249 |
-| 110 | **F-NAFNet-64** <sub>whole, AAAI 2023</sub> | image | 68.0 | 25.38 | 0.833 | 0.191 |
-| 111 | **FGST** <sub>window, ICML 2022</sub> | video | 9.7 | 25.33 | 0.838 | 0.184 |
-| 112 | **BSSTNet** <sub>clip, CVPR 2024</sub> | video | 46.7 | 24.39 | 0.821 | 0.203 |
-| 113 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 24.37 | 0.782 | 0.261 |
-| 114 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 23.98 | 0.754 | 0.296 |
-| 115 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 22.95 | 0.718 | 0.320 |
-| 116 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 19.64 | 0.638 | 0.418 |
+| 103 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 26.41 | 0.814 | 0.204 |
+| 104 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 26.31 | 0.802 | 0.218 |
+| 105 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 26.25 | 0.801 | 0.232 |
+| 106 | **NAFNet-32** <sub>whole, small, ECCV 2022</sub> | image | 17.1 | 25.97 | 0.796 | 0.242 |
+| 107 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 25.93 | 0.779 | 0.246 |
+| 108 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 25.88 | 0.819 | 0.219 |
+| 109 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 25.85 | 0.810 | 0.226 |
+| 110 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 25.71 | 0.779 | 0.249 |
+| 111 | **F-NAFNet-64** <sub>whole, AAAI 2023</sub> | image | 68.0 | 25.38 | 0.833 | 0.191 |
+| 112 | **FGST** <sub>window, ICML 2022</sub> | video | 9.7 | 25.33 | 0.838 | 0.184 |
+| 113 | **BSSTNet** <sub>clip, CVPR 2024</sub> | video | 46.7 | 24.39 | 0.821 | 0.203 |
+| 114 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 24.37 | 0.782 | 0.261 |
+| 115 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 23.98 | 0.754 | 0.296 |
+| 116 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 22.95 | 0.718 | 0.320 |
+| 117 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 21.95 | 0.622 | 0.268 |
+| 118 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 19.64 | 0.638 | 0.418 |
 
 </details>
 
@@ -364,7 +368,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **ShuffleFormer** <sub>tiled, ICML 2023</sub> | image | 50.6 | 28.72 | 0.892 | 0.111 |
 
 <details>
-<summary>All 116 rows on BSD</summary>
+<summary>All 118 rows on BSD</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -453,37 +457,39 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 83 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 25.09 | 0.792 | 0.239 |
 | 84 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 25.05 | 0.777 | 0.236 |
 | 85 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 25.00 | 0.782 | 0.254 |
-| 86 | **RVRT** <sub>clip, NeurIPS 2022</sub> | video | 13.6 | 24.98 | 0.801 | 0.219 |
-| 87 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 24.78 | 0.778 | 0.263 |
-| 88 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 24.41 | 0.793 | 0.225 |
-| 89 | **ESTRNN** <sub>recurrent, ECCV 2020</sub> | video | 2.5 | 24.38 | 0.774 | 0.262 |
-| 90 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 24.31 | 0.801 | 0.239 |
-| 91 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 23.98 | 0.793 | 0.249 |
-| 92 | **VDTR** <sub>window, TCSVT 2022</sub> | video | 23.1 | 23.87 | 0.777 | 0.237 |
-| 93 | **Shift-Net+** <sub>clip, CVPR 2023</sub> | video | 13.0 | 23.79 | 0.771 | 0.246 |
-| 94 | **BSSTNet** <sub>clip, CVPR 2024</sub> | video | 46.7 | 23.76 | 0.761 | 0.261 |
-| 95 | **MVSSM-L** <sub>clip, large, CVPR-F 2026</sub> | video | 30.2 | 23.71 | 0.761 | 0.266 |
-| 96 | **MVSSM** <sub>clip, CVPR-F 2026</sub> | video | 12.8 | 23.41 | 0.754 | 0.278 |
-| 97 | **DSTNet+ base** <sub>clip, arXiv 2024</sub> | video | 3.9 | 23.41 | 0.761 | 0.279 |
-| 98 | **STDANet++** <sub>clip, tiled, TCSVT 2025</sub> | video | 11.5 | 23.32 | 0.752 | 0.265 |
-| 99 | **DSTNet+ L** <sub>clip, large, arXiv 2024</sub> | video | 14.1 | 23.25 | 0.762 | 0.261 |
-| 100 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 23.24 | 0.762 | 0.276 |
-| 101 | **DSTNet** <sub>clip, CVPR 2023</sub> | video | 7.5 | 23.24 | 0.753 | 0.291 |
-| 102 | **PVDNet** <sub>window+prev out, TOG 2021</sub> | video | 10.5 | 23.07 | 0.731 | 0.284 |
-| 103 | **MemDeblur** <sub>clip, CVPR 2022</sub> | video | 7.0 | 23.06 | 0.742 | 0.279 |
-| 104 | **VRT** <sub>clip, TIP 2022</sub> | video | 18.3 | 22.90 | 0.727 | 0.275 |
-| 105 | **BasicVSR++** <sub>clip, CVPR 2022</sub> | video | 9.8 | 22.78 | 0.736 | 0.296 |
-| 106 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 22.72 | 0.735 | 0.305 |
-| 107 | **RT-VDBLR** <sub>recurrent, CGF 2022</sub> | video | 1.0 | 22.59 | 0.728 | 0.304 |
-| 108 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 22.58 | 0.753 | 0.300 |
-| 109 | **VRNN** <sub>clip, PR 2023</sub> | video | 5.0 | 21.71 | 0.678 | 0.350 |
-| 110 | **FGST** <sub>window, ICML 2022</sub> | video | 9.7 | 21.65 | 0.686 | 0.303 |
-| 111 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 21.54 | 0.697 | 0.310 |
-| 112 | **MMP-RNN** <sub>recurrent, ECCV 2022</sub> | video | 4.1 | 21.36 | 0.695 | 0.353 |
-| 113 | **STDAN** <sub>window, ECCV 2022</sub> | video | 13.8 | 20.93 | 0.679 | 0.349 |
-| 114 | **RNN-MBP** <sub>clip, AAAI 2022</sub> | video | 16.4 | 20.75 | 0.652 | 0.361 |
-| 115 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 19.59 | 0.565 | 0.393 |
-| 116 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 19.37 | 0.669 | 0.375 |
+| 86 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 24.98 | 0.807 | 0.242 |
+| 87 | **RVRT** <sub>clip, NeurIPS 2022</sub> | video | 13.6 | 24.98 | 0.801 | 0.219 |
+| 88 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 24.78 | 0.778 | 0.263 |
+| 89 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 24.41 | 0.793 | 0.225 |
+| 90 | **ESTRNN** <sub>recurrent, ECCV 2020</sub> | video | 2.5 | 24.38 | 0.774 | 0.262 |
+| 91 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 24.31 | 0.801 | 0.239 |
+| 92 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 23.98 | 0.793 | 0.249 |
+| 93 | **VDTR** <sub>window, TCSVT 2022</sub> | video | 23.1 | 23.87 | 0.777 | 0.237 |
+| 94 | **Shift-Net+** <sub>clip, CVPR 2023</sub> | video | 13.0 | 23.79 | 0.771 | 0.246 |
+| 95 | **BSSTNet** <sub>clip, CVPR 2024</sub> | video | 46.7 | 23.76 | 0.761 | 0.261 |
+| 96 | **MVSSM-L** <sub>clip, large, CVPR-F 2026</sub> | video | 30.2 | 23.71 | 0.761 | 0.266 |
+| 97 | **MVSSM** <sub>clip, CVPR-F 2026</sub> | video | 12.8 | 23.41 | 0.754 | 0.278 |
+| 98 | **DSTNet+ base** <sub>clip, arXiv 2024</sub> | video | 3.9 | 23.41 | 0.761 | 0.279 |
+| 99 | **STDANet++** <sub>clip, tiled, TCSVT 2025</sub> | video | 11.5 | 23.32 | 0.752 | 0.265 |
+| 100 | **DSTNet+ L** <sub>clip, large, arXiv 2024</sub> | video | 14.1 | 23.25 | 0.762 | 0.261 |
+| 101 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 23.24 | 0.762 | 0.276 |
+| 102 | **DSTNet** <sub>clip, CVPR 2023</sub> | video | 7.5 | 23.24 | 0.753 | 0.291 |
+| 103 | **PVDNet** <sub>window+prev out, TOG 2021</sub> | video | 10.5 | 23.07 | 0.731 | 0.284 |
+| 104 | **MemDeblur** <sub>clip, CVPR 2022</sub> | video | 7.0 | 23.06 | 0.742 | 0.279 |
+| 105 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 23.05 | 0.755 | 0.218 |
+| 106 | **VRT** <sub>clip, TIP 2022</sub> | video | 18.3 | 22.90 | 0.727 | 0.275 |
+| 107 | **BasicVSR++** <sub>clip, CVPR 2022</sub> | video | 9.8 | 22.78 | 0.736 | 0.296 |
+| 108 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 22.72 | 0.735 | 0.305 |
+| 109 | **RT-VDBLR** <sub>recurrent, CGF 2022</sub> | video | 1.0 | 22.59 | 0.728 | 0.304 |
+| 110 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 22.58 | 0.753 | 0.300 |
+| 111 | **VRNN** <sub>clip, PR 2023</sub> | video | 5.0 | 21.71 | 0.678 | 0.350 |
+| 112 | **FGST** <sub>window, ICML 2022</sub> | video | 9.7 | 21.65 | 0.686 | 0.303 |
+| 113 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 21.54 | 0.697 | 0.310 |
+| 114 | **MMP-RNN** <sub>recurrent, ECCV 2022</sub> | video | 4.1 | 21.36 | 0.695 | 0.353 |
+| 115 | **STDAN** <sub>window, ECCV 2022</sub> | video | 13.8 | 20.93 | 0.679 | 0.349 |
+| 116 | **RNN-MBP** <sub>clip, AAAI 2022</sub> | video | 16.4 | 20.75 | 0.652 | 0.361 |
+| 117 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 19.59 | 0.565 | 0.393 |
+| 118 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 19.37 | 0.669 | 0.375 |
 
 </details>
 
@@ -503,7 +509,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **DSTNet** <sub>clip, CVPR 2023</sub> | video | 7.5 | 31.38 | 0.913 | 0.087 |
 
 <details>
-<summary>All 116 rows on DVD</summary>
+<summary>All 118 rows on DVD</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -606,23 +612,25 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 97 | **Concertormer-lite** <sub>whole, small, arXiv 2025</sub> | image | 29.0 | 29.24 | 0.874 | 0.163 |
 | 98 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 29.20 | 0.871 | 0.154 |
 | 99 | **DGUNet+** <sub>whole, large, CVPR 2022</sub> | image | 69.6 | 29.05 | 0.873 | 0.164 |
-| 100 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 28.91 | 0.861 | 0.162 |
-| 101 | **RT-VDBLR** <sub>recurrent, CGF 2022</sub> | video | 1.0 | 28.85 | 0.868 | 0.155 |
-| 102 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 28.54 | 0.855 | 0.174 |
-| 103 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 28.45 | 0.851 | 0.172 |
-| 104 | **StarIR** <sub>TLC, 2025</sub> | image | 18.7 | 28.45 | 0.856 | 0.187 |
-| 105 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 28.27 | 0.844 | 0.163 |
-| 106 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 28.26 | 0.853 | 0.179 |
-| 107 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 28.24 | 0.857 | 0.168 |
-| 108 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 28.19 | 0.864 | 0.171 |
-| 109 | **StarIR** <sub>whole, 2025</sub> | image | 18.7 | 28.11 | 0.848 | 0.194 |
-| 110 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 27.96 | 0.840 | 0.191 |
-| 111 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 27.94 | 0.836 | 0.195 |
-| 112 | **FGST** <sub>window, ICML 2022</sub> | video | 9.7 | 27.91 | 0.873 | 0.151 |
-| 113 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 27.78 | 0.833 | 0.204 |
-| 114 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 26.77 | 0.799 | 0.190 |
-| 115 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 25.79 | 0.824 | 0.223 |
-| 116 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 24.53 | 0.789 | 0.240 |
+| 100 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 29.04 | 0.875 | 0.166 |
+| 101 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 28.91 | 0.861 | 0.162 |
+| 102 | **RT-VDBLR** <sub>recurrent, CGF 2022</sub> | video | 1.0 | 28.85 | 0.868 | 0.155 |
+| 103 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 28.54 | 0.855 | 0.174 |
+| 104 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 28.45 | 0.851 | 0.172 |
+| 105 | **StarIR** <sub>TLC, 2025</sub> | image | 18.7 | 28.45 | 0.856 | 0.187 |
+| 106 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 28.27 | 0.844 | 0.163 |
+| 107 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 28.26 | 0.853 | 0.179 |
+| 108 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 28.24 | 0.857 | 0.168 |
+| 109 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 28.19 | 0.864 | 0.171 |
+| 110 | **StarIR** <sub>whole, 2025</sub> | image | 18.7 | 28.11 | 0.848 | 0.194 |
+| 111 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 27.96 | 0.840 | 0.191 |
+| 112 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 27.94 | 0.836 | 0.195 |
+| 113 | **FGST** <sub>window, ICML 2022</sub> | video | 9.7 | 27.91 | 0.873 | 0.151 |
+| 114 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 27.78 | 0.833 | 0.204 |
+| 115 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 26.77 | 0.799 | 0.190 |
+| 116 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 25.79 | 0.824 | 0.223 |
+| 117 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 24.53 | 0.789 | 0.240 |
+| 118 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 23.00 | 0.698 | 0.207 |
 
 </details>
 
@@ -642,7 +650,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **MaIR** <sub>whole, CVPR 2025</sub> | image | 26.3 | 29.15 | 0.888 | 0.147 |
 
 <details>
-<summary>All 90 rows on RealBlur-J</summary>
+<summary>All 92 rows on RealBlur-J</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -726,16 +734,18 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 78 | **ChaIR** <sub>whole, KBS 2023</sub> | image | 15.0 | 28.08 | 0.860 | 0.169 |
 | 79 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 28.07 | 0.855 | 0.191 |
 | 80 | **F-NAFNet-64** <sub>whole, AAAI 2023</sub> | image | 68.0 | 28.05 | 0.856 | 0.170 |
-| 81 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 27.79 | 0.841 | 0.202 |
-| 82 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 27.77 | 0.853 | 0.195 |
-| 83 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 27.76 | 0.837 | 0.192 |
-| 84 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 27.64 | 0.837 | 0.203 |
-| 85 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 27.51 | 0.853 | 0.184 |
-| 86 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 26.36 | 0.782 | 0.285 |
-| 87 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 24.93 | 0.745 | 0.299 |
-| 88 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 24.85 | 0.778 | 0.279 |
-| 89 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 24.15 | 0.727 | 0.271 |
-| 90 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 21.41 | 0.647 | 0.413 |
+| 81 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 27.87 | 0.847 | 0.188 |
+| 82 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 27.79 | 0.841 | 0.202 |
+| 83 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 27.77 | 0.853 | 0.195 |
+| 84 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 27.76 | 0.837 | 0.192 |
+| 85 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 27.64 | 0.837 | 0.203 |
+| 86 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 27.51 | 0.853 | 0.184 |
+| 87 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 26.36 | 0.782 | 0.285 |
+| 88 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 26.11 | 0.778 | 0.202 |
+| 89 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 24.93 | 0.745 | 0.299 |
+| 90 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 24.85 | 0.778 | 0.279 |
+| 91 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 24.15 | 0.727 | 0.271 |
+| 92 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 21.41 | 0.647 | 0.413 |
 
 </details>
 
@@ -755,7 +765,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **ShuffleFormer (1 pass)** <sub>whole, 1pass, ICML 2023</sub> | image | 50.6 | 36.31 | 0.958 | 0.059 |
 
 <details>
-<summary>All 90 rows on RealBlur-R</summary>
+<summary>All 92 rows on RealBlur-R</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -841,14 +851,16 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 80 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 35.40 | 0.946 | 0.080 |
 | 81 | **SIUN** <sub>whole, Access 2020</sub> | image | 6.3 | 35.38 | 0.942 | 0.077 |
 | 82 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 35.14 | 0.940 | 0.102 |
-| 83 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 34.93 | 0.935 | 0.084 |
-| 84 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 34.73 | 0.940 | 0.103 |
-| 85 | **ChaIR** <sub>whole, KBS 2023</sub> | image | 15.0 | 34.72 | 0.930 | 0.081 |
-| 86 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 34.42 | 0.908 | 0.105 |
-| 87 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 33.95 | 0.918 | 0.113 |
-| 88 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 33.78 | 0.909 | 0.137 |
-| 89 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 33.59 | 0.810 | 0.143 |
-| 90 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 31.96 | 0.876 | 0.198 |
+| 83 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 35.09 | 0.947 | 0.094 |
+| 84 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 34.93 | 0.935 | 0.084 |
+| 85 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 34.73 | 0.940 | 0.103 |
+| 86 | **ChaIR** <sub>whole, KBS 2023</sub> | image | 15.0 | 34.72 | 0.930 | 0.081 |
+| 87 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 34.42 | 0.908 | 0.105 |
+| 88 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 33.95 | 0.918 | 0.113 |
+| 89 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 33.78 | 0.909 | 0.137 |
+| 90 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 33.59 | 0.810 | 0.143 |
+| 91 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 32.84 | 0.864 | 0.140 |
+| 92 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 31.96 | 0.876 | 0.198 |
 
 </details>
 
@@ -868,7 +880,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **AdaRevD-B** <sub>whole, CVPR 2024</sub> | image | 152.4 | 24.81 | 0.743 | 0.334 |
 
 <details>
-<summary>All 90 rows on GS-Blur</summary>
+<summary>All 92 rows on GS-Blur</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -953,15 +965,17 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 79 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 23.33 | 0.709 | 0.366 |
 | 80 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 23.24 | 0.701 | 0.356 |
 | 81 | **NAFNet-64** <sub>TLC, ECCV 2022</sub> | image | 67.9 | 23.22 | 0.697 | 0.382 |
-| 82 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 22.94 | 0.694 | 0.400 |
-| 83 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 22.71 | 0.690 | 0.409 |
-| 84 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 22.68 | 0.708 | 0.373 |
-| 85 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 21.39 | 0.654 | 0.464 |
-| 86 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 21.13 | 0.652 | 0.452 |
-| 87 | **StarIR** <sub>whole, 2025</sub> | image | 18.7 | 21.00 | 0.663 | 0.444 |
-| 88 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 20.29 | 0.564 | 0.467 |
-| 89 | **StarIR** <sub>TLC, 2025</sub> | image | 18.7 | 19.40 | 0.641 | 0.457 |
-| 90 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 18.08 | 0.565 | 0.550 |
+| 82 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 23.07 | 0.700 | 0.350 |
+| 83 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 22.94 | 0.694 | 0.400 |
+| 84 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 22.71 | 0.690 | 0.409 |
+| 85 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 22.68 | 0.708 | 0.373 |
+| 86 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 21.39 | 0.654 | 0.464 |
+| 87 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 21.22 | 0.637 | 0.377 |
+| 88 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 21.13 | 0.652 | 0.452 |
+| 89 | **StarIR** <sub>whole, 2025</sub> | image | 18.7 | 21.00 | 0.663 | 0.444 |
+| 90 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 20.29 | 0.564 | 0.467 |
+| 91 | **StarIR** <sub>TLC, 2025</sub> | image | 18.7 | 19.40 | 0.641 | 0.457 |
+| 92 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 18.08 | 0.565 | 0.550 |
 
 </details>
 
@@ -981,7 +995,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 10 | **Stripformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 19.7 | 32.90 | 0.875 | 0.170 |
 
 <details>
-<summary>All 90 rows on MIORe</summary>
+<summary>All 92 rows on MIORe</summary>
 
 | # | Method | Type | Params, M | PSNR | SSIM | LPIPS |
 |---:|---|---|---:|---:|---:|---:|
@@ -1056,25 +1070,27 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 69 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 30.09 | 0.835 | 0.237 |
 | 70 | **F-NAFNet-32** <sub>whole, small, AAAI 2023</sub> | image | 17.8 | 30.02 | 0.846 | 0.216 |
 | 71 | **ConvIR-L** <sub>whole, TPAMI 2024</sub> | image | 14.8 | 29.99 | 0.834 | 0.254 |
-| 72 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 29.66 | 0.818 | 0.255 |
-| 73 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 29.62 | 0.816 | 0.258 |
-| 74 | **F-NAFNet-64** <sub>whole, AAAI 2023</sub> | image | 68.0 | 29.59 | 0.854 | 0.207 |
-| 75 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 29.59 | 0.821 | 0.235 |
-| 76 | **Concertormer-lite** <sub>TLC, small, arXiv 2025</sub> | image | 29.0 | 29.31 | 0.816 | 0.255 |
-| 77 | **NAFNet-64** <sub>TLC, ECCV 2022</sub> | image | 67.9 | 29.03 | 0.811 | 0.260 |
-| 78 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 29.02 | 0.811 | 0.259 |
-| 79 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 28.80 | 0.821 | 0.255 |
-| 80 | **NAFNet-32** <sub>whole, small, ECCV 2022</sub> | image | 17.1 | 28.73 | 0.765 | 0.328 |
-| 81 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 28.43 | 0.794 | 0.310 |
-| 82 | **MLWNet-B** <sub>whole, CVPR 2024</sub> | image | 95.1 | 28.19 | 0.766 | 0.311 |
-| 83 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 27.84 | 0.754 | 0.341 |
-| 84 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 26.61 | 0.771 | 0.330 |
-| 85 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 25.09 | 0.747 | 0.366 |
-| 86 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 24.79 | 0.751 | 0.338 |
-| 87 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 23.81 | 0.713 | 0.382 |
-| 88 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 23.42 | 0.648 | 0.313 |
-| 89 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 22.13 | 0.677 | 0.442 |
-| 90 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 20.34 | 0.594 | 0.529 |
+| 72 | **NAFNet-64 + ORNet** <sub>whole, refiner, CVPR 2026</sub> | image | 85.8 | 29.95 | 0.829 | 0.275 |
+| 73 | **Motion-ETR** <sub>whole, TPAMI 2021</sub> | image | 6.6 | 29.66 | 0.818 | 0.255 |
+| 74 | **MIMO-UNet** <sub>whole, ICCV 2021</sub> | image | 6.8 | 29.62 | 0.816 | 0.258 |
+| 75 | **F-NAFNet-64** <sub>whole, AAAI 2023</sub> | image | 68.0 | 29.59 | 0.854 | 0.207 |
+| 76 | **XYScanNet** <sub>whole, CVPRW 2025</sub> | image | 63.5 | 29.59 | 0.821 | 0.235 |
+| 77 | **Concertormer-lite** <sub>TLC, small, arXiv 2025</sub> | image | 29.0 | 29.31 | 0.816 | 0.255 |
+| 78 | **NAFNet-64** <sub>TLC, ECCV 2022</sub> | image | 67.9 | 29.03 | 0.811 | 0.260 |
+| 79 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 29.02 | 0.811 | 0.259 |
+| 80 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 28.80 | 0.821 | 0.255 |
+| 81 | **NAFNet-32** <sub>whole, small, ECCV 2022</sub> | image | 17.1 | 28.73 | 0.765 | 0.328 |
+| 82 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 28.43 | 0.794 | 0.310 |
+| 83 | **MLWNet-B** <sub>whole, CVPR 2024</sub> | image | 95.1 | 28.19 | 0.766 | 0.311 |
+| 84 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 27.84 | 0.754 | 0.341 |
+| 85 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 26.61 | 0.771 | 0.330 |
+| 86 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 25.11 | 0.698 | 0.286 |
+| 87 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 25.09 | 0.747 | 0.366 |
+| 88 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 24.79 | 0.751 | 0.338 |
+| 89 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 23.81 | 0.713 | 0.382 |
+| 90 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 23.42 | 0.648 | 0.313 |
+| 91 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 22.13 | 0.677 | 0.442 |
+| 92 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 20.34 | 0.594 | 0.529 |
 
 </details>
 <!-- generated:end -->
