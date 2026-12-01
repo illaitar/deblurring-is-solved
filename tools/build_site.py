@@ -349,6 +349,44 @@ for _J in DBS:
                     "sets": _set_psnr(_J, kd),   # PSNR per set: the Pareto chart draws dbisf with it
                     "url": DBIS_URL.format(model=_s["models"][kd]) + _s["models"][kd] + _s["ext"][kd] if DBIS_URL else None}
                    for kd in ("dbis", "dbisf")]}
+# 01.12: every row of the same GoPro checkpoint links to its hosted models: all variant rows (whole frame, TLC) of the
+# methods with a site block, and the models without one that are on Hugging Face (results/dbis/hosted.json, written by
+# tools/hf_hosted.py from the repository), matched to rows by method name
+def _norm(x):
+    x = re.sub(r"-GoPro$", "", str(x or "")).lower().replace("+", "plus")
+    return re.sub(r"[^a-z0-9]", "", x)
+
+
+sys.path.insert(0, str(ROOT))
+import dbis as _DBIS  # noqa: E402
+_HOSTED_F = RES / "dbis" / "hosted.json"
+HOSTED = json.loads(_HOSTED_F.read_text(encoding="utf-8")) if _HOSTED_F.exists() else {}
+_by_name = {}
+for _r in rows:
+    if _r["train"] == "GoPro":
+        _by_name.setdefault(_norm(_r["name"]), []).append(_r["key"])
+for _k, _v in list(DBIS_PAY.items()):
+    _nm = next((_r["name"] for _r in rows if _r["key"] == _k), None)
+    for _k2 in _by_name.get(_norm(_nm), []):
+        DBIS_PAY.setdefault(_k2, _v)
+_src = {}
+for _n, _m in _DBIS.MODELS.items():
+    if _n in HOSTED:
+        _src.setdefault(_m["source"], []).append(_n)
+for _s_, _names in sorted(_src.items()):
+    _names.sort(key=lambda n: n.startswith("dbisf-"))     # dbis first, as in the site blocks
+    for _k2 in _by_name.get(_norm(_s_), []):
+        if _k2 in DBIS_PAY:
+            continue
+        DBIS_PAY[_k2] = {
+            "source": _s_, "checkpoint": None, "note": None, "extra_note": None, "pip": "torch numpy safetensors zstandard",
+            "wheel": DBIS_DIST, "dist": DBIS_DIST, "from": DBIS_FROM, "where": DBIS_WHERE, "wheel_kb": DBIS_WHEEL_KB,
+            "extra": None, "authors": None,
+            "models": [{"name": _n, "kind": "dbisf" if _n.startswith("dbisf-") else "dbis",
+                        "ext": "." + _DBIS.MODELS[_n]["file"].rsplit(".", 1)[1], "file": _DBIS.MODELS[_n]["file"],
+                        "about": None, "mb": round(HOSTED[_n]["bytes"] / 1e6),
+                        "url": DBIS_URL.format(model=_n) + _DBIS.MODELS[_n]["file"] if DBIS_URL else None}
+                       for _n in _names]}
 REPOS = json.loads((ROOT / "site" / "method_repos.json").read_text(encoding="utf-8"))
 DATA_CARDS = [  # set, name, pairs, size, blur, license, authors' page
     ("gopro", "GoPro", "1,111 pairs", "1280&times;720", "", "CC BY 4.0", "https://seungjunnah.github.io/Datasets/gopro.html"),

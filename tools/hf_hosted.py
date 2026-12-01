@@ -1,0 +1,32 @@
+"""hf_hosted.py: which dbis models are on Hugging Face now, for the site's download links.
+
+    python tools/hf_hosted.py            # -> results/dbis/hosted.json
+
+Lists the repository dbis.HF_REPO (one folder per model) through the public Hugging Face API and keeps every model of the
+package registry (dbis.MODELS) whose weight file is in its folder: {model: {"file": ..., "bytes": ...}}. The site links a
+leaderboard row to a model only when the model is in this file, so a model is offered for download once it is uploaded
+(tools/hf_upload_dbis.py) and this file is rewritten.
+"""
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import dbis  # noqa: E402
+
+url = f"https://huggingface.co/api/models/{dbis.HF_REPO}/tree/main?recursive=true"
+with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "dbis-site-builder"}), timeout=60) as r:
+    tree = json.load(r)
+size = {x["path"]: (x.get("lfs") or {}).get("size", x.get("size")) for x in tree if x.get("type") == "file"}
+hosted = {}
+for name, m in sorted(dbis.MODELS.items()):
+    p = f"{name}/{m['file']}"
+    if p in size:
+        hosted[name] = {"file": m["file"], "bytes": size[p]}
+out = ROOT / "results" / "dbis" / "hosted.json"
+with open(out, "w", encoding="utf-8", newline="\n") as f:
+    json.dump(hosted, f, indent=1, sort_keys=True)
+    f.write("\n")
+print(f"{len(hosted)} of {len(dbis.MODELS)} registry models are on {dbis.HF_REPO} -> {out.relative_to(ROOT)}")

@@ -1168,10 +1168,11 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     document.getElementById("getdlg-s").textContent = metaText(r) + " · trained on " + r.train;
     var files = h("div", { class: "gd-files" }), parts = [files];
     if (v) v.models.slice().reverse().forEach(function (m) {    /* dbisf first */
-      var f = m.kind === "dbisf", meta = h("div", { class: "gd-fm" }, m.mb + " MB · " + fmtT(m.ms) + " per 720p frame");
+      var f = m.kind === "dbisf", meta = h("div", { class: "gd-fm" }, m.mb + " MB" + (m.ms ? " · " + fmtT(m.ms) + " per 720p frame" : ""));
       var gains = [m.d_mb, m.d_ms].filter(function (d) { return d && d[1]; }).map(function (d) { return d[0]; });
       if (gains.length) meta.append(" · ", h("b", null, gains.join(", ")));
-      meta.append(" · " + (f ? "GoPro PSNR " + (m.d_psnr ? m.d_psnr[0] : fx(m.psnr, 2)) : "the authors' outputs"));
+      var q = f ? (m.d_psnr ? "GoPro PSNR " + m.d_psnr[0] : m.psnr != null ? "GoPro PSNR " + fx(m.psnr, 2) : "") : "the authors' outputs";
+      if (q) meta.append(" · " + q);
       var btn;
       if (m.url) { btn = h("a", { class: "gd-btn" + (f ? " pri" : ""), href: m.url, download: m.file }); btn.innerHTML = DL_ICON; btn.append(m.ext); }
       else btn = h("span", { class: "gd-btn", "aria-disabled": "true", title: "The weight file is not hosted yet" }, "soon");
@@ -1193,7 +1194,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       var foot = h("div", { class: "gd-foot" });
       if (hosted) foot.append(h("a", { href: HF_DBIS, target: "_blank", rel: "noopener" }, "Hugging Face ↗"));
       foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"),
-        h("span", null, "From the authors' checkpoint: ", h("code", null, "python -m dbis.convert " + v.source + " " + v.checkpoint)));
+        v.checkpoint ? h("span", null, "From the authors' checkpoint: ", h("code", null, "python -m dbis.convert " + v.source + " " + v.checkpoint)) : "");
       parts.push(foot);
       if (v.note) parts.push(h("p", { class: "gd-note" }, v.note));
     } else {

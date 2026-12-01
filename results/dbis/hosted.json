@@ -1,0 +1,42 @@
+{
+ "dbis-BSSTNet": {
+  "bytes": 174980008,
+  "file": "dbis-BSSTNet.safetensors"
+ },
+ "dbis-Concertormer": {
+  "bytes": 202259424,
+  "file": "dbis-Concertormer.safetensors"
+ },
+ "dbis-Concertormer-lite": {
+  "bytes": 116005024,
+  "file": "dbis-Concertormer-lite.safetensors"
+ },
+ "dbis-DSTNetPlus-L": {
+  "bytes": 56392588,
+  "file": "dbis-DSTNetPlus-L.safetensors"
+ },
+ "dbis-NAFNet-64": {
+  "bytes": 271196556,
+  "file": "dbis-NAFNet-64.safetensors"
+ },
+ "dbis-Turtle": {
+  "bytes": 236397016,
+  "file": "dbis-Turtle.safetensors"
+ },
+ "dbisf-BSSTNet": {
+  "bytes": 42380340,
+  "file": "dbisf-BSSTNet.wpk"
+ },
+ "dbisf-DSTNetPlus-L": {
+  "bytes": 16189274,
+  "file": "dbisf-DSTNetPlus-L.wpk"
+ },
+ "dbisf-NAFNet-64": {
+  "bytes": 65735362,
+  "file": "dbisf-NAFNet-64.wpk"
+ },
+ "dbisf-Turtle": {
+  "bytes": 68422570,
+  "file": "dbisf-Turtle.wpk"
+ }
+}
