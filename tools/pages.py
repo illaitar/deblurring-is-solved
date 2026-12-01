@@ -18,7 +18,7 @@ import re
 # section -> the page that holds it
 PAGES = {
     "top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html",
-    "analysis": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pairs": "visualizations.html",
+    "analysis": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pareto": "benchmarks.html", "pairs": "visualizations.html",
     "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html",
     "dbis": "download.html", "start": "download.html",
 }
@@ -27,7 +27,7 @@ PAGES = {
 DOOR = {
     "benchmarks.html": ("bench", "Benchmarks",
                         "Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.",
-                        [("Methods", "#methods"), ("Protocol", "#protocol"), ("Leaderboard", "#leaderboard")]),
+                        [("Leaderboard", "#leaderboard"), ("Pareto front", "#pareto"), ("Protocol", "#protocol")]),
     "visualizations.html": ("vis", "Visualizations",
                             "How the networks are built, two methods frame by frame, and the test sets.",
                             [("Anatomy", "#anatomy"), ("Side by side", "#pairs"), ("Datasets", "#data")]),
@@ -42,6 +42,19 @@ FIG = {
                       'net = dbis.load("dbisf-Turtle")\nout = net.restore(frames)</code></pre>'),
 }
 
+# the head of the Benchmarks page: the protocol as one paragraph, its key words in orange; the counts come from the
+# Methods block of the built page (hidden on every page now)
+BENCH_LEDE = ('<em>{m} methods</em>, {c} released checkpoints and {v} variants, all through <em>one harness</em>: '
+              'whole frame, batch 1, <em>every frame</em> of <em>8 test sets</em> scored on 8-bit outputs with '
+              '<em>10 metrics</em>, RealBlur after the <em>official ECC alignment</em>, latency per '
+              '<em>720p frame on one A100</em>.')
+BENCH_CSS = """
+#sets > .sh { display: none; }
+main > #sets { padding-top: 1rem; }
+#sets > .tabs { order: 1; } #sets > .controls { order: 2; } #sets > #leaderboard { order: 3; }
+#sets > #pareto { order: 4; } #sets > .dcard { order: 5; }
+#protocol > .chips2 { display: none; }
+"""
 TAGLINE = '\n    <p class="tagline">Universal Deblurring Framework</p>'
 PROBLEM = '<p class="lede problem">Deblurring papers mostly use the old GoPro dataset, different implementations and different metrics.</p>'
 WEDO = ('\n    <div class="wedo"><h2 class="wedo-h">We do</h2><ul>'
@@ -280,6 +293,13 @@ main#top > * { min-width: 0; }
 .pagehead h1 { font: 700 clamp(2.2rem, 1.5rem + 2.8vw, 3.4rem)/1 var(--display); letter-spacing: -.035em; width: fit-content; }
 .pagehead .lede { max-width: 40rem; }
 .pagehead .door-links { font-size: 1rem; gap: .4rem 1.6rem; }
+.pagehead .lede { max-width: 46rem; }
+.pagehead .lede em { font-style: normal; font-weight: 600; color: var(--fast); }
+/* the method cloud beside the text is as tall as the text, title to the last line of the list */
+@media (min-width: 60.01rem) {
+  .hero { align-items: stretch; }
+  .hero > .cloud { height: auto; min-height: 22rem; }
+}
 .sh .k { display: none; }   /* the 01-06 numbers belonged to the one long page */
 /* moving between pages: the bar stays, the door title grows into the page title, the rest cross-fades */
 @view-transition { navigation: auto; }
@@ -291,7 +311,7 @@ SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "pair
 SEL = {"hero": ".hero", "why": ".why", "doors": "#doors"}
 PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
-    "benchmarks.html": (["methods", "protocol", "sets"], ""),
+    "benchmarks.html": (["sets", "protocol"], BENCH_CSS),
     "visualizations.html": (["dbis", "pairs", "method", "frames", "data"], "#dbis > :not(#anatomy) { display: none; }"),
     "download.html": (["dbis", "start"], "#anatomy { display: none; }"),
 }
@@ -363,6 +383,11 @@ def split(page):
     s = s[:hero_end] + doors + s[hero_end:]
     s = s.replace("</body>", MSCRIPT + DSCRIPT + "</body>", 1)
     # 5. one document per page
+    counts = {}
+    for key, word in (("m", "methods"), ("c", "released checkpoints"), ("v", "variants")):
+        mo = re.search(r'<div class="stat"><b>([0-9,]+)</b><span>' + word, s)
+        _need(mo, f"count of {word} in the Methods block")
+        counts[key] = mo.group(1)
     out = {}
     for name, (show, extra) in PLAN.items():
         p = s.replace("</head>", _css(show, extra) + "\n</head>", 1)
@@ -370,6 +395,8 @@ def split(page):
             p = p.replace("</head>", REDIRECT % json.dumps(PAGES) + "</head>", 1)
         else:
             k, t, d, _ = DOOR[name]
+            if name == "benchmarks.html":
+                d = BENCH_LEDE.format(**counts)
             p = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{t} · {m.group(1)}</title>", p, count=1)
             p = p.replace(f'<a href="{name}">', f'<a href="{name}" aria-current="page">', 1)
             head = (f'\n  <header class="wrap pagehead" id="pagehead" style="order: -1"><h1 style="view-transition-name: vt-{k}">{t}</h1>'

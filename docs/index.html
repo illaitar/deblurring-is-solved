@@ -669,6 +669,13 @@ main#top > * { min-width: 0; }
 .pagehead h1 { font: 700 clamp(2.2rem, 1.5rem + 2.8vw, 3.4rem)/1 var(--display); letter-spacing: -.035em; width: fit-content; }
 .pagehead .lede { max-width: 40rem; }
 .pagehead .door-links { font-size: 1rem; gap: .4rem 1.6rem; }
+.pagehead .lede { max-width: 46rem; }
+.pagehead .lede em { font-style: normal; font-weight: 600; color: var(--fast); }
+/* the method cloud beside the text is as tall as the text, title to the last line of the list */
+@media (min-width: 60.01rem) {
+  .hero { align-items: stretch; }
+  .hero > .cloud { height: auto; min-height: 22rem; }
+}
 .sh .k { display: none; }   /* the 01-06 numbers belonged to the one long page */
 /* moving between pages: the bar stays, the door title grows into the page title, the rest cross-fades */
 @view-transition { navigation: auto; }
@@ -690,7 +697,7 @@ main > #start { display: none; }
 </style>
 <script>
   /* links to the old one-page site (README, papers, model cards) point at #section: send them on to its page */
-  (function () { var m = {"top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html", "analysis": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pairs": "visualizations.html", "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html", "dbis": "download.html", "start": "download.html"}, h = location.hash.slice(1); if (m[h] && m[h] !== "index.html") location.replace(m[h] + "#" + h); })();
+  (function () { var m = {"top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html", "analysis": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pareto": "benchmarks.html", "pairs": "visualizations.html", "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html", "dbis": "download.html", "start": "download.html"}, h = location.hash.slice(1); if (m[h] && m[h] !== "index.html") location.replace(m[h] + "#" + h); })();
 </script>
 </head>
 <body>
@@ -723,7 +730,7 @@ main > #start { display: none; }
     <div class="mcloud" id="mcloud"><div class="mc-rows" id="mc-rows" aria-hidden="true"></div><p class="cloud-cap" id="mc-cap" aria-live="off"></p></div>
   </section>
   <section class="wrap doors" id="doors" aria-label="Pages">
-    <article class="door"><div class="door-fig"><svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg></div><h2 class="door-t"><a class="door-a" href="benchmarks.html" style="view-transition-name: vt-bench">Benchmarks<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.</p><ul class="door-links"><li><a href="benchmarks.html#methods">Methods</a></li><li><a href="benchmarks.html#protocol">Protocol</a></li><li><a href="benchmarks.html#leaderboard">Leaderboard</a></li></ul></article>
+    <article class="door"><div class="door-fig"><svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg></div><h2 class="door-t"><a class="door-a" href="benchmarks.html" style="view-transition-name: vt-bench">Benchmarks<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.</p><ul class="door-links"><li><a href="benchmarks.html#leaderboard">Leaderboard</a></li><li><a href="benchmarks.html#pareto">Pareto front</a></li><li><a href="benchmarks.html#protocol">Protocol</a></li></ul></article>
     <article class="door"><div class="door-fig"><img src="collage/gopro.jpg" alt="" loading="lazy" decoding="async"></div><h2 class="door-t"><a class="door-a" href="visualizations.html" style="view-transition-name: vt-vis">Visualizations<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">How the networks are built, two methods frame by frame, and the test sets.</p><ul class="door-links"><li><a href="visualizations.html#anatomy">Anatomy</a></li><li><a href="visualizations.html#pairs">Side by side</a></li><li><a href="visualizations.html#data">Datasets</a></li></ul></article>
     <article class="door"><div class="door-fig"><pre class="code"><code><span class="c"># every model the same way</span>
 import dbis
@@ -1019,7 +1026,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     realblur_j: "980 images · image methods", realblur_r: "980 images · image methods",
     gsblur: "1,000 images · image methods", miore: "300 images · image methods" };
 
-  var ST = { ds: "gopro", sort: "psnr", asc: false, types: { image: true, video: true }, fam: "", tr: "gopro", partial: false, q: "", open: {}, limit: 25, all: false, px: "ms", pm: "psnr", mg: "fid" };
+  var ST = { ds: "gopro", sort: "psnr", asc: false, types: { image: true, video: true }, fam: "", tr: "gopro", partial: false, q: "", open: {}, limit: 25, all: true, px: "ms", pm: "psnr", mg: "fid" };
 
   function h(tag, attrs) {
     var e = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
@@ -2453,22 +2460,27 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     front.forEach(function (i) { inFront[i.name] = 1; });
     var rnd = function (i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
     var ms = function (v) { return v == null ? "?" : v < 100 ? v.toFixed(1) + " ms" : v < 1000 ? Math.round(v) + " ms" : (v / 1000).toFixed(1) + " s"; };
-    var spans = [], lastW = 0;
+    var spans = [], lastW = 0, lastH = 0;
+    /* the cloud fills its box at any aspect ratio: every name is measured once at its base size; the type scale is the
+       largest at which every name of the front and nearly all others fit without touching (centres on a 4 px grid,
+       nearest the middle first in rectangular rings, so the corners fill too; an occupancy grid keeps the gaps); then the
+       names are spread out until they reach every edge of the box (spreading centres apart keeps every gap) */
     function layout() {
       var W = inn.clientWidth, H = inn.clientHeight;
       if (W < 60 || H < 60) return;
-      lastW = W;
+      lastW = W; lastH = H;
       box.classList.remove("hl");
       inn.replaceChildren();
       spans = [];
-      /* the front goes in first, so it takes the middle and never falls out when the box is small */
-      var placed = [], n = items.length, rank = {};
+      var n = items.length, rank = {};
       items.forEach(function (it, i) { rank[it.name] = i; });
+      /* the front goes in first, so it takes the middle and never falls out */
       var order = items.filter(function (it) { return inFront[it.name]; }).concat(items.filter(function (it) { return !inFront[it.name]; }));
-      order.forEach(function (it) {
+      var amp = reduce ? .5 : 1;
+      var names = order.map(function (it) {
         var i = rank[it.name];
-        var fs = 9.5 + 11 * Math.pow(1 - i / Math.max(1, n - 1), 2);
-        if (inFront[it.name]) fs = Math.max(fs, 14);
+        var fs = 10.5 + 9.5 * Math.pow(1 - i / Math.max(1, n - 1), 2);
+        if (inFront[it.name]) fs = Math.max(fs, 14.5);
         var el = document.createElement("span"), inner = document.createElement("span");
         inner.textContent = it.name;
         el.append(inner);
@@ -2476,7 +2488,6 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         el.style.setProperty("--fs", fs.toFixed(1) + "px");
         el.style.setProperty("--c", it.task === "video" ? "var(--vid)" : "var(--img)");
         /* its own small trajectory: left-right, up-down and nearer-farther, each a slow back-and-forth with a period of its own */
-        var amp = reduce ? .5 : 1;
         var ax = (4 + 2.5 * rnd(i + 3)) * amp, ay = (2.5 + 1.5 * rnd(i + 5)) * amp, az = reduce ? 0 : .04 + .03 * rnd(i + 11);
         var tx = 3.4 + 2 * rnd(i + 13), ty = 2.8 + 2 * rnd(i + 17), tz = 4.2 + 3 * rnd(i + 19);
         [["--ax", ax.toFixed(1) + "px"], ["--ay", ay.toFixed(1) + "px"], ["--az", az.toFixed(3)],
@@ -2486,29 +2497,77 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         if (inFront[it.name]) el.className = "front";
         el.style.visibility = "hidden";
         inn.append(el);
-        var w = el.offsetWidth, h = el.offsetHeight, ok = false, x = 0, y = 0;
         /* room for the whole trajectory, and for the growth of a lit name of the front, so no two names ever touch */
-        var grow = inFront[it.name] && !reduce ? .11 : 0, g = 1 + 2 * grow;
-        var px = ax * g + w * (az / 2 + grow), py = ay * g + h * (az / 2 + grow);
-        for (var k = 0; k < 1400 && !ok; k++) {
-          var t = k * 0.32, rr = 1.9 * t;
-          x = W / 2 + rr * Math.cos(t) * (W / H) - w / 2;
-          y = H / 2 + rr * Math.sin(t) - h / 2;
-          if (x - px < 0 || y - py < 0 || x + w + px > W || y + h + py > H) continue;
-          ok = placed.every(function (p) { return x + w + px + 3 < p[0] || p[0] + p[2] + 3 < x - px || y + h + py + 2 < p[1] || p[1] + p[3] + 2 < y - py; });
-        }
-        if (!ok) { el.remove(); return; }
-        placed.push([x - px, y - py, w + 2 * px, h + 2 * py]);
-        el.style.left = x.toFixed(1) + "px";
-        el.style.top = y.toFixed(1) + "px";
+        return { it: it, el: el, fs: fs, w: el.offsetWidth, h: el.offsetHeight, ax: ax, ay: ay, az: az,
+                 grow: inFront[it.name] && !reduce ? .11 : 0 };
+      });
+      var C = 4, GW = Math.ceil(W / C), GH = Math.ceil(H / C), cand = [];
+      for (var gy = 0; gy < GH; gy++) for (var gx = 0; gx < GW; gx++) {
+        var ux = Math.abs(gx * C + C / 2 - W / 2) / W, uy = Math.abs(gy * C + C / 2 - H / 2) / H;
+        cand.push([gx * C + C / 2, gy * C + C / 2, Math.max(ux, uy) + .25 * Math.sqrt(ux * ux + uy * uy)]);
+      }
+      cand.sort(function (a, b) { return a[2] - b[2]; });
+      function place(s) {
+        var occ = new Uint8Array(GW * GH), out = [];
+        var cells = function (x0, y0, x1, y1, mark) {
+          var a = Math.max(0, Math.floor(x0 / C)), b = Math.min(GW - 1, Math.ceil(x1 / C) - 1);
+          var c = Math.max(0, Math.floor(y0 / C)), d = Math.min(GH - 1, Math.ceil(y1 / C) - 1);
+          for (var yy = c; yy <= d; yy++) for (var xx = a; xx <= b; xx++) {
+            if (mark) occ[yy * GW + xx] = 1; else if (occ[yy * GW + xx]) return false;
+          }
+          return true;
+        };
+        names.forEach(function (m) {
+          var w = m.w * s, h = m.h * s, g = 1 + 2 * m.grow;
+          var px = m.ax * g + w * (m.az / 2 + m.grow) + 1.5, py = m.ay * g + h * (m.az / 2 + m.grow) + 1;
+          for (var k = 0; k < cand.length; k++) {
+            var x = cand[k][0] - w / 2, y = cand[k][1] - h / 2;
+            if (x - px < 0 || y - py < 0 || x + w + px > W || y + h + py > H) continue;
+            if (!cells(x - px, y - py, x + w + px, y + h + py, false)) continue;
+            cells(x - px, y - py, x + w + px, y + h + py, true);
+            out.push({ m: m, x: x, y: y, w: w, h: h, px: px, py: py });
+            return;
+          }
+        });
+        return out;
+      }
+      var need = Math.ceil(names.length * .98);
+      var fits = function (o) {
+        return o.length >= need && front.every(function (f) { return o.some(function (p) { return p.m.it.name === f.name; }); });
+      };
+      /* first guess from the area, then step up while it fits or down until it fits */
+      var area = 0;
+      names.forEach(function (m) { area += (m.w + 2 * m.ax) * (m.h + 2 * m.ay); });
+      var s = Math.min(1.9, Math.max(.5, Math.sqrt(.55 * W * H / area))), o = place(s);
+      if (fits(o)) {
+        for (var u = 0; u < 6 && s < 1.9; u++) { var o2 = place(s * 1.06); if (!fits(o2)) break; s *= 1.06; o = o2; }
+      } else {
+        for (var dn = 0; dn < 14 && !fits(o) && s > .45; dn++) { s *= .94; o = place(s); }
+      }
+      /* spread the centres until the outermost names touch the edges */
+      var sx = 4, sy = 4;
+      o.forEach(function (p) {
+        var mx = p.x + p.w / 2 - W / 2, my = p.y + p.h / 2 - H / 2;
+        if (Math.abs(mx) > .5) sx = Math.min(sx, (W / 2 - p.w / 2 - p.px) / Math.abs(mx));
+        if (Math.abs(my) > .5) sy = Math.min(sy, (H / 2 - p.h / 2 - p.py) / Math.abs(my));
+      });
+      sx = Math.max(1, sx); sy = Math.max(1, sy);
+      var kept = {};
+      o.forEach(function (p) {
+        var m = p.m, el = m.el, it = m.it;
+        kept[it.name] = 1;
+        el.style.setProperty("--fs", (m.fs * s).toFixed(1) + "px");
+        el.style.left = (W / 2 + (p.x + p.w / 2 - W / 2) * sx - p.w / 2).toFixed(1) + "px";
+        el.style.top = (H / 2 + (p.y + p.h / 2 - H / 2) * sy - p.h / 2).toFixed(1) + "px";
         el.style.visibility = "";
         el.addEventListener("click", function () { DBIS.sel(it.key); location.href = "benchmarks.html#leaderboard"; });
         el.addEventListener("mouseenter", function () { light(it); });
         spans.push({ el: el, it: it });
       });
+      names.forEach(function (m) { if (!kept[m.it.name]) m.el.remove(); });
       cur = null;
       /* the highlight walks only over the names of the front that fit in the box */
-      shown = front.filter(function (f) { return spans.some(function (s) { return s.it.name === f.name; }); });
+      shown = front.filter(function (f) { return spans.some(function (q) { return q.it.name === f.name; }); });
     }
     var shown = [];
     /* the highlight hands over: the lit name and the caption fade out, then the next name lights up and its caption fades in */
@@ -2540,11 +2599,13 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     tick();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); idx = Math.max(0, idx - 1); tick(); });
     setInterval(tick, reduce ? 6000 : 2400);
+    /* a new layout when the box changes size (its height follows the text beside it) */
     var pend = null;
-    window.addEventListener("resize", function () {
+    var relayout = function () {
       clearTimeout(pend);
-      pend = setTimeout(function () { if (Math.abs(inn.clientWidth - lastW) > 8) { layout(); idx = Math.max(0, idx - 1); tick(); } }, 200);
-    });
+      pend = setTimeout(function () { if (Math.abs(inn.clientWidth - lastW) > 8 || Math.abs(inn.clientHeight - lastH) > 8) { layout(); idx = Math.max(0, idx - 1); tick(); } }, 200);
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(inn); else window.addEventListener("resize", relayout);
   })();
   /* GitHub stars: the number at build time, refreshed here when the API answers */
   (function () {
