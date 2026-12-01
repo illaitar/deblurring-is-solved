@@ -29,14 +29,14 @@ All are the authors' GoPro-trained checkpoints. PSNR: the 1,111 GoPro test frame
 
 | Model | Method | File | GoPro PSNR, dB | Per frame | Terms |
 |---|---|---:|---:|---:|---|
-| [`dbis-NAFNet-64`](https://huggingface.co/Illaitar/dbis-NAFNet-64) / [`dbisf-NAFNet-64`](https://huggingface.co/Illaitar/dbisf-NAFNet-64) | NAFNet (ECCV 2022) | 271 / 66 MB | 33.7103 / 33.7041 | 33.5 / 26.6 ms | MIT |
-| [`dbis-BSSTNet`](https://huggingface.co/Illaitar/dbis-BSSTNet) / [`dbisf-BSSTNet`](https://huggingface.co/Illaitar/dbisf-BSSTNet) | BSSTNet (CVPR 2024), video | 175 / 42 MB | 35.9662 / 35.9425 | 30.6 / 4.6 s | MIT; RAFT BSD-3-Clause |
-| [`dbis-DSTNetPlus-L`](https://huggingface.co/Illaitar/dbis-DSTNetPlus-L) / [`dbisf-DSTNetPlus-L`](https://huggingface.co/Illaitar/dbisf-DSTNetPlus-L) | DSTNet+ L (TPAMI 2025), video | 56 / 16 MB | 35.7078 / 35.6999 | 3.45 / 0.58 s | Apache 2.0 |
-| [`dbis-Turtle`](https://huggingface.co/Illaitar/dbis-Turtle) / [`dbisf-Turtle`](https://huggingface.co/Illaitar/dbisf-Turtle) | Turtle (NeurIPS 2024), video | 236 / 68 MB | 34.5598 / 34.5316 | 724 / 199 ms | MIT |
-| [`dbis-Concertormer`](https://huggingface.co/Illaitar/dbis-Concertormer), [`dbis-Concertormer-lite`](https://huggingface.co/Illaitar/dbis-Concertormer-lite) | Concertormer (ICCV 2025) | 202, 116 MB | the authors' outputs | | MIT |
+| [`dbis-NAFNet-64`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-NAFNet-64) / [`dbisf-NAFNet-64`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-NAFNet-64) | NAFNet (ECCV 2022) | 271 / 66 MB | 33.7103 / 33.7041 | 33.5 / 26.6 ms | MIT |
+| [`dbis-BSSTNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-BSSTNet) / [`dbisf-BSSTNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-BSSTNet) | BSSTNet (CVPR 2024), video | 175 / 42 MB | 35.9662 / 35.9425 | 30.6 / 4.6 s | MIT; RAFT BSD-3-Clause |
+| [`dbis-DSTNetPlus-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNetPlus-L) / [`dbisf-DSTNetPlus-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DSTNetPlus-L) | DSTNet+ L (TPAMI 2025), video | 56 / 16 MB | 35.7078 / 35.6999 | 3.45 / 0.58 s | Apache 2.0 |
+| [`dbis-Turtle`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Turtle) / [`dbisf-Turtle`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Turtle) | Turtle (NeurIPS 2024), video | 236 / 68 MB | 34.5598 / 34.5316 | 724 / 199 ms | MIT |
+| [`dbis-Concertormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Concertormer), [`dbis-Concertormer-lite`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Concertormer-lite) | Concertormer (ICCV 2025) | 202, 116 MB | the authors' outputs | | MIT |
 
-Every model has its own Hugging Face repository, named as the model; all of them are in the
-[dbis collection](https://huggingface.co/collections/Illaitar/dbis-6b09930cbf629d8d89c027ba). Each weight file keeps the terms of the checkpoint it is made from (the card of its repository); cite the
+Every weight file is in one Hugging Face repository, [Illaitar/dbis](https://huggingface.co/Illaitar/dbis), in a folder
+named as the model, and `dbis.load` fetches only that model's file. Each weight file keeps the terms of the checkpoint it is made from (the LICENSE.md of its folder); cite the
 method's paper when you use it. `python -m dbis.convert` makes the files from the authors' checkpoints instead.
 
 ## Training
