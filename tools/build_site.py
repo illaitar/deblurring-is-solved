@@ -38,6 +38,12 @@ TRAIN_LABEL = {"GoPro": "GoPro", "AiO-mix": "all-in-one mix", "GoPro+DVD+NFS": "
                "GoProBSDBRealBlurR": "GoPro + BSD-B + RealBlur-R", "GoProRealBlurR": "GoPro + RealBlur-R",
                "GoProRealBlur": "GoPro + RealBlur (inferred, not stated by the authors)",
                "REDSjpeg": "REDS with JPEG (NTIRE 2021)", "BSD": "BSD (exposure not stated)"}
+# 01.12: the training sets of the 28.11 rows (mixes: no group, listed under "any set or mix")
+TRAIN_LABEL.update({"UniMotionDeblur": "GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)",
+                    "AIOBlur": "AIO-Blur: GoPro, RealBlur-J, ReLoBlur, LOLBlur, DPDD",
+                    "OmniBlur": "OmniBlur: 3DGS scenes and high-frame-rate video (20 GoPro scenes among them)",
+                    "HVD": "HVD: real handheld video, self-supervised", "PromptFixData": "PromptFix instruction data",
+                    "DeblurDiffMix": "DeblurDiff synthetic and real blur mix"})
 # The "Trained on" filter of the site offers single datasets only. Every exact training label belongs to at most one of
 # them. A checkpoint trained on a mix of sets, or on a set that is not listed, has no group and shows under "any set".
 TRAIN_GROUP = {"GoPro": "GoPro", "REDS": "REDS", "REDSjpeg": "REDS", "REDS_ours": "REDS", "BSD": "BSD", "BSD1": "BSD",
@@ -398,15 +404,36 @@ DATA_CARDS = [  # set, name, pairs, size, blur, license, authors' page
     ("gsblur", "GS-Blur", "1,000 images", "480&times;270 to 1920&times;1080", "", "no license stated", "https://github.com/dongwoohhh/GS-Blur"),
     ("miore", "MIORe", "300 images", "1920&times;1080", "", "no license stated", "https://github.com/george200150/MIORe"),
 ]
+# 01.12: the sets grouped by how their blur is made; a card per set with the facts of datasets.json and its collage
+DATA_GROUPS = [
+    ("Averaged from high-speed video", "Synthetic: consecutive frames of a 240 to 1000 fps video averaged into one blurry frame.",
+     ["gopro", "reds_val", "dvd", "miore"]),
+    ("Captured with a beam splitter", "Real: a blurry and a sharp camera see the same scene at the same moment.",
+     ["bsd2", "realblur_j", "realblur_r"]),
+    ("Rendered from 3D scenes", "Synthetic: Gaussian splats rendered along a camera path, with sensor noise added.", ["gsblur"]),
+]
+_DC = {x[0]: x for x in DATA_CARDS}
+_esc = lambda t: str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 _cards = []
-for ds, nm, n, size, blur, lic, url in DATA_CARDS:
-    col = cards.get(ds, {}).get("collage")
-    img = (f'<img src="{col["src"]}" alt="Blurry frames of {nm}" loading="lazy">' if col else '<span class="ph">being scored</span>')
-    inp = f"input {INPUT_PSNR[ds]:.2f} dB" if ds in INPUT_PSNR and INPUT_PSNR[ds] is not None else "scores coming"
-    facts = " &middot; ".join(x for x in (size, inp, blur) if x)
-    pick = (f'<button type="button" class="lk" data-pick="{ds}">Leaderboard</button> &middot; ' if ds in SETS else "")
-    _cards.append(f'<div class="dc"><div class="top"><span class="nm">{nm}</span><span class="ct">{n}</span></div>{img}'
-                  f'<span class="fx">{facts}</span><span class="ln">{pick}<a href="{url}" target="_blank" rel="noopener">authors\' release</a> &middot; {lic}</span></div>')
+for _g, _gd, _sets in DATA_GROUPS:
+    _cards.append(f'<div class="dgrp"><h3 class="dgrp-h">{_g}</h3><p class="dgrp-d">{_gd}</p></div>')
+    for ds in _sets:
+        _, nm, n, size, blur, lic, url = _DC[ds]
+        c = cards.get(ds, {})
+        col = c.get("collage")
+        img = (f'<img src="{col["src"]}" alt="Blurry frames of {nm}" loading="lazy">' if col else '<span class="ph">being scored</span>')
+        facts = [("Scored here", c.get("used_here")), ("Blur", c.get("blur_source")), ("Camera", c.get("capture")),
+                 ("Licence", c.get("licence") or lic)]
+        dl = "".join(f"<div><dt>{k}</dt><dd>{_esc(v)}</dd></div>" for k, v in facts if v)
+        kind = "video" if ds in VIDEO_SETS else "single images"
+        lb = f'<a href="benchmarks.html#set-{ds}">Leaderboard on {nm} &rarr;</a>' if ds in SETS else ""
+        bib = f'<button type="button" class="dset-bib" data-bib="{ds}">Copy BibTeX</button>' if c.get("bibtex") else ""
+        _cards.append(
+            f'<article class="dset" id="set-card-{ds}"><div class="dset-img">{img}</div><div class="dset-txt">'
+            f'<div class="dset-h"><h3>{nm}</h3><span class="dset-v">{_esc(c.get("venue"))} {_esc(c.get("year"))}</span>'
+            f'<span class="dset-k">{kind} &middot; {n}</span></div>'
+            f'<p class="dset-d">{_esc(c.get("description"))}</p><dl class="dset-f">{dl}</dl>'
+            f'<div class="dset-l">{lb}<a href="{url}" target="_blank" rel="noopener">Authors\' release &nearr;</a>{bib}</div></div></article>')
 FACTS["data_cards"] = "".join(_cards)
 
 data = {
