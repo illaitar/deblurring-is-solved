@@ -287,7 +287,7 @@ html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
 .door-a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
 .door-a .arr { font-weight: 400; color: var(--ink-40); transition: translate .25s var(--ease), color .25s var(--ease); }
 .door:hover .door-a .arr { translate: .3rem 0; color: var(--ink); }
-.door-d { padding-inline: .45rem; color: var(--ink-72); font-size: var(--t-s); line-height: 1.5; }
+.door-d { padding-inline: .45rem; color: var(--ink); font-size: var(--t-s); line-height: 1.5; }
 .door-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; font: 500 var(--t-s)/1.3 var(--sans); }
 .door .door-links { margin: .3rem .45rem 0; padding-top: .8rem; border-top: 1px solid var(--ink-8); }
 .door-links a { position: relative; z-index: 1; color: var(--ink-72); text-decoration: none; }
