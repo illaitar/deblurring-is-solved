@@ -42,6 +42,21 @@
   <a href="WEIGHTS.md">Weights</a>
 </p>
 
+## Updates
+
+- **2026-12-02** The site moves to **[deblurring.io](https://deblurring.io)**. Release
+  [v0.4.1](https://github.com/illaitar/deblurring-is-solved/tree/v0.4.1): 374 models of 212 sources, 14 more fast dbisf
+  versions. Every planned measurement is done (20,768 of 20,840; the rest is the latency of BlurKernelSpace, which
+  optimizes every frame on its own).
+- **2026-12-02** The Benchmarks page opens with the Pareto front, our dbisf versions above it in orange, and ends with
+  the ten metrics and their citations. A static page per method and per test set for search engines.
+- **2026-12-01** Release v0.4.0: one Hugging Face repository, [Illaitar/dbis](https://huggingface.co/Illaitar/dbis),
+  with a folder per model. 25 new leaderboard rows: the UniMotionDeblur checkpoints, DeMoE, ORNet, RealVDeblur,
+  SelfHVD, VarFormer, AutoDIR, PromptFix, DeblurDiff, Diff-Plugin and BlurKernelSpace.
+- **2026-11-26** GS-Blur and MIORe join as test sets, eight in all.
+- **2026-11-21** RealBlur-J and RealBlur-R with the official ECC evaluation, BASED-4 and the pyiqa metrics for every
+  run. The repository goes public.
+
 ## dbis and dbisf
 
 Our re-implementations of benchmark methods, in the package [`dbis/`](dbis) ([DBIS.md](DBIS.md)). **dbis** gives the
@@ -1164,21 +1179,6 @@ authors.
 
 Candidates to add: BSD 1ms8ms and 3ms24ms, HIDE.
 
-## The site
-
-The site is **[deblurring.io](https://deblurring.io)**: built into [`docs/`](docs/) and served by GitHub Pages from the
-default branch, with static pages per method and test set next to it for search engines and AI crawlers. One tab per test set, filters by method
-type and family, sorting by any column, each method's score per test sequence, and the Pareto front of score against
-parameters, compute or latency.
-
-```bash
-python tools/build_site.py              # docs/index.html, docs/leaderboard.csv and the tables above
-python -m http.server 8765 --directory docs   # then open http://localhost:8765
-```
-
-The tables above and the page are generated from `results/` by the same script. Page design and code:
-[`site/template.html`](site/template.html).
-
 ## Layout
 
 ```
@@ -1197,18 +1197,6 @@ deblurring-is-solved/
   docs/                        the built site (GitHub Pages)
   tools/                       build_site, run, score, convert_weights, verify, ffv1 store
 ```
-
-## Status
-
-- Code and weights collected for about 110 methods and variants (a survey of about 230 entries, three search passes).
-- Scored: see the note at the top of the leaderboard. Rows still running show in the site under *unfinished runs*.
-- The other metrics will be computed from the FFV1 outputs in a separate scoring pass.
-- Not runnable (weights only on Baidu, dead links, no weights, out of scope): listed in `registry/blocked.yaml`.
-
-## Where things live
-
-- Compute cluster (primary): environments, weights, FFV1 outputs and run logs.
-- This folder is the git part: code, specs, registry, result tables and the site.
 
 ## License
 

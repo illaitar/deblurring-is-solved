@@ -472,7 +472,8 @@ for name, (t, dsc) in MAIN.items():
 # 02.12: the site's own domain (GitHub Pages reads docs/CNAME) and a robots.txt at its root
 DOMAIN = SITE.split("//", 1)[1].strip("/")
 (DOCS / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
-BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended"]
+BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot",
+        "Google-Extended", "Applebot-Extended", "CCBot", "cohere-ai", "Meta-ExternalAgent", "Amazonbot", "DuckAssistBot", "YandexBot"]
 (DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS)
                                  + f"Sitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 urls = [""] + [n for n in MAIN if n != "index.html"] + PAGES + ["leaderboard.md", "llms.txt"]
