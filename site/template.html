@@ -593,6 +593,12 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 .gd-copy:hover { color: var(--ink); border-color: var(--ink-40); }
 .gd-note { margin: 0; font-size: var(--t-xs); line-height: 1.5; color: var(--ink-56); }
 .gd-terms b { color: var(--ink-72); font-weight: 600; }
+.gd-sech { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin-bottom: -.6rem; }
+.gd-sech b { font: 600 1rem/1.2 var(--display); }
+.gd-sech span { font-size: var(--t-xs); color: var(--ink-56); }
+.gd-bs { display: inline-flex; gap: .35rem; align-items: center; grid-column: 2; grid-row: 1 / span 2; }
+.gd-hf { padding: .45rem .6rem; font-size: 1rem; }
+@media (max-width: 30rem) { .gd-bs { grid-column: 1; grid-row: auto; margin-top: .45rem; } }
 .gd-none { margin: 0; font-size: var(--t-s); line-height: 1.55; color: var(--ink-72); }
 .gd-foot { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: var(--t-xs); color: var(--ink-56); }
 .gd-foot a { color: var(--ink-72); text-decoration: none; }
@@ -1278,7 +1284,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         ? "dbis.load fetches " + m.file + " (" + m.mb + " MB) from Hugging Face on first use and checks its sha256." +
           (RUN.input === "video" ? " Video files need ffmpeg on PATH." : " Also a folder of frames or a video.")
         : "The plan step measures the batch, precision and frame reader for this machine; the training keeps the authors' recipe.";
-      var head = h("div", { class: "gd-useh" }, h("b", null, "Use it"), h("div", { class: "gd-sw" },
+      var head = h("div", { class: "gd-useh" }, h("b", null, "Install the package"), h("div", { class: "gd-sw" },
         gdSeg("Task", [["run", "Restore"], ["train", "Train"]], RUN.task, function (x) { RUN.task = x; draw(); }),
         gdSeg("Version", v.models.slice().reverse().map(function (x) { return [x.kind, x.kind]; }), m.kind, function (x) { RUN.ver = x; draw(); })));
       box.replaceChildren(head, copyBox(text, sc.file, sc.text), h("p", { class: "gd-note" }, note));
@@ -1290,7 +1296,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     var v = dbisOf(r), repo = (D.repo || {})[r.key] || (D.repo || {})[r.base];
     document.getElementById("getdlg-t").textContent = r.name;
     document.getElementById("getdlg-s").textContent = metaText(r) + " · trained on " + r.train;
-    var files = h("div", { class: "gd-files" }), parts = [files];
+    var files = h("div", { class: "gd-files" }), orig = h("div", { class: "gd-files" }), parts = [];
     if (v) v.models.slice().reverse().forEach(function (m) {    /* dbisf first */
       var f = m.kind === "dbisf", meta = h("div", { class: "gd-fm" }, m.mb + " MB" + (m.ms ? " · " + fmtT(m.ms) + " per 720p frame" : ""));
       var gains = [m.d_mb, m.d_ms].filter(function (d) { return d && d[1]; }).map(function (d) { return d[0]; });
@@ -1299,7 +1305,12 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         : m.status === "close" ? "close to the authors' outputs" + (m.d_psnr ? " (" + m.d_psnr[0] + ")" : "") : "the authors' outputs";
       if (q) meta.append(" · " + q);
       var btn;
-      if (m.url) { btn = h("a", { class: "gd-btn" + (f ? " pri" : ""), href: m.url, download: m.file }); btn.innerHTML = DL_ICON; btn.append(m.ext); }
+      if (m.url) {
+        var dl = h("a", { class: "gd-btn" + (f ? " pri" : ""), href: m.url, download: m.file }); dl.innerHTML = DL_ICON; dl.append("Download " + m.ext);
+        var hf = h("a", { class: "gd-btn gd-hf", href: m.url.replace("/resolve/main/", "/tree/main/").replace(/\/[^\/]+$/, ""), target: "_blank",
+          rel: "noopener", title: "The folder of " + m.name + " on Hugging Face", "aria-label": "The folder of " + m.name + " on Hugging Face" }, "\ud83e\udd17");
+        btn = h("span", { class: "gd-bs" }, dl, hf);
+      }
       else btn = h("span", { class: "gd-btn", "aria-disabled": "true", title: "The weight file is not hosted yet" }, "soon");
       files.append(gdFile(h("code", null, m.name), f ? "fast and light" : m.status === "close" ? "close" : "exact", f, meta, btn, m.about));
     });
@@ -1307,7 +1318,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       ? [a.mb ? a.mb + " MB" : "", a.ms ? fmtT(a.ms) + " per 720p frame" : "", a.psnr != null ? "GoPro PSNR " + fx(a.psnr, 2) : ""]
       : [r.params ? fx(r.params, 1) + " M parameters" : "", r.ms ? fmtT(r.ms) + " per 720p frame" : ""]).filter(Boolean).join(" · "));
     var host = repo ? (/github\.com/.test(repo) ? "GitHub" : repo.replace(/^https?:\/\//, "").split("/")[0]) : "";
-    files.append(gdFile(h("span", { class: "nm" }, "Authors' code"), "as scored in the leaderboard", false, ometa,
+    orig.append(gdFile(h("span", { class: "nm" }, "Authors' code"), "as scored in the leaderboard", false, ometa,
       repo ? h("a", { class: "gd-btn", href: repo, target: "_blank", rel: "noopener" }, host + " ↗") : h("span", { class: "gd-btn", "aria-disabled": "true" }, "no public code")));
     if (v) {
       var hosted = v.models.some(function (m) { return m.url; });
@@ -1315,10 +1326,12 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       else parts.push(h("div", { class: "gd-use" }, h("div", { class: "gd-useh" }, h("b", null, "Make the weights")),
         copyBox("pip install " + v.pip + "\npython -m dbis.convert " + v.source + " " + v.checkpoint + "\npython -c \"import dbis; net = dbis.load('" + v.models[v.models.length - 1].name + "')\""),
         h("p", { class: "gd-note" }, "Until the files are hosted, the converter makes them from the authors' checkpoint (" + v.checkpoint + ").")));
+      parts.push(h("div", { class: "gd-sech" }, h("b", null, "Raw weights"), h("span", null, "the files the package fetches, to download by hand")), files,
+        h("div", { class: "gd-sech" }, h("b", null, "Original")), orig);
       if (v.extra_note) parts.push(h("p", { class: "gd-note" }, v.extra_note));
       if (v.terms) parts.push(h("p", { class: "gd-note gd-terms" }, h("b", null, "Terms: "), v.terms));
       var foot = h("div", { class: "gd-foot" });
-      if (hosted) foot.append(h("a", { href: HF_DBIS, target: "_blank", rel: "noopener" }, "Hugging Face ↗"));
+      if (hosted) foot.append(h("a", { href: HF_DBIS, target: "_blank", rel: "noopener" }, "\ud83e\udd17 Hugging Face ↗"));
       foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"),
         v.checkpoint ? h("span", null, "From the authors' checkpoint: ", h("code", null, "python -m dbis.convert " + v.source + " " + v.checkpoint)) : "");
       parts.push(foot);
@@ -1329,11 +1342,20 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       var list = done.length > 1 ? done.slice(0, -1).join(", ") + " and " + done[done.length - 1] : done.join("");
       var more = h("a", { href: "#dbis" }, "What dbis is");
       more.addEventListener("click", function () { dlg.close(); });
-      parts.push(h("p", { class: "gd-none" }, "Our version of this method is not ready yet. Ported so far: " + list + ". "), h("div", { class: "gd-foot" }, more));
+      parts.push(orig, h("p", { class: "gd-none" }, "Our version of this method is not ready yet. Ported so far: " + list + ". "), h("div", { class: "gd-foot" }, more));
     }
     document.getElementById("getdlg-c").replaceChildren.apply(document.getElementById("getdlg-c"), parts);
     dlg.showModal();
   }
+
+  /* 01.12: the Download buttons of the catalog (download.html) open the window of their checkpoint */
+  document.querySelectorAll(".dbc-dl").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-k"), r = ROWS.filter(function (x) { return x.key === k; })[0], v = (D.dbis || {})[k];
+      if (!r && v) r = { key: k, name: v._name || v.source, train: v._train || "", variant: "whole", venue: "", year: "", task: "image", params: null, ms: null };
+      if (r) openGet(r);
+    });
+  });
 
   /* ---------- filters ---------- */
   var types = document.getElementById("types");

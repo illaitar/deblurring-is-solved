@@ -33,7 +33,7 @@ DOOR = {
                             [("Anatomy", "#anatomy"), ("Side by side", "#pairs"), ("Datasets", "#data")]),
     "download.html": ("dl", "Download",
                       "dbis and dbisf weights in plain PyTorch, one call for every model, and how to start.",
-                      [("Models", "#dbis"), ("Get started", "#start"), ("Hugging Face", "https://huggingface.co/Illaitar/dbis")]),
+                      [("Install the package", "#dl-pkg"), ("Raw weights", "#dl-raw"), ("All models", "#dbc-top")]),
 }
 FIG = {
     "benchmarks.html": '<svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg>',
@@ -313,7 +313,7 @@ PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
     "benchmarks.html": (["sets", "protocol"], BENCH_CSS),
     "visualizations.html": (["dbis", "pairs", "method", "frames", "data"], "#dbis > :not(#anatomy) { display: none; }"),
-    "download.html": (["dbis", "start"], "#anatomy { display: none; }"),
+    "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
 }
 REDIRECT = """<script>
   /* links to the old one-page site (README, papers, model cards) point at #section: send them on to its page */

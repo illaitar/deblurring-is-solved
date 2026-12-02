@@ -428,8 +428,8 @@ for _s_, _names in sorted(_src.items()):
                        for _n in _names]}
 for _v in DBIS_PAY.values():     # 01.12: the terms of the source, shown next to the download buttons
     _v.setdefault("terms", (_DBIS.SOURCES.get(_v.get("source")) or {}).get("license"))
-# 01.12: the catalog of every hosted model on the Download page: one row per source (a released checkpoint), its dbis and
-# dbisf files with size, status, speed and PSNR difference from the site blocks, the terms of its code, and a filter
+# 01.12: the Download page: the package first (one call per model, weights fetched from Hugging Face), the raw weights
+# second, then every hosted model as a catalog row whose Download button opens the download window of that checkpoint
 def _terms(l):
     L = (l or "").lower()
     if not L or L.startswith("none") or "no license" in L or "states no license" in L:
@@ -463,7 +463,28 @@ for _src, _names in _by_src.items():
     _r = _row_of.get(_s.get("row_key"))
     _nm = _r["name"] if _r else _src
     _tr = _r["train"] if _r else ""
-    _tc, _tl = _terms((_DBIS.SOURCES.get(_src) or {}).get("license"))
+    _lic = (_DBIS.SOURCES.get(_src) or {}).get("license")
+    _tc, _tl = _terms(_lic)
+    # the key the window opens: the leaderboard row when it has our files, else a catalog-only entry
+    _key = _r["key"] if _r and _r["key"] in DBIS_PAY else "src:" + _src
+    if _key not in DBIS_PAY:
+        _ms = []
+        for _n in sorted(_names, key=lambda n: (n.startswith("dbisf-"), len(n), n)):
+            _kd = "dbisf" if _n.startswith("dbisf-") else "dbis"
+            _main = (_s.get("models") or {}).get(_kd) == _n
+            _file = _DBIS.MODELS[_n]["file"]
+            _ms.append({"name": _n, "kind": _kd, "ext": "." + _file.rsplit(".", 1)[1], "file": _file, "about": None,
+                        "status": (_s.get("status") or {}).get(_kd) if _main else None, "mb": round(HOSTED[_n]["bytes"] / 1e6),
+                        "ms": _L.get(_kd) if _main else None, "psnr": _P.get(_kd) if _main else None,
+                        "d_mb": _times(_W["authors"], _W[_kd], "smaller") if _main and _W.get("authors") and _W.get(_kd) else None,
+                        "d_ms": None, "d_psnr": _dpsnr(_P[_kd] - _P["authors"]) if _main and _P.get("authors") is not None and _P.get(_kd) is not None else None,
+                        "url": DBIS_URL.format(model=_n) + _file if DBIS_URL else None})
+        DBIS_PAY[_key] = {"source": _src, "checkpoint": _s.get("checkpoint"), "note": _s.get("note"), "extra_note": None,
+                          "pip": "torch numpy safetensors zstandard", "wheel": DBIS_DIST, "dist": DBIS_DIST, "from": DBIS_FROM,
+                          "where": DBIS_WHERE, "wheel_kb": DBIS_WHEEL_KB, "extra": None, "terms": _lic,
+                          "authors": {"mb": round(_W["authors"] / 1e6) if _W.get("authors") else None, "ms": _L.get("authors"),
+                                      "load": None, "psnr": _P.get("authors")},
+                          "models": _ms, "_name": _nm, "_train": _tr}
     _cells = {"dbis": [], "dbisf": []}
     for _n in sorted(_names, key=lambda n: (n.startswith("dbisf-"), len(n), n)):
         _kd = "dbisf" if _n.startswith("dbisf-") else "dbis"
@@ -484,14 +505,14 @@ for _src, _names in _by_src.items():
             if _P.get("authors") is not None and _P.get("dbisf") is not None:
                 _d = _P["dbisf"] - _P["authors"]
                 _bits.append(f"{MINUS if _d < 0 else '+'}{abs(_d):.3f}&nbsp;dB")
-        _url = DBIS_URL.format(model=_n) + _DBIS.MODELS[_n]["file"]
-        _cells[_kd].append(f'<a class="dbc-f" href="{_url}" download="{_DBIS.MODELS[_n]["file"]}" title="{_n}"><code>{_n}</code>'
-                           f'<span>{" &middot; ".join(_bits)}</span></a>')
+        _cells[_kd].append(f'<div class="dbc-f"><code>{_n}</code><span>{" &middot; ".join(_bits)}</span></div>')
     _q = " ".join([_nm, _src, _tr, " ".join(_names), _tl]).lower().replace('"', "")
     _cat.append((_nm.lower(), _tr, f'<tr data-q="{_q}" data-f="{1 if _cells["dbisf"] else 0}" data-t="{_tc}">'
-                 f'<td class="dbc-m"><b>{_nm}</b>' + (f'<span>{_tr}</span>' if _tr else "") + "</td>"
+                 f'<td class="dbc-m"><b>{_nm}</b>' + (f'<span>{_tr}</span>' if _tr else "")
+                 + f'<button type="button" class="dbc-dl dbc-dl-m" data-k="{_key}">Download</button></td>'
                  f'<td>{"".join(_cells["dbis"]) or "&ndash;"}</td><td>{"".join(_cells["dbisf"]) or "&ndash;"}</td>'
-                 f'<td><span class="dbc-t {_tc}" title="{(_DBIS.SOURCES.get(_src) or {}).get("license", "").replace(chr(34), "")}">{_tl}</span></td></tr>'))
+                 f'<td><span class="dbc-t {_tc}" title="{(_lic or "").replace(chr(34), "")}">{_tl}</span></td>'
+                 f'<td class="dbc-a"><button type="button" class="dbc-dl" data-k="{_key}">Download</button></td></tr>'))
 _cat.sort(key=lambda x: (x[0], x[1]))
 _med = lambda v: sorted(v)[len(v) // 2] if v else None
 FACTS["dbisf_speed_med"] = f"{_med(_sp):.1f}" if _sp else None
@@ -503,30 +524,70 @@ _tcount = {}
 for _src in _by_src:
     _k = _terms((_DBIS.SOURCES.get(_src) or {}).get("license"))[0]
     _tcount[_k] = _tcount.get(_k, 0) + 1
+_HF = f"https://huggingface.co/{_DBIS.HF_REPO}"
+_GH = "https://github.com/illaitar/deblurring-is-solved"
+_PIP = f'pip install "{DBIS_DIST}{DBIS_FROM}"'
 FACTS["dbis_table"] = (
     '<style>'
+    '.dl-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem; margin: .5rem 0 1.5rem; }'
+    '@media (max-width: 52rem) { .dl-two { grid-template-columns: minmax(0, 1fr); } }'
+    '.dl-card { border: 1px solid var(--ink-8); border-radius: 18px; padding: 1.25rem 1.3rem; display: grid; gap: .8rem; align-content: start; min-width: 0; background: var(--paper); }'
+    '.dl-card.pri { background: var(--paper-2); border-color: transparent; }'
+    '.dl-k { font: 500 var(--t-xs)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-56); }'
+    '.dl-card h3 { margin: 0; font: 600 1.35rem/1.2 var(--display); letter-spacing: -.02em; }'
+    '.dl-card p { margin: 0; font-size: var(--t-s); line-height: 1.55; color: var(--ink-72); }'
+    '.dl-code { position: relative; min-width: 0; }'
+    '.dl-code pre.code { margin: 0; background: var(--paper); font-size: .78rem; line-height: 1.75; padding: .9rem 1rem; white-space: pre; overflow-x: auto; }'
+    '.dl-code .c { color: var(--ink-56); }'
+    '.dl-btns { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }'
+    '.dl-btn { display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px; padding: .6rem 1.1rem; font: 600 var(--t-s)/1 var(--sans); '
+    'text-decoration: none; cursor: pointer; border: 1px solid var(--ink-16); color: var(--ink); background: var(--paper); }'
+    '.dl-btn:hover { border-color: var(--ink-40); }'
+    '.dl-btn.pri { background: var(--ink); color: var(--paper); border-color: var(--ink); }'
+    '.dl-btn.pri:hover { background: var(--ink-72); border-color: var(--ink-72); }'
+    '.dl-hf { font-size: 1.1em; line-height: 1; }'
     '.dbc-sum { font-size: var(--t-s); color: var(--ink-72); max-width: var(--read); margin: 0; }'
     '.dbc-sum b { color: var(--ink); }'
-    '.dbc-ctl { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .4rem 0 .2rem; }'
+    '.dbc-ctl { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .6rem 0 .2rem; }'
     '.dbc-ctl input { font: inherit; font-size: var(--t-s); padding: .45rem .8rem; border-radius: 999px; border: 1px solid var(--ink-16); '
     'background: var(--paper); color: var(--ink); min-width: 0; width: min(18rem, 100%); }'
     '.dbc-n { font-size: var(--t-xs); color: var(--ink-56); margin-left: auto; }'
-    '.dbc-wrap { overflow-x: auto; border-top: 1px solid var(--ink-8); }'
-    '.dbc { width: 100%; border-collapse: collapse; font-size: var(--t-s); min-width: 44rem; }'
+    '.dbc-wrap { position: relative; overflow-x: auto; border-top: 1px solid var(--ink-8); }'   # the .sr header stays inside
+    '.dbc { width: 100%; border-collapse: collapse; font-size: var(--t-s); min-width: 48rem; }'
     '.dbc th { text-align: left; font: 500 var(--t-xs)/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-40); '
     'padding: .7rem .6rem .5rem 0; border-bottom: 1px solid var(--ink-8); }'
-    '.dbc td { padding: .6rem .6rem .6rem 0; border-bottom: 1px solid var(--ink-8); vertical-align: top; }'
+    '.dbc td { padding: .7rem .6rem .7rem 0; border-bottom: 1px solid var(--ink-8); vertical-align: top; }'
+    '.dbc tr:hover td { background: color-mix(in srgb, var(--paper-2) 60%, transparent); }'
     '.dbc-m b { font-weight: 600; } .dbc-m span { display: block; font-size: var(--t-xs); color: var(--ink-56); }'
-    '.dbc-f { display: grid; gap: .1rem; text-decoration: none; color: var(--ink); padding: .1rem 0; }'
-    '.dbc-f + .dbc-f { margin-top: .35rem; }'
-    '.dbc-f code { font: 500 .78rem/1.3 var(--mono); } .dbc-f:hover code { text-decoration: underline; text-decoration-color: var(--ink-40); }'
+    '.dbc-f { display: grid; gap: .1rem; } .dbc-f + .dbc-f { margin-top: .35rem; }'
+    '.dbc-f code { font: 500 .78rem/1.3 var(--mono); }'
     '.dbc-f span { font-size: var(--t-xs); color: var(--ink-56); } .dbc-f span b { color: var(--fast); font-weight: 600; }'
     '.dbc-t { font-size: var(--t-xs); white-space: nowrap; padding: .15rem .5rem; border-radius: 999px; border: 1px solid var(--ink-16); color: var(--ink-72); }'
     '.dbc-t.nc, .dbc-t.gpl { border-color: color-mix(in srgb, var(--fast) 55%, transparent); color: var(--fast); }'
     '.dbc-t.none { border-style: dashed; color: var(--ink-56); }'
+    '.dbc-a { text-align: right; padding-right: 0 !important; }'
+    '.dbc-dl { font: 600 var(--t-xs)/1 var(--sans); padding: .5rem .85rem; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); '
+    'color: var(--paper); cursor: pointer; white-space: nowrap; }'
+    '.dbc-dl:hover { background: var(--ink-72); border-color: var(--ink-72); }'
+    '.dbc-dl-m { display: none; margin-top: .5rem; }'
+    '@media (max-width: 40rem) { .dbc-dl-m { display: inline-block; } .dbc-a, .dbc th:last-child { display: none; } }'
     '</style>'
-    f'<p class="dbc-sum"><b>{len(HOSTED)} models</b> of <b>{len(_by_src)}</b> released checkpoints on '
-    f'<a href="https://huggingface.co/{_DBIS.HF_REPO}">Hugging Face</a>, one folder each: <b>{_n_dbis} dbis</b> '
+    '<div class="dl-two">'
+    '<section class="dl-card pri" id="dl-pkg" aria-label="Install the package"><span class="dl-k">Recommended</span><h3>Install the package</h3>'
+    f'<p>One call for every one of the {len(HOSTED)} models. The weight file comes from Hugging Face on first use, its sha256 is checked, and '
+    'the network runs in plain PyTorch with the settings of the leaderboard (tiles, windows, precision).</p>'
+    f'<div class="dl-code"><pre class="code" id="dl-pip">{_PIP}\n\nimport dbis\nnet = dbis.load("dbisf-NAFNet-64")   <span class="c"># any model below</span>\n'
+    'out = net.restore(frames)            <span class="c"># an image, a clip or a video</span></pre></div>'
+    '<div class="dl-btns"><button type="button" class="dl-btn pri" id="dl-copy">Copy</button>'
+    f'<a class="dl-btn" href="{_GH}" target="_blank" rel="noopener">GitHub &nearr;</a>'
+    f'<a class="dl-btn" href="{_HF}" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>Hugging Face &nearr;</a></div></section>'
+    '<section class="dl-card" id="dl-raw" aria-label="Raw weights"><span class="dl-k">Or by hand</span><h3>Raw weights</h3>'
+    '<p>Each model is a folder on Hugging Face: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON '
+    'card and the terms of its source. The Download button of a row below lists its files.</p>'
+    f'<div class="dl-btns"><a class="dl-btn" href="{_HF}/tree/main" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>'
+    f'Browse the {len(HOSTED)} models &nearr;</a><a class="dl-btn" href="leaderboard.csv">Every score (CSV)</a></div></section>'
+    '</div>'
+    f'<p class="dbc-sum" id="dbc-top"><b>{len(HOSTED)} models</b> of <b>{len(_by_src)}</b> released checkpoints: <b>{_n_dbis} dbis</b> '
     f'({_nst.get("exact", 0)} give the authors\' outputs exactly, {_nst.get("close", 0)} within a small difference) and '
     f'<b>{_n_dbisf} dbisf</b>' + (f', {FACTS["dbisf_speed_med"]}&times; faster than the authors\' code on median and up to '
                                    f'{FACTS["dbisf_speed_max"]}&times;, weights {FACTS["dbisf_size_med"]}&times; smaller on median' if _sp else "") +
@@ -539,7 +600,8 @@ FACTS["dbis_table"] = (
     '<button type="button" data-v="ok" aria-pressed="false">Permissive terms</button></span>'
     '<span class="dbc-n" id="dbc-n"></span></div>'
     '<div class="dbc-wrap"><table class="dbc" id="dbc"><thead><tr><th scope="col">Method, trained on</th>'
-    '<th scope="col">dbis: the authors\' outputs</th><th scope="col">dbisf: faster and lighter</th><th scope="col">Terms</th></tr></thead><tbody>'
+    '<th scope="col">dbis: the authors\' outputs</th><th scope="col">dbisf: faster and lighter</th><th scope="col">Terms</th>'
+    '<th scope="col"><span class="sr">Download</span></th></tr></thead><tbody>'
     + "".join(x[2] for x in _cat) + '</tbody></table></div>'
     '<script>(function () {'
     'var q = document.getElementById("dbc-q"), seg = document.getElementById("dbc-f"), n = document.getElementById("dbc-n");'
@@ -550,8 +612,13 @@ FACTS["dbis_table"] = (
     'q.addEventListener("input", apply);'
     'seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; f = b.getAttribute("data-v");'
     'seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); });'
-    'apply(); })();</script>'
-    '<h3 class="an-sub" style="margin-top:1.6rem">Four methods in detail: load time and speed on one A100</h3>'
+    'apply();'
+    'var cp = document.getElementById("dl-copy"), pre = document.getElementById("dl-pip");'
+    'if (cp && pre) cp.addEventListener("click", function () { var t = pre.textContent.replace(/ +#.*$/gm, "");'
+    'var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy"; }, 1500); };'
+    'try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {} });'
+    '})();</script>'
+    '<h3 class="an-sub" style="margin-top:1.8rem">Four methods in detail: load time and speed on one A100</h3>'
     + FACTS["dbis_table"])
 REPOS = json.loads((ROOT / "site" / "method_repos.json").read_text(encoding="utf-8"))
 DATA_CARDS = [  # set, name, pairs, size, blur, license, authors' page
@@ -603,7 +670,7 @@ data = {
                                         for s in seq_names[ds]] for ds in SETS},
     "rows": rows, "extra": sorted(iqa_have), "ref": iqa_ref, "videoSets": VIDEO_SETS,
     "trainGroups": [g for g in GROUP_ORDER if g != "GoPro" and any(r["tg"] == g for r in rows)],
-    "dbis": {k: v for k, v in DBIS_PAY.items() if any(r["key"] == k for r in rows)},
+    "dbis": {k: v for k, v in DBIS_PAY.items() if k.startswith("src:") or any(r["key"] == k for r in rows)},
     "repo": {k: u for k, u in REPOS.items() if any(k in (r["base"], r["key"]) for r in rows)},   # base, or a row's key
     "tags": {"dbis": FACTS["tag_dbis"], "dbisf": FACTS["tag_dbisf"]},
 }
