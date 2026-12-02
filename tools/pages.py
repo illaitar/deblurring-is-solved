@@ -18,7 +18,7 @@ import re
 # section -> the page that holds it
 PAGES = {
     "top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html",
-    "analysis": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pareto": "benchmarks.html", "pairs": "visualizations.html",
+    "analysis": "benchmarks.html", "metrics": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pareto": "benchmarks.html", "pairs": "visualizations.html",
     "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html",
     "dbis": "download.html", "start": "download.html",
 }
@@ -26,8 +26,8 @@ PAGES = {
 # the door on the home page and the head of the page it opens: key, title, line, links
 DOOR = {
     "benchmarks.html": ("bench", "Benchmarks",
-                        "Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.",
-                        [("Leaderboard", "#leaderboard"), ("Pareto front", "#pareto"), ("Protocol", "#protocol")]),
+                        "Every released checkpoint on 8 test sets: the Pareto front, the leaderboard, the protocol and the metrics.",
+                        [("Pareto front", "#pareto"), ("Leaderboard", "#leaderboard"), ("Protocol", "#protocol"), ("Metrics", "#metrics")]),
     "visualizations.html": ("vis", "Visualizations",
                             "Two methods on the same frames, how the networks are built, and what the test sets are like.",
                             [("Side by side", "#frames"), ("Anatomy", "#anatomy"), ("Datasets", "#data")]),
@@ -51,8 +51,8 @@ BENCH_LEDE = ('<em>{m} methods</em>, {c} released checkpoints and {v} variants, 
 BENCH_CSS = """
 #sets > .sh { display: none; }
 main > #sets { padding-top: 1rem; }
-#sets > .tabs { order: 1; } #sets > .controls { order: 2; } #sets > #leaderboard { order: 3; }
-#sets > #pareto { order: 4; } #sets > .dcard { order: 5; }
+#sets > .tabs { order: 1; } #sets > .controls { order: 2; } #sets > #pareto { order: 3; }
+#sets > #leaderboard { order: 4; } #sets > .dcard { order: 5; }
 #protocol > .chips2 { display: none; }
 """
 TAGLINE = '\n    <p class="tagline">Universal Deblurring Framework</p>'
@@ -312,11 +312,11 @@ html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.25, .1, .25, 1); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 """
-SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "pairs", "method", "frames", "dbis", "start"]
+SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "metrics", "pairs", "method", "frames", "dbis", "start"]
 SEL = {"hero": ".hero", "why": ".why", "doors": "#doors"}
 PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
-    "benchmarks.html": (["sets", "protocol"], BENCH_CSS),
+    "benchmarks.html": (["sets", "protocol", "metrics"], BENCH_CSS),
     "visualizations.html": (["frames", "dbis", "data"], "#dbis > :not(#anatomy) { display: none; }"),
     "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
 }

@@ -660,6 +660,19 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 .vi-axis { stroke: var(--ink-16); }
 .vi-tick { font: 400 10px var(--mono); fill: var(--ink-56); }
 #dsdlg .dset { border-top: 0; padding: 0; grid-template-columns: minmax(0, 1fr); }
+/* 02.12: Metrics section: a card per metric with its citation */
+#mcite { display: grid; gap: 1.4rem; margin-top: 1rem; }
+.mc-g h3 { font: 500 .7rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-56); margin: 0 0 .6rem; }
+.mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+@media (max-width: 52rem) { .mc-grid { grid-template-columns: minmax(0, 1fr); } }
+.mc { border: 1px solid var(--ink-8); border-radius: 14px; padding: .8rem .9rem .9rem; display: grid; gap: .45rem; min-width: 0; align-content: start; }
+.mc-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+.mc-t b { font: 600 1.05rem/1.2 var(--display); }
+.mc-t span { font-size: var(--t-xs); color: var(--ink-56); }
+.mc p { margin: 0; font-size: var(--t-s); color: var(--ink-72); }
+.mc .gd-code pre.code, .mc-all .gd-code pre.code { font-size: .7rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+.mc-all { max-width: 46rem; }
+.mc-all .gd-code pre.code { max-height: 16rem; overflow-y: auto; }
 .gd-none { margin: 0; font-size: var(--t-s); line-height: 1.55; color: var(--ink-72); }
 .gd-foot { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: var(--t-xs); color: var(--ink-56); }
 .gd-foot a { color: var(--ink-72); text-decoration: none; }
@@ -815,6 +828,7 @@ main > #data { order: 2; }
 main > #methods { display: none; }
 main > #protocol { display: none; }
 main > #sets { display: none; }
+main > #metrics { display: none; }
 main > #pairs { display: none; }
 main > #method { display: none; }
 main > #frames { order: 0; }
@@ -857,7 +871,7 @@ main > #start { display: none; }
     <div class="mcloud" id="mcloud"><div class="mc-rows" id="mc-rows" aria-hidden="true"></div><p class="cloud-cap" id="mc-cap" aria-live="off"></p></div>
   </section>
   <section class="wrap doors" id="doors" aria-label="Pages">
-    <article class="door"><div class="door-fig"><svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg></div><h2 class="door-t"><a class="door-a" href="benchmarks.html" style="view-transition-name: vt-bench">Benchmarks<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.</p><ul class="door-links"><li><a href="benchmarks.html#leaderboard">Leaderboard</a></li><li><a href="benchmarks.html#pareto">Pareto front</a></li><li><a href="benchmarks.html#protocol">Protocol</a></li></ul></article>
+    <article class="door"><div class="door-fig"><svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg></div><h2 class="door-t"><a class="door-a" href="benchmarks.html" style="view-transition-name: vt-bench">Benchmarks<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">Every released checkpoint on 8 test sets: the Pareto front, the leaderboard, the protocol and the metrics.</p><ul class="door-links"><li><a href="benchmarks.html#pareto">Pareto front</a></li><li><a href="benchmarks.html#leaderboard">Leaderboard</a></li><li><a href="benchmarks.html#protocol">Protocol</a></li><li><a href="benchmarks.html#metrics">Metrics</a></li></ul></article>
     <article class="door"><div class="door-fig"><img src="collage/gopro.jpg" alt="" loading="lazy" decoding="async"></div><h2 class="door-t"><a class="door-a" href="visualizations.html" style="view-transition-name: vt-vis">Visualizations<span class="arr" aria-hidden="true">&rarr;</span></a></h2><p class="door-d">Two methods on the same frames, how the networks are built, and what the test sets are like.</p><ul class="door-links"><li><a href="visualizations.html#frames">Side by side</a></li><li><a href="visualizations.html#anatomy">Anatomy</a></li><li><a href="visualizations.html#data">Datasets</a></li></ul></article>
     <article class="door"><div class="door-fig"><pre class="code"><code><span class="c"># every model the same way</span>
 import dbis
@@ -999,6 +1013,13 @@ out = net.restore(frames)</code></pre></div><h2 class="door-t"><a class="door-a"
     </div>
     <noscript><p>The interactive table needs JavaScript. The same numbers are in <a href="leaderboard.csv">leaderboard.csv</a>.</p></noscript>
     </div>
+  </section>
+
+  <section class="wrap sec" id="metrics" aria-label="Metrics">
+    <div class="sh"><span class="k">05</span><h2>Metrics</h2></div>
+    <p class="lede-s">The ten scores of the leaderboard, how each is computed here, and what to cite when you use them.
+    Copy one entry, or all of them as one BibTeX file.</p>
+    <div id="mcite"></div>
   </section>
 
   <section class="wrap sec" id="pairs" aria-label="Two methods, frame by frame">
@@ -1825,8 +1846,20 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     function linePath(f) {
       return f.map(function (p, i) { return (i ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); }).join("");
     }
-    // two separate fronts: the methods' (ink) and dbisf's own (orange), which joins only dbisf points
-    var front = frontOf(pts), ofront = frontOf(vers);
+    // two separate fronts: the methods' (ink) and dbisf's own (orange). 02.12: the orange front is made only of dbisf
+    // points that lie above the methods' front as drawn (straight segments in log latency, flat after its last point),
+    // so it shows where our versions move the front, never a line below it.
+    var front = frontOf(pts);
+    var frontAt = function (x) {
+      if (!front.length || x < front[0].x) return up ? -Infinity : Infinity;
+      for (var i = 1; i < front.length; i++) if (x <= front[i].x) {
+        var a = front[i - 1], b = front[i], t = (Math.log(x) - Math.log(a.x)) / (Math.log(b.x) - Math.log(a.x) || 1);
+        return a.y + t * (b.y - a.y);
+      }
+      return front[front.length - 1].y;
+    };
+    var above = vers.filter(function (p) { return up ? p.y > frontAt(p.x) : p.y < frontAt(p.x); });
+    var ofront = frontOf(above);
     var onFront = new Set(front.map(function (p) { return p.r.key; }));
     var onOurs = new Set(ofront.map(function (p) { return p.md.name; }));
     root.append(s("path", { d: linePath(front), class: "front" }));
@@ -1883,7 +1916,8 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     document.getElementById("pf-note").textContent = front.length + " methods on the front, " + pts.length + " drawn. Hover a point for its scores, click it to open its row." +
       (missing ? " " + missing + (missing === 1 ? " row has no " : " rows have no ") + (ST.px === "params" ? "parameter count" : ST.px === "gmac" ? "compute measurement" : "latency measurement") + (missing === 1 ? " yet and is not drawn." : " yet and are not drawn.") : "") +
       (vers.length ? " Orange: dbisf, our faster and lighter versions, " + vers.length + " drawn" +
-        (ofront.length > 1 ? ", and their own Pareto front (" + ofront.length + " on it)" : "") + "; a click on one opens its download." +
+        (above.length ? ", " + above.length + " of them above the methods' front" + (ofront.length > 1 ? ", the best of those joined in orange" : "") :
+          ", none above the methods' front") + "; a click on one opens its download." +
         (ST.ds !== "gopro" ? " dbisf are scored on GoPro; on " + LBL[ST.ds] + " only these " + vers.length + " so far." : "") :
         (Object.keys(D.dbis || {}).length ? " dbisf, our faster versions, are drawn on the latency axis with PSNR: they keep the parameter count, and their compute and other metrics are not measured." : ""));
   }
@@ -1959,6 +1993,53 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
   }
 
   /* ---------- start ---------- */
+  /* 02.12: Metrics section: every score of the leaderboard with how it is computed here and its BibTeX, one copy box
+     each, and all of them as one .bib file */
+  (function () {
+    var box = document.getElementById("mcite");
+    if (!box) return;
+    var B = {
+      psnr: "@article{huynhthu2008psnr,\n  title   = {Scope of validity of {PSNR} in image/video quality assessment},\n  author  = {Huynh-Thu, Quan and Ghanbari, Mohammed},\n  journal = {Electronics Letters},\n  volume  = {44},\n  number  = {13},\n  pages   = {800--801},\n  year    = {2008}\n}",
+      ssim: "@article{wang2004ssim,\n  title   = {Image quality assessment: from error visibility to structural similarity},\n  author  = {Wang, Zhou and Bovik, Alan C. and Sheikh, Hamid R. and Simoncelli, Eero P.},\n  journal = {IEEE Transactions on Image Processing},\n  volume  = {13},\n  number  = {4},\n  pages   = {600--612},\n  year    = {2004}\n}",
+      lpips: "@inproceedings{zhang2018lpips,\n  title     = {The Unreasonable Effectiveness of Deep Features as a Perceptual Metric},\n  author    = {Zhang, Richard and Isola, Phillip and Efros, Alexei A. and Shechtman, Eli and Wang, Oliver},\n  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages     = {586--595},\n  year      = {2018}\n}",
+      msssim: "@inproceedings{wang2003msssim,\n  title     = {Multiscale structural similarity for image quality assessment},\n  author    = {Wang, Zhou and Simoncelli, Eero P. and Bovik, Alan C.},\n  booktitle = {The Thirty-Seventh Asilomar Conference on Signals, Systems \\& Computers},\n  volume    = {2},\n  pages     = {1398--1402},\n  year      = {2003}\n}",
+      dists: "@article{ding2022dists,\n  title   = {Image Quality Assessment: Unifying Structure and Texture Similarity},\n  author  = {Ding, Keyan and Ma, Kede and Wang, Shiqi and Simoncelli, Eero P.},\n  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},\n  volume  = {44},\n  number  = {5},\n  pages   = {2567--2581},\n  year    = {2022}\n}",
+      paq2piq: "@inproceedings{ying2020paq2piq,\n  title     = {From Patches to Pictures ({PaQ-2-PiQ}): Mapping the Perceptual Space of Picture Quality},\n  author    = {Ying, Zhenqiang and Niu, Haoran and Gupta, Praful and Mahajan, Dhruv and Ghadiyaram, Deepti and Bovik, Alan},\n  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages     = {3575--3585},\n  year      = {2020}\n}",
+      musiq: "@inproceedings{ke2021musiq,\n  title     = {{MUSIQ}: Multi-scale Image Quality Transformer},\n  author    = {Ke, Junjie and Wang, Qifei and Wang, Yilin and Milanfar, Peyman and Yang, Feng},\n  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},\n  pages     = {5148--5157},\n  year      = {2021}\n}",
+      clipiqa: "@inproceedings{wang2023clipiqa,\n  title     = {Exploring {CLIP} for Assessing the Look and Feel of Images},\n  author    = {Wang, Jianyi and Chan, Kelvin C. K. and Loy, Chen Change},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume    = {37},\n  number    = {2},\n  pages     = {2555--2563},\n  year      = {2023}\n}",
+      based: "@inproceedings{alutis2023based,\n  title     = {{BASED}: Benchmarking, Analysis, and Structural Estimation of Deblurring},\n  author    = {Alutis, Nikita and Chistov, Egor and Dremin, Mikhail and Vatolin, Dmitriy},\n  booktitle = {IEEE International Conference on Visual Communications and Image Processing (VCIP)},\n  year      = {2023}\n}",
+      pyiqa: "@misc{pyiqa,\n  title        = {{IQA-PyTorch}: PyTorch Toolbox for Image Quality Assessment},\n  author       = {Chen, Chaofeng and Mo, Jiadi},\n  year         = {2022},\n  howpublished = {https://github.com/chaofengc/IQA-PyTorch}\n}",
+      ecc: "@article{evangelidis2008ecc,\n  title   = {Parametric Image Alignment Using Enhanced Correlation Coefficient Maximization},\n  author  = {Evangelidis, Georgios D. and Psarakis, Emmanouil Z.},\n  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},\n  volume  = {30},\n  number  = {10},\n  pages   = {1858--1865},\n  year    = {2008}\n}"
+    };
+    var G = [
+      ["Fidelity, against the sharp frame", [
+        ["PSNR", "higher is better", "Per frame on 8-bit RGB outputs, averaged over every frame of the set. On RealBlur after the official ECC alignment.", "psnr"],
+        ["SSIM", "higher is better", "Per frame on 8-bit RGB outputs, averaged over the set. On RealBlur after the official ECC alignment.", "ssim"],
+        ["LPIPS", "lower is better", "AlexNet backbone, on the unaligned output.", "lpips"]]],
+      ["Perceptual, against the sharp frame", [
+        ["MS-SSIM", "higher is better", "pyiqa " + "defaults, fp32, on the stored lossless outputs.", "msssim"],
+        ["LPIPS-VGG", "lower is better", "VGG backbone, pyiqa defaults, fp32. The same paper as LPIPS.", "lpips"],
+        ["DISTS", "lower is better", "pyiqa defaults, fp32, on the stored lossless outputs.", "dists"]]],
+      ["No sharp reference", [
+        ["PaQ-2-PiQ", "higher is better", "pyiqa defaults, fp32, on the stored lossless outputs.", "paq2piq"],
+        ["MUSIQ", "higher is better", "pyiqa defaults, fp32, on the stored lossless outputs.", "musiq"],
+        ["CLIP-IQA+", "higher is better", "The trained CLIP-IQA+ of pyiqa, fp32, on the stored lossless outputs.", "clipiqa"],
+        ["BASED-4", "higher is better", "The restored frame against its own blurry input: four convolutional features and a linear head fitted to a subjective study of deblurring.", "based"]]],
+      ["What the scores rely on", [
+        ["pyiqa", "toolbox", "The implementation of MS-SSIM, LPIPS-VGG, DISTS and the no-reference scores.", "pyiqa"],
+        ["ECC alignment", "RealBlur", "The homography alignment of RealBlur's official evaluation, before PSNR and SSIM.", "ecc"]]]
+    ];
+    G.forEach(function (g) {
+      var grid = h("div", { class: "mc-grid" });
+      g[1].forEach(function (m) {
+        grid.append(h("article", { class: "mc", id: "metric-" + m[0].toLowerCase().replace(/[^a-z0-9]+/g, "-") },
+          h("div", { class: "mc-t" }, h("b", null, m[0]), h("span", null, m[1])), h("p", null, m[2]), copyBox(B[m[3]])));
+      });
+      box.append(h("div", { class: "mc-g" }, h("h3", null, g[0]), grid));
+    });
+    var all = Object.keys(B).map(function (k) { return B[k]; }).join("\n\n");
+    box.append(h("div", { class: "mc-g mc-all" }, h("h3", null, "All of them"), copyBox(all, "deblurring-metrics.bib")));
+  })();
   /* 02.12: datasets: a compact card per set opens its full card in a window; the profile of every set (radar) and the
      distribution of one frame characteristic over the sets (violins) */
   (function () {
