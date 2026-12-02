@@ -10,7 +10,7 @@
   (function () {
     var t = null;
     try { t = localStorage.getItem("dbis-theme"); } catch (e) { t = null; }
-    if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (t !== "light" && t !== "dark") t = "light";   /* 02.12: light unless the button chose dark */
     document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
@@ -1349,7 +1349,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
   }
 
   /* 01.12: the Download buttons of the catalog (download.html) open the window of their checkpoint */
-  document.querySelectorAll(".dbc-dl").forEach(function (b) {
+  document.querySelectorAll(".dbc-dl, .dbc-use").forEach(function (b) {
     b.addEventListener("click", function () {
       var k = b.getAttribute("data-k"), r = ROWS.filter(function (x) { return x.key === k; })[0], v = (D.dbis || {})[k];
       if (!r && v) r = { key: k, name: v._name || v.source, train: v._train || "", variant: "whole", venue: "", year: "", task: "image", params: null, ms: null };
@@ -1774,7 +1774,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         try { stored = localStorage.getItem("dbis-theme"); } catch (x) { stored = null; }
         if (stored !== "light" && stored !== "dark") { root.setAttribute("data-theme", e.matches ? "dark" : "light"); label(); }
       };
-      if (mq.addEventListener) mq.addEventListener("change", follow);
+      /* 02.12: light by default, the system theme is no longer followed */
     }
   })();
 </script>

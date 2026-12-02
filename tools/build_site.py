@@ -485,35 +485,70 @@ for _src, _names in _by_src.items():
                           "authors": {"mb": round(_W["authors"] / 1e6) if _W.get("authors") else None, "ms": _L.get("authors"),
                                       "load": None, "psnr": _P.get("authors")},
                           "models": _ms, "_name": _nm, "_train": _tr}
-    _cells = {"dbis": [], "dbisf": []}
+    # 02.12: the main dbis / dbisf of this checkpoint (the site block's), the other files (TLC, tiled) as extra links
+    _main = {kd: (_s.get("models") or {}).get(kd) for kd in ("dbis", "dbisf")}
+    _sub = {"dbis": [], "dbisf": []}
     for _n in sorted(_names, key=lambda n: (n.startswith("dbisf-"), len(n), n)):
-        _kd = "dbisf" if _n.startswith("dbisf-") else "dbis"
-        _main = (_s.get("models") or {}).get(_kd) == _n
-        _mb = HOSTED[_n]["bytes"] / 1e6
-        _bits = [f"{_mb:.0f} MB" if _mb >= 10 else f"{_mb:.1f} MB"]
-        if _kd == "dbis" and _main:
+        _sub["dbisf" if _n.startswith("dbisf-") else "dbis"].append(_n)
+    _cells = {}
+    for kd in ("dbis", "dbisf"):
+        _lst = _sub[kd]
+        if not _lst:
+            _cells[kd] = '<td class="dbc-c" data-l="' + kd + '"><span class="dbc-none">&ndash;</span></td>'
+            continue
+        _m0 = _main[kd] if _main[kd] in _lst else _lst[0]
+        _mb = HOSTED[_m0]["bytes"] / 1e6
+        _facts = [f"{_mb:.0f}&nbsp;MB" if _mb >= 10 else f"{_mb:.1f}&nbsp;MB"]
+        _gain = []
+        if kd == "dbis":
             _st = (_s.get("status") or {}).get("dbis") or "exact"
-            _nst[_st] = _nst.get(_st, 0) + 1
-            _bits.append(_st)
-        if _kd == "dbisf" and _main:
+            if _m0 == _main["dbis"]:
+                _nst[_st] = _nst.get(_st, 0) + 1
+            _facts.append("the authors' outputs" if _st == "exact" else "close to the authors")
+        else:
             if _L.get("authors") and _L.get("dbisf"):
                 _q = _L["authors"] / _L["dbisf"]
                 _sp.append(_q)
-                _bits.append(f"<b>{_q:.1f}&times; faster</b>" if _q >= 1.05 else f"{_q:.2f}&times; speed")
+                if _q >= 1.05:
+                    _gain.append(f"{_q:.1f}&times; faster")
             if _W.get("authors") and _W.get("dbisf"):
-                _sz.append(_W["authors"] / _W["dbisf"])
+                _z = _W["authors"] / _W["dbisf"]
+                _sz.append(_z)
+                if _z >= 1.05:
+                    _gain.append(f"{_z:.1f}&times; smaller")
             if _P.get("authors") is not None and _P.get("dbisf") is not None:
                 _d = _P["dbisf"] - _P["authors"]
-                _bits.append(f"{MINUS if _d < 0 else '+'}{abs(_d):.3f}&nbsp;dB")
-        _cells[_kd].append(f'<div class="dbc-f"><code>{_n}</code><span>{" &middot; ".join(_bits)}</span></div>')
+                _facts.append(f"GoPro {MINUS if _d < 0 else '+'}{abs(_d):.3f}&nbsp;dB")
+        _url = DBIS_URL.format(model=_m0) + _DBIS.MODELS[_m0]["file"]
+        _more = "".join(f' <a class="dbc-x" href="{DBIS_URL.format(model=_x) + _DBIS.MODELS[_x]["file"]}" download title="{_x}">'
+                        f'{_x.split("-", 1)[1]}</a>' for _x in _lst if _x != _m0)
+        _cells[kd] = (f'<td class="dbc-c" data-l="{kd}"><div class="dbc-w"><div class="dbc-i"><code>{_m0}</code>'
+                      + (f'<b class="dbc-g">{" &middot; ".join(_gain)}</b>' if _gain else "")
+                      + f'<span>{" &middot; ".join(_facts)}</span>'
+                      + (f'<span class="dbc-more">also{_more}</span>' if _more else "")
+                      + f'</div><a class="dbc-btn{" f" if kd == "dbisf" else ""}" href="{_url}" download="{_DBIS.MODELS[_m0]["file"]}" '
+                      f'aria-label="Download {_m0}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" '
+                      f'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></div></td>')
     _q = " ".join([_nm, _src, _tr, " ".join(_names), _tl]).lower().replace('"', "")
-    _cat.append((_nm.lower(), _tr, f'<tr data-q="{_q}" data-f="{1 if _cells["dbisf"] else 0}" data-t="{_tc}">'
-                 f'<td class="dbc-m"><b>{_nm}</b>' + (f'<span>{_tr}</span>' if _tr else "")
-                 + f'<button type="button" class="dbc-dl dbc-dl-m" data-k="{_key}">Download</button></td>'
-                 f'<td>{"".join(_cells["dbis"]) or "&ndash;"}</td><td>{"".join(_cells["dbisf"]) or "&ndash;"}</td>'
-                 f'<td><span class="dbc-t {_tc}" title="{(_lic or "").replace(chr(34), "")}">{_tl}</span></td>'
-                 f'<td class="dbc-a"><button type="button" class="dbc-dl" data-k="{_key}">Download</button></td></tr>'))
-_cat.sort(key=lambda x: (x[0], x[1]))
+    _cat.append((_nm, _tr, _key, _q, bool(_sub["dbisf"]), _tc,
+                 f'<td class="dbc-tr" data-l="trained on">{_tr or "&ndash;"}</td>{_cells["dbis"]}{_cells["dbisf"]}'
+                 f'<td class="dbc-tt" data-l="terms"><span class="dbc-t {_tc}" title="{(_lic or "").replace(chr(34), "")}">{_tl}</span></td>'))
+# 02.12: one group (tbody) per method, its checkpoints GoPro first then by training set
+_groups = {}
+for _x in _cat:
+    _groups.setdefault(_x[0], []).append(_x)
+_tbodies = []
+for _nm in sorted(_groups, key=str.lower):
+    _g = sorted(_groups[_nm], key=lambda x: (x[1] != "GoPro", x[1]))
+    _gq = " ".join(x[3] for x in _g)
+    _gt = " ".join(sorted({x[5] for x in _g}))
+    _rows_html = []
+    for _i, _x in enumerate(_g):
+        _head = (f'<th class="dbc-m" scope="rowgroup" rowspan="{len(_g)}"><b>{_nm}</b>'
+                 f'<button type="button" class="dbc-use" data-k="{_x[2]}">How to use</button></th>' if _i == 0 else "")
+        _rows_html.append(f"<tr>{_head}{_x[6]}</tr>")
+    _tbodies.append(f'<tbody data-q="{_gq}" data-f="{1 if any(x[4] for x in _g) else 0}" data-t="{_gt}">' + "".join(_rows_html) + "</tbody>")
+_cat = [(None, None, x) for x in _tbodies]
 _med = lambda v: sorted(v)[len(v) // 2] if v else None
 FACTS["dbisf_speed_med"] = f"{_med(_sp):.1f}" if _sp else None
 FACTS["dbisf_speed_max"] = f"{max(_sp):.0f}" if _sp else None
@@ -571,6 +606,28 @@ FACTS["dbis_table"] = (
     '.dbc-dl:hover { background: var(--ink-72); border-color: var(--ink-72); }'
     '.dbc-dl-m { display: none; margin-top: .5rem; }'
     '@media (max-width: 40rem) { .dbc-dl-m { display: inline-block; } .dbc-a, .dbc th:last-child { display: none; } }'
+    '.dbc tbody + tbody tr:first-child > * { border-top: 1px solid var(--ink-16); }'
+    '.dbc-h { vertical-align: bottom; } .dbc-h .dbc-logo { display: block; margin-bottom: .3rem; } .dbc-h .dbc-logo svg { height: 1.35rem; }'
+    '.dbc-h > span:last-child { text-transform: none; letter-spacing: 0; font-family: var(--sans); color: var(--ink-56); }'
+    '.dbc th.dbc-m { text-align: left; font: inherit; text-transform: none; letter-spacing: 0; color: var(--ink); padding: .8rem .8rem .8rem 0; vertical-align: top; }'
+    '.dbc-m b { display: block; font: 600 1rem/1.25 var(--display); }'
+    '.dbc-use { margin-top: .5rem; font: 500 var(--t-xs)/1 var(--sans); padding: .4rem .7rem; border-radius: 999px; border: 1px solid var(--ink-16); background: var(--paper); color: var(--ink-72); cursor: pointer; }'
+    '.dbc-use:hover { border-color: var(--ink-40); color: var(--ink); }'
+    '.dbc-tr { font-size: var(--t-xs); color: var(--ink-72); max-width: 11rem; }'
+    '.dbc-c { min-width: 15rem; }'
+    '.dbc-w { display: flex; gap: .75rem; align-items: flex-start; justify-content: space-between; }'
+    '.dbc-i { display: grid; gap: .12rem; min-width: 0; } .dbc-i code { font: 500 .78rem/1.3 var(--mono); overflow-wrap: anywhere; }'
+    '.dbc-i span { font-size: var(--t-xs); color: var(--ink-56); } .dbc-g { font-size: var(--t-xs); color: var(--fast); font-weight: 600; }'
+    '.dbc-more { font-size: .7rem !important; } .dbc-x { color: var(--ink-56); margin-left: .35rem; } .dbc-x:hover { color: var(--ink); }'
+    '.dbc-btn { flex: none; display: inline-flex; align-items: center; gap: .3rem; font: 600 var(--t-xs)/1 var(--sans); padding: .45rem .75rem; border-radius: 999px; '
+    'border: 1px solid var(--ink-16); background: var(--paper); color: var(--ink); text-decoration: none; }'
+    '.dbc-btn svg { width: .9rem; height: .9rem; } .dbc-btn:hover { border-color: var(--ink-40); }'
+    '.dbc-btn.f { background: var(--ink); color: var(--paper); border-color: var(--ink); } .dbc-btn.f:hover { background: var(--ink-72); }'
+    '.dbc-none { color: var(--ink-40); }'
+    '@media (max-width: 40rem) { .dbc { min-width: 0; } .dbc thead { display: none; } .dbc tbody, .dbc tr, .dbc td, .dbc th { display: block; width: auto; }'
+    ' .dbc td, .dbc th { border-bottom: 0 !important; padding: .35rem 0 !important; } .dbc tr { padding: .3rem 0 .6rem; border-bottom: 1px solid var(--ink-8); }'
+    ' .dbc td[data-l]::before { content: attr(data-l); display: block; font: 500 .66rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-40); }'
+    ' .dbc-tr { max-width: none; } .dbc-c { min-width: 0; } .dbc-wrap { overflow: visible; } }'
     '</style>'
     '<div class="dl-two">'
     '<section class="dl-card pri" id="dl-pkg" aria-label="Install the package"><span class="dl-k">Recommended</span><h3>Install the package</h3>'
@@ -599,16 +656,17 @@ FACTS["dbis_table"] = (
     '<button type="button" data-v="dbisf" aria-pressed="false">With dbisf</button>'
     '<button type="button" data-v="ok" aria-pressed="false">Permissive terms</button></span>'
     '<span class="dbc-n" id="dbc-n"></span></div>'
-    '<div class="dbc-wrap"><table class="dbc" id="dbc"><thead><tr><th scope="col">Method, trained on</th>'
-    '<th scope="col">dbis: the authors\' outputs</th><th scope="col">dbisf: faster and lighter</th><th scope="col">Terms</th>'
-    '<th scope="col"><span class="sr">Download</span></th></tr></thead><tbody>'
-    + "".join(x[2] for x in _cat) + '</tbody></table></div>'
+    '<div class="dbc-wrap"><table class="dbc" id="dbc"><thead><tr><th scope="col">Method</th><th scope="col">Trained on</th>'
+    f'<th scope="col" class="dbc-h"><span class="dbc-logo">{FACTS["tag_dbis"]}</span><span>the authors\' outputs</span></th>'
+    f'<th scope="col" class="dbc-h"><span class="dbc-logo">{FACTS["tag_dbisf"]}</span><span>faster and lighter</span></th>'
+    '<th scope="col">Terms</th></tr></thead>'
+    + "".join(x[2] for x in _cat) + '</table></div>'
     '<script>(function () {'
     'var q = document.getElementById("dbc-q"), seg = document.getElementById("dbc-f"), n = document.getElementById("dbc-n");'
-    'if (!q || !seg) return; var f = "all", rows = Array.prototype.slice.call(document.querySelectorAll("#dbc tbody tr"));'
+    'if (!q || !seg) return; var f = "all", rows = Array.prototype.slice.call(document.querySelectorAll("#dbc tbody"));'
     'function apply() { var t = q.value.trim().toLowerCase(), k = 0; rows.forEach(function (r) {'
-    'var ok = (!t || r.getAttribute("data-q").indexOf(t) >= 0) && (f === "all" || (f === "dbisf" ? r.getAttribute("data-f") === "1" : r.getAttribute("data-t") === "ok"));'
-    'r.hidden = !ok; if (ok) k++; }); n.textContent = k + " of " + rows.length + " checkpoints"; }'
+    'var ok = (!t || r.getAttribute("data-q").indexOf(t) >= 0) && (f === "all" || (f === "dbisf" ? r.getAttribute("data-f") === "1" : (" " + r.getAttribute("data-t") + " ").indexOf(" ok ") >= 0));'
+    'r.hidden = !ok; if (ok) k++; }); n.textContent = k + " of " + rows.length + " methods"; }'
     'q.addEventListener("input", apply);'
     'seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; f = b.getAttribute("data-v");'
     'seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); });'
