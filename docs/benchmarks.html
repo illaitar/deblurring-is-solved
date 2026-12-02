@@ -1386,7 +1386,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
   /* 01.12: the download window. One row per file (ours first: dbisf, the one to take, then dbis; the authors' code last),
      then one code block for the chosen version and task, then a line of links. dbis.load fetches the weight file from
      Hugging Face (Illaitar/dbis, a folder per model) on first use */
-  var DL_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
+  var GD_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
   var HF_DBIS = "https://huggingface.co/Illaitar/dbis";
   function gdSeg(label, opts, val, set) {
     var g = h("div", { class: "gd-seg", role: "radiogroup", "aria-label": label });
@@ -1439,7 +1439,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       if (q) meta.append(" · " + q);
       var btn;
       if (m.url) {
-        var dl = h("a", { class: "gd-btn" + (f ? " pri" : ""), href: m.url, download: m.file }); dl.innerHTML = DL_ICON; dl.append("Download " + m.ext);
+        var dl = h("a", { class: "gd-btn" + (f ? " pri" : ""), href: m.url, download: m.file }); dl.innerHTML = GD_ICON; dl.append("Download " + m.ext);
         var hf = h("a", { class: "gd-btn gd-hf", href: m.url.replace("/resolve/main/", "/tree/main/").replace(/\/[^\/]+$/, ""), target: "_blank",
           rel: "noopener", title: "The folder of " + m.name + " on Hugging Face", "aria-label": "The folder of " + m.name + " on Hugging Face" }, "\ud83e\udd17");
         btn = h("span", { class: "gd-bs" }, dl, hf);
