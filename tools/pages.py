@@ -29,8 +29,8 @@ DOOR = {
                         "Every released checkpoint on 8 test sets: the leaderboard, the Pareto front and the protocol.",
                         [("Leaderboard", "#leaderboard"), ("Pareto front", "#pareto"), ("Protocol", "#protocol")]),
     "visualizations.html": ("vis", "Visualizations",
-                            "How the networks are built, two methods frame by frame, and the test sets.",
-                            [("Side by side", "#pairs"), ("Anatomy", "#anatomy"), ("Datasets", "#data")]),
+                            "Two methods on the same frames, how the networks are built, and what the test sets are like.",
+                            [("Side by side", "#frames"), ("Anatomy", "#anatomy"), ("Datasets", "#data")]),
     "download.html": ("dl", "Download",
                       "dbis and dbisf weights in plain PyTorch, one call for every model, and how to start.",
                       [("Install the package", "#dl-pkg"), ("Raw weights", "#dl-raw"), ("All models", "#dbc-top")]),
@@ -317,7 +317,7 @@ SEL = {"hero": ".hero", "why": ".why", "doors": "#doors"}
 PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
     "benchmarks.html": (["sets", "protocol"], BENCH_CSS),
-    "visualizations.html": (["pairs", "dbis", "method", "frames", "data"], "#dbis > :not(#anatomy) { display: none; }"),
+    "visualizations.html": (["frames", "dbis", "data"], "#dbis > :not(#anatomy) { display: none; }"),
     "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
 }
 BARH = """

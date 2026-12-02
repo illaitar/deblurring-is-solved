@@ -599,6 +599,48 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 .gd-bs { display: inline-flex; gap: .35rem; align-items: center; grid-column: 2; grid-row: 1 / span 2; }
 .gd-hf { padding: .45rem .6rem; font-size: 1rem; }
 @media (max-width: 30rem) { .gd-bs { grid-column: 1; grid-row: auto; margin-top: .45rem; } }
+/* 02.12: datasets v2 and chart downloads */
+.dl-host { position: relative; padding-bottom: 2.6rem !important; }
+.dl-chart { position: absolute; right: .3rem; bottom: .3rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--ink-16);
+  background: var(--paper); color: var(--ink-72); display: grid; place-items: center; cursor: pointer; z-index: 2; padding: 0; }
+.dl-chart:hover { color: var(--ink); border-color: var(--ink-40); }
+.dl-chart:disabled { opacity: .5; cursor: progress; }
+.dl-chart svg { width: 1rem; height: 1rem; }
+.dcc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+@media (max-width: 60rem) { .dcc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dcc { all: unset; box-sizing: border-box; display: grid; align-content: start; gap: .3rem; padding: .55rem .55rem .75rem; border-radius: 14px;
+  border: 1px solid var(--ink-8); background: var(--paper); cursor: pointer; text-align: left; min-width: 0; }
+.dcc:hover { border-color: var(--ink-40); }
+.dcc:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dcc-img img, .dcc-img .ph { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; background: var(--ink-8); }
+.dcc-img .ph { display: flex; align-items: center; justify-content: center; font-size: var(--t-xs); color: var(--ink-56); }
+.dcc-t { display: grid; gap: .1rem; padding: .25rem .2rem 0; min-width: 0; }
+.dcc-t b { font: 600 1rem/1.2 var(--display); }
+.dcc-t span { font-size: var(--t-xs); color: var(--ink-56); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dcc-f { font-size: var(--t-xs); color: var(--ink-72); padding: 0 .2rem; }
+.dcc-g { justify-self: start; margin: .1rem .2rem 0; font: 500 .66rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56);
+  padding: .3rem .5rem; border-radius: 999px; background: var(--paper-2); }
+.dfig { margin: 1.25rem 0 0; display: grid; gap: .6rem; min-width: 0; }
+.ds-radar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; }
+@media (max-width: 60rem) { .ds-radar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ds-radc { display: grid; justify-items: center; gap: .1rem; min-width: 0; }
+.ds-radc b { font: 600 var(--t-s)/1.2 var(--display); }
+.ds-radc > span { font-size: .68rem; color: var(--ink-40); min-height: 1em; }
+.ds-rad { width: 100%; max-width: 15rem; height: auto; overflow: visible; }
+.rd-grid { fill: none; stroke: var(--ink-8); }
+.rd-ax { stroke: var(--ink-8); }
+.rd-l { font: 500 9px var(--sans); fill: var(--ink-56); }
+.rd-area { fill: color-mix(in srgb, var(--ink) 10%, transparent); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.rd-dot { fill: var(--ink); }
+.ds-vio { width: 100%; height: auto; display: block; }
+.vi-l { font: 600 12px var(--sans); fill: var(--ink); }
+.vi-body { fill: color-mix(in srgb, var(--ink) 11%, transparent); stroke: var(--ink-40); stroke-width: 1; }
+.vi-whisk { stroke: var(--ink-56); stroke-width: 1; }
+.vi-iqr { fill: var(--ink-72); }
+.vi-med { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.vi-axis { stroke: var(--ink-16); }
+.vi-tick { font: 400 10px var(--mono); fill: var(--ink-56); }
+#dsdlg .dset { border-top: 0; padding: 0; grid-template-columns: minmax(0, 1fr); }
 .gd-none { margin: 0; font-size: var(--t-s); line-height: 1.55; color: var(--ink-72); }
 .gd-foot { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: var(--t-xs); color: var(--ink-56); }
 .gd-foot a { color: var(--ink-72); text-decoration: none; }
@@ -696,14 +738,17 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
   </section>
 
   <section class="wrap sec" id="data" aria-label="Data">
-    <div class="sh"><span class="k">01</span><h2>Eight test sets, and how much each one leaves</h2></div>
+    <div class="sh"><span class="k">01</span><h2>What the test sets are like</h2></div>
     <p class="lead2">The frames every method is scored on. GoPro, REDS and RealBlur, released under CC BY 4.0, are on <a href="https://huggingface.co/datasets/Illaitar/deblurring-test-sets">Hugging Face</a> as lossless FFV1 with a CRC on every frame: 6.9 GB instead of 28 GiB of the authors' archives (<code>python tools/testsets.py download</code>). The other sets state no license for copies; their cards link to the authors' release.</p>
+    <div class="dsets">{{data_cards}}</div>
     <figure class="dsum" aria-label="Blurry input, best GoPro-trained checkpoint and best of any checkpoint on each set">
       <div class="dsum-key"><span><i class="k-in"></i>blurry input</span><span><i class="k-go"></i>best trained on GoPro</span><span><i class="k-any"></i>best of any checkpoint</span><span class="dsum-u">PSNR, dB</span></div>
       <div class="dsum-rows" id="dsum"></div>
       <figcaption class="fig-note">Mean PSNR over every frame of the set (RealBlur: the official ECC-aligned score). The line from the input to the best GoPro-trained checkpoint is what the GoPro weights recover; the ring is the best checkpoint of any training, often one trained on that set. Hover a point for the method.</figcaption>
     </figure>
-    <div class="dsets">{{data_cards}}</div>
+    <figure class="dfig" data-dl="set-profiles"><div class="fig-title">What each set is like: the median of every frame characteristic, from the lowest of the sets (centre) to the highest (edge)</div><div class="ds-radar" id="ds-radar"></div><p class="fig-note">Further out means stronger blur and more lost detail, and more of everything else. Hover a point for its median.</p></figure>
+    <figure class="dfig" data-dl="set-distribution"><div class="fig-title">How the frames of each set spread along one characteristic</div><div class="controls"><span class="seg" role="group" aria-label="Characteristic" id="ds-vx"></span></div><div id="ds-violin"></div><p class="fig-note" id="ds-vn"></p></figure>
+    <dialog id="dsdlg" class="getdlg" aria-labelledby="dsdlg-t"><div class="gd-in"><div class="gd-top"><div><h3 id="dsdlg-t"></h3><p class="sub" id="dsdlg-s"></p></div><button type="button" class="gd-x" id="dsdlg-x" aria-label="Close">&times;</button></div><div id="dsdlg-c"></div></div></dialog>
   </section>
 
   <section class="wrap sec" id="methods" aria-label="Methods">
@@ -770,6 +815,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
       <label class="chk"><input type="checkbox" id="partial"> unfinished runs</label>
       <span class="spacer"></span>
       <input type="search" id="q" placeholder="Search methods" aria-label="Search methods">
+      <button type="button" class="btn small" id="lb-csv" title="The rows of this tab, with every metric, as a CSV file">Export CSV</button>
     </div>
 
     <div class="blk" id="pareto" aria-label="Pareto front">
@@ -848,7 +894,8 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
   </section>
 
   <section class="wrap sec" id="frames" aria-label="Frames">
-    <div class="controls"><h2 id="fv-title">Frames</h2></div>
+    <div class="controls"><h2 id="fv-title">Side by side</h2></div>
+    <div class="controls"><span class="seg" role="group" aria-label="Test set" id="fv-sets"></span></div>
     <p class="lede-s">A few frames of each set, picked at the extremes of the frame characteristics. Compare any two outputs with a sliding divider, side by side, or side by side with a magnified window, and switch to their error maps.</p>
     <div class="controls"><span class="seg" role="group" aria-label="Frames shown" id="fv-subset"></span></div>
     <div class="fv-strip" id="fv-strip" aria-label="Frames"></div>
@@ -1335,7 +1382,6 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"),
         v.checkpoint ? h("span", null, "From the authors' checkpoint: ", h("code", null, "python -m dbis.convert " + v.source + " " + v.checkpoint)) : "");
       parts.push(foot);
-      if (v.note) parts.push(h("p", { class: "gd-note" }, v.note));
     } else {
       var done = [];   /* the methods that have our version, from the data, in leaderboard order */
       ROWS.forEach(function (x) { if (dbisOf(x) && done.indexOf(x.name) < 0) done.push(x.name); });
@@ -1414,6 +1460,25 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       th.setAttribute("aria-sort", on ? (ST.asc ? "ascending" : "descending") : "none");
     });
   }
+  /* 02.12: Export CSV: the rows of the current tab as shown (filters and order), every metric of the set */
+  var LAST = null;
+  document.getElementById("lb-csv").addEventListener("click", function () {
+    if (!LAST) return;
+    var mets = ["psnr", "ssim", "lpips"].concat(EXTRA);
+    var q = function (x) { x = x == null ? "" : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+    var head = ["rank", "method", "variant", "venue", "year", "type", "trained_on", "params_M", "gmac_720p", "ms_720p", "frames"]
+      .concat(mets.map(function (m) { return (METRIC[m] || { label: m }).label; }));
+    var lines = [head.map(q).join(",")];
+    LAST.forEach(function (r, i) {
+      var c = r.s[ST.ds] || {};
+      lines.push([i + 1, r.name, r.variant, r.venue, r.year, r.task, r.train, r.params, r.gmac, r.ms, c.n]
+        .concat(mets.map(function (m) { return c[m]; })).map(q).join(","));
+    });
+    var url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+    var a = h("a", { href: url, download: "leaderboard_" + ST.ds + ".csv" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
   function renderTable() {
     markHead();
     document.getElementById("lb-title").textContent = "Leaderboard on " + LBL[ST.ds];
@@ -1425,6 +1490,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       return ST.asc ? x - y : y - x;
     });
     var range = {}, best = {}, ms = gm();
+    LAST = rs.slice();   /* 02.12: what Export CSV writes */
     ms.forEach(function (m) {
       var v = rs.map(function (r) { return cell(r)[m]; }).filter(function (x) { return x != null; });
       range[m] = v.length ? [Math.min.apply(null, v), Math.max.apply(null, v)] : [0, 1];
@@ -1742,7 +1808,159 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
   }
 
   /* ---------- start ---------- */
-  window.DBIS = { imgBase: D.imgBase || "", ds: function () { return ST.ds; }, rows: ROWS, metric: METRIC, label: LBL, h: h, s: s, bindTip: bindTip, esc: esc, fx: fx, minus: minus, sel: function (k) { ST.tr = "any"; var t = document.getElementById("tr"); if (t) t.value = "any"; ST.open[k] = true; ST.all = true; renderTable(); } };
+  /* 02.12: datasets: a compact card per set opens its full card in a window; the profile of every set (radar) and the
+     distribution of one frame characteristic over the sets (violins) */
+  (function () {
+    var dlg = document.getElementById("dsdlg"), src = document.getElementById("dset-full");
+    if (dlg && src) {
+      document.getElementById("dsdlg-x").addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
+      document.querySelectorAll(".dcc").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var card = document.getElementById("set-card-" + b.getAttribute("data-set"));
+          if (!card) return;
+          document.getElementById("dsdlg-t").textContent = card.getAttribute("data-name");
+          document.getElementById("dsdlg-s").textContent = card.getAttribute("data-sub");
+          var c = card.cloneNode(true); c.removeAttribute("id");
+          document.getElementById("dsdlg-c").replaceChildren(c);
+          c.querySelectorAll("[data-bib]").forEach(function (bt) {
+            bt.addEventListener("click", function () {
+              var t = ((D.datasets || {})[bt.getAttribute("data-bib")] || {}).bibtex || "";
+              var done = function () { bt.textContent = "Copied"; setTimeout(function () { bt.textContent = "Copy BibTeX"; }, 1500); };
+              try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) { /* no clipboard */ }
+            });
+          });
+          dlg.showModal();
+        });
+      });
+    }
+    var DD = D.dsDist || { chars: [], sets: {} }, CH = DD.chars, SS = SETS.filter(function (d) { return DD.sets[d]; });
+    var radar = document.getElementById("ds-radar"), vio = document.getElementById("ds-violin");
+    if (!CH.length || !SS.length) return;
+    /* profiles: per characteristic the median of each set, scaled from the lowest set (centre) to the highest (edge);
+       blur and detail are turned round so that further out always means harder */
+    if (radar) {
+      var med = {}, lo = {}, hi = {};
+      CH.forEach(function (c) {
+        var v = SS.map(function (d) { var x = DD.sets[d][c.k]; return x ? x.q[2] : null; }).filter(function (x) { return x != null; });
+        lo[c.k] = Math.min.apply(null, v); hi[c.k] = Math.max.apply(null, v);
+      });
+      var SHORT = { psnr_in: "Blur", grad_ratio: "Detail lost", motion: "Motion", nonuniform: "Non-uniform", texture: "Texture", brightness: "Bright", contrast: "Contrast", noise: "Noise", highlights: "Highlights", colorfulness: "Colour" };
+      var axis = function (c) { return SHORT[c.k] || c.label; };
+      SS.forEach(function (d) {
+        var W = 250, R = 66, cx = W / 2, cy = 100, n = CH.length;
+        var svg = s("svg", { viewBox: "0 0 " + W + " 214", class: "ds-rad", role: "img", "aria-label": "Profile of " + LBL[d] });
+        [.33, .66, 1].forEach(function (f) {
+          var pts = CH.map(function (c, i) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; return (cx + R * f * Math.cos(a)).toFixed(1) + "," + (cy + R * f * Math.sin(a)).toFixed(1); });
+          svg.append(s("polygon", { points: pts.join(" "), class: "rd-grid" }));
+        });
+        var pts = [];
+        CH.forEach(function (c, i) {
+          var a = -Math.PI / 2 + 2 * Math.PI * i / n, x = DD.sets[d][c.k];
+          svg.append(s("line", { x1: cx, y1: cy, x2: (cx + R * Math.cos(a)).toFixed(1), y2: (cy + R * Math.sin(a)).toFixed(1), class: "rd-ax" }));
+          var lx = cx + (R + 13) * Math.cos(a), ly = cy + (R + 13) * Math.sin(a);
+          var t = s("text", { x: lx.toFixed(1), y: (ly + 3).toFixed(1), class: "rd-l", "text-anchor": Math.abs(Math.cos(a)) < .3 ? "middle" : Math.cos(a) > 0 ? "start" : "end" });
+          t.textContent = axis(c); svg.append(t);
+          if (!x) return;
+          var f = hi[c.k] > lo[c.k] ? (x.q[2] - lo[c.k]) / (hi[c.k] - lo[c.k]) : .5;
+          if (c.inv) f = 1 - f;
+          f = .06 + .94 * f;
+          pts.push([cx + R * f * Math.cos(a), cy + R * f * Math.sin(a), c, x.q[2]]);
+        });
+        svg.append(s("polygon", { points: pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), class: "rd-area" }));
+        pts.forEach(function (p) {
+          var dot = s("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 2.6, class: "rd-dot" });
+          var tt = s("title"); tt.textContent = LBL[d] + ", " + p[2].label + ": median " + fx(p[3], 2); dot.append(tt);
+          svg.append(dot);
+        });
+        radar.append(h("div", { class: "ds-radc" }, h("b", null, LBL[d]), svg,
+          h("span", null, CH.filter(function (c) { return !DD.sets[d][c.k]; }).length ? "no motion: single images" : "")));
+      });
+    }
+    /* violins: one characteristic, a row per set: the histogram mirrored, the middle half as a bar, the median as a tick */
+    if (vio) {
+      var cur = "psnr_in", seg = document.getElementById("ds-vx");
+      CH.forEach(function (c) {
+        var b = h("button", { type: "button", "data-v": c.k, "aria-pressed": String(c.k === cur) }, c.label);
+        b.addEventListener("click", function () { cur = c.k; seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); draw(); });
+        seg.append(b);
+      });
+      var draw = function () {
+        var c = CH.filter(function (x) { return x.k === cur; })[0], rows = SS.filter(function (d) { return DD.sets[d][cur]; });
+        var W = 760, L = 96, Rm = 16, T = 8, RH = 34, B = 30, H = T + RH * rows.length + B;
+        var X = function (v) { return L + (Math.max(c.lo, Math.min(c.hi, v)) - c.lo) / (c.hi - c.lo) * (W - L - Rm); };
+        var svg = s("svg", { viewBox: "0 0 " + W + " " + H, class: "ds-vio", role: "img", "aria-label": "Distribution of " + c.label + " over the test sets" });
+        rows.forEach(function (d, i) {
+          var x = DD.sets[d][cur], cy = T + RH * i + RH / 2, half = RH * .42, nb = x.h.length, up = [], dn = [];
+          x.h.forEach(function (v, j) {
+            var px = (L + (j + .5) / nb * (W - L - Rm)).toFixed(1);
+            up.push(px + "," + (cy - v * half).toFixed(1)); dn.unshift(px + "," + (cy + v * half).toFixed(1));
+          });
+          var t = s("text", { x: L - 10, y: cy + 4, "text-anchor": "end", class: "vi-l" }); t.textContent = LBL[d]; svg.append(t);
+          svg.append(s("polygon", { points: up.concat(dn).join(" "), class: "vi-body" }));
+          svg.append(s("line", { x1: X(x.q[0]).toFixed(1), x2: X(x.q[4]).toFixed(1), y1: cy, y2: cy, class: "vi-whisk" }));
+          svg.append(s("rect", { x: X(x.q[1]).toFixed(1), y: cy - 3, width: Math.max(1, X(x.q[3]) - X(x.q[1])).toFixed(1), height: 6, rx: 2, class: "vi-iqr" }));
+          var m = s("circle", { cx: X(x.q[2]).toFixed(1), cy: cy, r: 3.6, class: "vi-med" });
+          var tt = s("title"); tt.textContent = LBL[d] + ": median " + fx(x.q[2], 2) + ", middle half " + fx(x.q[1], 2) + " to " + fx(x.q[3], 2) + " (" + x.n + " frames)";
+          m.append(tt); svg.append(m);
+        });
+        var ax = T + RH * rows.length + 6;
+        svg.append(s("line", { x1: L, x2: W - Rm, y1: ax, y2: ax, class: "vi-axis" }));
+        for (var k = 0; k <= 4; k++) {
+          var v = c.lo + (c.hi - c.lo) * k / 4, px = X(v);
+          var tk = s("text", { x: px.toFixed(1), y: ax + 16, "text-anchor": "middle", class: "vi-tick" }); tk.textContent = fx(v, Math.abs(c.hi - c.lo) < 5 ? 2 : 0); svg.append(tk);
+        }
+        vio.replaceChildren(svg);
+        document.getElementById("ds-vn").textContent = c.label + ": " + c.about + ". Each row is one set: the shape is how its frames spread, the bar the middle half, the dot the median; the range runs from the 1st to the 99th percentile of all frames. Sets of single images have no motion.";
+      };
+      draw();
+    }
+  })();
+  /* 02.12: every chart has a download button at its bottom right: a PNG of the figure (title, chart and legend), made in
+     the browser by html-to-image, which loads on the first click */
+  (function () {
+    var LIB = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js", libP = null;
+    var lib = function () {
+      if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
+      if (!libP) libP = new Promise(function (ok, bad) { var sc = document.createElement("script"); sc.src = LIB; sc.onload = function () { ok(window.htmlToImage); }; sc.onerror = bad; document.head.append(sc); });
+      return libP;
+    };
+    var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var figs = [];
+    document.querySelectorAll("figure.fig, figure.dsum, figure.dfig, #anatomy .an-scroll, #an-strips").forEach(function (f) { if (figs.indexOf(f) < 0) figs.push(f); });
+    figs.forEach(function (f, i) {
+      if (f.querySelector(":scope > .dl-chart")) return;
+      var name = (f.getAttribute("data-dl") || (f.querySelector("[id]") || {}).id || "chart-" + i).replace(/[^a-z0-9_-]+/gi, "-");
+      var b = h("button", { type: "button", class: "dl-chart", title: "Download this chart as PNG", "aria-label": "Download this chart as PNG" });
+      b.innerHTML = ICON;
+      b.addEventListener("click", function () {
+        b.disabled = true;
+        lib().then(function (L) {
+          var bg = getComputedStyle(document.body).backgroundColor;
+          return L.toPng(f, { pixelRatio: 2, backgroundColor: bg, filter: function (n) { return !(n.classList && n.classList.contains("dl-chart")); } });
+        }).then(function (url) {
+          var a = h("a", { href: url, download: name + "_" + (window.DBIS ? DBIS.ds() : "") + ".png" });
+          document.body.append(a); a.click(); a.remove();
+        }).catch(function () { b.title = "The PNG could not be made in this browser"; }).then(function () { b.disabled = false; });
+      });
+      f.classList.add("dl-host");
+      f.append(b);
+    });
+  })();
+  /* 02.12: the frame viewer chooses its test set itself (the tabs live on the Benchmarks page) */
+  (function () {
+    var box = document.getElementById("fv-sets");
+    if (!box) return;
+    SETS.forEach(function (d) {
+      var b = h("button", { type: "button", "data-v": d, "aria-pressed": String(d === ST.ds) }, LBL[d]);
+      b.addEventListener("click", function () { pickSet(d); });
+      box.append(b);
+    });
+    document.addEventListener("dbis:set", function (e) {
+      box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === e.detail)); });
+    });
+  })();
+  window.DBIS = { pick: function (d) { if (SETS.indexOf(d) >= 0) pickSet(d); }, imgBase: D.imgBase || "", ds: function () { return ST.ds; }, rows: ROWS, metric: METRIC, label: LBL, h: h, s: s, bindTip: bindTip, esc: esc, fx: fx, minus: minus, sel: function (k) { ST.tr = "any"; var t = document.getElementById("tr"); if (t) t.value = "any"; ST.open[k] = true; ST.all = true; renderTable(); } };
   if (GROUPS.length > 1) seg("mg", pickGroup);
   setCols(); head(); pfButtons(); renderTable(); drawPareto(); renderCard();
   var lastW = document.documentElement.clientWidth, pending = 0;

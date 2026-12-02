@@ -306,7 +306,7 @@
   function framesOf(ds) { return IMGIDX && IMGIDX[ds] ? IMGIDX[ds].frames : []; }
   function renderViewer() {
     var ds = B.ds();
-    document.getElementById("fv-title").textContent = "Frames of " + LBL[ds];
+    document.getElementById("fv-title").textContent = "Side by side on " + LBL[ds];
     var fr = framesOf(ds), subs = ["all"];
     fr.forEach(function (e) { e.why.forEach(function (w) { if (subs.indexOf(w) < 0) subs.push(w); }); });
     if (FV.ds !== ds) { FV.ds = ds; FV.n = -1; FV.sub = "all"; FV.imgs = null; }

@@ -689,7 +689,9 @@ DATA_CARDS = [  # set, name, pairs, size, blur, license, authors' page
     ("gsblur", "GS-Blur", "1,000 images", "480&times;270 to 1920&times;1080", "", "no license stated", "https://github.com/dongwoohhh/GS-Blur"),
     ("miore", "MIORe", "300 images", "1920&times;1080", "", "no license stated", "https://github.com/george200150/MIORe"),
 ]
-# 01.12: the sets grouped by how their blur is made; a card per set with the facts of datasets.json and its collage
+# 02.12: the datasets part of Visualizations: a compact card per set (its collage, name, venue and year, kind, size and how
+# its blur is made) that opens the full card in a window, and the per-frame characteristics of every set for the profile
+# (radar) and distribution (violin) charts
 DATA_GROUPS = [
     ("Averaged from high-speed video", "Synthetic: consecutive frames of a 240 to 1000 fps video averaged into one blurry frame.",
      ["gopro", "reds_val", "dvd", "miore"]),
@@ -697,32 +699,89 @@ DATA_GROUPS = [
      ["bsd2", "realblur_j", "realblur_r"]),
     ("Rendered from 3D scenes", "Synthetic: Gaussian splats rendered along a camera path, with sensor noise added.", ["gsblur"]),
 ]
+_GSHORT = {"gopro": "averaged video", "reds_val": "averaged video", "dvd": "averaged video", "miore": "averaged video",
+           "bsd2": "beam splitter", "realblur_j": "beam splitter", "realblur_r": "beam splitter", "gsblur": "rendered 3D"}
 _DC = {x[0]: x for x in DATA_CARDS}
 _esc = lambda t: str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-_cards = []
+_compact, _full = [], []
 for _g, _gd, _sets in DATA_GROUPS:
-    _cards.append(f'<div class="dgrp"><h3 class="dgrp-h">{_g}</h3><p class="dgrp-d">{_gd}</p></div>')
     for ds in _sets:
         _, nm, n, size, blur, lic, url = _DC[ds]
         c = cards.get(ds, {})
         col = c.get("collage")
-        img = (f'<img src="{col["src"]}" alt="Blurry frames of {nm}" loading="lazy">' if col else '<span class="ph">being scored</span>')
+        img = (f'<img src="{col["src"]}" alt="" loading="lazy">' if col else '<span class="ph">being scored</span>')
+        kind = "video" if ds in VIDEO_SETS else "single images"
+        _compact.append(
+            f'<button type="button" class="dcc" data-set="{ds}" aria-haspopup="dialog"><span class="dcc-img">{img}</span>'
+            f'<span class="dcc-t"><b>{nm}</b><span>{_esc(c.get("venue"))} {_esc(c.get("year"))}</span></span>'
+            f'<span class="dcc-f">{kind} &middot; {n}</span><span class="dcc-g">{_GSHORT[ds]}</span></button>')
         facts = [("Scored here", c.get("used_here")), ("Blur", c.get("blur_source")), ("Camera", c.get("capture")),
                  ("Licence", c.get("licence") or lic)]
         dl = "".join(f"<div><dt>{k}</dt><dd>{_esc(v)}</dd></div>" for k, v in facts if v)
-        kind = "video" if ds in VIDEO_SETS else "single images"
         lb = f'<a href="benchmarks.html#set-{ds}">Leaderboard on {nm} &rarr;</a>' if ds in SETS else ""
         bib = f'<button type="button" class="dset-bib" data-bib="{ds}">Copy BibTeX</button>' if c.get("bibtex") else ""
-        _cards.append(
-            f'<article class="dset" id="set-card-{ds}"><div class="dset-img">{img}</div><div class="dset-txt">'
-            f'<div class="dset-h"><h3>{nm}</h3><span class="dset-v">{_esc(c.get("venue"))} {_esc(c.get("year"))}</span>'
-            f'<span class="dset-k">{kind} &middot; {n}</span></div>'
-            f'<p class="dset-d">{_esc(c.get("description"))}</p><dl class="dset-f">{dl}</dl>'
-            f'<div class="dset-l">{lb}<a href="{url}" target="_blank" rel="noopener">Authors\' release &nearr;</a>{bib}</div></div></article>')
-FACTS["data_cards"] = "".join(_cards)
+        _full.append(
+            f'<article class="dset" id="set-card-{ds}" data-name="{nm}" data-sub="{_g}: {_esc(c.get("venue"))} {_esc(c.get("year"))}">'
+            f'<div class="dset-img">{img}</div><div class="dset-txt"><p class="dset-d">{_esc(c.get("description"))}</p>'
+            f'<dl class="dset-f">{dl}</dl><div class="dset-l">{lb}<a href="{url}" target="_blank" rel="noopener">Authors\' release &nearr;</a>{bib}</div>'
+            f'</div></article>')
+FACTS["data_cards"] = '<div class="dcc-grid">' + "".join(_compact) + '</div><div id="dset-full" hidden>' + "".join(_full) + "</div>"
+
+# per-frame characteristics of every set (results/frames/data/frames_<set>.json): quantiles and a 36-bin histogram on a
+# range shared by the sets (1st to 99th percentile of all frames), for the violins; medians for the profiles
+DS_CHARS = [("psnr_in", "Blur", "PSNR of the blurry input, dB (lower: stronger blur)", True),
+            ("grad_ratio", "Detail left", "mean gradient of the input over the sharp frame (lower: more detail lost)", True),
+            ("motion", "Motion", "median optical flow between sharp frames, px per frame (video sets)", False),
+            ("nonuniform", "Non-uniform motion", "spread of the flow over its median (video sets)", False),
+            ("texture", "Texture", "mean gradient of the sharp frame", False),
+            ("brightness", "Brightness", "mean luma of the sharp frame, 0 to 255", False),
+            ("contrast", "Contrast", "standard deviation of the luma", False),
+            ("noise", "Noise", "Immerkaer noise estimate of the input", False),
+            ("highlights", "Clipped highlights", "share of input pixels at 250 or more, %", False),
+            ("colorfulness", "Colourfulness", "Hasler and Suesstrunk measure of the sharp frame", False)]
+DS_DIST = {"chars": [], "sets": {}}
+_vals = {}
+for ds in SETS:
+    _f = RES / "frames" / "data" / f"frames_{ds}.json"
+    if not _f.exists():
+        continue
+    _j = json.loads(_f.read_text(encoding="utf-8"))
+    _cols = _j["cols"]
+    for k, *_ in DS_CHARS:
+        if k in _cols:
+            _i = _cols.index(k)
+            _vals[(ds, k)] = sorted(float(fr[_i]) for fr in _j["frames"] if fr[_i] is not None)
+
+
+def _qt(v, p):
+    if not v:
+        return None
+    x = p * (len(v) - 1)
+    a = int(x)
+    return v[a] + (v[min(a + 1, len(v) - 1)] - v[a]) * (x - a)
+
+
+for k, lab, about, inv in DS_CHARS:
+    _all = sorted(x for (ds, kk), v in _vals.items() if kk == k for x in v)
+    if not _all:
+        continue
+    lo, hi = _qt(_all, .01), _qt(_all, .99)
+    if hi <= lo:
+        hi = lo + 1
+    DS_DIST["chars"].append({"k": k, "label": lab, "about": about, "inv": inv, "lo": round(lo, 4), "hi": round(hi, 4)})
+    for ds in SETS:
+        v = _vals.get((ds, k))
+        if not v:
+            continue
+        hist = [0] * 36
+        for x in v:
+            hist[min(35, max(0, int((x - lo) / (hi - lo) * 36)))] += 1
+        mx = max(hist) or 1
+        DS_DIST["sets"].setdefault(ds, {})[k] = {"n": len(v), "q": [round(_qt(v, p), 4) for p in (.05, .25, .5, .75, .95)],
+                                                 "h": [round(c / mx, 3) for c in hist]}
 
 data = {
-    "datasets": cards, "imgBase": IMG_BASE,
+    "datasets": cards, "imgBase": IMG_BASE, "dsDist": DS_DIST,
     "sets": SETS, "setLabel": SET_LABEL, "full": FULL, "input": INPUT_PSNR,
     "seq": seq_names, "seqInput": {ds: [round(seq_in[ds][s], 3) if s in seq_in.get(ds, {}) else None
                                         for s in seq_names[ds]] for ds in SETS},

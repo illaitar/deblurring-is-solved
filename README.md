@@ -11,10 +11,6 @@
   <b>Motion deblurring methods with released weights, run with one protocol on eight test sets (four video sets, plus RealBlur-J, RealBlur-R, GS-Blur and MIORe for image methods) and scored frame by frame.</b>
 </p>
 
-<p align="center">
-  <a href="https://illaitar.github.io/deblurring-is-solved/"><b>Interactive leaderboard: illaitar.github.io/deblurring-is-solved</b></a>
-</p>
-
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
 <p align="center"><a href="https://github.com/illaitar/deblurring-is-solved/stargazers"><img src="https://img.shields.io/github/stars/illaitar/deblurring-is-solved?style=flat&amp;label=stars" alt="GitHub stars"></a></p>
 
