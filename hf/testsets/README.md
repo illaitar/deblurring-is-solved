@@ -1,6 +1,6 @@
 ---
 license: cc-by-4.0
-pretty_name: "deblurring is solved?: compact test sets"
+pretty_name: "deblurring is solved: compact test sets"
 task_categories:
 - image-to-image
 tags:
@@ -15,7 +15,7 @@ size_categories:
 # Compact test sets
 
 The test pairs of four public deblurring test sets, exactly the frames the benchmark
-[deblurring is solved?](https://illaitar.github.io/deblurring-is-solved/) scores, re-encoded without loss: per sequence
+[deblurring is solved](https://illaitar.github.io/deblurring-is-solved/) scores, re-encoded without loss: per sequence
 one FFV1 file of blurry frames and one of sharp frames. The pixels are the original PNG pixels; every frame's CRC is
 listed and was checked after decoding.
 

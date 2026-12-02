@@ -9,7 +9,7 @@ Creative Commons Attribution 4.0 International license (CC BY 4.0, https://creat
 | `reds_val/` | REDS, https://seungjunnah.github.io/Datasets/reds.html | Seungjun Nah, Sungyong Baik, Seokil Hong, Gyeongsik Moon, Sanghyun Son, Radu Timofte, Kyoung Mu Lee | CC BY 4.0 |
 | `realblur_j_test/`, `realblur_r_test/` | RealBlur, http://cg.postech.ac.kr/research/RealBlur/ | Jaesung Rim, Haeyun Lee, Jucheol Won, Sunghyun Cho | CC BY 4.0 |
 
-Changes: only the test pairs used by the benchmark deblurring is solved? are kept; the PNG images are re-encoded
+Changes: only the test pairs used by the benchmark deblurring is solved are kept; the PNG images are re-encoded
 without loss into FFV1 video files, one per sequence (RealBlur: per scene and image size); the original file names and
 order are listed in each folder's `frames.tsv`. The pixel values are unchanged.
 

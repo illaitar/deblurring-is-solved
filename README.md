@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
-    <img src="docs/wordmark.svg" width="560" alt="deblurring is solved?">
+    <img src="docs/wordmark.svg" width="532" alt="deblurring is solved">
   </picture>
 </h1>
 

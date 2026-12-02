@@ -713,7 +713,7 @@ for _g, _gd, _sets in DATA_GROUPS:
         kind = "video" if ds in VIDEO_SETS else "single images"
         _compact.append(
             f'<button type="button" class="dcc" data-set="{ds}" aria-haspopup="dialog"><span class="dcc-img">{img}</span>'
-            f'<span class="dcc-t"><b>{nm}</b><span>{_esc(c.get("venue"))} {_esc(c.get("year"))}</span></span>'
+            f'<span class="dcc-t"><b><i class="dsw" style="background: var(--ds-{ds})" aria-hidden="true"></i>{nm}</b><span>{_esc(c.get("venue"))} {_esc(c.get("year"))}</span></span>'
             f'<span class="dcc-f">{kind} &middot; {n}</span><span class="dcc-g">{_GSHORT[ds]}</span></button>')
         facts = [("Scored here", c.get("used_here")), ("Blur", c.get("blur_source")), ("Camera", c.get("capture")),
                  ("Licence", c.get("licence") or lic)]
@@ -739,7 +739,8 @@ DS_CHARS = [("psnr_in", "Blur", "PSNR of the blurry input, dB (lower: stronger b
             ("noise", "Noise", "Immerkaer noise estimate of the input", False),
             ("highlights", "Clipped highlights", "share of input pixels at 250 or more, %", False),
             ("colorfulness", "Colourfulness", "Hasler and Suesstrunk measure of the sharp frame", False)]
-DS_DIST = {"chars": [], "sets": {}}
+DS_DIST = {"chars": [], "sets": {}, "group": {d: gi for gi, g in enumerate(DATA_GROUPS) for d in g[2]},
+           "groupNames": [g[0] for g in DATA_GROUPS]}
 _vals = {}
 for ds in SETS:
     _f = RES / "frames" / "data" / f"frames_{ds}.json"

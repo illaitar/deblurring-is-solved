@@ -150,7 +150,7 @@ def card(name, size):
                   + "**: this file keeps the terms of its source checkpoint, " + summ["label"] + " (see `LICENSE.md`)"
                   + ("." if not summ["none"] else "; without a license, the authors keep all rights."), ""]
     lines += [f"{src['method']} ({src['paper']}, {src['venue']}) in plain PyTorch, {what}. Made from {made}"
-              + (f" (trained on {trained})" if trained else "") + f" by the conversion of [deblurring is solved?]({CODE}) "
+              + (f" (trained on {trained})" if trained else "") + f" by the conversion of [deblurring is solved]({CODE}) "
               f"([benchmark site]({SITE})); the authors' code: {src['code']}.", ""]
     if sib:
         lines.append("The same checkpoint in other versions: " + ", ".join(f"[{x}]({HUB}/tree/main/{x})" for x in sib) + ". ")
@@ -203,8 +203,8 @@ def index_card(rows):
             "tags:", "- deblurring", "- motion-deblurring", "- video-deblurring", "- image-restoration", "- dbis", "---", ""]
     nc = sum(r["nc"] for r in rows)
     none = sum(r["none"] for r in rows)
-    lines = ["# dbis: every weight file of deblurring is solved?", "",
-             f"Plain-PyTorch re-implementations of published deblurring networks ([deblurring is solved?]({CODE}), "
+    lines = ["# dbis: every weight file of deblurring is solved", "",
+             f"Plain-PyTorch re-implementations of published deblurring networks ([deblurring is solved]({CODE}), "
              f"[benchmark site]({SITE})): `dbis-<method>` gives the authors' outputs, `dbisf-<method>` is our fast and "
              "light version (at most 0.05 dB below the authors on every test set of the benchmark). One folder per "
              "model, each with its weight file, a JSON card (sha256, source checkpoint and its md5, the network's "

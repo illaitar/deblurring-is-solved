@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>deblurring is solved?</title>
+<title>deblurring is solved</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
   /* theme before the first paint: the stored choice of the button, else the system setting */
@@ -42,6 +42,7 @@
   --focus: #2a78d6;
   --bar-bg: rgba(255, 255, 255, .9);
   --logo-ghost: #55585f; --fast: #c4501f; --on-img: #ffffff;
+  --ds-gopro: #e34948; --ds-reds_val: #2a78d6; --ds-bsd2: #e87ba4; --ds-dvd: #008300; --ds-realblur_j: #6250d6; --ds-realblur_r: #eb6834; --ds-gsblur: #1baf7a; --ds-miore: #eda100;   /* 02.12: a colour per test set */
   --heat-lo: #f0ecf8; --heat-hi: #3a1d8a; --heat-empty: #f5f6f8;   /* the anatomy heat maps (violet: no other meaning here) */
   /* Geologica: a geometric sans whose d, b, o and p have nearly round counters (the d of the title carries the iris) */
   --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -62,12 +63,14 @@
     color-scheme: dark; --paper: #0e1013; --paper-2: #171a1f; --ink: #eef0f3; --ink-rgb: 238, 240, 243; --ink-72: #b9bdc5;
     --ink-56: #9198a2; --ink-40: #6c727c; --ink-16: #353a42; --ink-8: #23272e; --img: #5c9bea; --vid: #3acb9c; --ours: #f07d4f; --focus: #5c9bea;
     --bar-bg: rgba(14, 16, 19, .88); --logo-ghost: #c3c6cc; --fast: #f28a5e; --on-img: #0e1013; --heat-lo: #2b2440; --heat-hi: #e2d6ff; --heat-empty: #171a1f;
+    --ds-gopro: #e66767; --ds-reds_val: #3987e5; --ds-bsd2: #d55181; --ds-dvd: #008300; --ds-realblur_j: #9085e9; --ds-realblur_r: #d95926; --ds-gsblur: #199e70; --ds-miore: #c98500;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark; --paper: #0e1013; --paper-2: #171a1f; --ink: #eef0f3; --ink-rgb: 238, 240, 243; --ink-72: #b9bdc5;
   --ink-56: #9198a2; --ink-40: #6c727c; --ink-16: #353a42; --ink-8: #23272e; --img: #5c9bea; --vid: #3acb9c; --ours: #f07d4f; --focus: #5c9bea;
   --bar-bg: rgba(14, 16, 19, .88); --logo-ghost: #c3c6cc; --fast: #f28a5e; --on-img: #0e1013; --heat-lo: #2b2440; --heat-hi: #e2d6ff; --heat-empty: #171a1f;
+    --ds-gopro: #e66767; --ds-reds_val: #3987e5; --ds-bsd2: #d55181; --ds-dvd: #008300; --ds-realblur_j: #9085e9; --ds-realblur_r: #d95926; --ds-gsblur: #199e70; --ds-miore: #c98500;
 }
 
 * { box-sizing: border-box; }
@@ -621,20 +624,35 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 .dcc-g { justify-self: start; margin: .1rem .2rem 0; font: 500 .66rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56);
   padding: .3rem .5rem; border-radius: 999px; background: var(--paper-2); }
 .dfig { margin: 1.25rem 0 0; display: grid; gap: .6rem; min-width: 0; }
-.ds-radar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; }
-@media (max-width: 60rem) { .ds-radar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ds-radc { display: grid; justify-items: center; gap: .1rem; min-width: 0; }
-.ds-radc b { font: 600 var(--t-s)/1.2 var(--display); }
-.ds-radc > span { font-size: .68rem; color: var(--ink-40); min-height: 1em; }
-.ds-rad { width: 100%; max-width: 15rem; height: auto; overflow: visible; }
+.ds-radar { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; }
+@media (max-width: 60rem) { .ds-radar { grid-template-columns: minmax(0, 1fr); } }
+.ds-rad { width: 100%; height: auto; overflow: visible; display: block; }
 .rd-grid { fill: none; stroke: var(--ink-8); }
 .rd-ax { stroke: var(--ink-8); }
-.rd-l { font: 500 9px var(--sans); fill: var(--ink-56); }
-.rd-area { fill: color-mix(in srgb, var(--ink) 10%, transparent); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.rd-dot { fill: var(--ink); }
+.rd-l { font: 500 12px var(--sans); fill: var(--ink-56); }
+@media (max-width: 40rem) { .rd-l { font-size: 15px; } }
+.rd-set { transition: opacity .15s var(--ease); }
+.rd-area { fill: var(--c); fill-opacity: .07; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
+.rd-dot { fill: var(--c); stroke: var(--paper); stroke-width: 2; }
+.ds-rad.hl .rd-set { opacity: .12; }
+.ds-rad.hl .rd-set.on { opacity: 1; }
+.ds-rad.hl .rd-set.on .rd-area { fill-opacity: .16; stroke-width: 2.6; }
+.rd-leg { display: grid; gap: 1rem; align-content: center; }
+@media (max-width: 60rem) { .rd-leg { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); } }
+.rd-lgh { font: 500 .66rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); margin: 0 0 .25rem .4rem; }
+.rd-li { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: .55rem; padding: .3rem .4rem; border-radius: 8px;
+  cursor: pointer; font: 500 var(--t-s)/1.2 var(--sans); color: var(--ink); }
+.rd-li:hover { background: var(--paper-2); }
+.rd-li:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rd-li[aria-pressed="false"] { color: var(--ink-40); }
+.rd-li[aria-pressed="false"] .rd-key { opacity: .3; }
+.rd-key { width: 1.6rem; height: .65rem; flex: none; overflow: visible; }
+.rd-key line { stroke: var(--c); stroke-width: 2; }
+.rd-key circle { fill: var(--c); }
+.dsw { display: inline-block; width: .55em; height: .55em; border-radius: 50%; margin-right: .45em; vertical-align: .1em; flex: none; }
 .ds-vio { width: 100%; height: auto; display: block; }
 .vi-l { font: 600 12px var(--sans); fill: var(--ink); }
-.vi-body { fill: color-mix(in srgb, var(--ink) 11%, transparent); stroke: var(--ink-40); stroke-width: 1; }
+.vi-body { fill: color-mix(in srgb, var(--c, var(--ink)) 24%, transparent); stroke: var(--c, var(--ink-40)); stroke-width: 1.2; }
 .vi-whisk { stroke: var(--ink-56); stroke-width: 1; }
 .vi-iqr { fill: var(--ink-72); }
 .vi-med { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
@@ -697,7 +715,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="sr">d</span>{{logo_bar}}eblurring is solved?</a>
+    <a class="mark" href="#top"><span class="sr">d</span>{{logo_bar}}eblurring is solved</a>
     <nav aria-label="Sections">
       <a href="#data">Data</a>
       <a href="#methods">Methods</a>
@@ -717,7 +735,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
   <section class="wrap hero" aria-label="Benchmark">
     <div class="hero-main">
     <p class="eyebrow">Motion deblurring framework</p>
-    <h1 class="wordmark"><span class="sr">d</span>{{logo_hero}}<span class="smear">eblurring</span> is solved?</h1>
+    <h1 class="wordmark"><span class="sr">d</span>{{logo_hero}}<span class="smear">eblurring</span> is solved</h1>
     <p class="authors">{{authors_html}}{{stars_html}}</p>
     <p class="lede">Motion deblurring is spread over dozens of datasets, codebases and ways to score results. This framework puts it in one place, so the question above can be answered.</p>
     </div>
@@ -746,7 +764,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
       <div class="dsum-rows" id="dsum"></div>
       <figcaption class="fig-note">Mean PSNR over every frame of the set (RealBlur: the official ECC-aligned score). The line from the input to the best GoPro-trained checkpoint is what the GoPro weights recover; the ring is the best checkpoint of any training, often one trained on that set. Hover a point for the method.</figcaption>
     </figure>
-    <figure class="dfig" data-dl="set-profiles"><div class="fig-title">What each set is like: the median of every frame characteristic, from the lowest of the sets (centre) to the highest (edge)</div><div class="ds-radar" id="ds-radar"></div><p class="fig-note">Further out means stronger blur and more lost detail, and more of everything else. Hover a point for its median.</p></figure>
+    <figure class="dfig" data-dl="set-profiles"><div class="fig-title">What each set is like: the median of every frame characteristic, from the lowest of the sets (centre) to the highest (edge)</div><div class="ds-radar" id="ds-radar"></div><p class="fig-note">Further out means stronger blur, more lost detail and more of everything else. Line style: solid for averaged video, dashed for a beam splitter, dotted for rendered 3D. A set without a motion measure skips the two motion axes. Hover a set to bring it forward, click it in the legend to hide it.</p></figure>
     <figure class="dfig" data-dl="set-distribution"><div class="fig-title">How the frames of each set spread along one characteristic</div><div class="controls"><span class="seg" role="group" aria-label="Characteristic" id="ds-vx"></span></div><div id="ds-violin"></div><p class="fig-note" id="ds-vn"></p></figure>
     <dialog id="dsdlg" class="getdlg" aria-labelledby="dsdlg-t"><div class="gd-in"><div class="gd-top"><div><h3 id="dsdlg-t"></h3><p class="sub" id="dsdlg-s"></p></div><button type="button" class="gd-x" id="dsdlg-x" aria-label="Close">&times;</button></div><div id="dsdlg-c"></div></div></dialog>
   </section>
@@ -985,7 +1003,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
 
 <footer>
   <div class="wrap">
-    <span>deblurring is solved? &middot; {{authors}}</span>
+    <span>deblurring is solved &middot; {{authors}}</span>
     <span>Numbers as of {{built}}. {{n_complete}} of {{n_rows}} variants scored on all their sets.</span>
   </div>
 </footer>
@@ -1102,7 +1120,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
   var tabs = document.getElementById("tabs");
   SETS.forEach(function (d) {
     var b = h("button", { type: "button", role: "tab", id: "tab-" + d, "aria-controls": "lb-panel", "aria-selected": d === ST.ds ? "true" : "false", tabindex: d === ST.ds ? "0" : "-1" },
-      h("span", { class: "tl" }, LBL[d]), h("span", { class: "ts" }, SETINFO[d]));
+      h("span", { class: "tl" }, h("i", { class: "dsw", "aria-hidden": "true", style: "background: var(--ds-" + d + ")" }), LBL[d]), h("span", { class: "ts" }, SETINFO[d]));
     b.addEventListener("click", function () { pickSet(d); });
     tabs.append(b);
   });
@@ -1278,7 +1296,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       return { file: "restore_" + m.name + ".py", text: "# " + pip + "\n" + RUN_PY[RUN.input](m.name) };
     if (RUN.task === "run")
       return { file: "restore_" + m.name + ".sh", text: ["#!/usr/bin/env bash",
-        "# " + r.name + " with " + m.name + " (deblurring is solved?, https://illaitar.github.io/deblurring-is-solved/)",
+        "# " + r.name + " with " + m.name + " (deblurring is solved, https://illaitar.github.io/deblurring-is-solved/)",
         "# usage: bash restore_" + m.name + ".sh [INPUT] [OUTPUT]   (an image, a folder of frames or a video file)",
         "set -e", pip, "python -m dbis.run " + m.name + " \"${1:-" + io[0] + "}\" \"${2:-" + io[1] + "}\""].join("\n") };
     var init = RUN.init === "scratch" ? " --init scratch" : "", one = RUN.gpus === "one";
@@ -1376,11 +1394,9 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       parts.push(h("div", { class: "gd-sech" }, h("b", null, "Raw weights"), h("span", null, "the files the package fetches, to download by hand")), files,
         h("div", { class: "gd-sech" }, h("b", null, "Original")), orig);
       if (v.extra_note) parts.push(h("p", { class: "gd-note" }, v.extra_note));
-      if (v.terms) parts.push(h("p", { class: "gd-note gd-terms" }, h("b", null, "Terms: "), v.terms));
       var foot = h("div", { class: "gd-foot" });
       if (hosted) foot.append(h("a", { href: HF_DBIS, target: "_blank", rel: "noopener" }, "\ud83e\udd17 Hugging Face ↗"));
-      foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"),
-        v.checkpoint ? h("span", null, "From the authors' checkpoint: ", h("code", null, "python -m dbis.convert " + v.source + " " + v.checkpoint)) : "");
+      foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"));
       parts.push(foot);
     } else {
       var done = [];   /* the methods that have our version, from the data, in leaderboard order */
@@ -1840,42 +1856,77 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     /* profiles: per characteristic the median of each set, scaled from the lowest set (centre) to the highest (edge);
        blur and detail are turned round so that further out always means harder */
     if (radar) {
-      var med = {}, lo = {}, hi = {};
+      /* 02.12: one chart, an outline per set in the colour of the set; the line style tells how its blur is made */
+      var lo = {}, hi = {}, GR = DD.group || {}, GN = (DD.groupNames || []).length ? DD.groupNames : [""], DASH = ["", "7 4", "1.5 4"];
       CH.forEach(function (c) {
         var v = SS.map(function (d) { var x = DD.sets[d][c.k]; return x ? x.q[2] : null; }).filter(function (x) { return x != null; });
         lo[c.k] = Math.min.apply(null, v); hi[c.k] = Math.max.apply(null, v);
       });
-      var SHORT = { psnr_in: "Blur", grad_ratio: "Detail lost", motion: "Motion", nonuniform: "Non-uniform", texture: "Texture", brightness: "Bright", contrast: "Contrast", noise: "Noise", highlights: "Highlights", colorfulness: "Colour" };
+      var SHORT = { psnr_in: "Blur", grad_ratio: "Detail lost", nonuniform: "Non-uniform", highlights: "Highlights" };
       var axis = function (c) { return SHORT[c.k] || c.label; };
+      var W = 560, H = 440, cx = W / 2, cy = H / 2, R = 158, n = CH.length;
+      var ang = function (i) { return -Math.PI / 2 + 2 * Math.PI * i / n; };
+      var rsvg = s("svg", { viewBox: "0 0 " + W + " " + H, class: "ds-rad", role: "img", "aria-label": "Profiles of the test sets, an outline per set" });
+      [.25, .5, .75, 1].forEach(function (f) {
+        rsvg.append(s("polygon", { class: "rd-grid", points: CH.map(function (c, i) {
+          return (cx + R * f * Math.cos(ang(i))).toFixed(1) + "," + (cy + R * f * Math.sin(ang(i))).toFixed(1); }).join(" ") }));
+      });
+      CH.forEach(function (c, i) {
+        var a = ang(i), ca = Math.cos(a);
+        rsvg.append(s("line", { class: "rd-ax", x1: cx, y1: cy, x2: (cx + R * ca).toFixed(1), y2: (cy + R * Math.sin(a)).toFixed(1) }));
+        var t = s("text", { class: "rd-l", x: (cx + (R + 14) * ca).toFixed(1), y: (cy + (R + 14) * Math.sin(a) + 4).toFixed(1),
+          "text-anchor": Math.abs(ca) < .3 ? "middle" : ca > 0 ? "start" : "end" });
+        t.textContent = axis(c); rsvg.append(t);
+      });
+      var layer = {}, shown = {}, leg = h("div", { class: "rd-leg" });
+      var hlSet = function (d) {
+        rsvg.classList.toggle("hl", !!d);
+        SS.forEach(function (x) { layer[x].classList.toggle("on", x === d); });
+        if (d) rsvg.append(layer[d]);   /* the set under the pointer comes to the front */
+      };
       SS.forEach(function (d) {
-        var W = 250, R = 66, cx = W / 2, cy = 100, n = CH.length;
-        var svg = s("svg", { viewBox: "0 0 " + W + " 214", class: "ds-rad", role: "img", "aria-label": "Profile of " + LBL[d] });
-        [.33, .66, 1].forEach(function (f) {
-          var pts = CH.map(function (c, i) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; return (cx + R * f * Math.cos(a)).toFixed(1) + "," + (cy + R * f * Math.sin(a)).toFixed(1); });
-          svg.append(s("polygon", { points: pts.join(" "), class: "rd-grid" }));
-        });
-        var pts = [];
+        var g = s("g", { class: "rd-set", "data-set": d, style: "--c: var(--ds-" + d + ")" }), pts = [];
         CH.forEach(function (c, i) {
-          var a = -Math.PI / 2 + 2 * Math.PI * i / n, x = DD.sets[d][c.k];
-          svg.append(s("line", { x1: cx, y1: cy, x2: (cx + R * Math.cos(a)).toFixed(1), y2: (cy + R * Math.sin(a)).toFixed(1), class: "rd-ax" }));
-          var lx = cx + (R + 13) * Math.cos(a), ly = cy + (R + 13) * Math.sin(a);
-          var t = s("text", { x: lx.toFixed(1), y: (ly + 3).toFixed(1), class: "rd-l", "text-anchor": Math.abs(Math.cos(a)) < .3 ? "middle" : Math.cos(a) > 0 ? "start" : "end" });
-          t.textContent = axis(c); svg.append(t);
+          var x = DD.sets[d][c.k];
           if (!x) return;
           var f = hi[c.k] > lo[c.k] ? (x.q[2] - lo[c.k]) / (hi[c.k] - lo[c.k]) : .5;
           if (c.inv) f = 1 - f;
           f = .06 + .94 * f;
-          pts.push([cx + R * f * Math.cos(a), cy + R * f * Math.sin(a), c, x.q[2]]);
+          pts.push([cx + R * f * Math.cos(ang(i)), cy + R * f * Math.sin(ang(i)), c, x.q[2]]);
         });
-        svg.append(s("polygon", { points: pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), class: "rd-area" }));
+        g.append(s("polygon", { class: "rd-area", "stroke-dasharray": DASH[GR[d] || 0] || null,
+          points: pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") }));
         pts.forEach(function (p) {
-          var dot = s("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 2.6, class: "rd-dot" });
+          var dot = s("circle", { class: "rd-dot", cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4 });
           var tt = s("title"); tt.textContent = LBL[d] + ", " + p[2].label + ": median " + fx(p[3], 2); dot.append(tt);
-          svg.append(dot);
+          g.append(dot);
         });
-        radar.append(h("div", { class: "ds-radc" }, h("b", null, LBL[d]), svg,
-          h("span", null, CH.filter(function (c) { return !DD.sets[d][c.k]; }).length ? "no motion: single images" : "")));
+        g.addEventListener("mouseenter", function () { hlSet(d); });
+        g.addEventListener("mouseleave", function () { hlSet(null); });
+        layer[d] = g; shown[d] = true; rsvg.append(g);
       });
+      GN.forEach(function (gname, gi) {
+        var ds = SS.filter(function (d) { return (GR[d] || 0) === gi; });
+        if (!ds.length) return;
+        var box = h("div", { class: "rd-lg" }, gname ? h("div", { class: "rd-lgh" }, gname) : null);
+        ds.forEach(function (d) {
+          var key = s("svg", { viewBox: "0 0 26 10", class: "rd-key", "aria-hidden": "true", style: "--c: var(--ds-" + d + ")" },
+            s("line", { x1: 1, y1: 5, x2: 25, y2: 5, "stroke-dasharray": DASH[gi] || null }), s("circle", { cx: 13, cy: 5, r: 3.4 }));
+          var b = h("button", { type: "button", class: "rd-li", "aria-pressed": "true", title: "Show or hide " + LBL[d] }, key, h("span", null, LBL[d]));
+          b.addEventListener("mouseenter", function () { if (shown[d]) hlSet(d); });
+          b.addEventListener("mouseleave", function () { hlSet(null); });
+          b.addEventListener("focus", function () { if (shown[d]) hlSet(d); });
+          b.addEventListener("blur", function () { hlSet(null); });
+          b.addEventListener("click", function () {
+            shown[d] = !shown[d]; b.setAttribute("aria-pressed", String(shown[d]));
+            layer[d].style.display = shown[d] ? "" : "none";
+            hlSet(shown[d] ? d : null);
+          });
+          box.append(b);
+        });
+        leg.append(box);
+      });
+      radar.append(rsvg, leg);
     }
     /* violins: one characteristic, a row per set: the histogram mirrored, the middle half as a bar, the median as a tick */
     if (vio) {
@@ -1886,7 +1937,8 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
         seg.append(b);
       });
       var draw = function () {
-        var c = CH.filter(function (x) { return x.k === cur; })[0], rows = SS.filter(function (d) { return DD.sets[d][cur]; });
+        var c = CH.filter(function (x) { return x.k === cur; })[0], rows = SS.filter(function (d) { return DD.sets[d][cur]; })
+          .sort(function (x, y) { return ((DD.group || {})[x] || 0) - ((DD.group || {})[y] || 0); });   /* in the order of the radar legend */
         var W = 760, L = 96, Rm = 16, T = 8, RH = 34, B = 30, H = T + RH * rows.length + B;
         var X = function (v) { return L + (Math.max(c.lo, Math.min(c.hi, v)) - c.lo) / (c.hi - c.lo) * (W - L - Rm); };
         var svg = s("svg", { viewBox: "0 0 " + W + " " + H, class: "ds-vio", role: "img", "aria-label": "Distribution of " + c.label + " over the test sets" });
@@ -1897,7 +1949,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
             up.push(px + "," + (cy - v * half).toFixed(1)); dn.unshift(px + "," + (cy + v * half).toFixed(1));
           });
           var t = s("text", { x: L - 10, y: cy + 4, "text-anchor": "end", class: "vi-l" }); t.textContent = LBL[d]; svg.append(t);
-          svg.append(s("polygon", { points: up.concat(dn).join(" "), class: "vi-body" }));
+          svg.append(s("polygon", { points: up.concat(dn).join(" "), class: "vi-body", style: "--c: var(--ds-" + d + ")" }));
           svg.append(s("line", { x1: X(x.q[0]).toFixed(1), x2: X(x.q[4]).toFixed(1), y1: cy, y2: cy, class: "vi-whisk" }));
           svg.append(s("rect", { x: X(x.q[1]).toFixed(1), y: cy - 3, width: Math.max(1, X(x.q[3]) - X(x.q[1])).toFixed(1), height: 6, rx: 2, class: "vi-iqr" }));
           var m = s("circle", { cx: X(x.q[2]).toFixed(1), cy: cy, r: 3.6, class: "vi-med" });
@@ -1952,7 +2004,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     var box = document.getElementById("fv-sets");
     if (!box) return;
     SETS.forEach(function (d) {
-      var b = h("button", { type: "button", "data-v": d, "aria-pressed": String(d === ST.ds) }, LBL[d]);
+      var b = h("button", { type: "button", "data-v": d, "aria-pressed": String(d === ST.ds) }, h("i", { class: "dsw", "aria-hidden": "true", style: "background: var(--ds-" + d + ")" }), LBL[d]);
       b.addEventListener("click", function () { pickSet(d); });
       box.append(b);
     });

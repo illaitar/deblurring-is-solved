@@ -14,7 +14,7 @@ tags:
 # dbis: package and weight files
 
 Weights of **dbis** and **dbisf**, our versions of published motion deblurring methods, made from the authors' released
-checkpoints by `python -m dbis.convert` of [deblurring is solved?](https://github.com/illaitar/deblurring-is-solved)
+checkpoints by `python -m dbis.convert` of [deblurring is solved](https://github.com/illaitar/deblurring-is-solved)
 ([benchmark site](https://illaitar.github.io/deblurring-is-solved/)).
 
 - **dbis-&lt;method&gt;**: our code and weight file, the same outputs as the authors' code.
