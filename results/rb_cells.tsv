@@ -23,6 +23,10 @@ BioIR@UniMotionDeblur	BioIR@UniMotionDeblur	realblur_j	980	32.3751	0.9310	30.167
 BioIR@UniMotionDeblur	BioIR@UniMotionDeblur	realblur_r	980	40.1759	0.9747	37.6686
 BlurKernelSpace	BlurKernelSpace	realblur_j	35	23.1996	0.6924	20.4281
 BlurKernelSpace	BlurKernelSpace	realblur_r	35	31.8320	0.8574	28.1686
+BlurKernelSpace-wVAE	BlurKernelSpace-wVAE	realblur_j	35	28.0363	0.8301	26.3155
+BlurKernelSpace-wVAE	BlurKernelSpace-wVAE	realblur_r	35	35.5483	0.9269	33.5279
+BlurKernelSpace@REDS	BlurKernelSpace@REDS	realblur_j	35	18.2589	0.4485	17.3489
+BlurKernelSpace@REDS	BlurKernelSpace@REDS	realblur_r	35	27.1086	0.6653	25.1708
 ChaIR	ChaIR	realblur_j	980	28.0775	0.8595	26.0959
 ChaIR	ChaIR	realblur_r	980	34.7166	0.9297	32.4992
 Concertormer	Concertormer	realblur_j	980	28.8070	0.8761	26.5521

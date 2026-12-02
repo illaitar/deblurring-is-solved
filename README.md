@@ -14,7 +14,7 @@
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
 <p align="center"><a href="https://github.com/illaitar/deblurring-is-solved/stargazers"><img src="https://img.shields.io/github/stars/illaitar/deblurring-is-solved?style=flat&amp;label=stars" alt="GitHub stars"></a></p>
 
-<p align="center"><b>20,244 of 20,680 measurements done (98 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 293 variants, 8 test sets, 10 metrics, as of 2026-12-02</p>
+<p align="center"><b>20,768 of 20,840 measurements done (100 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 295 variants, 8 test sets, 10 metrics, as of 2026-12-02</p>
 <!-- progress:end -->
 
 <p align="center">
@@ -64,7 +64,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 
 <!-- generated:start (tools/build_site.py writes this block; edit the script, not the text) -->
 > [!NOTE]
-> Numbers as of 2026-12-02: 289 of 293 variants scored on all their sets (eight for image methods, four for video methods), 4 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://illaitar.github.io/deblurring-is-solved/).
+> Numbers as of 2026-12-02: 292 of 295 variants scored on all their sets (eight for image methods, four for video methods), 3 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://illaitar.github.io/deblurring-is-solved/).
 
 ### GoPro
 
@@ -203,7 +203,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 115 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 27.98 | 0.867 | 0.089 |
 | 116 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 27.83 | 0.871 | 0.157 |
 | 117 | **Ghost-DeblurGAN** <sub>whole, IROS 2022</sub> | image | 1.5 | 27.56 | 0.843 | 0.161 |
-| 118 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 22.88 | 0.695 | 0.233 |
+| 118 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 22.88 | 0.695 | 0.233 |
 
 </details>
 
@@ -343,7 +343,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 114 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 24.37 | 0.782 | 0.261 |
 | 115 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 23.98 | 0.754 | 0.296 |
 | 116 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 22.95 | 0.718 | 0.320 |
-| 117 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 21.95 | 0.622 | 0.268 |
+| 117 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 21.95 | 0.622 | 0.268 |
 | 118 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 19.64 | 0.638 | 0.418 |
 
 </details>
@@ -472,7 +472,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 102 | **DSTNet** <sub>clip, CVPR 2023</sub> | video | 7.5 | 23.24 | 0.753 | 0.291 |
 | 103 | **PVDNet** <sub>window+prev out, TOG 2021</sub> | video | 10.5 | 23.07 | 0.731 | 0.284 |
 | 104 | **MemDeblur** <sub>clip, CVPR 2022</sub> | video | 7.0 | 23.06 | 0.742 | 0.279 |
-| 105 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 23.05 | 0.755 | 0.218 |
+| 105 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 23.05 | 0.755 | 0.218 |
 | 106 | **VRT** <sub>clip, TIP 2022</sub> | video | 18.3 | 22.90 | 0.727 | 0.275 |
 | 107 | **BasicVSR++** <sub>clip, CVPR 2022</sub> | video | 9.8 | 22.78 | 0.736 | 0.296 |
 | 108 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 22.72 | 0.735 | 0.305 |
@@ -626,7 +626,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 115 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 26.77 | 0.799 | 0.190 |
 | 116 | **STDANet++** <sub>clip, whole, TCSVT 2025</sub> | video | 11.5 | 25.79 | 0.824 | 0.223 |
 | 117 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 24.53 | 0.789 | 0.240 |
-| 118 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 23.00 | 0.698 | 0.207 |
+| 118 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 23.00 | 0.698 | 0.207 |
 
 </details>
 
@@ -737,7 +737,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 85 | **MIMO-UNet+** <sub>whole, large, ICCV 2021</sub> | image | 16.1 | 27.64 | 0.837 | 0.203 |
 | 86 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 27.51 | 0.853 | 0.184 |
 | 87 | **MLWNet-B** <sub>TLC, CVPR 2024</sub> | image | 95.1 | 26.36 | 0.782 | 0.285 |
-| 88 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 26.11 | 0.778 | 0.202 |
+| 88 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 26.11 | 0.778 | 0.202 |
 | 89 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 24.93 | 0.745 | 0.299 |
 | 90 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 24.85 | 0.778 | 0.279 |
 | 91 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 24.15 | 0.727 | 0.271 |
@@ -855,7 +855,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 88 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 33.95 | 0.918 | 0.113 |
 | 89 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 33.78 | 0.909 | 0.137 |
 | 90 | **RT-Focuser** <sub>whole, arXiv 2025</sub> | image | 5.9 | 33.59 | 0.810 | 0.143 |
-| 91 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 32.84 | 0.864 | 0.140 |
+| 91 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 32.84 | 0.864 | 0.140 |
 | 92 | **MIMO-UNet+ + ID-Blau** <sub>whole, large, CVPR 2024</sub> | image | 16.1 | 31.96 | 0.876 | 0.198 |
 
 </details>
@@ -966,7 +966,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 84 | **FFTformer** <sub>whole, CVPR 2023</sub> | image | 16.6 | 22.71 | 0.690 | 0.409 |
 | 85 | **EVSSM** <sub>whole, CVPR 2025</sub> | image | 17.1 | 22.68 | 0.708 | 0.373 |
 | 86 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 21.39 | 0.654 | 0.464 |
-| 87 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 21.22 | 0.637 | 0.377 |
+| 87 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 21.22 | 0.637 | 0.377 |
 | 88 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 21.13 | 0.652 | 0.452 |
 | 89 | **StarIR** <sub>whole, 2025</sub> | image | 18.7 | 21.00 | 0.663 | 0.444 |
 | 90 | **IR-SDE** <sub>whole, ICML 2023</sub> | image | 137.1 | 20.29 | 0.564 | 0.467 |
@@ -1080,7 +1080,7 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 | 83 | **MLWNet-B** <sub>whole, CVPR 2024</sub> | image | 95.1 | 28.19 | 0.766 | 0.311 |
 | 84 | **DMPHN-1-2-4** <sub>whole, CVPR 2019</sub> | image | 5.4 | 27.84 | 0.754 | 0.341 |
 | 85 | **DeepDeblur** <sub>whole, CVPR 2017</sub> | image | 11.7 | 26.61 | 0.771 | 0.330 |
-| 86 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | – | 25.11 | 0.698 | 0.286 |
+| 86 | **Diff-Plugin** <sub>whole, CVPR 2024</sub> | image | 1261.2 | 25.11 | 0.698 | 0.286 |
 | 87 | **FFTformer + ID-Blau** <sub>whole, CVPR 2024</sub> | image | 16.6 | 25.09 | 0.747 | 0.366 |
 | 88 | **NAFNet-32** <sub>TLC, small, ECCV 2022</sub> | image | 17.1 | 24.79 | 0.751 | 0.338 |
 | 89 | **DBGAN** <sub>whole, CVPR 2020</sub> | image | 11.6 | 23.81 | 0.713 | 0.382 |

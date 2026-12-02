@@ -2,7 +2,7 @@
 
 Every released checkpoint of a motion deblurring method, one protocol, one A100. Full tables: https://illaitar.github.io/deblurring-is-solved/leaderboard/index.html
 
-## GoPro (top 20 of 291)
+## GoPro (top 20 of 292)
 
 | # | Method | Variant | Trained on | PSNR | SSIM | LPIPS | Latency |
 |---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Every released checkpoint of a motion deblurring method, one protocol, one A100.
 | 19 | UFPNet | TLC | GoPro | 34.09 | 0.950 | 0.076 | 122 ms |
 | 20 | Concertormer | whole | GoPro | 34.07 | 0.951 | 0.073 | 920 ms |
 
-## REDS (top 20 of 289)
+## REDS (top 20 of 292)
 
 | # | Method | Variant | Trained on | PSNR | SSIM | LPIPS | Latency |
 |---|---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Every released checkpoint of a motion deblurring method, one protocol, one A100.
 | 19 | LoFormer-L | whole | GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur) | 31.23 | 0.884 | 0.137 | 401 ms |
 | 20 | DeepRFT | whole | GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur) | 30.78 | 0.873 | 0.158 | 116 ms |
 
-## BSD (top 20 of 289)
+## BSD (top 20 of 292)
 
 | # | Method | Variant | Trained on | PSNR | SSIM | LPIPS | Latency |
 |---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Every released checkpoint of a motion deblurring method, one protocol, one A100.
 | 19 | UniDeblur-B (k3) | whole,small | GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur) | 30.96 | 0.922 | 0.129 | 206 ms |
 | 20 | NAFNet-64 | TLC | GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur) | 30.81 | 0.924 | 0.120 | 39.2 ms |
 
-## DVD (top 20 of 291)
+## DVD (top 20 of 292)
 
 | # | Method | Variant | Trained on | PSNR | SSIM | LPIPS | Latency |
 |---|---|---|---|---|---|---|---|

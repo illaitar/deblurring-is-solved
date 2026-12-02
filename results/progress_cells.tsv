@@ -11009,35 +11009,35 @@ AutoDIR	image	gopro	paq2piq	2026-12-01T13:30:46Z	2026-11-29T07:04:52Z
 AutoDIR	image	gopro	musiq	2026-12-01T13:30:46Z	2026-11-29T07:04:52Z
 AutoDIR	image	gopro	clipiqa	2026-12-01T13:30:46Z	2026-11-29T07:04:52Z
 AutoDIR	image	gopro	based4	2026-12-01T13:20:20Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	psnr		2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	ssim		2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	lpips		2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	ms_ssim	2026-12-01T14:18:16Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	lpips_vgg	2026-12-01T14:18:16Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	dists	2026-12-01T14:18:16Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	paq2piq	2026-12-01T14:18:16Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	musiq	2026-12-01T14:18:16Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	clipiqa	2026-12-01T14:18:16Z	2026-11-29T07:04:52Z
-AutoDIR	image	reds_val	based4	2026-12-01T13:38:19Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	psnr		2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	ssim		2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	lpips		2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	ms_ssim	2026-12-01T14:43:37Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	lpips_vgg	2026-12-01T14:43:37Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	dists	2026-12-01T14:43:37Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	paq2piq	2026-12-01T14:43:37Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	musiq	2026-12-01T14:43:37Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	clipiqa	2026-12-01T14:43:37Z	2026-11-29T07:04:52Z
-AutoDIR	image	bsd2	based4	2026-12-01T13:45:53Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	psnr	2026-12-01T19:44:10Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	ssim	2026-12-01T19:44:10Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	lpips	2026-12-01T19:44:10Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	ms_ssim	2026-12-02T01:22:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	lpips_vgg	2026-12-02T01:22:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	dists	2026-12-02T01:22:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	paq2piq	2026-12-02T01:22:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	musiq	2026-12-02T01:22:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	clipiqa	2026-12-02T01:22:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	reds_val	based4	2026-12-02T01:14:08Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	psnr	2026-12-01T20:26:25Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	ssim	2026-12-01T20:26:25Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	lpips	2026-12-01T20:26:25Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	ms_ssim	2026-12-02T01:27:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	lpips_vgg	2026-12-02T01:27:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	dists	2026-12-02T01:27:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	paq2piq	2026-12-02T01:27:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	musiq	2026-12-02T01:27:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	clipiqa	2026-12-02T01:27:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	bsd2	based4	2026-12-02T01:15:31Z	2026-11-29T07:04:52Z
 AutoDIR	image	dvd	psnr	2026-11-29T13:09:36Z	2026-11-29T07:04:52Z
 AutoDIR	image	dvd	ssim	2026-11-29T13:09:36Z	2026-11-29T07:04:52Z
 AutoDIR	image	dvd	lpips	2026-11-29T13:09:36Z	2026-11-29T07:04:52Z
-AutoDIR	image	dvd	ms_ssim		2026-11-29T07:04:52Z
-AutoDIR	image	dvd	lpips_vgg		2026-11-29T07:04:52Z
-AutoDIR	image	dvd	dists		2026-11-29T07:04:52Z
-AutoDIR	image	dvd	paq2piq		2026-11-29T07:04:52Z
-AutoDIR	image	dvd	musiq		2026-11-29T07:04:52Z
-AutoDIR	image	dvd	clipiqa		2026-11-29T07:04:52Z
+AutoDIR	image	dvd	ms_ssim	2026-12-01T15:00:11Z	2026-11-29T07:04:52Z
+AutoDIR	image	dvd	lpips_vgg	2026-12-01T15:00:11Z	2026-11-29T07:04:52Z
+AutoDIR	image	dvd	dists	2026-12-01T15:00:11Z	2026-11-29T07:04:52Z
+AutoDIR	image	dvd	paq2piq	2026-12-01T15:00:11Z	2026-11-29T07:04:52Z
+AutoDIR	image	dvd	musiq	2026-12-01T15:00:11Z	2026-11-29T07:04:52Z
+AutoDIR	image	dvd	clipiqa	2026-12-01T15:00:11Z	2026-11-29T07:04:52Z
 AutoDIR	image	dvd	based4	2026-12-01T13:52:05Z	2026-11-29T07:04:52Z
 AutoDIR	image	realblur_j	psnr	2026-12-01T13:16:18Z	2026-11-29T07:04:52Z
 AutoDIR	image	realblur_j	ssim	2026-12-01T13:16:18Z	2026-11-29T07:04:52Z
@@ -11059,26 +11059,26 @@ AutoDIR	image	realblur_r	paq2piq	2026-12-01T14:13:56Z	2026-11-29T07:04:52Z
 AutoDIR	image	realblur_r	musiq	2026-12-01T14:13:56Z	2026-11-29T07:04:52Z
 AutoDIR	image	realblur_r	clipiqa	2026-12-01T14:13:56Z	2026-11-29T07:04:52Z
 AutoDIR	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-29T07:04:52Z
-AutoDIR	image	gsblur	psnr		2026-11-29T07:04:52Z
-AutoDIR	image	gsblur	ssim		2026-11-29T07:04:52Z
-AutoDIR	image	gsblur	lpips		2026-11-29T07:04:52Z
+AutoDIR	image	gsblur	psnr	2026-11-29T07:26:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	gsblur	ssim	2026-11-29T07:26:29Z	2026-11-29T07:04:52Z
+AutoDIR	image	gsblur	lpips	2026-11-29T07:26:29Z	2026-11-29T07:04:52Z
 AutoDIR	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-29T07:04:52Z
 AutoDIR	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-29T07:04:52Z
 AutoDIR	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-29T07:04:52Z
 AutoDIR	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-29T07:04:52Z
 AutoDIR	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-29T07:04:52Z
 AutoDIR	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-29T07:04:52Z
-AutoDIR	image	gsblur	based4		2026-11-29T07:04:52Z
-AutoDIR	image	miore	psnr		2026-11-29T07:04:52Z
-AutoDIR	image	miore	ssim		2026-11-29T07:04:52Z
-AutoDIR	image	miore	lpips		2026-11-29T07:04:52Z
-AutoDIR	image	miore	ms_ssim		2026-11-29T07:04:52Z
-AutoDIR	image	miore	lpips_vgg		2026-11-29T07:04:52Z
-AutoDIR	image	miore	dists		2026-11-29T07:04:52Z
-AutoDIR	image	miore	paq2piq		2026-11-29T07:04:52Z
-AutoDIR	image	miore	musiq		2026-11-29T07:04:52Z
-AutoDIR	image	miore	clipiqa		2026-11-29T07:04:52Z
-AutoDIR	image	miore	based4		2026-11-29T07:04:52Z
+AutoDIR	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	psnr	2026-11-29T07:14:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	ssim	2026-11-29T07:14:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	lpips	2026-11-29T07:14:14Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	ms_ssim	2026-12-01T15:10:39Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	lpips_vgg	2026-12-01T15:10:39Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	dists	2026-12-01T15:10:39Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	paq2piq	2026-12-01T15:10:39Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	musiq	2026-12-01T15:10:39Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	clipiqa	2026-12-01T15:10:39Z	2026-11-29T07:04:52Z
+AutoDIR	image	miore	based4	2026-12-01T16:14:41Z	2026-11-29T07:04:52Z
 BlurKernelSpace	image	gopro	psnr		2026-12-01T13:20:22Z
 BlurKernelSpace	image	gopro	ssim		2026-12-01T13:20:22Z
 BlurKernelSpace	image	gopro	lpips		2026-12-01T13:20:22Z
@@ -11112,12 +11112,12 @@ BlurKernelSpace	image	bsd2	based4	2026-12-01T13:46:13Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	dvd	psnr		2026-12-01T13:20:22Z
 BlurKernelSpace	image	dvd	ssim		2026-12-01T13:20:22Z
 BlurKernelSpace	image	dvd	lpips		2026-12-01T13:20:22Z
-BlurKernelSpace	image	dvd	ms_ssim		2026-12-01T13:20:22Z
-BlurKernelSpace	image	dvd	lpips_vgg		2026-12-01T13:20:22Z
-BlurKernelSpace	image	dvd	dists		2026-12-01T13:20:22Z
-BlurKernelSpace	image	dvd	paq2piq		2026-12-01T13:20:22Z
-BlurKernelSpace	image	dvd	musiq		2026-12-01T13:20:22Z
-BlurKernelSpace	image	dvd	clipiqa		2026-12-01T13:20:22Z
+BlurKernelSpace	image	dvd	ms_ssim	2026-12-01T15:00:21Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	dvd	lpips_vgg	2026-12-01T15:00:21Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	dvd	dists	2026-12-01T15:00:21Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	dvd	paq2piq	2026-12-01T15:00:21Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	dvd	musiq	2026-12-01T15:00:21Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	dvd	clipiqa	2026-12-01T15:00:21Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	dvd	based4	2026-12-01T13:52:07Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	realblur_j	psnr		2026-12-01T13:20:22Z
 BlurKernelSpace	image	realblur_j	ssim		2026-12-01T13:20:22Z
@@ -11148,17 +11148,17 @@ BlurKernelSpace	image	gsblur	dists	2026-12-01T14:41:17Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	gsblur	paq2piq	2026-12-01T14:41:17Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	gsblur	musiq	2026-12-01T14:41:17Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	gsblur	clipiqa	2026-12-01T14:41:17Z	2026-12-01T13:20:22Z
-BlurKernelSpace	image	gsblur	based4		2026-12-01T13:20:22Z
+BlurKernelSpace	image	gsblur	based4	2026-12-01T15:36:52Z	2026-12-01T13:20:22Z
 BlurKernelSpace	image	miore	psnr		2026-12-01T13:20:22Z
 BlurKernelSpace	image	miore	ssim		2026-12-01T13:20:22Z
 BlurKernelSpace	image	miore	lpips		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	ms_ssim		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	lpips_vgg		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	dists		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	paq2piq		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	musiq		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	clipiqa		2026-12-01T13:20:22Z
-BlurKernelSpace	image	miore	based4		2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	ms_ssim	2026-12-01T15:07:47Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	lpips_vgg	2026-12-01T15:07:47Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	dists	2026-12-01T15:07:47Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	paq2piq	2026-12-01T15:07:47Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	musiq	2026-12-01T15:07:47Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	clipiqa	2026-12-01T15:07:47Z	2026-12-01T13:20:22Z
+BlurKernelSpace	image	miore	based4	2026-12-01T16:10:58Z	2026-12-01T13:20:22Z
 DeMoE@AIOBlur	image	gopro	psnr	2026-11-28T17:10:56Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gopro	ssim	2026-11-28T17:10:56Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gopro	lpips	2026-11-28T17:10:56Z	2026-11-28T17:10:56Z
@@ -11192,12 +11192,12 @@ DeMoE@AIOBlur	image	bsd2	based4	2026-12-01T13:46:14Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	dvd	psnr	2026-11-28T17:22:17Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	dvd	ssim	2026-11-28T17:22:17Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	dvd	lpips	2026-11-28T17:22:17Z	2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	dvd	ms_ssim		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	dvd	lpips_vgg		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	dvd	dists		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	dvd	paq2piq		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	dvd	musiq		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	dvd	clipiqa		2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	dvd	ms_ssim	2026-12-01T15:00:39Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	dvd	lpips_vgg	2026-12-01T15:00:39Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	dvd	dists	2026-12-01T15:00:39Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	dvd	paq2piq	2026-12-01T15:00:39Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	dvd	musiq	2026-12-01T15:00:39Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	dvd	clipiqa	2026-12-01T15:00:39Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	dvd	based4	2026-12-01T13:52:10Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	realblur_j	psnr	2026-12-01T13:33:21Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	realblur_j	ssim	2026-12-01T13:33:21Z	2026-11-28T17:10:56Z
@@ -11219,26 +11219,26 @@ DeMoE@AIOBlur	image	realblur_r	paq2piq	2026-12-01T14:13:56Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	realblur_r	musiq	2026-12-01T14:13:56Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	realblur_r	clipiqa	2026-12-01T14:13:56Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	gsblur	psnr		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	gsblur	ssim		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	gsblur	lpips		2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	gsblur	psnr	2026-11-28T17:32:28Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	gsblur	ssim	2026-11-28T17:32:28Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	gsblur	lpips	2026-11-28T17:32:28Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-28T17:10:56Z
 DeMoE@AIOBlur	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	gsblur	based4		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	psnr		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	ssim		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	lpips		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	ms_ssim		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	lpips_vgg		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	dists		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	paq2piq		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	musiq		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	clipiqa		2026-11-28T17:10:56Z
-DeMoE@AIOBlur	image	miore	based4		2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	psnr	2026-11-28T17:35:49Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	ssim	2026-11-28T17:35:49Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	lpips	2026-11-28T17:35:49Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	ms_ssim	2026-12-01T15:10:41Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	lpips_vgg	2026-12-01T15:10:41Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	dists	2026-12-01T15:10:41Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	paq2piq	2026-12-01T15:10:41Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	musiq	2026-12-01T15:10:41Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	clipiqa	2026-12-01T15:10:41Z	2026-11-28T17:10:56Z
+DeMoE@AIOBlur	image	miore	based4	2026-12-01T16:14:42Z	2026-11-28T17:10:56Z
 DeMoE-synthGM@AIOBlur	image	gopro	psnr	2026-11-28T17:33:41Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gopro	ssim	2026-11-28T17:33:41Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gopro	lpips	2026-11-28T17:33:41Z	2026-11-28T17:33:41Z
@@ -11272,12 +11272,12 @@ DeMoE-synthGM@AIOBlur	image	bsd2	based4	2026-12-01T13:46:14Z	2026-11-28T17:33:41
 DeMoE-synthGM@AIOBlur	image	dvd	psnr	2026-11-28T17:37:52Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	dvd	ssim	2026-11-28T17:37:52Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	dvd	lpips	2026-11-28T17:37:52Z	2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	dvd	ms_ssim		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	dvd	lpips_vgg		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	dvd	dists		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	dvd	paq2piq		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	dvd	musiq		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	dvd	clipiqa		2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	dvd	ms_ssim	2026-12-01T15:00:30Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	dvd	lpips_vgg	2026-12-01T15:00:30Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	dvd	dists	2026-12-01T15:00:30Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	dvd	paq2piq	2026-12-01T15:00:30Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	dvd	musiq	2026-12-01T15:00:30Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	dvd	clipiqa	2026-12-01T15:00:30Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	dvd	based4	2026-12-01T13:52:08Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	realblur_j	psnr	2026-12-01T13:27:36Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	realblur_j	ssim	2026-12-01T13:27:36Z	2026-11-28T17:33:41Z
@@ -11299,186 +11299,186 @@ DeMoE-synthGM@AIOBlur	image	realblur_r	paq2piq	2026-12-01T14:13:56Z	2026-11-28T1
 DeMoE-synthGM@AIOBlur	image	realblur_r	musiq	2026-12-01T14:13:56Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	realblur_r	clipiqa	2026-12-01T14:13:56Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	gsblur	psnr		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	gsblur	ssim		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	gsblur	lpips		2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	gsblur	psnr	2026-11-28T17:43:58Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	gsblur	ssim	2026-11-28T17:43:58Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	gsblur	lpips	2026-11-28T17:43:58Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-28T17:33:41Z
 DeMoE-synthGM@AIOBlur	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	gsblur	based4		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	psnr		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	ssim		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	lpips		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	ms_ssim		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	lpips_vgg		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	dists		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	paq2piq		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	musiq		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	clipiqa		2026-11-28T17:33:41Z
-DeMoE-synthGM@AIOBlur	image	miore	based4		2026-11-28T17:33:41Z
-DeblurDiff@DeblurDiffMix	image	gopro	psnr		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	lpips		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	ms_ssim	2026-12-01T13:31:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	lpips_vgg	2026-12-01T13:31:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	dists	2026-12-01T13:31:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	paq2piq	2026-12-01T13:31:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	musiq	2026-12-01T13:31:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	clipiqa	2026-12-01T13:31:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gopro	based4	2026-12-01T13:20:26Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	psnr		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	lpips		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	ms_ssim	2026-12-01T14:21:19Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	lpips_vgg	2026-12-01T14:21:19Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	dists	2026-12-01T14:21:19Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	paq2piq	2026-12-01T14:21:19Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	musiq	2026-12-01T14:21:19Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	clipiqa	2026-12-01T14:21:19Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	reds_val	based4	2026-12-01T13:39:04Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	psnr		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	lpips		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	ms_ssim	2026-12-01T14:44:00Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	lpips_vgg	2026-12-01T14:44:00Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	dists	2026-12-01T14:44:00Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	paq2piq	2026-12-01T14:44:00Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	musiq	2026-12-01T14:44:00Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	clipiqa	2026-12-01T14:44:00Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	bsd2	based4	2026-12-01T13:45:56Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	psnr		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	lpips		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	ms_ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	lpips_vgg		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	dists		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	paq2piq		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	musiq		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	clipiqa		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	dvd	based4	2026-12-01T13:51:34Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	psnr	2026-12-01T13:39:03Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	ssim	2026-12-01T13:39:03Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	lpips	2026-11-29T14:50:02Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	ms_ssim	2026-12-01T13:45:48Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	lpips_vgg	2026-12-01T13:45:48Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	dists	2026-12-01T13:45:48Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	paq2piq	2026-12-01T13:45:48Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	musiq	2026-12-01T13:45:48Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	clipiqa	2026-12-01T13:45:48Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_j	based4	2026-12-01T14:31:26Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	psnr	2026-12-01T13:41:53Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	ssim	2026-12-01T13:41:53Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	lpips	2026-11-29T14:58:39Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	ms_ssim	2026-12-01T14:13:57Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	lpips_vgg	2026-12-01T14:13:57Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	dists	2026-12-01T14:13:57Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	psnr		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	lpips		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	gsblur	based4		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	psnr		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	lpips		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	ms_ssim		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	lpips_vgg		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	dists		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	paq2piq		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	musiq		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	clipiqa		2026-11-29T14:50:02Z
-DeblurDiff@DeblurDiffMix	image	miore	based4		2026-11-29T14:50:02Z
-Diff-Plugin	image	gopro	psnr	2026-11-29T04:54:15Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	ssim	2026-11-29T04:54:15Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	lpips	2026-11-29T04:54:15Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	ms_ssim	2026-12-01T13:31:41Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	lpips_vgg	2026-12-01T13:31:41Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	dists	2026-12-01T13:31:41Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	paq2piq	2026-12-01T13:31:41Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	musiq	2026-12-01T13:31:41Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	clipiqa	2026-12-01T13:31:41Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gopro	based4	2026-12-01T13:20:30Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	psnr	2026-11-29T16:31:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	ssim	2026-11-29T16:31:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	lpips	2026-11-29T16:31:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	ms_ssim	2026-12-01T14:22:27Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	lpips_vgg	2026-12-01T14:22:27Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	dists	2026-12-01T14:22:27Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	paq2piq	2026-12-01T14:22:27Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	musiq	2026-12-01T14:22:27Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	clipiqa	2026-12-01T14:22:27Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	reds_val	based4	2026-12-01T13:39:44Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	psnr	2026-11-29T04:32:08Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	ssim	2026-11-29T04:32:08Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	lpips	2026-11-29T04:32:08Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	ms_ssim	2026-12-01T14:44:11Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	lpips_vgg	2026-12-01T14:44:11Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	dists	2026-12-01T14:44:11Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	paq2piq	2026-12-01T14:44:11Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	musiq	2026-12-01T14:44:11Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	clipiqa	2026-12-01T14:44:11Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	bsd2	based4	2026-12-01T13:46:16Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	psnr	2026-11-29T04:45:00Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	ssim	2026-11-29T04:45:00Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	lpips	2026-11-29T04:45:00Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	ms_ssim		2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	lpips_vgg		2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	dists		2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	paq2piq		2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	musiq		2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	clipiqa		2026-11-29T03:12:47Z
-Diff-Plugin	image	dvd	based4	2026-12-01T13:52:13Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	psnr	2026-12-01T13:50:25Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	ssim	2026-12-01T13:50:25Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	lpips	2026-11-29T03:12:47Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	ms_ssim	2026-12-01T13:45:48Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	lpips_vgg	2026-12-01T13:45:48Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	dists	2026-12-01T13:45:48Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	paq2piq	2026-12-01T13:45:48Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	musiq	2026-12-01T13:45:48Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	clipiqa	2026-12-01T13:45:48Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_j	based4	2026-12-01T14:31:26Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	psnr	2026-12-01T13:53:15Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	ssim	2026-12-01T13:53:15Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	lpips	2026-11-29T03:25:50Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	ms_ssim	2026-12-01T14:13:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	lpips_vgg	2026-12-01T14:13:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	dists	2026-12-01T14:13:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	psnr		2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	ssim		2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	lpips		2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-29T03:12:47Z
-Diff-Plugin	image	gsblur	based4		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	psnr		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	ssim		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	lpips		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	ms_ssim		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	lpips_vgg		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	dists		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	paq2piq		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	musiq		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	clipiqa		2026-11-29T03:12:47Z
-Diff-Plugin	image	miore	based4		2026-11-29T03:12:47Z
+DeMoE-synthGM@AIOBlur	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	psnr	2026-11-28T17:46:14Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	ssim	2026-11-28T17:46:14Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	lpips	2026-11-28T17:46:14Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	ms_ssim	2026-12-01T15:10:40Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	lpips_vgg	2026-12-01T15:10:40Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	dists	2026-12-01T15:10:40Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	paq2piq	2026-12-01T15:10:40Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	musiq	2026-12-01T15:10:40Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	clipiqa	2026-12-01T15:10:40Z	2026-11-28T17:33:41Z
+DeMoE-synthGM@AIOBlur	image	miore	based4	2026-12-01T16:14:41Z	2026-11-28T17:33:41Z
+DeblurDiff@DeblurDiffMix	image	gopro	psnr	2026-12-01T18:05:52Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	ssim	2026-12-01T18:05:52Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	lpips	2026-12-01T18:05:52Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	ms_ssim	2026-12-02T01:10:08Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	lpips_vgg	2026-12-02T01:10:08Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	dists	2026-12-02T01:10:08Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	paq2piq	2026-12-02T01:10:08Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	musiq	2026-12-02T01:10:08Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	clipiqa	2026-12-02T01:10:08Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gopro	based4	2026-12-02T01:09:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	psnr	2026-12-01T22:56:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	ssim	2026-12-01T22:56:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	lpips	2026-12-01T22:56:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	ms_ssim	2026-12-02T01:22:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	lpips_vgg	2026-12-02T01:22:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	dists	2026-12-02T01:22:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	paq2piq	2026-12-02T01:22:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	musiq	2026-12-02T01:22:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	clipiqa	2026-12-02T01:22:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	reds_val	based4	2026-12-02T01:14:10Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	psnr	2026-12-01T18:44:24Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	ssim	2026-12-01T18:44:24Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	lpips	2026-12-01T18:44:24Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	ms_ssim	2026-12-02T01:27:31Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	lpips_vgg	2026-12-02T01:27:31Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	dists	2026-12-02T01:27:31Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	paq2piq	2026-12-02T01:27:31Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	musiq	2026-12-02T01:27:31Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	clipiqa	2026-12-02T01:27:31Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	bsd2	based4	2026-12-02T01:15:33Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	psnr	2026-12-01T17:22:07Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	ssim	2026-12-01T17:22:07Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	lpips	2026-12-01T17:22:07Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	ms_ssim	2026-12-02T01:28:55Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	lpips_vgg	2026-12-02T01:28:55Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	dists	2026-12-02T01:28:55Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	paq2piq	2026-12-02T01:28:55Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	musiq	2026-12-02T01:28:55Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	clipiqa	2026-12-02T01:28:55Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	dvd	based4	2026-12-02T01:15:58Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	psnr	2026-12-01T13:39:03Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	ssim	2026-12-01T13:39:03Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	lpips	2026-11-29T14:50:02Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	ms_ssim	2026-12-01T13:45:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	lpips_vgg	2026-12-01T13:45:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	dists	2026-12-01T13:45:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	paq2piq	2026-12-01T13:45:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	musiq	2026-12-01T13:45:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	clipiqa	2026-12-01T13:45:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_j	based4	2026-12-01T14:31:26Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	psnr	2026-12-01T13:41:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	ssim	2026-12-01T13:41:53Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	lpips	2026-11-29T14:58:39Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	ms_ssim	2026-12-01T14:13:57Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	lpips_vgg	2026-12-01T14:13:57Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	dists	2026-12-01T14:13:57Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	psnr	2026-11-29T07:14:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	ssim	2026-11-29T07:14:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	lpips	2026-11-29T07:14:48Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	psnr	2026-11-29T10:59:13Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	ssim	2026-11-29T10:59:13Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	lpips	2026-11-29T10:59:13Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	ms_ssim	2026-12-01T15:10:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	lpips_vgg	2026-12-01T15:10:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	dists	2026-12-01T15:10:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	paq2piq	2026-12-01T15:10:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	musiq	2026-12-01T15:10:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	clipiqa	2026-12-01T15:10:41Z	2026-11-29T07:14:48Z
+DeblurDiff@DeblurDiffMix	image	miore	based4	2026-12-01T16:14:42Z	2026-11-29T07:14:48Z
+Diff-Plugin	image	gopro	psnr	2026-11-29T04:54:15Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	ssim	2026-11-29T04:54:15Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	lpips	2026-11-29T04:54:15Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	ms_ssim	2026-12-01T13:31:41Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	lpips_vgg	2026-12-01T13:31:41Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	dists	2026-12-01T13:31:41Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	paq2piq	2026-12-01T13:31:41Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	musiq	2026-12-01T13:31:41Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	clipiqa	2026-12-01T13:31:41Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gopro	based4	2026-12-01T13:20:30Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	psnr	2026-11-29T16:31:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	ssim	2026-11-29T16:31:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	lpips	2026-11-29T16:31:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	ms_ssim	2026-12-01T14:22:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	lpips_vgg	2026-12-01T14:22:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	dists	2026-12-01T14:22:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	paq2piq	2026-12-01T14:22:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	musiq	2026-12-01T14:22:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	clipiqa	2026-12-01T14:22:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	reds_val	based4	2026-12-01T13:39:44Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	psnr	2026-11-29T04:32:08Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	ssim	2026-11-29T04:32:08Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	lpips	2026-11-29T04:32:08Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	ms_ssim	2026-12-01T14:44:11Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	lpips_vgg	2026-12-01T14:44:11Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	dists	2026-12-01T14:44:11Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	paq2piq	2026-12-01T14:44:11Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	musiq	2026-12-01T14:44:11Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	clipiqa	2026-12-01T14:44:11Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	bsd2	based4	2026-12-01T13:46:16Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	psnr	2026-11-29T04:45:00Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	ssim	2026-11-29T04:45:00Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	lpips	2026-11-29T04:45:00Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	ms_ssim	2026-12-01T15:01:04Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	lpips_vgg	2026-12-01T15:01:04Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	dists	2026-12-01T15:01:04Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	paq2piq	2026-12-01T15:01:04Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	musiq	2026-12-01T15:01:04Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	clipiqa	2026-12-01T15:01:04Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	dvd	based4	2026-12-01T13:52:13Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	psnr	2026-12-01T13:50:25Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	ssim	2026-12-01T13:50:25Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	lpips	2026-11-29T03:12:47Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	ms_ssim	2026-12-01T13:45:48Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	lpips_vgg	2026-12-01T13:45:48Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	dists	2026-12-01T13:45:48Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	paq2piq	2026-12-01T13:45:48Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	musiq	2026-12-01T13:45:48Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	clipiqa	2026-12-01T13:45:48Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_j	based4	2026-12-01T14:31:26Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	psnr	2026-12-01T13:53:15Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	ssim	2026-12-01T13:53:15Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	lpips	2026-11-29T03:25:50Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	ms_ssim	2026-12-01T14:13:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	lpips_vgg	2026-12-01T14:13:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	dists	2026-12-01T14:13:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	psnr	2026-11-29T02:22:52Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	ssim	2026-11-29T02:22:52Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	lpips	2026-11-29T02:22:52Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	psnr	2026-11-29T04:59:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	ssim	2026-11-29T04:59:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	lpips	2026-11-29T04:59:27Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	ms_ssim	2026-12-01T15:10:42Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	lpips_vgg	2026-12-01T15:10:42Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	dists	2026-12-01T15:10:42Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	paq2piq	2026-12-01T15:10:42Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	musiq	2026-12-01T15:10:42Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	clipiqa	2026-12-01T15:10:42Z	2026-11-29T02:22:52Z
+Diff-Plugin	image	miore	based4	2026-12-01T16:14:43Z	2026-11-29T02:22:52Z
 LoFormer-L_tiled@UniMotionDeblur	image	gopro	psnr	2026-11-28T20:20:58Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gopro	ssim	2026-11-28T20:20:58Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gopro	lpips	2026-11-28T20:20:58Z	2026-11-28T20:20:58Z
@@ -11512,12 +11512,12 @@ LoFormer-L_tiled@UniMotionDeblur	image	bsd2	based4	2026-12-01T13:46:18Z	2026-11-
 LoFormer-L_tiled@UniMotionDeblur	image	dvd	psnr	2026-11-28T20:23:21Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	dvd	ssim	2026-11-28T20:23:21Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	dvd	lpips	2026-11-28T20:23:21Z	2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	dvd	ms_ssim		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	dvd	lpips_vgg		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	dvd	dists		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	dvd	paq2piq		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	dvd	musiq		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	dvd	clipiqa		2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	dvd	ms_ssim	2026-12-01T15:01:31Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	dvd	lpips_vgg	2026-12-01T15:01:31Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	dvd	dists	2026-12-01T15:01:31Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	dvd	paq2piq	2026-12-01T15:01:31Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	dvd	musiq	2026-12-01T15:01:31Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	dvd	clipiqa	2026-12-01T15:01:31Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	dvd	based4	2026-12-01T13:52:17Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	realblur_j	psnr	2026-12-01T14:07:19Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	realblur_j	ssim	2026-12-01T14:07:19Z	2026-11-28T20:20:58Z
@@ -11539,26 +11539,26 @@ LoFormer-L_tiled@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2
 LoFormer-L_tiled@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	gsblur	psnr		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	gsblur	ssim		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	gsblur	lpips		2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	gsblur	psnr	2026-11-28T20:28:58Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	gsblur	ssim	2026-11-28T20:28:58Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	gsblur	lpips	2026-11-28T20:28:58Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T20:20:58Z
 LoFormer-L_tiled@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	gsblur	based4		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	psnr		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	ssim		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	lpips		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	dists		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	paq2piq		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	musiq		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	clipiqa		2026-11-28T20:20:58Z
-LoFormer-L_tiled@UniMotionDeblur	image	miore	based4		2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	psnr	2026-11-28T20:38:24Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	ssim	2026-11-28T20:38:24Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	lpips	2026-11-28T20:38:24Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:44Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:44Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:44Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:44Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:44Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:44Z	2026-11-28T20:20:58Z
+LoFormer-L_tiled@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:44Z	2026-11-28T20:20:58Z
 NAFNet+ORNet	image	gopro	psnr	2026-11-28T17:44:01Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gopro	ssim	2026-11-28T17:44:01Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gopro	lpips	2026-11-28T17:44:01Z	2026-11-28T17:44:01Z
@@ -11619,106 +11619,106 @@ NAFNet+ORNet	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T17:44:01Z
-NAFNet+ORNet	image	gsblur	psnr		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	gsblur	ssim		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	gsblur	lpips		2026-11-28T17:44:01Z
+NAFNet+ORNet	image	gsblur	psnr	2026-11-28T17:55:28Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	gsblur	ssim	2026-11-28T17:55:28Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	gsblur	lpips	2026-11-28T17:55:28Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T17:44:01Z
 NAFNet+ORNet	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T17:44:01Z
-NAFNet+ORNet	image	gsblur	based4		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	psnr		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	ssim		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	lpips		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	ms_ssim		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	lpips_vgg		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	dists		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	paq2piq		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	musiq		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	clipiqa		2026-11-28T17:44:01Z
-NAFNet+ORNet	image	miore	based4		2026-11-28T17:44:01Z
-PromptFix@PromptFixData	image	gopro	psnr	2026-11-29T14:47:48Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	ssim	2026-11-29T14:47:48Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	lpips	2026-11-29T14:47:48Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	ms_ssim	2026-12-01T13:33:03Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	lpips_vgg	2026-12-01T13:33:03Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	dists	2026-12-01T13:33:03Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	paq2piq	2026-12-01T13:33:03Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	musiq	2026-12-01T13:33:03Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	clipiqa	2026-12-01T13:33:03Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gopro	based4	2026-12-01T13:20:43Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	psnr		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	ssim		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	lpips		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	ms_ssim	2026-12-01T14:20:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	lpips_vgg	2026-12-01T14:20:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	dists	2026-12-01T14:20:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	paq2piq	2026-12-01T14:20:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	musiq	2026-12-01T14:20:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	clipiqa	2026-12-01T14:20:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	reds_val	based4	2026-12-01T13:38:42Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	psnr		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	ssim		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	lpips		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	ms_ssim	2026-12-01T14:45:01Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	lpips_vgg	2026-12-01T14:45:01Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	dists	2026-12-01T14:45:01Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	paq2piq	2026-12-01T14:45:01Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	musiq	2026-12-01T14:45:01Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	clipiqa	2026-12-01T14:45:01Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	bsd2	based4	2026-12-01T13:46:04Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	psnr	2026-11-29T10:44:43Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	ssim	2026-11-29T10:44:43Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	lpips	2026-11-29T10:44:43Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	ms_ssim	2026-12-01T15:02:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	lpips_vgg	2026-12-01T15:02:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	dists	2026-12-01T15:02:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	paq2piq	2026-12-01T15:02:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	musiq	2026-12-01T15:02:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	clipiqa	2026-12-01T15:02:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	dvd	based4	2026-12-01T13:52:25Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	psnr	2026-12-01T14:40:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	ssim	2026-12-01T14:40:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	lpips	2026-11-29T05:18:27Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	ms_ssim	2026-12-01T13:45:50Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	lpips_vgg	2026-12-01T13:45:50Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	dists	2026-12-01T13:45:50Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	paq2piq	2026-12-01T13:45:50Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	musiq	2026-12-01T13:45:50Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	clipiqa	2026-12-01T13:45:50Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_j	based4	2026-12-01T14:31:27Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	psnr	2026-12-01T14:43:47Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	ssim	2026-12-01T14:43:47Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	lpips	2026-11-29T05:21:32Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	ms_ssim	2026-12-01T14:13:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	lpips_vgg	2026-12-01T14:13:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	dists	2026-12-01T14:13:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	psnr		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	ssim		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	lpips		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	gsblur	based4		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	psnr		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	ssim		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	lpips		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	ms_ssim		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	lpips_vgg		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	dists		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	paq2piq		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	musiq		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	clipiqa		2026-11-29T05:18:27Z
-PromptFix@PromptFixData	image	miore	based4		2026-11-29T05:18:27Z
+NAFNet+ORNet	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	psnr	2026-11-28T17:58:44Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	ssim	2026-11-28T17:58:44Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	lpips	2026-11-28T17:58:44Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	ms_ssim	2026-12-01T15:10:46Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	lpips_vgg	2026-12-01T15:10:46Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	dists	2026-12-01T15:10:46Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	paq2piq	2026-12-01T15:10:46Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	musiq	2026-12-01T15:10:46Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	clipiqa	2026-12-01T15:10:46Z	2026-11-28T17:44:01Z
+NAFNet+ORNet	image	miore	based4	2026-12-01T16:14:45Z	2026-11-28T17:44:01Z
+PromptFix@PromptFixData	image	gopro	psnr	2026-11-29T14:47:48Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	ssim	2026-11-29T14:47:48Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	lpips	2026-11-29T14:47:48Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	ms_ssim	2026-12-01T13:33:03Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	lpips_vgg	2026-12-01T13:33:03Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	dists	2026-12-01T13:33:03Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	paq2piq	2026-12-01T13:33:03Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	musiq	2026-12-01T13:33:03Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	clipiqa	2026-12-01T13:33:03Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gopro	based4	2026-12-01T13:20:43Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	psnr	2026-12-01T18:20:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	ssim	2026-12-01T18:20:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	lpips	2026-12-01T18:20:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	ms_ssim	2026-12-02T01:23:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	lpips_vgg	2026-12-02T01:23:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	dists	2026-12-02T01:23:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	paq2piq	2026-12-02T01:23:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	musiq	2026-12-02T01:23:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	clipiqa	2026-12-02T01:23:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	reds_val	based4	2026-12-02T01:14:13Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	psnr	2026-12-01T18:47:37Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	ssim	2026-12-01T18:47:37Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	lpips	2026-12-01T18:47:37Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	ms_ssim	2026-12-02T01:27:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	lpips_vgg	2026-12-02T01:27:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	dists	2026-12-02T01:27:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	paq2piq	2026-12-02T01:27:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	musiq	2026-12-02T01:27:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	clipiqa	2026-12-02T01:27:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	bsd2	based4	2026-12-02T01:15:34Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	psnr	2026-11-29T10:44:43Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	ssim	2026-11-29T10:44:43Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	lpips	2026-11-29T10:44:43Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	ms_ssim	2026-12-01T15:02:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	lpips_vgg	2026-12-01T15:02:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	dists	2026-12-01T15:02:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	paq2piq	2026-12-01T15:02:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	musiq	2026-12-01T15:02:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	clipiqa	2026-12-01T15:02:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	dvd	based4	2026-12-01T13:52:25Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	psnr	2026-12-01T14:40:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	ssim	2026-12-01T14:40:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	lpips	2026-11-29T05:18:27Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	ms_ssim	2026-12-01T13:45:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	lpips_vgg	2026-12-01T13:45:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	dists	2026-12-01T13:45:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	paq2piq	2026-12-01T13:45:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	musiq	2026-12-01T13:45:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	clipiqa	2026-12-01T13:45:50Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_j	based4	2026-12-01T14:31:27Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	psnr	2026-12-01T14:43:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	ssim	2026-12-01T14:43:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	lpips	2026-11-29T05:21:32Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	ms_ssim	2026-12-01T14:13:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	lpips_vgg	2026-12-01T14:13:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	dists	2026-12-01T14:13:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	psnr	2026-11-29T10:50:53Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	ssim	2026-11-29T10:50:53Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	lpips	2026-11-29T10:50:53Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	psnr	2026-11-29T04:15:55Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	ssim	2026-11-29T04:15:55Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	lpips	2026-11-29T04:15:55Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	ms_ssim	2026-12-01T15:10:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	lpips_vgg	2026-12-01T15:10:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	dists	2026-12-01T15:10:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	paq2piq	2026-12-01T15:10:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	musiq	2026-12-01T15:10:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	clipiqa	2026-12-01T15:10:47Z	2026-11-29T04:15:55Z
+PromptFix@PromptFixData	image	miore	based4	2026-12-01T16:14:46Z	2026-11-29T04:15:55Z
 PromptIR@UniMotionDeblur	image	gopro	psnr	2026-11-28T21:51:57Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gopro	ssim	2026-11-28T21:51:57Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gopro	lpips	2026-11-28T21:51:57Z	2026-11-28T21:51:57Z
@@ -11779,26 +11779,26 @@ PromptIR@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2026-11-2
 PromptIR@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	gsblur	psnr		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	gsblur	ssim		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	gsblur	lpips		2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	gsblur	psnr	2026-11-28T22:08:03Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	gsblur	ssim	2026-11-28T22:08:03Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	gsblur	lpips	2026-11-28T22:08:03Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T21:51:57Z
 PromptIR@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	gsblur	based4		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	psnr		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	ssim		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	lpips		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	dists		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	paq2piq		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	musiq		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	clipiqa		2026-11-28T21:51:57Z
-PromptIR@UniMotionDeblur	image	miore	based4		2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	psnr	2026-11-28T22:13:23Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	ssim	2026-11-28T22:13:23Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	lpips	2026-11-28T22:13:23Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:48Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:48Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:48Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:48Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:48Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:48Z	2026-11-28T21:51:57Z
+PromptIR@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:46Z	2026-11-28T21:51:57Z
 RealVDeblur@OmniBlur	video	gopro	psnr	2026-11-28T18:14:19Z	2026-11-28T18:07:26Z
 RealVDeblur@OmniBlur	video	gopro	ssim	2026-11-28T18:14:19Z	2026-11-28T18:07:26Z
 RealVDeblur@OmniBlur	video	gopro	lpips	2026-11-28T18:14:19Z	2026-11-28T18:07:26Z
@@ -11939,26 +11939,26 @@ UniDeblur-B-k3@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	202
 UniDeblur-B-k3@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	gsblur	psnr		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	gsblur	ssim		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	gsblur	lpips		2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	gsblur	psnr	2026-11-28T19:04:37Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	gsblur	ssim	2026-11-28T19:04:37Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	gsblur	lpips	2026-11-28T19:04:37Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T18:54:47Z
 UniDeblur-B-k3@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	gsblur	based4		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	psnr		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	ssim		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	lpips		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	dists		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	paq2piq		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	musiq		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	clipiqa		2026-11-28T18:54:47Z
-UniDeblur-B-k3@UniMotionDeblur	image	miore	based4		2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	psnr	2026-11-28T19:08:50Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	ssim	2026-11-28T19:08:50Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	lpips	2026-11-28T19:08:50Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:49Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:49Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:49Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:49Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:49Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:49Z	2026-11-28T18:54:47Z
+UniDeblur-B-k3@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:47Z	2026-11-28T18:54:47Z
 UniDeblur-B-k123@UniMotionDeblur	image	gopro	psnr	2026-11-28T19:24:22Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gopro	ssim	2026-11-28T19:24:22Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gopro	lpips	2026-11-28T19:24:22Z	2026-11-28T19:24:22Z
@@ -12019,26 +12019,26 @@ UniDeblur-B-k123@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2
 UniDeblur-B-k123@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	gsblur	psnr		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	gsblur	ssim		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	gsblur	lpips		2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	gsblur	psnr	2026-11-28T19:32:13Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	gsblur	ssim	2026-11-28T19:32:13Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	gsblur	lpips	2026-11-28T19:32:13Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T19:24:22Z
 UniDeblur-B-k123@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	gsblur	based4		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	psnr		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	ssim		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	lpips		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	dists		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	paq2piq		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	musiq		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	clipiqa		2026-11-28T19:24:22Z
-UniDeblur-B-k123@UniMotionDeblur	image	miore	based4		2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	psnr	2026-11-28T19:34:29Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	ssim	2026-11-28T19:34:29Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	lpips	2026-11-28T19:34:29Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:48Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:48Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:48Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:48Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:48Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:48Z	2026-11-28T19:24:22Z
+UniDeblur-B-k123@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:46Z	2026-11-28T19:24:22Z
 UniDeblur-L-k3@UniMotionDeblur	image	gopro	psnr	2026-11-28T20:43:57Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gopro	ssim	2026-11-28T20:43:57Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gopro	lpips	2026-11-28T20:43:57Z	2026-11-28T20:43:57Z
@@ -12099,26 +12099,26 @@ UniDeblur-L-k3@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:59Z	202
 UniDeblur-L-k3@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:59Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:59Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	gsblur	psnr		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	gsblur	ssim		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	gsblur	lpips		2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	gsblur	psnr	2026-11-28T20:51:30Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	gsblur	ssim	2026-11-28T20:51:30Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	gsblur	lpips	2026-11-28T20:51:30Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T20:43:57Z
 UniDeblur-L-k3@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	gsblur	based4		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	psnr		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	ssim		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	lpips		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	dists		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	paq2piq		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	musiq		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	clipiqa		2026-11-28T20:43:57Z
-UniDeblur-L-k3@UniMotionDeblur	image	miore	based4		2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	psnr	2026-11-28T21:02:59Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	ssim	2026-11-28T21:02:59Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	lpips	2026-11-28T21:02:59Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:50Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:50Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:50Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:50Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:50Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:50Z	2026-11-28T20:43:57Z
+UniDeblur-L-k3@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:47Z	2026-11-28T20:43:57Z
 UniDeblur-L-k123@UniMotionDeblur	image	gopro	psnr	2026-11-28T21:29:20Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gopro	ssim	2026-11-28T21:29:20Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gopro	lpips	2026-11-28T21:29:20Z	2026-11-28T21:29:02Z
@@ -12179,106 +12179,186 @@ UniDeblur-L-k123@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:59Z	2
 UniDeblur-L-k123@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:59Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:59Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	gsblur	psnr		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	gsblur	ssim		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	gsblur	lpips		2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	gsblur	psnr	2026-11-28T21:41:18Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	gsblur	ssim	2026-11-28T21:41:18Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	gsblur	lpips	2026-11-28T21:41:18Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T21:29:02Z
 UniDeblur-L-k123@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	gsblur	based4		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	psnr		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	ssim		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	lpips		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	dists		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	paq2piq		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	musiq		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	clipiqa		2026-11-28T21:29:02Z
-UniDeblur-L-k123@UniMotionDeblur	image	miore	based4		2026-11-28T21:29:02Z
-VarFormer	image	gopro	psnr	2026-11-28T22:15:34Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	ssim	2026-11-28T22:15:34Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	lpips	2026-11-28T22:15:34Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	ms_ssim	2026-12-01T13:34:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	lpips_vgg	2026-12-01T13:34:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	dists	2026-12-01T13:34:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	paq2piq	2026-12-01T13:34:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	musiq	2026-12-01T13:34:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	clipiqa	2026-12-01T13:34:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gopro	based4	2026-12-01T13:20:55Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	psnr	2026-11-28T22:29:38Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	ssim	2026-11-28T22:29:38Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	lpips	2026-11-28T22:29:38Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	ms_ssim	2026-12-01T14:24:53Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	lpips_vgg	2026-12-01T14:24:53Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	dists	2026-12-01T14:24:53Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	paq2piq	2026-12-01T14:24:53Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	musiq	2026-12-01T14:24:53Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	clipiqa	2026-12-01T14:24:53Z	2026-11-28T22:10:26Z
-VarFormer	image	reds_val	based4	2026-12-01T13:40:08Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	psnr	2026-11-28T22:27:24Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	ssim	2026-11-28T22:27:24Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	lpips	2026-11-28T22:27:24Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	ms_ssim	2026-12-01T14:45:45Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	lpips_vgg	2026-12-01T14:45:45Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	dists	2026-12-01T14:45:45Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	paq2piq	2026-12-01T14:45:45Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	musiq	2026-12-01T14:45:45Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	clipiqa	2026-12-01T14:45:45Z	2026-11-28T22:10:26Z
-VarFormer	image	bsd2	based4	2026-12-01T13:46:28Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	psnr	2026-11-28T22:10:26Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	ssim	2026-11-28T22:10:26Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	lpips	2026-11-28T22:10:26Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	ms_ssim	2026-12-01T15:03:38Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	lpips_vgg	2026-12-01T15:03:38Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	dists	2026-12-01T15:03:38Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	paq2piq	2026-12-01T15:03:38Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	musiq	2026-12-01T15:03:38Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	clipiqa	2026-12-01T15:03:38Z	2026-11-28T22:10:26Z
-VarFormer	image	dvd	based4	2026-12-01T13:52:37Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	psnr	2026-12-01T15:14:20Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	ssim	2026-12-01T15:14:20Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	lpips	2026-11-28T22:11:05Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	ms_ssim	2026-12-01T13:45:51Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	lpips_vgg	2026-12-01T13:45:51Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	dists	2026-12-01T13:45:51Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	paq2piq	2026-12-01T13:45:51Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	musiq	2026-12-01T13:45:51Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	clipiqa	2026-12-01T13:45:51Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_j	based4	2026-12-01T14:31:27Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	psnr	2026-12-01T15:17:07Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	ssim	2026-12-01T15:17:07Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	lpips	2026-11-28T22:12:56Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	ms_ssim	2026-12-01T14:13:59Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	lpips_vgg	2026-12-01T14:13:59Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	dists	2026-12-01T14:13:59Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	paq2piq	2026-12-01T14:13:59Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	musiq	2026-12-01T14:13:59Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	clipiqa	2026-12-01T14:13:59Z	2026-11-28T22:10:26Z
-VarFormer	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	psnr		2026-11-28T22:10:26Z
-VarFormer	image	gsblur	ssim		2026-11-28T22:10:26Z
-VarFormer	image	gsblur	lpips		2026-11-28T22:10:26Z
-VarFormer	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T22:10:26Z
-VarFormer	image	gsblur	based4		2026-11-28T22:10:26Z
-VarFormer	image	miore	psnr		2026-11-28T22:10:26Z
-VarFormer	image	miore	ssim		2026-11-28T22:10:26Z
-VarFormer	image	miore	lpips		2026-11-28T22:10:26Z
-VarFormer	image	miore	ms_ssim		2026-11-28T22:10:26Z
-VarFormer	image	miore	lpips_vgg		2026-11-28T22:10:26Z
-VarFormer	image	miore	dists		2026-11-28T22:10:26Z
-VarFormer	image	miore	paq2piq		2026-11-28T22:10:26Z
-VarFormer	image	miore	musiq		2026-11-28T22:10:26Z
-VarFormer	image	miore	clipiqa		2026-11-28T22:10:26Z
-VarFormer	image	miore	based4		2026-11-28T22:10:26Z
+UniDeblur-L-k123@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	psnr	2026-11-28T21:52:12Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	ssim	2026-11-28T21:52:12Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	lpips	2026-11-28T21:52:12Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:49Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:49Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:49Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:49Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:49Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:49Z	2026-11-28T21:29:02Z
+UniDeblur-L-k123@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:47Z	2026-11-28T21:29:02Z
+VarFormer	image	gopro	psnr	2026-11-28T22:15:34Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	ssim	2026-11-28T22:15:34Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	lpips	2026-11-28T22:15:34Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	ms_ssim	2026-12-01T13:34:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	lpips_vgg	2026-12-01T13:34:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	dists	2026-12-01T13:34:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	paq2piq	2026-12-01T13:34:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	musiq	2026-12-01T13:34:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	clipiqa	2026-12-01T13:34:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gopro	based4	2026-12-01T13:20:55Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	psnr	2026-11-28T22:29:38Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	ssim	2026-11-28T22:29:38Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	lpips	2026-11-28T22:29:38Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	ms_ssim	2026-12-01T14:24:53Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	lpips_vgg	2026-12-01T14:24:53Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	dists	2026-12-01T14:24:53Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	paq2piq	2026-12-01T14:24:53Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	musiq	2026-12-01T14:24:53Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	clipiqa	2026-12-01T14:24:53Z	2026-11-28T22:03:51Z
+VarFormer	image	reds_val	based4	2026-12-01T13:40:08Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	psnr	2026-11-28T22:27:24Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	ssim	2026-11-28T22:27:24Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	lpips	2026-11-28T22:27:24Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	ms_ssim	2026-12-01T14:45:45Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	lpips_vgg	2026-12-01T14:45:45Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	dists	2026-12-01T14:45:45Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	paq2piq	2026-12-01T14:45:45Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	musiq	2026-12-01T14:45:45Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	clipiqa	2026-12-01T14:45:45Z	2026-11-28T22:03:51Z
+VarFormer	image	bsd2	based4	2026-12-01T13:46:28Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	psnr	2026-11-28T22:10:26Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	ssim	2026-11-28T22:10:26Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	lpips	2026-11-28T22:10:26Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	ms_ssim	2026-12-01T15:03:38Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	lpips_vgg	2026-12-01T15:03:38Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	dists	2026-12-01T15:03:38Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	paq2piq	2026-12-01T15:03:38Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	musiq	2026-12-01T15:03:38Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	clipiqa	2026-12-01T15:03:38Z	2026-11-28T22:03:51Z
+VarFormer	image	dvd	based4	2026-12-01T13:52:37Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	psnr	2026-12-01T15:14:20Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	ssim	2026-12-01T15:14:20Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	lpips	2026-11-28T22:11:05Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	ms_ssim	2026-12-01T13:45:51Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	lpips_vgg	2026-12-01T13:45:51Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	dists	2026-12-01T13:45:51Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	paq2piq	2026-12-01T13:45:51Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	musiq	2026-12-01T13:45:51Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	clipiqa	2026-12-01T13:45:51Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_j	based4	2026-12-01T14:31:27Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	psnr	2026-12-01T15:17:07Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	ssim	2026-12-01T15:17:07Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	lpips	2026-11-28T22:12:56Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	ms_ssim	2026-12-01T14:13:59Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	lpips_vgg	2026-12-01T14:13:59Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	dists	2026-12-01T14:13:59Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	paq2piq	2026-12-01T14:13:59Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	musiq	2026-12-01T14:13:59Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	clipiqa	2026-12-01T14:13:59Z	2026-11-28T22:03:51Z
+VarFormer	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	psnr	2026-11-28T22:12:44Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	ssim	2026-11-28T22:12:44Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	lpips	2026-11-28T22:12:44Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	ms_ssim	2026-12-01T14:41:25Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	lpips_vgg	2026-12-01T14:41:25Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	dists	2026-12-01T14:41:25Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	paq2piq	2026-12-01T14:41:25Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	musiq	2026-12-01T14:41:25Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	clipiqa	2026-12-01T14:41:25Z	2026-11-28T22:03:51Z
+VarFormer	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	psnr	2026-11-28T22:03:51Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	ssim	2026-11-28T22:03:51Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	lpips	2026-11-28T22:03:51Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	ms_ssim	2026-12-01T15:10:50Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	lpips_vgg	2026-12-01T15:10:50Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	dists	2026-12-01T15:10:50Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	paq2piq	2026-12-01T15:10:50Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	musiq	2026-12-01T15:10:50Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	clipiqa	2026-12-01T15:10:50Z	2026-11-28T22:03:51Z
+VarFormer	image	miore	based4	2026-12-01T16:14:48Z	2026-11-28T22:03:51Z
+BlurKernelSpace-wVAE	image	gopro	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	ms_ssim	2026-12-02T08:06:26Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	lpips_vgg	2026-12-02T08:06:26Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	dists	2026-12-02T08:06:26Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	paq2piq	2026-12-02T08:06:26Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	musiq	2026-12-02T08:06:26Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	clipiqa	2026-12-02T08:06:26Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gopro	based4	2026-12-02T08:07:02Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	ms_ssim	2026-12-02T08:07:27Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	lpips_vgg	2026-12-02T08:07:27Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	dists	2026-12-02T08:07:27Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	paq2piq	2026-12-02T08:07:27Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	musiq	2026-12-02T08:07:27Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	clipiqa	2026-12-02T08:07:27Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	reds_val	based4	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	ms_ssim	2026-12-02T11:51:29Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	lpips_vgg	2026-12-02T11:51:29Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	dists	2026-12-02T11:51:29Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	paq2piq	2026-12-02T11:51:29Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	musiq	2026-12-02T11:51:29Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	clipiqa	2026-12-02T11:51:29Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	bsd2	based4	2026-12-02T11:53:09Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	ms_ssim	2026-12-02T08:08:00Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	lpips_vgg	2026-12-02T08:08:00Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	dists	2026-12-02T08:08:00Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	paq2piq	2026-12-02T08:08:00Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	musiq	2026-12-02T08:08:00Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	clipiqa	2026-12-02T08:08:00Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	dvd	based4	2026-12-02T08:09:38Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	ms_ssim	2026-12-02T08:07:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	lpips_vgg	2026-12-02T08:07:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	dists	2026-12-02T08:07:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	paq2piq	2026-12-02T08:07:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	musiq	2026-12-02T08:07:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	clipiqa	2026-12-02T08:07:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_j	based4	2026-12-02T08:10:40Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	ms_ssim	2026-12-02T08:07:41Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	lpips_vgg	2026-12-02T08:07:41Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	dists	2026-12-02T08:07:41Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	paq2piq	2026-12-02T08:07:41Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	musiq	2026-12-02T08:07:41Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	clipiqa	2026-12-02T08:07:41Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	realblur_r	based4	2026-12-02T08:11:39Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	ms_ssim	2026-12-02T11:51:50Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	lpips_vgg	2026-12-02T11:51:50Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	dists	2026-12-02T11:51:50Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	paq2piq	2026-12-02T11:51:50Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	musiq	2026-12-02T11:51:50Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	clipiqa	2026-12-02T11:51:50Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	gsblur	based4	2026-12-02T11:56:06Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	psnr		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	ssim		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	lpips		2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	ms_ssim	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	lpips_vgg	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	dists	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	paq2piq	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	musiq	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	clipiqa	2026-12-02T08:08:44Z	2026-12-02T08:06:26Z
+BlurKernelSpace-wVAE	image	miore	based4	2026-12-02T08:13:18Z	2026-12-02T08:06:26Z
 ALGNet@RealBlur	image	gopro	psnr	2026-11-21T13:18:28Z	2026-11-21T12:50:37Z
 ALGNet@RealBlur	image	gopro	ssim	2026-11-21T13:18:28Z	2026-11-21T12:50:37Z
 ALGNet@RealBlur	image	gopro	lpips	2026-11-21T13:18:28Z	2026-11-21T12:50:37Z
@@ -12512,12 +12592,12 @@ BioIR@UniMotionDeblur	image	bsd2	based4	2026-12-01T13:46:13Z	2026-11-28T19:40:47
 BioIR@UniMotionDeblur	image	dvd	psnr	2026-11-28T19:47:08Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	dvd	ssim	2026-11-28T19:47:08Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	dvd	lpips	2026-11-28T19:47:08Z	2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	dvd	ms_ssim		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	dvd	lpips_vgg		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	dvd	dists		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	dvd	paq2piq		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	dvd	musiq		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	dvd	clipiqa		2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	dvd	ms_ssim	2026-12-01T15:00:20Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	dvd	lpips_vgg	2026-12-01T15:00:20Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	dvd	dists	2026-12-01T15:00:20Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	dvd	paq2piq	2026-12-01T15:00:20Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	dvd	musiq	2026-12-01T15:00:20Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	dvd	clipiqa	2026-12-01T15:00:20Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	dvd	based4	2026-12-01T13:52:06Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	realblur_j	psnr	2026-12-01T13:21:56Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	realblur_j	ssim	2026-12-01T13:21:56Z	2026-11-28T19:40:47Z
@@ -12539,26 +12619,106 @@ BioIR@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:56Z	2026-11-28T1
 BioIR@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:56Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:56Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	gsblur	psnr		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	gsblur	ssim		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	gsblur	lpips		2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	gsblur	psnr	2026-11-28T19:45:09Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	gsblur	ssim	2026-11-28T19:45:09Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	gsblur	lpips	2026-11-28T19:45:09Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-28T19:40:47Z
 BioIR@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	gsblur	based4		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	psnr		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	ssim		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	lpips		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	dists		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	paq2piq		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	musiq		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	clipiqa		2026-11-28T19:40:47Z
-BioIR@UniMotionDeblur	image	miore	based4		2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	psnr	2026-11-28T19:56:27Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	ssim	2026-11-28T19:56:27Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	lpips	2026-11-28T19:56:27Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:40Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:40Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:40Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:40Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:40Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:40Z	2026-11-28T19:40:47Z
+BioIR@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:41Z	2026-11-28T19:40:47Z
+BlurKernelSpace@REDS	image	gopro	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	ms_ssim	2026-12-02T01:09:49Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	lpips_vgg	2026-12-02T01:09:49Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	dists	2026-12-02T01:09:49Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	paq2piq	2026-12-02T01:09:49Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	musiq	2026-12-02T01:09:49Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	clipiqa	2026-12-02T01:09:49Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gopro	based4	2026-12-02T01:09:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	ms_ssim	2026-12-02T01:22:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	lpips_vgg	2026-12-02T01:22:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	dists	2026-12-02T01:22:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	paq2piq	2026-12-02T01:22:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	musiq	2026-12-02T01:22:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	clipiqa	2026-12-02T01:22:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	reds_val	based4	2026-12-02T01:14:08Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	ms_ssim	2026-12-02T08:07:52Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	lpips_vgg	2026-12-02T08:07:52Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	dists	2026-12-02T08:07:52Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	paq2piq	2026-12-02T08:07:52Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	musiq	2026-12-02T08:07:52Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	clipiqa	2026-12-02T08:07:52Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	bsd2	based4	2026-12-02T08:09:28Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	ms_ssim	2026-12-02T01:28:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	lpips_vgg	2026-12-02T01:28:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	dists	2026-12-02T01:28:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	paq2piq	2026-12-02T01:28:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	musiq	2026-12-02T01:28:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	clipiqa	2026-12-02T01:28:30Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	dvd	based4	2026-12-02T01:15:55Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	ms_ssim	2026-12-02T08:07:06Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	lpips_vgg	2026-12-02T08:07:06Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	dists	2026-12-02T08:07:06Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	paq2piq	2026-12-02T08:07:06Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	musiq	2026-12-02T08:07:06Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	clipiqa	2026-12-02T08:07:06Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_j	based4	2026-12-02T08:10:40Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	ms_ssim	2026-12-02T08:07:42Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	lpips_vgg	2026-12-02T08:07:42Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	dists	2026-12-02T08:07:42Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	paq2piq	2026-12-02T08:07:42Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	musiq	2026-12-02T08:07:42Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	clipiqa	2026-12-02T08:07:42Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	realblur_r	based4	2026-12-02T08:11:39Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	ms_ssim	2026-12-02T08:08:25Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	lpips_vgg	2026-12-02T08:08:25Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	dists	2026-12-02T08:08:25Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	paq2piq	2026-12-02T08:08:25Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	musiq	2026-12-02T08:08:25Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	clipiqa	2026-12-02T08:08:25Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	gsblur	based4	2026-12-02T08:12:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	psnr		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	ssim		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	lpips		2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	ms_ssim	2026-12-02T08:08:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	lpips_vgg	2026-12-02T08:08:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	dists	2026-12-02T08:08:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	paq2piq	2026-12-02T08:08:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	musiq	2026-12-02T08:08:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	clipiqa	2026-12-02T08:08:45Z	2026-12-02T01:09:45Z
+BlurKernelSpace@REDS	image	miore	based4	2026-12-02T08:13:18Z	2026-12-02T01:09:45Z
 CATF@BSD1	video	gopro	psnr	2026-11-21T20:21:39Z	2026-11-21T20:21:39Z
 CATF@BSD1	video	gopro	ssim	2026-11-21T20:21:39Z	2026-11-21T20:21:39Z
 CATF@BSD1	video	gopro	lpips	2026-11-21T20:21:39Z	2026-11-21T20:21:39Z
@@ -13992,12 +14152,12 @@ DeepRFT@UniMotionDeblur	image	bsd2	based4	2026-12-01T13:46:15Z	2026-11-28T18:34:
 DeepRFT@UniMotionDeblur	image	dvd	psnr	2026-11-28T18:36:39Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	dvd	ssim	2026-11-28T18:36:39Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	dvd	lpips	2026-11-28T18:36:39Z	2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	dvd	ms_ssim		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	dvd	lpips_vgg		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	dvd	dists		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	dvd	paq2piq		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	dvd	musiq		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	dvd	clipiqa		2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	dvd	ms_ssim	2026-12-01T15:00:54Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	dvd	lpips_vgg	2026-12-01T15:00:54Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	dvd	dists	2026-12-01T15:00:54Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	dvd	paq2piq	2026-12-01T15:00:54Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	dvd	musiq	2026-12-01T15:00:54Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	dvd	clipiqa	2026-12-01T15:00:54Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	dvd	based4	2026-12-01T13:52:11Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	realblur_j	psnr	2026-12-01T13:44:43Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	realblur_j	ssim	2026-12-01T13:44:43Z	2026-11-28T18:34:06Z
@@ -14019,26 +14179,26 @@ DeepRFT@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-28
 DeepRFT@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	gsblur	psnr		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	gsblur	ssim		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	gsblur	lpips		2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	gsblur	psnr	2026-11-28T18:42:32Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	gsblur	ssim	2026-11-28T18:42:32Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	gsblur	lpips	2026-11-28T18:42:32Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:23Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:23Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:23Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:23Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:23Z	2026-11-28T18:34:06Z
 DeepRFT@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:23Z	2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	gsblur	based4		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	psnr		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	ssim		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	lpips		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	dists		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	paq2piq		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	musiq		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	clipiqa		2026-11-28T18:34:06Z
-DeepRFT@UniMotionDeblur	image	miore	based4		2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	psnr	2026-11-28T18:44:56Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	ssim	2026-11-28T18:44:56Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	lpips	2026-11-28T18:44:56Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:42Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:42Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:42Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:42Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:42Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:42Z	2026-11-28T18:34:06Z
+DeepRFT@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:42Z	2026-11-28T18:34:06Z
 ESTRNN@BSD2	video	gopro	psnr	2026-11-21T16:31:32Z	2026-11-21T16:31:32Z
 ESTRNN@BSD2	video	gopro	ssim	2026-11-21T16:31:32Z	2026-11-21T16:31:32Z
 ESTRNN@BSD2	video	gopro	lpips	2026-11-21T16:31:32Z	2026-11-21T16:31:32Z
@@ -14312,12 +14472,12 @@ EVSSM@UniMotionDeblur	image	bsd2	based4	2026-12-01T13:46:17Z	2026-11-28T21:05:37
 EVSSM@UniMotionDeblur	image	dvd	psnr	2026-11-28T21:07:32Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	dvd	ssim	2026-11-28T21:07:32Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	dvd	lpips	2026-11-28T21:07:32Z	2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	dvd	ms_ssim		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	dvd	lpips_vgg		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	dvd	dists		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	dvd	paq2piq		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	dvd	musiq		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	dvd	clipiqa		2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	dvd	ms_ssim	2026-12-01T15:01:12Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	dvd	lpips_vgg	2026-12-01T15:01:12Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	dvd	dists	2026-12-01T15:01:12Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	dvd	paq2piq	2026-12-01T15:01:12Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	dvd	musiq	2026-12-01T15:01:12Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	dvd	clipiqa	2026-12-01T15:01:12Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	dvd	based4	2026-12-01T13:52:14Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	realblur_j	psnr	2026-12-01T13:56:04Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	realblur_j	ssim	2026-12-01T13:56:04Z	2026-11-28T21:05:37Z
@@ -14339,26 +14499,26 @@ EVSSM@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-28T2
 EVSSM@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	gsblur	psnr		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	gsblur	ssim		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	gsblur	lpips		2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	gsblur	psnr	2026-11-28T21:15:29Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	gsblur	ssim	2026-11-28T21:15:29Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	gsblur	lpips	2026-11-28T21:15:29Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T21:05:37Z
 EVSSM@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	gsblur	based4		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	psnr		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	ssim		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	lpips		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	dists		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	paq2piq		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	musiq		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	clipiqa		2026-11-28T21:05:37Z
-EVSSM@UniMotionDeblur	image	miore	based4		2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	psnr	2026-11-28T21:25:32Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	ssim	2026-11-28T21:25:32Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	lpips	2026-11-28T21:25:32Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:43Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:43Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:43Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:43Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:43Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:43Z	2026-11-28T21:05:37Z
+EVSSM@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:43Z	2026-11-28T21:05:37Z
 F-MIMO+@RealBlurJ	image	gopro	psnr	2026-11-21T13:08:45Z	2026-11-21T11:20:51Z
 F-MIMO+@RealBlurJ	image	gopro	ssim	2026-11-21T13:08:45Z	2026-11-21T11:20:51Z
 F-MIMO+@RealBlurJ	image	gopro	lpips	2026-11-21T13:08:45Z	2026-11-21T11:20:51Z
@@ -16912,12 +17072,12 @@ LoFormer-L@UniMotionDeblur	image	bsd2	based4	2026-12-01T13:46:17Z	2026-11-28T19:
 LoFormer-L@UniMotionDeblur	image	dvd	psnr	2026-11-28T20:03:00Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	dvd	ssim	2026-11-28T20:03:00Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	dvd	lpips	2026-11-28T20:03:00Z	2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	dvd	ms_ssim		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	dvd	lpips_vgg		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	dvd	dists		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	dvd	paq2piq		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	dvd	musiq		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	dvd	clipiqa		2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	dvd	ms_ssim	2026-12-01T15:01:22Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	dvd	lpips_vgg	2026-12-01T15:01:22Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	dvd	dists	2026-12-01T15:01:22Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	dvd	paq2piq	2026-12-01T15:01:22Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	dvd	musiq	2026-12-01T15:01:22Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	dvd	clipiqa	2026-12-01T15:01:22Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	dvd	based4	2026-12-01T13:52:15Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	realblur_j	psnr	2026-12-01T14:01:43Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	realblur_j	ssim	2026-12-01T14:01:43Z	2026-11-28T19:57:41Z
@@ -16939,26 +17099,26 @@ LoFormer-L@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11
 LoFormer-L@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	gsblur	psnr		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	gsblur	ssim		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	gsblur	lpips		2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	gsblur	psnr	2026-11-28T20:09:49Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	gsblur	ssim	2026-11-28T20:09:49Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	gsblur	lpips	2026-11-28T20:09:49Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T19:57:41Z
 LoFormer-L@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	gsblur	based4		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	psnr		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	ssim		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	lpips		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	dists		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	paq2piq		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	musiq		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	clipiqa		2026-11-28T19:57:41Z
-LoFormer-L@UniMotionDeblur	image	miore	based4		2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:58Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	psnr	2026-11-28T20:15:44Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	ssim	2026-11-28T20:15:44Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	lpips	2026-11-28T20:15:44Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:43Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:43Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:43Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:43Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:43Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:43Z	2026-11-28T19:57:41Z
+LoFormer-L@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:43Z	2026-11-28T19:57:41Z
 MAXIM-3S@REDSjpeg	image	gopro	psnr	2026-11-23T19:46:10Z	2026-11-23T19:46:10Z
 MAXIM-3S@REDSjpeg	image	gopro	ssim	2026-11-23T19:46:10Z	2026-11-23T19:46:10Z
 MAXIM-3S@REDSjpeg	image	gopro	lpips	2026-11-23T19:46:10Z	2026-11-23T19:46:10Z
@@ -17232,12 +17392,12 @@ MIMO-UNet@UniMotionDeblur	image	bsd2	based4	2026-12-01T13:46:19Z	2026-11-28T18:1
 MIMO-UNet@UniMotionDeblur	image	dvd	psnr	2026-11-28T18:15:35Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	dvd	ssim	2026-11-28T18:15:35Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	dvd	lpips	2026-11-28T18:15:35Z	2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	dvd	ms_ssim		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	dvd	lpips_vgg		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	dvd	dists		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	dvd	paq2piq		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	dvd	musiq		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	dvd	clipiqa		2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	dvd	ms_ssim	2026-12-01T15:01:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	dvd	lpips_vgg	2026-12-01T15:01:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	dvd	dists	2026-12-01T15:01:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	dvd	paq2piq	2026-12-01T15:01:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	dvd	musiq	2026-12-01T15:01:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	dvd	clipiqa	2026-12-01T15:01:40Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	dvd	based4	2026-12-01T13:52:18Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	realblur_j	psnr	2026-12-01T14:12:56Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	realblur_j	ssim	2026-12-01T14:12:56Z	2026-11-28T18:11:57Z
@@ -17259,26 +17419,26 @@ MIMO-UNet@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:57Z	2026-11-
 MIMO-UNet@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:57Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:57Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:14Z	2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	gsblur	psnr		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	gsblur	ssim		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	gsblur	lpips		2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	gsblur	psnr	2026-11-28T18:20:04Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	gsblur	ssim	2026-11-28T18:20:04Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	gsblur	lpips	2026-11-28T18:20:04Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T18:11:57Z
 MIMO-UNet@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	gsblur	based4		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	psnr		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	ssim		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	lpips		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	dists		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	paq2piq		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	musiq		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	clipiqa		2026-11-28T18:11:57Z
-MIMO-UNet@UniMotionDeblur	image	miore	based4		2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	psnr	2026-11-28T18:23:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	ssim	2026-11-28T18:23:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	lpips	2026-11-28T18:23:40Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:44Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:44Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:44Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:44Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:44Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:44Z	2026-11-28T18:11:57Z
+MIMO-UNet@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:44Z	2026-11-28T18:11:57Z
 MIMO-UNetPlus@RealBlur	image	gopro	psnr	2026-11-21T22:22:16Z	2026-11-21T22:22:16Z
 MIMO-UNetPlus@RealBlur	image	gopro	ssim	2026-11-21T22:22:16Z	2026-11-21T22:22:16Z
 MIMO-UNetPlus@RealBlur	image	gopro	lpips	2026-11-21T22:22:16Z	2026-11-21T22:22:16Z
@@ -18779,26 +18939,26 @@ MoCE-IR@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2026-11-28
 MoCE-IR@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	gsblur	psnr		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	gsblur	ssim		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	gsblur	lpips		2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	gsblur	psnr	2026-11-28T19:16:28Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	gsblur	ssim	2026-11-28T19:16:28Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	gsblur	lpips	2026-11-28T19:16:28Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T19:02:22Z
 MoCE-IR@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	gsblur	based4		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	psnr		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	ssim		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	lpips		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	dists		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	paq2piq		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	musiq		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	clipiqa		2026-11-28T19:02:22Z
-MoCE-IR@UniMotionDeblur	image	miore	based4		2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	psnr	2026-11-28T19:18:54Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	ssim	2026-11-28T19:18:54Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	lpips	2026-11-28T19:18:54Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:45Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:45Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:45Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:45Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:45Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:45Z	2026-11-28T19:02:22Z
+MoCE-IR@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:44Z	2026-11-28T19:02:22Z
 NAFNet64_plain@REDSjpeg	image	gopro	psnr	2026-11-21T22:19:52Z	2026-11-21T22:19:52Z
 NAFNet64_plain@REDSjpeg	image	gopro	ssim	2026-11-21T22:19:52Z	2026-11-21T22:19:52Z
 NAFNet64_plain@REDSjpeg	image	gopro	lpips	2026-11-21T22:19:52Z	2026-11-21T22:19:52Z
@@ -18939,26 +19099,26 @@ NAFNet64_plain@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	202
 NAFNet64_plain@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	gsblur	psnr		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	gsblur	ssim		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	gsblur	lpips		2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	gsblur	psnr	2026-11-28T18:32:07Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	gsblur	ssim	2026-11-28T18:32:07Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	gsblur	lpips	2026-11-28T18:32:07Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T18:22:11Z
 NAFNet64_plain@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	gsblur	based4		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	psnr		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	ssim		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	lpips		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	dists		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	paq2piq		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	musiq		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	clipiqa		2026-11-28T18:22:11Z
-NAFNet64_plain@UniMotionDeblur	image	miore	based4		2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	psnr	2026-11-28T18:34:59Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	ssim	2026-11-28T18:34:59Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	lpips	2026-11-28T18:34:59Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:46Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:46Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:46Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:46Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:46Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:46Z	2026-11-28T18:22:11Z
+NAFNet64_plain@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:45Z	2026-11-28T18:22:11Z
 NAFNet@REDSjpeg	image	gopro	psnr	2026-11-21T22:19:30Z	2026-11-21T20:51:27Z
 NAFNet@REDSjpeg	image	gopro	ssim	2026-11-21T22:19:30Z	2026-11-21T20:51:27Z
 NAFNet@REDSjpeg	image	gopro	lpips	2026-11-21T22:19:30Z	2026-11-21T20:51:27Z
@@ -19099,26 +19259,26 @@ NAFNet@UniMotionDeblur	image	realblur_r	paq2piq	2026-12-01T14:13:58Z	2026-11-28T
 NAFNet@UniMotionDeblur	image	realblur_r	musiq	2026-12-01T14:13:58Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	realblur_r	clipiqa	2026-12-01T14:13:58Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	realblur_r	based4	2026-12-01T15:04:15Z	2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	gsblur	psnr		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	gsblur	ssim		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	gsblur	lpips		2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	gsblur	psnr	2026-11-28T18:51:53Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	gsblur	ssim	2026-11-28T18:51:53Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	gsblur	lpips	2026-11-28T18:51:53Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	gsblur	ms_ssim	2026-12-01T14:41:24Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	gsblur	lpips_vgg	2026-12-01T14:41:24Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	gsblur	dists	2026-12-01T14:41:24Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	gsblur	paq2piq	2026-12-01T14:41:24Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	gsblur	musiq	2026-12-01T14:41:24Z	2026-11-28T18:41:55Z
 NAFNet@UniMotionDeblur	image	gsblur	clipiqa	2026-12-01T14:41:24Z	2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	gsblur	based4		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	psnr		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	ssim		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	lpips		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	ms_ssim		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	lpips_vgg		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	dists		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	paq2piq		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	musiq		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	clipiqa		2026-11-28T18:41:55Z
-NAFNet@UniMotionDeblur	image	miore	based4		2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	gsblur	based4	2026-12-01T15:36:59Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	psnr	2026-11-28T18:54:05Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	ssim	2026-11-28T18:54:05Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	lpips	2026-11-28T18:54:05Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	ms_ssim	2026-12-01T15:10:47Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	lpips_vgg	2026-12-01T15:10:47Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	dists	2026-12-01T15:10:47Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	paq2piq	2026-12-01T15:10:47Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	musiq	2026-12-01T15:10:47Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	clipiqa	2026-12-01T15:10:47Z	2026-11-28T18:41:55Z
+NAFNet@UniMotionDeblur	image	miore	based4	2026-12-01T16:14:45Z	2026-11-28T18:41:55Z
 PVDNet@DVD	video	gopro	psnr	2026-11-21T16:36:35Z	2026-11-21T16:36:35Z
 PVDNet@DVD	video	gopro	ssim	2026-11-21T16:36:35Z	2026-11-21T16:36:35Z
 PVDNet@DVD	video	gopro	lpips	2026-11-21T16:36:35Z	2026-11-21T16:36:35Z
