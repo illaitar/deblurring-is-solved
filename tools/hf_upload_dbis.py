@@ -32,7 +32,7 @@ HUB = f"https://huggingface.co/{HF_REPO}"
 
 PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"'
 CODE = "https://github.com/illaitar/deblurring-is-solved"
-SITE = "https://illaitar.github.io/deblurring-is-solved/"
+SITE = "https://deblurring.io/"
 LIC = ROOT / "hf" / "dbis" / "licenses"
 # 01.12: the terms of a weight file come from dbis.SOURCES: the "license" of its source checkpoint (and of the further
 # checkpoints under "extra" or "sources"), the license text copied from the pinned checkout of each repository

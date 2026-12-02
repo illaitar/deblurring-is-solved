@@ -1317,7 +1317,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       return { file: "restore_" + m.name + ".py", text: "# " + pip + "\n" + RUN_PY[RUN.input](m.name) };
     if (RUN.task === "run")
       return { file: "restore_" + m.name + ".sh", text: ["#!/usr/bin/env bash",
-        "# " + r.name + " with " + m.name + " (deblurring is solved, https://illaitar.github.io/deblurring-is-solved/)",
+        "# " + r.name + " with " + m.name + " (deblurring is solved, https://deblurring.io/)",
         "# usage: bash restore_" + m.name + ".sh [INPUT] [OUTPUT]   (an image, a folder of frames or a video file)",
         "set -e", pip, "python -m dbis.run " + m.name + " \"${1:-" + io[0] + "}\" \"${2:-" + io[1] + "}\""].join("\n") };
     var init = RUN.init === "scratch" ? " --init scratch" : "", one = RUN.gpus === "one";

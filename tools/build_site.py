@@ -55,7 +55,7 @@ SEEN = {("EDVR-REDS", "reds_val"), ("VRT@REDS", "reds_val")}
 # training label -> the test set it is in-domain for (the "trained on the test set" filter)
 IN_DOMAIN = {"GoPro": "gopro", "REDS": "reds_val", "REDS_ours": "reds_val", "REDSjpeg": "reds_val", "BSD": "bsd2", "BSD1": "bsd2", "BSD2": "bsd2", "BSD3": "bsd2",
              "DVD": "dvd", "RealBlurJ": "realblur_j", "RealBlurR": "realblur_r", "GoPro_ours": "gopro"}
-SITE_URL = "https://illaitar.github.io/deblurring-is-solved/"   # the GitHub Pages address (docs/ of the default branch)
+SITE_URL = "https://deblurring.io/"   # the GitHub Pages address (docs/ of the default branch)
 AUTHORS = ["Nikita Alutis", "Egor Chistov"]
 PYIQA = "0.1.16"  # envs/iqa/FREEZE.txt on the cluster
 

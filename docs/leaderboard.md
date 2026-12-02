@@ -1,6 +1,6 @@
 # deblurring is solved: motion deblurring leaderboards (2026-12-02)
 
-Every released checkpoint of a motion deblurring method, one protocol, one A100. Full tables: https://illaitar.github.io/deblurring-is-solved/leaderboard/index.html
+Every released checkpoint of a motion deblurring method, one protocol, one A100. Full tables: https://deblurring.io/leaderboard/index.html
 
 ## GoPro (top 20 of 292)
 

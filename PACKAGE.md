@@ -1,7 +1,7 @@
 # deblurring-is-solved
 
 Motion deblurring networks in plain PyTorch, from the benchmark
-[deblurring is solved](https://illaitar.github.io/deblurring-is-solved/) ([code](https://github.com/illaitar/deblurring-is-solved)).
+[deblurring is solved](https://deblurring.io/) ([code](https://github.com/illaitar/deblurring-is-solved)).
 The package is `dbis`. Every model has the same calls, `dbis.load(name)` and `net.restore(frames)`, and its weight
 file comes from Hugging Face on first use, checked by sha256.
 

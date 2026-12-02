@@ -836,7 +836,7 @@ main > #dbis { order: 1; }
 main > #start { display: none; }
 #dbis > :not(#anatomy) { display: none; }</style>
 
-<!-- seo --><link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/visualizations.html"><meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved"><meta property="og:title" content="Deblurring visualizations · deblurring is solved"><meta property="og:description" content="Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/visualizations.html"><meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Deblurring visualizations · deblurring is solved", "description": "Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like.", "url": "https://illaitar.github.io/deblurring-is-solved/visualizations.html", "dateModified": "2026-12-02", "creator": [{"@type": "Person", "name": "Nikita Alutis"}, {"@type": "Person", "name": "Egor Chistov"}]}</script><!-- /seo -->
+<!-- seo --><link rel="canonical" href="https://deblurring.io/visualizations.html"><meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved"><meta property="og:title" content="Deblurring visualizations · deblurring is solved"><meta property="og:description" content="Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like."><meta property="og:url" content="https://deblurring.io/visualizations.html"><meta property="og:image" content="https://deblurring.io/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Deblurring visualizations · deblurring is solved", "description": "Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like.", "url": "https://deblurring.io/visualizations.html", "dateModified": "2026-12-02", "creator": [{"@type": "Person", "name": "Nikita Alutis"}, {"@type": "Person", "name": "Egor Chistov"}]}</script><!-- /seo -->
 </head>
 <body>
 
@@ -1447,7 +1447,7 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       return { file: "restore_" + m.name + ".py", text: "# " + pip + "\n" + RUN_PY[RUN.input](m.name) };
     if (RUN.task === "run")
       return { file: "restore_" + m.name + ".sh", text: ["#!/usr/bin/env bash",
-        "# " + r.name + " with " + m.name + " (deblurring is solved, https://illaitar.github.io/deblurring-is-solved/)",
+        "# " + r.name + " with " + m.name + " (deblurring is solved, https://deblurring.io/)",
         "# usage: bash restore_" + m.name + ".sh [INPUT] [OUTPUT]   (an image, a folder of frames or a video file)",
         "set -e", pip, "python -m dbis.run " + m.name + " \"${1:-" + io[0] + "}\" \"${2:-" + io[1] + "}\""].join("\n") };
     var init = RUN.init === "scratch" ? " --init scratch" : "", one = RUN.gpus === "one";

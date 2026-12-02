@@ -28,7 +28,7 @@ classifiers = [
 bsst = ["torchvision"]          # BSSTNet's deformable convolutions
 
 [project.urls]
-Homepage = "https://illaitar.github.io/deblurring-is-solved/"
+Homepage = "https://deblurring.io/"
 Source = "https://github.com/illaitar/deblurring-is-solved"
 Weights = "https://huggingface.co/Illaitar"
 Documentation = "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md"

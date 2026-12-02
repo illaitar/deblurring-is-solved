@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SITE = "https://illaitar.github.io/deblurring-is-solved/"
+SITE = "https://deblurring.io/"
 CODE = "https://github.com/illaitar/deblurring-is-solved"
 HF = "https://huggingface.co/Illaitar/dbis"
 PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"'
@@ -469,6 +469,12 @@ for name, (t, dsc) in MAIN.items():
     s = s.replace("</head>", tags + "</head>", 1)
     p.write_text(s, encoding="utf-8")
 
+# 02.12: the site's own domain (GitHub Pages reads docs/CNAME) and a robots.txt at its root
+DOMAIN = SITE.split("//", 1)[1].strip("/")
+(DOCS / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
+BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended"]
+(DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS)
+                                 + f"Sitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 urls = [""] + [n for n in MAIN if n != "index.html"] + PAGES + ["leaderboard.md", "llms.txt"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
