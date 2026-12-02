@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GS-Blur deblurring dataset: what it is and how methods score on it</title>
+<meta name="description" content="The GS-Blur motion deblurring test set: how its blur is made, its size and terms, and the best of 223 deblurring model variants on it (best 27.64 dB PSNR).">
+<link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/datasets/gs-blur.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved">
+<meta property="og:title" content="GS-Blur deblurring dataset: what it is and how methods score on it"><meta property="og:description" content="The GS-Blur motion deblurring test set: how its blur is made, its size and terms, and the best of 223 deblurring model variants on it (best 27.64 dB PSNR)."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/datasets/gs-blur.html">
+<meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --paper: #ffffff; --paper-2: #f5f6f8; --ink: #0d0e11; --ink-72: #4a4c52; --ink-56: #6e7178;
+  --ink-40: #9a9da4; --ink-16: #d8dade; --ink-8: #ebecef; --accent: #eb6834;
+  --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top { border-bottom: 1px solid var(--ink-8); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; padding-block: .8rem; }
+header.top a { color: var(--ink-72); text-decoration: none; font-size: .92rem; }
+header.top a.home { color: var(--ink); font-weight: 600; margin-right: auto; }
+main { padding-block: 1.6rem 3rem; }
+nav.crumbs { font-size: .82rem; color: var(--ink-56); margin-bottom: .6rem; }
+nav.crumbs a { color: inherit; }
+h1 { font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.15 var(--sans); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.3rem/1.25 var(--sans); margin: 2.2rem 0 .7rem; }
+p { max-width: 46rem; }
+.sub { color: var(--ink-72); margin: 0 0 1rem; }
+.lead { font-size: 1.05rem; }
+em { font-style: normal; color: var(--accent); font-weight: 500; }
+a { color: var(--ink); text-decoration-color: var(--ink-40); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink-8); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--ink-8); white-space: nowrap; }
+th { font: 500 .72rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); background: var(--paper-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+pre { background: var(--paper-2); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+ul.facts { padding-left: 1.1rem; max-width: 46rem; }
+ul.cols { columns: 3 14rem; padding-left: 1.1rem; }
+.note { font-size: .85rem; color: var(--ink-56); }
+footer { border-top: 1px solid var(--ink-8); font-size: .85rem; color: var(--ink-56); padding-block: 1.2rem 2rem; }
+footer a { color: inherit; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deblurring is solved", "item": "https://illaitar.github.io/deblurring-is-solved/index.html"}, {"@type": "ListItem", "position": 2, "name": "Test sets", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/index.html"}, {"@type": "ListItem", "position": 3, "name": "GS-Blur", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/gs-blur.html"}]}, {"@type": "Dataset", "name": "GS-Blur", "description": "Pairs rendered from 3D Gaussian Splatting reconstructions of MVImgNet scenes. The blurry image averages 121 renderings along a random camera trajectory and the sharp target is the middle one. Some blurry images also move the masked object, and synthetic sensor noise is added to the blurry images.", "url": "https://github.com/dongwoohhh/GS-Blur", "isAccessibleForFree": true}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="../index.html">deblurring is solved</a>
+<a href="../leaderboard/index.html">Leaderboards</a><a href="../methods/index.html">Methods</a><a href="../datasets/index.html">Test sets</a>
+<a href="../benchmarks.html">Interactive table</a><a href="../download.html">Download</a></div></header>
+<main class="wrap"><nav class="crumbs"><a href="../index.html">deblurring is solved</a> / <a href="../datasets/index.html">Test sets</a> / GS-Blur</nav>
+<h1>GS-Blur</h1><p class="lead">Pairs rendered from 3D Gaussian Splatting reconstructions of MVImgNet scenes. The blurry image averages 121 renderings along a random camera trajectory and the sharp target is the middle one. Some blurry images also move the masked object, and synthetic sensor noise is added to the blurry images.</p><div class="scroll"><table><tbody><tr><th>Authors</th><td style="white-space:normal">Lee, Park, Lee</td></tr><tr><th>Venue</th><td style="white-space:normal">NeurIPS 2024</td></tr><tr><th>Blur</th><td style="white-space:normal">Synthetic: the mean of 121 rendered sub-frames along a random 6-DoF trajectory, accumulated in linear space, with Poisson and Gaussian noise added in camera RAW space</td></tr><tr><th>Camera</th><td style="white-space:normal">3DGS renders of 3,408 MVImgNet scenes (multi-view phone videos of everyday objects)</td></tr><tr><th>Frames</th><td style="white-space:normal">Various: renders up to 1920×1080 plus copies downscaled by 2, 3 and 4. The mini set holds 480×270 to 1920×1080 in both orientations</td></tr><tr><th>Used here</th><td style="white-space:normal">The authors&#x27; mini release: 1,000 pairs, the noisy blurred input (input_noise) against the target, each image at its own size</td></tr><tr><th>Whole dataset</th><td style="white-space:normal">No train or test split defined. 752,335 blurry images of 156,209 sharp renderings in all, every released pair with its sharp target</td></tr><tr><th>Terms of use</th><td style="white-space:normal">No data license stated (the repository&#x27;s Gaussian-Splatting license covers the code: non-commercial research use)</td></tr></tbody></table></div><p>Official page: <a href="https://github.com/dongwoohhh/GS-Blur">https://github.com/dongwoohhh/GS-Blur</a></p><h2>Top 15 on GS-Blur</h2><div class="scroll"><table><thead><tr><th class="n">#</th><th>Method</th><th>Variant</th><th>Trained on</th><th class="n">PSNR</th><th class="n">SSIM</th><th class="n">LPIPS</th><th class="n">Latency</th><th class="n">Params, M</th></tr></thead><tbody><tr><td class="n">1</td><td><a href="../methods/unideblur.html"><b>BioIR</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.64</td><td class="n">0.824</td><td class="n">0.250</td><td class="n">531 ms</td><td class="n">15.8</td></tr><tr><td class="n">2</td><td><a href="../methods/convir.html"><b>ConvIR-L</b></a></td><td>whole</td><td>RSBlur</td><td class="n">27.61</td><td class="n">0.807</td><td class="n">0.266</td><td class="n">45.5 ms</td><td class="n">14.8</td></tr><tr><td class="n">3</td><td><a href="../methods/unideblur.html"><b>UniDeblur-B (k3)</b></a></td><td>whole,small</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.41</td><td class="n">0.812</td><td class="n">0.263</td><td class="n">206 ms</td><td class="n">13.6</td></tr><tr><td class="n">4</td><td><a href="../methods/unideblur.html"><b>NAFNet-64</b></a></td><td>TLC</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.25</td><td class="n">0.817</td><td class="n">0.268</td><td class="n">39.2 ms</td><td class="n">67.9</td></tr><tr><td class="n">5</td><td><a href="../methods/concertormer.html"><b>Concertormer</b></a></td><td>TLC</td><td>REDS</td><td class="n">27.23</td><td class="n">0.798</td><td class="n">0.297</td><td class="n">449 ms</td><td class="n">50.5</td></tr><tr><td class="n">6</td><td><a href="../methods/concertormer.html"><b>Concertormer</b></a></td><td>whole</td><td>REDS</td><td class="n">27.21</td><td class="n">0.797</td><td class="n">0.299</td><td class="n">920 ms</td><td class="n">50.5</td></tr><tr><td class="n">7</td><td><a href="../methods/unideblur.html"><b>MoCE-IR</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.20</td><td class="n">0.804</td><td class="n">0.276</td><td class="n">271 ms</td><td class="n">25.4</td></tr><tr><td class="n">8</td><td><a href="../methods/unideblur.html"><b>NAFNet-64</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.16</td><td class="n">0.811</td><td class="n">0.276</td><td class="n">29.1 ms</td><td class="n">67.9</td></tr><tr><td class="n">9</td><td><a href="../methods/unideblur.html"><b>LoFormer-L</b></a></td><td>tiled</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.10</td><td class="n">0.802</td><td class="n">0.274</td><td class="n">243 ms</td><td class="n">49.0</td></tr><tr><td class="n">10</td><td><a href="../methods/unideblur.html"><b>DeepRFT</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">27.01</td><td class="n">0.791</td><td class="n">0.290</td><td class="n">116 ms</td><td class="n">9.6</td></tr><tr><td class="n">11</td><td><a href="../methods/unideblur.html"><b>LoFormer-L</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">26.88</td><td class="n">0.790</td><td class="n">0.294</td><td class="n">401 ms</td><td class="n">49.0</td></tr><tr><td class="n">12</td><td><a href="../methods/hinet.html"><b>HINet</b></a></td><td>whole</td><td>REDS with JPEG (NTIRE 2021)</td><td class="n">26.68</td><td class="n">0.783</td><td class="n">0.311</td><td class="n">29.5 ms</td><td class="n">88.7</td></tr><tr><td class="n">13</td><td><a href="../methods/nafnet.html"><b>NAFNet-64</b></a></td><td>TLC</td><td>REDS with JPEG (NTIRE 2021)</td><td class="n">26.65</td><td class="n">0.786</td><td class="n">0.297</td><td class="n">35.0 ms</td><td class="n">67.9</td></tr><tr><td class="n">14</td><td><a href="../methods/nafnet.html"><b>NAFNet-64</b></a></td><td>whole</td><td>REDS with JPEG (NTIRE 2021)</td><td class="n">26.60</td><td class="n">0.784</td><td class="n">0.299</td><td class="n">26.0 ms</td><td class="n">67.9</td></tr><tr><td class="n">15</td><td><a href="../methods/unideblur.html"><b>PromptIR</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">26.60</td><td class="n">0.797</td><td class="n">0.283</td><td class="n">163 ms</td><td class="n">35.4</td></tr></tbody></table></div><p><a href="../leaderboard/gs-blur.html">Full table</a></p><h2>Cite</h2><pre>@inproceedings{NEURIPS2024_e2df4553,
+ author = {Lee, Dongwoo and Park, Joonkyu and Lee, Kyoung Mu},
+ booktitle = {Advances in Neural Information Processing Systems},
+ doi = {10.52202/079017-3983},
+ editor = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
+ pages = {125394--125415},
+ publisher = {Curran Associates, Inc.},
+ title = {GS-Blur: A 3D Scene-Based Dataset for Realistic Image Deblurring},
+ url = {https://proceedings.neurips.cc/paper_files/paper/2024/file/e2df455342ea37b0365ab7b6ce2c48fe-Paper-Datasets_and_Benchmarks_Track.pdf},
+ volume = {37},
+ year = {2024}
+}</pre>
+</main>
+<footer><div class="wrap">deblurring is solved, by Nikita Alutis and Egor Chistov. Numbers as of 2026-12-02.
+<a href="https://github.com/illaitar/deblurring-is-solved">Code</a> · <a href="https://huggingface.co/Illaitar/dbis">Weights</a> · <a href="../leaderboard.csv">Every score (CSV)</a></div></footer>
+</body></html>

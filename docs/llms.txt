@@ -1,0 +1,166 @@
+# deblurring is solved
+
+> A benchmark and a Python package for motion deblurring. 105 methods with released weights (293 checkpoints and variants) run with one protocol (whole frame, batch 1, every frame, 8-bit outputs, one A100) on 8 test sets: GoPro, REDS, BSD, DVD, RealBlur-J, RealBlur-R, GS-Blur and MIORe, scored with 10 metrics. The package deblurring-is-solved (import dbis) loads every model in plain PyTorch, with faster dbisf versions.
+
+Numbers as of 2026-12-02. By Nikita Alutis and Egor Chistov.
+
+## Short answers
+
+- Best on GoPro: BSSTNet (clip, trained on GoPro), 35.97 dB PSNR.
+- Best on REDS: VRT (clip, trained on REDS), 37.38 dB PSNR; best trained on GoPro only: VRNN, 29.10 dB.
+- Best on BSD: STDANet++ (clip,tiled, trained on BSD 2ms/16ms), 34.52 dB PSNR; best trained on GoPro only: RevD-S, 29.50 dB.
+- Best on DVD: BSSTNet (clip, trained on DVD), 34.84 dB PSNR; best trained on GoPro only: BSSTNet, 32.68 dB.
+- Best on RealBlur-J: MISCFilter (tiled, trained on GoPro + RealBlur (inferred, not stated by the authors)), 35.13 dB PSNR; best trained on GoPro only: MSFS-Net, 30.73 dB.
+- Best on RealBlur-R: ALGNet (TLC, trained on RealBlur (subset not stated)), 42.54 dB PSNR; best trained on GoPro only: MSFS-Net, 37.74 dB.
+- Best on GS-Blur: BioIR (whole, trained on GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)), 27.64 dB PSNR; best trained on GoPro only: DeepDeblur, 25.78 dB.
+- Best on MIORe: DeepRFT+ (TLC,large, trained on GoPro), 33.39 dB PSNR.
+- Fastest with at least 33 dB on GoPro (authors' code, one A100, 1280×720): NAFNet-64 (whole), 26.0 ms, 33.08 dB.
+- Fastest of our dbisf versions with at least 33 dB on GoPro: dbisf-NAFNet-64, 26.6 ms, 33.70 dB.
+- Fastest with at least 34 dB on GoPro (authors' code, one A100, 1280×720): UFPNet (TLC), 122 ms, 34.09 dB.
+- Fastest of our dbisf versions with at least 34 dB on GoPro: dbisf-FFTformer, 194 ms, 34.16 dB.
+- Fastest with at least 35 dB on GoPro (authors' code, one A100, 1280×720): DSTNet+ L (clip,large), 3.0 s, 35.71 dB.
+- Fastest of our dbisf versions with at least 35 dB on GoPro: dbisf-DSTNetPlus-L, 585 ms, 35.70 dB.
+- Smallest with at least 33 dB on GoPro: DSTNet+ base, 3.90 M parameters, 34.49 dB.
+
+## Leaderboards
+
+- [GoPro](https://illaitar.github.io/deblurring-is-solved/leaderboard/gopro.html)
+- [REDS](https://illaitar.github.io/deblurring-is-solved/leaderboard/reds.html)
+- [BSD](https://illaitar.github.io/deblurring-is-solved/leaderboard/bsd.html)
+- [DVD](https://illaitar.github.io/deblurring-is-solved/leaderboard/dvd.html)
+- [RealBlur-J](https://illaitar.github.io/deblurring-is-solved/leaderboard/realblur-j.html)
+- [RealBlur-R](https://illaitar.github.io/deblurring-is-solved/leaderboard/realblur-r.html)
+- [GS-Blur](https://illaitar.github.io/deblurring-is-solved/leaderboard/gs-blur.html)
+- [MIORe](https://illaitar.github.io/deblurring-is-solved/leaderboard/miore.html)
+- [Top 20 of every set, Markdown](https://illaitar.github.io/deblurring-is-solved/leaderboard.md)
+- [Every score, CSV](https://illaitar.github.io/deblurring-is-solved/leaderboard.csv)
+- [Interactive table and Pareto front](https://illaitar.github.io/deblurring-is-solved/benchmarks.html)
+
+## Methods
+
+- [AdaIR](https://illaitar.github.io/deblurring-is-solved/methods/adair.html)
+- [AdaRevD](https://illaitar.github.io/deblurring-is-solved/methods/adarevd.html)
+- [ALGNet](https://illaitar.github.io/deblurring-is-solved/methods/algnet.html)
+- [AutoDIR](https://illaitar.github.io/deblurring-is-solved/methods/autodir.html)
+- [BaryIR](https://illaitar.github.io/deblurring-is-solved/methods/baryir.html)
+- [BasicVSR++](https://illaitar.github.io/deblurring-is-solved/methods/basicvsr-plus-plus.html)
+- [BioIR](https://illaitar.github.io/deblurring-is-solved/methods/bioir.html)
+- [BlurKernelSpace](https://illaitar.github.io/deblurring-is-solved/methods/blurkernelspace.html)
+- [BSSTNet](https://illaitar.github.io/deblurring-is-solved/methods/bsstnet.html)
+- [CATF](https://illaitar.github.io/deblurring-is-solved/methods/catf.html)
+- [CDVD-TSP](https://illaitar.github.io/deblurring-is-solved/methods/cdvd-tsp.html)
+- [ChaIR](https://illaitar.github.io/deblurring-is-solved/methods/chair.html)
+- [Concertormer](https://illaitar.github.io/deblurring-is-solved/methods/concertormer.html)
+- [ConvIR](https://illaitar.github.io/deblurring-is-solved/methods/convir.html)
+- [DA-CLIP](https://illaitar.github.io/deblurring-is-solved/methods/da-clip.html)
+- [DA-RCOT](https://illaitar.github.io/deblurring-is-solved/methods/da-rcot.html)
+- [DATPRL-IR](https://illaitar.github.io/deblurring-is-solved/methods/datprl-ir.html)
+- [DBGAN](https://illaitar.github.io/deblurring-is-solved/methods/dbgan.html)
+- [DBN](https://illaitar.github.io/deblurring-is-solved/methods/dbn.html)
+- [DCPT](https://illaitar.github.io/deblurring-is-solved/methods/dcpt.html)
+- [DeblurDiff](https://illaitar.github.io/deblurring-is-solved/methods/deblurdiff.html)
+- [DeblurDiNAT](https://illaitar.github.io/deblurring-is-solved/methods/deblurdinat.html)
+- [DeblurGANv2](https://illaitar.github.io/deblurring-is-solved/methods/deblurganv2.html)
+- [DeepDeblur](https://illaitar.github.io/deblurring-is-solved/methods/deepdeblur.html)
+- [DeepRFT](https://illaitar.github.io/deblurring-is-solved/methods/deeprft.html)
+- [DeMoE](https://illaitar.github.io/deblurring-is-solved/methods/demoe.html)
+- [DFPIR](https://illaitar.github.io/deblurring-is-solved/methods/dfpir.html)
+- [DGUNet](https://illaitar.github.io/deblurring-is-solved/methods/dgunet.html)
+- [Diff-Plugin](https://illaitar.github.io/deblurring-is-solved/methods/diff-plugin.html)
+- [DiffIR](https://illaitar.github.io/deblurring-is-solved/methods/diffir.html)
+- [DiffUIR](https://illaitar.github.io/deblurring-is-solved/methods/diffuir.html)
+- [DMPHN](https://illaitar.github.io/deblurring-is-solved/methods/dmphn.html)
+- [DSTNet](https://illaitar.github.io/deblurring-is-solved/methods/dstnet.html)
+- [EAMamba](https://illaitar.github.io/deblurring-is-solved/methods/eamamba.html)
+- [EDVR](https://illaitar.github.io/deblurring-is-solved/methods/edvr.html)
+- [ESTRNN](https://illaitar.github.io/deblurring-is-solved/methods/estrnn.html)
+- [EVSSM](https://illaitar.github.io/deblurring-is-solved/methods/evssm.html)
+- [F-MIMO](https://illaitar.github.io/deblurring-is-solved/methods/f-mimo.html)
+- [F-NAFNet](https://illaitar.github.io/deblurring-is-solved/methods/f-nafnet.html)
+- [FFTformer](https://illaitar.github.io/deblurring-is-solved/methods/fftformer.html)
+- [FGST](https://illaitar.github.io/deblurring-is-solved/methods/fgst.html)
+- [FSNet](https://illaitar.github.io/deblurring-is-solved/methods/fsnet.html)
+- [Ghost-DeblurGAN](https://illaitar.github.io/deblurring-is-solved/methods/ghost-deblurgan.html)
+- [GRL](https://illaitar.github.io/deblurring-is-solved/methods/grl.html)
+- [HI-Diff](https://illaitar.github.io/deblurring-is-solved/methods/hi-diff.html)
+- [HINet](https://illaitar.github.io/deblurring-is-solved/methods/hinet.html)
+- [HOGformer](https://illaitar.github.io/deblurring-is-solved/methods/hogformer.html)
+- [ID-Blau](https://illaitar.github.io/deblurring-is-solved/methods/id-blau.html)
+- [InstructIR](https://illaitar.github.io/deblurring-is-solved/methods/instructir.html)
+- [IR-SDE](https://illaitar.github.io/deblurring-is-solved/methods/ir-sde.html)
+- [IRNeXt](https://illaitar.github.io/deblurring-is-solved/methods/irnext.html)
+- [LaKDNet](https://illaitar.github.io/deblurring-is-solved/methods/lakdnet.html)
+- [LoFormer](https://illaitar.github.io/deblurring-is-solved/methods/loformer.html)
+- [M3SNet](https://illaitar.github.io/deblurring-is-solved/methods/m3snet.html)
+- [MaIR](https://illaitar.github.io/deblurring-is-solved/methods/mair.html)
+- [MAXIM](https://illaitar.github.io/deblurring-is-solved/methods/maxim.html)
+- [MemDeblur](https://illaitar.github.io/deblurring-is-solved/methods/memdeblur.html)
+- [MIMO-UNet](https://illaitar.github.io/deblurring-is-solved/methods/mimo-unet.html)
+- [MIRAGE](https://illaitar.github.io/deblurring-is-solved/methods/mirage.html)
+- [MISCFilter](https://illaitar.github.io/deblurring-is-solved/methods/miscfilter.html)
+- [MLWNet](https://illaitar.github.io/deblurring-is-solved/methods/mlwnet.html)
+- [MMP-RNN](https://illaitar.github.io/deblurring-is-solved/methods/mmp-rnn.html)
+- [MoCE-IR](https://illaitar.github.io/deblurring-is-solved/methods/moce-ir.html)
+- [Motion-ETR](https://illaitar.github.io/deblurring-is-solved/methods/motion-etr.html)
+- [MPRNet](https://illaitar.github.io/deblurring-is-solved/methods/mprnet.html)
+- [MSDI-Net](https://illaitar.github.io/deblurring-is-solved/methods/msdi-net.html)
+- [MSFS-Net](https://illaitar.github.io/deblurring-is-solved/methods/msfs-net.html)
+- [MSSNet](https://illaitar.github.io/deblurring-is-solved/methods/mssnet.html)
+- [MT-RNN](https://illaitar.github.io/deblurring-is-solved/methods/mt-rnn.html)
+- [MVSSM](https://illaitar.github.io/deblurring-is-solved/methods/mvssm.html)
+- [NAFNet](https://illaitar.github.io/deblurring-is-solved/methods/nafnet.html)
+- [ORNet](https://illaitar.github.io/deblurring-is-solved/methods/ornet.html)
+- [PromptFix](https://illaitar.github.io/deblurring-is-solved/methods/promptfix.html)
+- [ProRes](https://illaitar.github.io/deblurring-is-solved/methods/prores.html)
+- [PSS-NSC](https://illaitar.github.io/deblurring-is-solved/methods/pss-nsc.html)
+- [PVDNet](https://illaitar.github.io/deblurring-is-solved/methods/pvdnet.html)
+- [R2R](https://illaitar.github.io/deblurring-is-solved/methods/r2r.html)
+- [RAM](https://illaitar.github.io/deblurring-is-solved/methods/ram.html)
+- [RealVDeblur](https://illaitar.github.io/deblurring-is-solved/methods/realvdeblur.html)
+- [RestoreVAR](https://illaitar.github.io/deblurring-is-solved/methods/restorevar.html)
+- [Restormer](https://illaitar.github.io/deblurring-is-solved/methods/restormer.html)
+- [RNN-MBP](https://illaitar.github.io/deblurring-is-solved/methods/rnn-mbp.html)
+- [RT-Focuser](https://illaitar.github.io/deblurring-is-solved/methods/rt-focuser.html)
+- [RT-VDBLR](https://illaitar.github.io/deblurring-is-solved/methods/rt-vdblr.html)
+- [RVRT](https://illaitar.github.io/deblurring-is-solved/methods/rvrt.html)
+- [SelfHVD](https://illaitar.github.io/deblurring-is-solved/methods/selfhvd.html)
+- [SFNet](https://illaitar.github.io/deblurring-is-solved/methods/sfnet.html)
+- [Shift-Net](https://illaitar.github.io/deblurring-is-solved/methods/shift-net.html)
+- [ShuffleFormer](https://illaitar.github.io/deblurring-is-solved/methods/shuffleformer.html)
+- [SIUN](https://illaitar.github.io/deblurring-is-solved/methods/siun.html)
+- [SLAIR](https://illaitar.github.io/deblurring-is-solved/methods/slair.html)
+- [StarIR](https://illaitar.github.io/deblurring-is-solved/methods/starir.html)
+- [STDAN](https://illaitar.github.io/deblurring-is-solved/methods/stdan.html)
+- [Stoformer](https://illaitar.github.io/deblurring-is-solved/methods/stoformer.html)
+- [Stripformer](https://illaitar.github.io/deblurring-is-solved/methods/stripformer.html)
+- [TSRN-RTVD](https://illaitar.github.io/deblurring-is-solved/methods/tsrn-rtvd.html)
+- [TUR](https://illaitar.github.io/deblurring-is-solved/methods/tur.html)
+- [Turtle](https://illaitar.github.io/deblurring-is-solved/methods/turtle.html)
+- [UFPNet](https://illaitar.github.io/deblurring-is-solved/methods/ufpnet.html)
+- [UniDeblur](https://illaitar.github.io/deblurring-is-solved/methods/unideblur.html)
+- [VarFormer](https://illaitar.github.io/deblurring-is-solved/methods/varformer.html)
+- [VDTR](https://illaitar.github.io/deblurring-is-solved/methods/vdtr.html)
+- [VLU-Net](https://illaitar.github.io/deblurring-is-solved/methods/vlu-net.html)
+- [VRNN](https://illaitar.github.io/deblurring-is-solved/methods/vrnn.html)
+- [VRT](https://illaitar.github.io/deblurring-is-solved/methods/vrt.html)
+- [X-Restormer](https://illaitar.github.io/deblurring-is-solved/methods/x-restormer.html)
+- [XYScanNet](https://illaitar.github.io/deblurring-is-solved/methods/xyscannet.html)
+
+## Test sets
+
+- [GoPro](https://illaitar.github.io/deblurring-is-solved/datasets/gopro.html)
+- [REDS](https://illaitar.github.io/deblurring-is-solved/datasets/reds.html)
+- [BSD](https://illaitar.github.io/deblurring-is-solved/datasets/bsd.html)
+- [DVD](https://illaitar.github.io/deblurring-is-solved/datasets/dvd.html)
+- [RealBlur-J](https://illaitar.github.io/deblurring-is-solved/datasets/realblur-j.html)
+- [RealBlur-R](https://illaitar.github.io/deblurring-is-solved/datasets/realblur-r.html)
+- [GS-Blur](https://illaitar.github.io/deblurring-is-solved/datasets/gs-blur.html)
+- [MIORe](https://illaitar.github.io/deblurring-is-solved/datasets/miore.html)
+
+## Package
+
+- Install: `pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"`
+- Use: `import dbis; net = dbis.load("dbisf-NAFNet-64"); out = net.restore(frames)`
+- Code: https://github.com/illaitar/deblurring-is-solved
+- Weights: https://huggingface.co/Illaitar/dbis
+- All models: https://illaitar.github.io/deblurring-is-solved/download.html

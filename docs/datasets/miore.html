@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIORe deblurring dataset: what it is and how methods score on it</title>
+<meta name="description" content="The MIORe motion deblurring test set: how its blur is made, its size and terms, and the best of 223 deblurring model variants on it (best 33.39 dB PSNR).">
+<link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/datasets/miore.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved">
+<meta property="og:title" content="MIORe deblurring dataset: what it is and how methods score on it"><meta property="og:description" content="The MIORe motion deblurring test set: how its blur is made, its size and terms, and the best of 223 deblurring model variants on it (best 33.39 dB PSNR)."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/datasets/miore.html">
+<meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --paper: #ffffff; --paper-2: #f5f6f8; --ink: #0d0e11; --ink-72: #4a4c52; --ink-56: #6e7178;
+  --ink-40: #9a9da4; --ink-16: #d8dade; --ink-8: #ebecef; --accent: #eb6834;
+  --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top { border-bottom: 1px solid var(--ink-8); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; padding-block: .8rem; }
+header.top a { color: var(--ink-72); text-decoration: none; font-size: .92rem; }
+header.top a.home { color: var(--ink); font-weight: 600; margin-right: auto; }
+main { padding-block: 1.6rem 3rem; }
+nav.crumbs { font-size: .82rem; color: var(--ink-56); margin-bottom: .6rem; }
+nav.crumbs a { color: inherit; }
+h1 { font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.15 var(--sans); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.3rem/1.25 var(--sans); margin: 2.2rem 0 .7rem; }
+p { max-width: 46rem; }
+.sub { color: var(--ink-72); margin: 0 0 1rem; }
+.lead { font-size: 1.05rem; }
+em { font-style: normal; color: var(--accent); font-weight: 500; }
+a { color: var(--ink); text-decoration-color: var(--ink-40); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink-8); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--ink-8); white-space: nowrap; }
+th { font: 500 .72rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); background: var(--paper-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+pre { background: var(--paper-2); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+ul.facts { padding-left: 1.1rem; max-width: 46rem; }
+ul.cols { columns: 3 14rem; padding-left: 1.1rem; }
+.note { font-size: .85rem; color: var(--ink-56); }
+footer { border-top: 1px solid var(--ink-8); font-size: .85rem; color: var(--ink-56); padding-block: 1.2rem 2rem; }
+footer a { color: inherit; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deblurring is solved", "item": "https://illaitar.github.io/deblurring-is-solved/index.html"}, {"@type": "ListItem", "position": 2, "name": "Test sets", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/index.html"}, {"@type": "ListItem", "position": 3, "name": "MIORe", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/miore.html"}]}, {"@type": "Dataset", "name": "MIORe", "description": "Blurry images made by averaging consecutive frames of real 1000 fps full-HD video, with the middle frame as the sharp target. The number of averaged frames follows each sequence's optical flow, so the blur stays comparable to the older benchmarks.", "url": "https://github.com/george200150/MIORe", "isAccessibleForFree": true}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="../index.html">deblurring is solved</a>
+<a href="../leaderboard/index.html">Leaderboards</a><a href="../methods/index.html">Methods</a><a href="../datasets/index.html">Test sets</a>
+<a href="../benchmarks.html">Interactive table</a><a href="../download.html">Download</a></div></header>
+<main class="wrap"><nav class="crumbs"><a href="../index.html">deblurring is solved</a> / <a href="../datasets/index.html">Test sets</a> / MIORe</nav>
+<h1>MIORe</h1><p class="lead">Blurry images made by averaging consecutive frames of real 1000 fps full-HD video, with the middle frame as the sharp target. The number of averaged frames follows each sequence&#x27;s optical flow, so the blur stays comparable to the older benchmarks.</p><div class="scroll"><table><tbody><tr><th>Authors</th><td style="white-space:normal">Ciubotariu, Zhou, Wu, Timofte</td></tr><tr><th>Venue</th><td style="white-space:normal">ICCV 2025</td></tr><tr><th>Blur</th><td style="white-space:normal">Synthetic from real capture: the mean of 3 to 35 consecutive 1000 fps frames, chosen per sequence from its optical flow (about 30 px of motion)</td></tr><tr><th>Camera</th><td style="white-space:normal">Kron Chronos 2.1-HD high-speed camera, 1000 fps, four lenses; 333 sequences, mostly outdoors across the four seasons</td></tr><tr><th>Frames</th><td style="white-space:normal">1920×1080, 8-bit RGB</td></tr><tr><th>Used here</th><td style="white-space:normal">300 of the 7,860 public training pairs of AIM 2025 Track 1 (the only public part with sharp frames), evenly spaced over the sorted file list; image methods only</td></tr><tr><th>Whole dataset</th><td style="white-space:normal">Public (AIM 2025 Track 1): 7,860 training pairs, 80 validation and 75 test images without sharp frames. The paper&#x27;s full set of 52,218 samples is not public</td></tr><tr><th>Terms of use</th><td style="white-space:normal">No data license stated (only the project website is CC BY-SA 4.0)</td></tr></tbody></table></div><p>Official page: <a href="https://github.com/george200150/MIORe">https://github.com/george200150/MIORe</a></p><h2>Top 15 on MIORe</h2><div class="scroll"><table><thead><tr><th class="n">#</th><th>Method</th><th>Variant</th><th>Trained on</th><th class="n">PSNR</th><th class="n">SSIM</th><th class="n">LPIPS</th><th class="n">Latency</th><th class="n">Params, M</th></tr></thead><tbody><tr><td class="n">1</td><td><a href="../methods/deeprft.html"><b>DeepRFT+</b></a></td><td>TLC,large</td><td>GoPro</td><td class="n">33.39</td><td class="n">0.886</td><td class="n">0.172</td><td class="n">285 ms</td><td class="n">23.0</td></tr><tr><td class="n">2</td><td><a href="../methods/f-mimo.html"><b>F-MIMO+</b></a></td><td>tiled,large</td><td>GoPro</td><td class="n">33.32</td><td class="n">0.886</td><td class="n">0.183</td><td class="n">487 ms</td><td class="n">19.5</td></tr><tr><td class="n">3</td><td><a href="../methods/unideblur.html"><b>UniDeblur-L (k3)</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">33.20</td><td class="n">0.883</td><td class="n">0.200</td><td class="n">381 ms</td><td class="n">18.3</td></tr><tr><td class="n">4</td><td><a href="../methods/deeprft.html"><b>DeepRFT</b></a></td><td>TLC</td><td>GoPro</td><td class="n">33.19</td><td class="n">0.883</td><td class="n">0.182</td><td class="n">121 ms</td><td class="n">9.6</td></tr><tr><td class="n">5</td><td><a href="../methods/shuffleformer.html"><b>ShuffleFormer</b></a></td><td>tiled</td><td>GoPro</td><td class="n">33.14</td><td class="n">0.879</td><td class="n">0.189</td><td class="n">1.3 s</td><td class="n">50.6</td></tr><tr><td class="n">6</td><td><a href="../methods/shuffleformer.html"><b>ShuffleFormer</b></a></td><td>whole</td><td>GoPro</td><td class="n">33.07</td><td class="n">0.877</td><td class="n">0.191</td><td class="n">578 ms</td><td class="n">50.6</td></tr><tr><td class="n">7</td><td><a href="../methods/shuffleformer.html"><b>ShuffleFormer (1 pass)</b></a></td><td>whole,1pass</td><td>GoPro</td><td class="n">33.06</td><td class="n">0.877</td><td class="n">0.191</td><td class="n">126 ms</td><td class="n">50.6</td></tr><tr><td class="n">8</td><td><a href="../methods/unideblur.html"><b>UniDeblur-B (k3)</b></a></td><td>whole,small</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">33.03</td><td class="n">0.879</td><td class="n">0.202</td><td class="n">206 ms</td><td class="n">13.6</td></tr><tr><td class="n">9</td><td><a href="../methods/deeprft.html"><b>DeepRFT+</b></a></td><td>whole,large</td><td>GoPro</td><td class="n">33.00</td><td class="n">0.877</td><td class="n">0.188</td><td class="n">286 ms</td><td class="n">23.0</td></tr><tr><td class="n">10</td><td><a href="../methods/maxim.html"><b>MAXIM-3S</b></a></td><td>whole</td><td>GoPro</td><td class="n">32.99</td><td class="n">0.879</td><td class="n">0.185</td><td class="n">427 ms</td><td class="n">22.2</td></tr><tr><td class="n">11</td><td><a href="../methods/mair.html"><b>MaIR</b></a></td><td>whole</td><td>GoPro</td><td class="n">32.94</td><td class="n">0.875</td><td class="n">0.198</td><td class="n">11.6 s</td><td class="n">26.3</td></tr><tr><td class="n">12</td><td><a href="../methods/id-blau.html"><b>Stripformer + ID-Blau</b></a></td><td>whole</td><td>GoPro</td><td class="n">32.90</td><td class="n">0.875</td><td class="n">0.170</td><td class="n">76.0 ms</td><td class="n">19.7</td></tr><tr><td class="n">13</td><td><a href="../methods/f-mimo.html"><b>F-MIMO+</b></a></td><td>whole,large</td><td>GoPro</td><td class="n">32.88</td><td class="n">0.877</td><td class="n">0.197</td><td class="n">342 ms</td><td class="n">19.5</td></tr><tr><td class="n">14</td><td><a href="../methods/f-mimo.html"><b>F-MIMO</b></a></td><td>tiled</td><td>GoPro</td><td class="n">32.88</td><td class="n">0.875</td><td class="n">0.207</td><td class="n">203 ms</td><td class="n">8.2</td></tr><tr><td class="n">15</td><td><a href="../methods/restormer.html"><b>Restormer</b></a></td><td>whole</td><td>GoPro</td><td class="n">32.87</td><td class="n">0.871</td><td class="n">0.200</td><td class="n">153 ms</td><td class="n">26.1</td></tr></tbody></table></div><p><a href="../leaderboard/miore.html">Full table</a></p><h2>Cite</h2><pre>@InProceedings{Ciubotariu_2025_ICCV,
+    author    = {Ciubotariu, George and Zhou, Zhuyun and Wu, Zongwei and Timofte, Radu},
+    title     = {MIORe \&amp; VAR-MIORe: Benchmarks to Push the Boundaries of Restoration},
+    booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+    month     = {October},
+    year      = {2025},
+    pages     = {19784-19793}
+}</pre>
+</main>
+<footer><div class="wrap">deblurring is solved, by Nikita Alutis and Egor Chistov. Numbers as of 2026-12-02.
+<a href="https://github.com/illaitar/deblurring-is-solved">Code</a> · <a href="https://huggingface.co/Illaitar/dbis">Weights</a> · <a href="../leaderboard.csv">Every score (CSV)</a></div></footer>
+</body></html>

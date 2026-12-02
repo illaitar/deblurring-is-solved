@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion deblurring leaderboards: 8 test sets, one protocol</title>
+<meta name="description" content="Deblurring leaderboards on GoPro, REDS, BSD, DVD, RealBlur-J, RealBlur-R, GS-Blur and MIORe, with short answers: the best and the fastest deblurring models as of 2026-12-02.">
+<link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/leaderboard/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved">
+<meta property="og:title" content="Motion deblurring leaderboards: 8 test sets, one protocol"><meta property="og:description" content="Deblurring leaderboards on GoPro, REDS, BSD, DVD, RealBlur-J, RealBlur-R, GS-Blur and MIORe, with short answers: the best and the fastest deblurring models as of 2026-12-02."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/leaderboard/index.html">
+<meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --paper: #ffffff; --paper-2: #f5f6f8; --ink: #0d0e11; --ink-72: #4a4c52; --ink-56: #6e7178;
+  --ink-40: #9a9da4; --ink-16: #d8dade; --ink-8: #ebecef; --accent: #eb6834;
+  --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top { border-bottom: 1px solid var(--ink-8); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; padding-block: .8rem; }
+header.top a { color: var(--ink-72); text-decoration: none; font-size: .92rem; }
+header.top a.home { color: var(--ink); font-weight: 600; margin-right: auto; }
+main { padding-block: 1.6rem 3rem; }
+nav.crumbs { font-size: .82rem; color: var(--ink-56); margin-bottom: .6rem; }
+nav.crumbs a { color: inherit; }
+h1 { font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.15 var(--sans); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.3rem/1.25 var(--sans); margin: 2.2rem 0 .7rem; }
+p { max-width: 46rem; }
+.sub { color: var(--ink-72); margin: 0 0 1rem; }
+.lead { font-size: 1.05rem; }
+em { font-style: normal; color: var(--accent); font-weight: 500; }
+a { color: var(--ink); text-decoration-color: var(--ink-40); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink-8); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--ink-8); white-space: nowrap; }
+th { font: 500 .72rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); background: var(--paper-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+pre { background: var(--paper-2); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+ul.facts { padding-left: 1.1rem; max-width: 46rem; }
+ul.cols { columns: 3 14rem; padding-left: 1.1rem; }
+.note { font-size: .85rem; color: var(--ink-56); }
+footer { border-top: 1px solid var(--ink-8); font-size: .85rem; color: var(--ink-56); padding-block: 1.2rem 2rem; }
+footer a { color: inherit; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deblurring is solved", "item": "https://illaitar.github.io/deblurring-is-solved/index.html"}, {"@type": "ListItem", "position": 2, "name": "Leaderboards", "item": "https://illaitar.github.io/deblurring-is-solved/leaderboard/index.html"}]}, {"@type": "CollectionPage", "name": "Deblurring leaderboards", "dateModified": "2026-12-02"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="../index.html">deblurring is solved</a>
+<a href="../leaderboard/index.html">Leaderboards</a><a href="../methods/index.html">Methods</a><a href="../datasets/index.html">Test sets</a>
+<a href="../benchmarks.html">Interactive table</a><a href="../download.html">Download</a></div></header>
+<main class="wrap"><nav class="crumbs"><a href="../index.html">deblurring is solved</a> / Leaderboards</nav>
+<h1>Deblurring leaderboards</h1><p class="lead">Every released checkpoint of a motion deblurring method, run with one protocol on one GPU and scored on every frame of 8 test sets.</p><h2>Short answers, as of 2026-12-02</h2><ul class="facts"><li>Best on GoPro: BSSTNet (clip, trained on GoPro), 35.97 dB PSNR.</li><li>Best on REDS: VRT (clip, trained on REDS), 37.38 dB PSNR; best trained on GoPro only: VRNN, 29.10 dB.</li><li>Best on BSD: STDANet++ (clip,tiled, trained on BSD 2ms/16ms), 34.52 dB PSNR; best trained on GoPro only: RevD-S, 29.50 dB.</li><li>Best on DVD: BSSTNet (clip, trained on DVD), 34.84 dB PSNR; best trained on GoPro only: BSSTNet, 32.68 dB.</li><li>Best on RealBlur-J: MISCFilter (tiled, trained on GoPro + RealBlur (inferred, not stated by the authors)), 35.13 dB PSNR; best trained on GoPro only: MSFS-Net, 30.73 dB.</li><li>Best on RealBlur-R: ALGNet (TLC, trained on RealBlur (subset not stated)), 42.54 dB PSNR; best trained on GoPro only: MSFS-Net, 37.74 dB.</li><li>Best on GS-Blur: BioIR (whole, trained on GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)), 27.64 dB PSNR; best trained on GoPro only: DeepDeblur, 25.78 dB.</li><li>Best on MIORe: DeepRFT+ (TLC,large, trained on GoPro), 33.39 dB PSNR.</li><li>Fastest with at least 33 dB on GoPro (authors&#x27; code, one A100, 1280×720): NAFNet-64 (whole), 26.0 ms, 33.08 dB.</li><li>Fastest of our dbisf versions with at least 33 dB on GoPro: dbisf-NAFNet-64, 26.6 ms, 33.70 dB.</li><li>Fastest with at least 34 dB on GoPro (authors&#x27; code, one A100, 1280×720): UFPNet (TLC), 122 ms, 34.09 dB.</li><li>Fastest of our dbisf versions with at least 34 dB on GoPro: dbisf-FFTformer, 194 ms, 34.16 dB.</li><li>Fastest with at least 35 dB on GoPro (authors&#x27; code, one A100, 1280×720): DSTNet+ L (clip,large), 3.0 s, 35.71 dB.</li><li>Fastest of our dbisf versions with at least 35 dB on GoPro: dbisf-DSTNetPlus-L, 585 ms, 35.70 dB.</li><li>Smallest with at least 33 dB on GoPro: DSTNet+ base, 3.90 M parameters, 34.49 dB.</li></ul><h2>Tables</h2><ul class="facts"><li><a href="gopro.html">GoPro</a>: 291 variants of 105 methods</li><li><a href="reds.html">REDS</a>: 289 variants of 103 methods</li><li><a href="bsd.html">BSD</a>: 289 variants of 103 methods</li><li><a href="dvd.html">DVD</a>: 291 variants of 105 methods</li><li><a href="realblur-j.html">RealBlur-J</a>: 223 variants of 81 methods</li><li><a href="realblur-r.html">RealBlur-R</a>: 223 variants of 81 methods</li><li><a href="gs-blur.html">GS-Blur</a>: 223 variants of 81 methods</li><li><a href="miore.html">MIORe</a>: 223 variants of 81 methods</li></ul>
+</main>
+<footer><div class="wrap">deblurring is solved, by Nikita Alutis and Egor Chistov. Numbers as of 2026-12-02.
+<a href="https://github.com/illaitar/deblurring-is-solved">Code</a> · <a href="https://huggingface.co/Illaitar/dbis">Weights</a> · <a href="../leaderboard.csv">Every score (CSV)</a></div></footer>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion deblurring test sets: GoPro, REDS, BSD, DVD, RealBlur, GS-Blur, MIORe</title>
+<meta name="description" content="The eight motion deblurring test sets of deblurring is solved: synthetic blur averaged from high-speed video, real blur from beam-splitter cameras and blur rendered from 3D scenes.">
+<link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/datasets/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved">
+<meta property="og:title" content="Motion deblurring test sets: GoPro, REDS, BSD, DVD, RealBlur, GS-Blur, MIORe"><meta property="og:description" content="The eight motion deblurring test sets of deblurring is solved: synthetic blur averaged from high-speed video, real blur from beam-splitter cameras and blur rendered from 3D scenes."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/datasets/index.html">
+<meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --paper: #ffffff; --paper-2: #f5f6f8; --ink: #0d0e11; --ink-72: #4a4c52; --ink-56: #6e7178;
+  --ink-40: #9a9da4; --ink-16: #d8dade; --ink-8: #ebecef; --accent: #eb6834;
+  --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top { border-bottom: 1px solid var(--ink-8); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; padding-block: .8rem; }
+header.top a { color: var(--ink-72); text-decoration: none; font-size: .92rem; }
+header.top a.home { color: var(--ink); font-weight: 600; margin-right: auto; }
+main { padding-block: 1.6rem 3rem; }
+nav.crumbs { font-size: .82rem; color: var(--ink-56); margin-bottom: .6rem; }
+nav.crumbs a { color: inherit; }
+h1 { font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.15 var(--sans); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.3rem/1.25 var(--sans); margin: 2.2rem 0 .7rem; }
+p { max-width: 46rem; }
+.sub { color: var(--ink-72); margin: 0 0 1rem; }
+.lead { font-size: 1.05rem; }
+em { font-style: normal; color: var(--accent); font-weight: 500; }
+a { color: var(--ink); text-decoration-color: var(--ink-40); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink-8); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--ink-8); white-space: nowrap; }
+th { font: 500 .72rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); background: var(--paper-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+pre { background: var(--paper-2); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+ul.facts { padding-left: 1.1rem; max-width: 46rem; }
+ul.cols { columns: 3 14rem; padding-left: 1.1rem; }
+.note { font-size: .85rem; color: var(--ink-56); }
+footer { border-top: 1px solid var(--ink-8); font-size: .85rem; color: var(--ink-56); padding-block: 1.2rem 2rem; }
+footer a { color: inherit; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deblurring is solved", "item": "https://illaitar.github.io/deblurring-is-solved/index.html"}, {"@type": "ListItem", "position": 2, "name": "Test sets", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/index.html"}]}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="../index.html">deblurring is solved</a>
+<a href="../leaderboard/index.html">Leaderboards</a><a href="../methods/index.html">Methods</a><a href="../datasets/index.html">Test sets</a>
+<a href="../benchmarks.html">Interactive table</a><a href="../download.html">Download</a></div></header>
+<main class="wrap"><nav class="crumbs"><a href="../index.html">deblurring is solved</a> / Test sets</nav>
+<h1>Deblurring test sets</h1><ul class="facts"><li><a href="gopro.html">GoPro</a>: Synthetic: average of 7 to 13 consecutive 240 fps frames (about 29 to 54 ms)</li><li><a href="reds.html">REDS</a>: Synthetic: interpolated to 1920 fps, averaged with duty cycle 0.8 at 24 fps (about 33 ms) in signal space</li><li><a href="bsd.html">BSD</a>: Real capture with a beam-splitter rig, no synthetic averaging</li><li><a href="dvd.html">DVD</a>: Synthetic: 7 frames at 240 fps (about 29 ms) with 10 interpolated images per gap, centered on the sharp frame</li><li><a href="realblur-j.html">RealBlur-J</a>: Real capture: 1/2 s blurred and 1/80 s sharp shots of static scenes, hand-held shake</li><li><a href="realblur-r.html">RealBlur-R</a>: Real capture: 1/2 s blurred and 1/80 s sharp shots of static scenes, hand-held shake</li><li><a href="gs-blur.html">GS-Blur</a>: Synthetic: the mean of 121 rendered sub-frames along a random 6-DoF trajectory, accumulated in linear space, with Poisson and Gaussian noise added in camera RAW space</li><li><a href="miore.html">MIORe</a>: Synthetic from real capture: the mean of 3 to 35 consecutive 1000 fps frames, chosen per sequence from its optical flow (about 30 px of motion)</li></ul>
+</main>
+<footer><div class="wrap">deblurring is solved, by Nikita Alutis and Egor Chistov. Numbers as of 2026-12-02.
+<a href="https://github.com/illaitar/deblurring-is-solved">Code</a> · <a href="https://huggingface.co/Illaitar/dbis">Weights</a> · <a href="../leaderboard.csv">Every score (CSV)</a></div></footer>
+</body></html>

@@ -1,0 +1,438 @@
+{
+ "ALGNet": {
+  "title": "Learning Enriched Features via Selective State Spaces Model for Efficient Image Deblurring",
+  "url": "https://arxiv.org/abs/2403.20106"
+ },
+ "AdaIR": {
+  "title": "AdaIR: Adaptive All-in-One Image Restoration via Frequency Mining and Modulation",
+  "url": "https://arxiv.org/abs/2403.14614"
+ },
+ "AdaRevD": {
+  "title": "AdaRevD: Adaptive Patch Exiting Reversible Decoder Pushes the Limit of Image Deblurring",
+  "url": "https://arxiv.org/abs/2406.09135"
+ },
+ "AutoDIR": {
+  "title": "AutoDIR: Automatic All-in-One Image Restoration with Latent Diffusion",
+  "url": "https://arxiv.org/abs/2310.10123"
+ },
+ "BSSTNet": {
+  "title": "Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring",
+  "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_Blur-aware_Spatio-temporal_Sparse_Transformer_for_Video_Deblurring_CVPR_2024_paper.html"
+ },
+ "BaryIR": {
+  "title": "Learning Continuous Wasserstein Barycenter Space for Generalized All-in-One Image Restoration",
+  "url": "https://arxiv.org/abs/2602.23169"
+ },
+ "BasicVSR++": {
+  "title": "On the Generalization of BasicVSR++ to Video Deblurring and Denoising",
+  "url": "https://arxiv.org/abs/2204.05308"
+ },
+ "BioIR": {
+  "title": "Bio-Inspired Image Restoration",
+  "url": "https://openreview.net/forum?id=UhvD08xpBO"
+ },
+ "BlurKernelSpace": {
+  "title": "Explore Image Deblurring via Encoded Blur Kernel Space",
+  "url": "https://arxiv.org/abs/2104.00317"
+ },
+ "CATF": {
+  "title": "Current-Aware Temporal Fusion with Input-Adaptive Heterogeneous Mixture-of-Experts for Video Deblurring",
+  "url": "https://www.mdpi.com/1424-8220/26/1/321"
+ },
+ "CDVD-TSP": {
+  "title": "Cascaded Deep Video Deblurring Using Temporal Sharpness Prior",
+  "url": "https://arxiv.org/abs/2004.02501"
+ },
+ "ChaIR": {
+  "title": "Exploring the potential of channel interactions for image restoration",
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0950705123009061"
+ },
+ "Concertormer": {
+  "title": "Efficient Concertormer for Image Deblurring and Beyond",
+  "url": "https://arxiv.org/abs/2404.06135"
+ },
+ "ConvIR": {
+  "title": "Revitalizing Convolutional Network for Image Restoration",
+  "url": "https://ieeexplore.ieee.org/abstract/document/10571568"
+ },
+ "DA-CLIP": {
+  "title": "Controlling Vision-Language Models for Multi-Task Image Restoration",
+  "url": "https://arxiv.org/abs/2310.01018"
+ },
+ "DA-RCOT": {
+  "title": "Degradation-Aware Residual-Conditioned Optimal Transport for Unified Image Restoration",
+  "url": "https://arxiv.org/abs/2411.01656"
+ },
+ "DATPRL-IR": {
+  "title": "Learning Domain-Aware Task Prompt Representations for Multi-Domain All-in-One Image Restoration",
+  "url": "https://arxiv.org/abs/2603.01725"
+ },
+ "DBGAN": {
+  "title": "Deblurring by Realistic Blurring",
+  "url": "https://arxiv.org/abs/2004.01860"
+ },
+ "DBN": {
+  "title": "Deep Video Deblurring for Hand-held Cameras",
+  "url": "https://arxiv.org/abs/1611.08387"
+ },
+ "DCPT": {
+  "title": "Universal Image Restoration Pre-training via Degradation Classification",
+  "url": "https://arxiv.org/abs/2501.15510"
+ },
+ "DFPIR": {
+  "title": "Degradation-Aware Feature Perturbation for All-in-One Image Restoration",
+  "url": "https://arxiv.org/abs/2505.12630"
+ },
+ "DGUNet": {
+  "title": "Deep Generalized Unfolding Networks for Image Restoration",
+  "url": "https://arxiv.org/abs/2204.13348"
+ },
+ "DMPHN": {
+  "title": "Deep Stacked Hierarchical Multi-patch Network for Image Deblurring",
+  "url": "https://arxiv.org/abs/1904.03468"
+ },
+ "DSTNet": {
+  "title": "Deep Discriminative Spatial and Temporal Network for Efficient Video Deblurring",
+  "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Pan_Deep_Discriminative_Spatial_and_Temporal_Network_for_Efficient_Video_Deblurring_CVPR_2023_paper.html"
+ },
+ "DeMoE": {
+  "title": "Towards Unified Image Deblurring using a Mixture-of-Experts Decoder",
+  "url": "https://arxiv.org/abs/2508.06228"
+ },
+ "DeblurDiNAT": {
+  "title": "DeblurDiNAT: A Compact Model with Exceptional Generalization and Visual Fidelity on Unseen Domains",
+  "url": "https://arxiv.org/abs/2403.13163"
+ },
+ "DeblurDiff": {
+  "title": "DeblurDiff: Real-World Image Deblurring with Generative Diffusion Models",
+  "url": "https://arxiv.org/abs/2502.03810"
+ },
+ "DeblurGANv2": {
+  "title": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+  "url": "https://arxiv.org/abs/1908.03826"
+ },
+ "DeepDeblur": {
+  "title": "Deep Multi-scale Convolutional Neural Network for Dynamic Scene Deblurring",
+  "url": "https://arxiv.org/abs/1612.02177"
+ },
+ "DeepRFT": {
+  "title": "Deep Residual Fourier Transformation for Single Image Deblurring",
+  "url": "https://arxiv.org/abs/2111.11745v1"
+ },
+ "Diff-Plugin": {
+  "title": "Diff-Plugin: Revitalizing Details for Diffusion-based Low-level Tasks",
+  "url": "https://arxiv.org/abs/2403.00644"
+ },
+ "DiffIR": {
+  "title": "DiffIR: Efficient Diffusion Model for Image Restoration",
+  "url": "https://arxiv.org/abs/2303.09472"
+ },
+ "DiffUIR": {
+  "title": "Selective Hourglass Mapping for Universal Image Restoration Based on Diffusion Model",
+  "url": "https://arxiv.org/abs/2403.11157"
+ },
+ "EAMamba": {
+  "title": "EAMamba: Efficient All-Around Vision State Space Model for Image Restoration",
+  "url": "https://arxiv.org/abs/2506.22246"
+ },
+ "EDVR": {
+  "title": "EDVR: Video Restoration with Enhanced Deformable Convolutional Networks",
+  "url": "https://arxiv.org/abs/1905.02716"
+ },
+ "ESTRNN": {
+  "title": "Efficient Spatio-Temporal Recurrent Neural Network for Video Deblurring",
+  "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123510188.pdf"
+ },
+ "EVSSM": {
+  "title": "Efficient Visual State Space Model for Image Deblurring",
+  "url": "https://arxiv.org/abs/2405.14343"
+ },
+ "F-MIMO": {
+  "title": "Intriguing Findings of Frequency Selection for Image Deblurring",
+  "url": "https://arxiv.org/abs/2111.11745"
+ },
+ "F-NAFNet": {
+  "title": "Intriguing Findings of Frequency Selection for Image Deblurring",
+  "url": "https://arxiv.org/abs/2111.11745"
+ },
+ "FFTformer": {
+  "title": "Efficient Frequency Domain-based Transformers for High-Quality Image Deblurring",
+  "url": "https://arxiv.org/abs/2211.12250"
+ },
+ "FGST": {
+  "title": "Flow-Guided Sparse Transformer for Video Deblurring",
+  "url": "https://arxiv.org/abs/2201.01893"
+ },
+ "FSNet": {
+  "title": "Image Restoration via Frequency Selection",
+  "url": "https://doi.org/10.1109/TPAMI.2023.3330416"
+ },
+ "GRL": {
+  "title": "Efficient and Explicit Modelling of Image Hierarchies for Image Restoration",
+  "url": "https://arxiv.org/abs/2303.00748"
+ },
+ "Ghost-DeblurGAN": {
+  "title": "Application of Ghost-DeblurGAN to Fiducial Marker Detection",
+  "url": "https://arxiv.org/abs/2109.03379"
+ },
+ "HI-Diff": {
+  "title": "Hierarchical Integration Diffusion Model for Realistic Image Deblurring",
+  "url": "https://arxiv.org/abs/2305.12966"
+ },
+ "HINet": {
+  "title": "HINet: Half Instance Normalization Network for Image Restoration",
+  "url": "https://arxiv.org/abs/2105.06086"
+ },
+ "HOGformer": {
+  "title": "Gradient as Conditions: Rethinking HOG for All-in-one Image Restoration",
+  "url": "https://arxiv.org/abs/2504.09377"
+ },
+ "ID-Blau": {
+  "title": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+  "url": "https://arxiv.org/abs/2312.10998"
+ },
+ "IR-SDE": {
+  "title": "Image Restoration with Mean-Reverting Stochastic Differential Equations",
+  "url": "https://proceedings.mlr.press/v202/luo23b.html"
+ },
+ "IRNeXt": {
+  "title": "IRNeXt: Rethinking Convolutional Network Design for Image Restoration",
+  "url": "https://proceedings.mlr.press/v202/cui23d.html"
+ },
+ "InstructIR": {
+  "title": "InstructIR: High-Quality Image Restoration Following Human Instructions",
+  "url": "https://arxiv.org/abs/2401.16468"
+ },
+ "LaKDNet": {
+  "title": "Revisiting Image Deblurring with an Efficient ConvNet",
+  "url": "https://arxiv.org/abs/2302.02234"
+ },
+ "LoFormer": {
+  "title": "LoFormer: Local Frequency Transformer for Image Deblurring",
+  "url": "https://arxiv.org/abs/2407.16993"
+ },
+ "M3SNet": {
+  "title": "A Mountain-Shaped Single-Stage Network for Accurate Image Restoration",
+  "url": "https://arxiv.org/abs/2305.05146"
+ },
+ "MAXIM": {
+  "title": "MAXIM: Multi-Axis MLP for Image Processing",
+  "url": "https://arxiv.org/abs/2201.02973"
+ },
+ "MIMO-UNet": {
+  "title": "Rethinking Coarse-to-Fine Approach in Single Image Deblurring",
+  "url": "https://arxiv.org/abs/2108.05054"
+ },
+ "MIRAGE": {
+  "title": "MIRAGE: Efficient Degradation-agnostic Image Restoration via Channel-Wise Functional Decomposition and Manifold Regularization",
+  "url": "https://arxiv.org/abs/2505.18679"
+ },
+ "MISCFilter": {
+  "title": "Motion-adaptive Separable Collaborative Filters for Blind Motion Deblurring",
+  "url": "https://arxiv.org/abs/2404.13153"
+ },
+ "MLWNet": {
+  "title": "Efficient Multi-scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+  "url": "https://arxiv.org/abs/2401.00027"
+ },
+ "MMP-RNN": {
+  "title": "Efficient Video Deblurring Guided by Motion Magnitude",
+  "url": "https://arxiv.org/abs/2207.13374"
+ },
+ "MPRNet": {
+  "title": "Multi-Stage Progressive Image Restoration",
+  "url": "https://arxiv.org/abs/2102.02808"
+ },
+ "MSDI-Net": {
+  "title": "Learning Degradation Representations for Image Deblurring",
+  "url": "https://arxiv.org/abs/2208.05244"
+ },
+ "MSFS-Net": {
+  "title": "Multi-scale frequency separation network for image deblurring",
+  "url": "https://arxiv.org/abs/2206.00798"
+ },
+ "MSSNet": {
+  "title": "MSSNet: Multi-Scale-Stage Network for Single Image Deblurring",
+  "url": "https://arxiv.org/abs/2202.09652"
+ },
+ "MT-RNN": {
+  "title": "Multi-Temporal Recurrent Neural Networks For Progressive Non-Uniform Single Image Deblurring With Incremental Temporal Training",
+  "url": "https://arxiv.org/abs/1911.07410"
+ },
+ "MVSSM": {
+  "title": "MVSSM: Motion-aware Visual State Space Model for Efficient Video Deblurring",
+  "url": "https://openaccess.thecvf.com/content/CVPR2026F/html/Zhou_MVSSM_Motion-aware_Visual_State_Space_Model_for_Efficient_Video_Deblurring_CVPRF_2026_paper.html"
+ },
+ "MaIR": {
+  "title": "MaIR: A Locality- and Continuity-Preserving Mamba for Image Restoration",
+  "url": "https://arxiv.org/abs/2412.20066"
+ },
+ "MemDeblur": {
+  "title": "Multi-Scale Memory-Based Video Deblurring",
+  "url": "https://arxiv.org/abs/2204.02977"
+ },
+ "MoCE-IR": {
+  "title": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration",
+  "url": "https://arxiv.org/abs/2411.18466"
+ },
+ "Motion-ETR": {
+  "title": "Exposure Trajectory Recovery from Motion Blur",
+  "url": "https://arxiv.org/abs/2010.02484"
+ },
+ "NAFNet": {
+  "title": "Simple Baselines for Image Restoration",
+  "url": "https://arxiv.org/abs/2204.04676"
+ },
+ "ORNet": {
+  "title": "Beyond the Ground Truth: Enhanced Supervision for Image Restoration",
+  "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Ryou_Beyond_the_Ground_Truth_Enhanced_Supervision_for_Image_Restoration_CVPR_2026_paper.html"
+ },
+ "PSS-NSC": {
+  "title": "Dynamic Scene Deblurring with Parameter Selective Sharing and Nested Skip Connections",
+  "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Gao_Dynamic_Scene_Deblurring_With_Parameter_Selective_Sharing_and_Nested_Skip_CVPR_2019_paper.html"
+ },
+ "PVDNet": {
+  "title": "Recurrent Video Deblurring with Blur-Invariant Motion Estimation and Pixel Volumes",
+  "url": "https://arxiv.org/abs/2108.09982"
+ },
+ "ProRes": {
+  "title": "ProRes: Exploring Degradation-aware Visual Prompt for Universal Image Restoration",
+  "url": "https://arxiv.org/abs/2306.13653"
+ },
+ "PromptFix": {
+  "title": "PromptFix: You Prompt and We Fix the Photo",
+  "url": "https://arxiv.org/abs/2405.16785"
+ },
+ "PromptIR": {
+  "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+  "url": "https://arxiv.org/abs/2306.13090"
+ },
+ "R2R": {
+  "title": "Retrieve-to-Restore: Efficient All-in-One Image Restoration with a Retrieval-Based Degradation Bank",
+  "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Retrieve-to-Restore_Efficient_All-in-One_Image_Restoration_with_a_Retrieval-Based_Degradation_Bank_CVPR_2026_paper.html"
+ },
+ "RAM": {
+  "title": "RAM++: Robust Representation Learning via Adaptive Mask for All-in-One Image Restoration",
+  "url": "https://arxiv.org/abs/2509.12039"
+ },
+ "RNN-MBP": {
+  "title": "Deep Recurrent Neural Network with Multi-scale Bi-directional Propagation for Video Deblurring",
+  "url": "https://arxiv.org/abs/2112.05150"
+ },
+ "RT-Focuser": {
+  "title": "RT-Focuser: A Real-Time Lightweight Model for Edge-side Image Deblurring",
+  "url": "https://arxiv.org/abs/2512.21975"
+ },
+ "RT-VDBLR": {
+  "title": "Real-Time Video Deblurring via Lightweight Motion Compensation",
+  "url": "https://arxiv.org/abs/2205.12634"
+ },
+ "RVRT": {
+  "title": "Recurrent Video Restoration Transformer with Guided Deformable Attention",
+  "url": "https://arxiv.org/abs/2206.02146"
+ },
+ "RealVDeblur": {
+  "title": "RealVDeblur: One-Step Diffusion for Generalizable Real-World Video Deblurring",
+  "url": "https://arxiv.org/abs/2607.20628"
+ },
+ "RestoreVAR": {
+  "title": "RestoreVAR: Visual Autoregressive Generation for All-in-One Image Restoration",
+  "url": "https://arxiv.org/abs/2505.18047"
+ },
+ "Restormer": {
+  "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+  "url": "https://arxiv.org/abs/2111.09881"
+ },
+ "SFNet": {
+  "title": "Selective Frequency Network for Image Restoration",
+  "url": "https://openreview.net/forum?id=tyZ1ChGZIKO"
+ },
+ "SIUN": {
+  "title": "Scale-Iterative Upscaling Network for Image Deblurring",
+  "url": "https://ieeexplore.ieee.org/document/8963625"
+ },
+ "SLAIR": {
+  "title": "SLAIR: Structured Latent Flow Matching for All-in-One Image Restoration",
+  "url": "https://eccv.ecva.net/virtual/2026/poster/4411"
+ },
+ "STDAN": {
+  "title": "Patch-Based Spatio-Temporal Deformable Attention BiRNN for Video Deblurring",
+  "url": "https://ieeexplore.ieee.org/abstract/document/10836198/"
+ },
+ "SelfHVD": {
+  "title": "SelfHVD: Self-Supervised Handheld Video Deblurring",
+  "url": "https://arxiv.org/abs/2508.08605"
+ },
+ "Shift-Net": {
+  "title": "A Simple Baseline for Video Restoration with Grouped Spatial-temporal Shift",
+  "url": "https://arxiv.org/abs/2206.10810"
+ },
+ "ShuffleFormer": {
+  "title": "Random Shuffle Transformer for Image Restoration",
+  "url": "https://proceedings.mlr.press/v202/xiao23a.html"
+ },
+ "StarIR": {
+  "title": "StarIR: Convolutional Image Restoration With Spatial-Frequency Fusion",
+  "url": "https://doi.org/10.1109/TPAMI.2026.3672465"
+ },
+ "Stoformer": {
+  "title": "Stochastic Window Transformer for Image Restoration",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/3ca6d336ddaa316a6ae953a20b9477cf-Abstract.html"
+ },
+ "Stripformer": {
+  "title": "Stripformer: Strip Transformer for Fast Image Deblurring",
+  "url": "https://arxiv.org/abs/2204.04627"
+ },
+ "TSRN-RTVD": {
+  "title": "TSRN-RTVD: Real-Time Video Deblurring System",
+  "url": "https://doi.org/10.1145/3767308.3839003"
+ },
+ "TUR": {
+  "title": "Debiased All-in-one Image Restoration with Task Uncertainty Regularization",
+  "url": "https://ojs.aaai.org/index.php/AAAI/article/view/32905"
+ },
+ "Turtle": {
+  "title": "Learning Truncated Causal History Model for Video Restoration",
+  "url": "https://arxiv.org/abs/2410.03936"
+ },
+ "UFPNet": {
+  "title": "Self-supervised Non-uniform Kernel Estimation with Flow-based Motion Prior for Blind Image Deblurring",
+  "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Fang_Self-Supervised_Non-Uniform_Kernel_Estimation_With_Flow-Based_Motion_Prior_for_Blind_CVPR_2023_paper.html"
+ },
+ "UniDeblur": {
+  "title": "DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring",
+  "url": "https://arxiv.org/abs/2610.12941"
+ },
+ "VDTR": {
+  "title": "VDTR: Video Deblurring with Transformer",
+  "url": "https://arxiv.org/abs/2204.08023"
+ },
+ "VLU-Net": {
+  "title": "Vision-Language Gradient Descent-driven All-in-One Deep Unfolding Networks",
+  "url": "https://arxiv.org/abs/2503.16930"
+ },
+ "VRNN": {
+  "title": "Versatile recurrent neural network for wide types of video restoration",
+  "url": "https://doi.org/10.1016/j.patcog.2023.109360"
+ },
+ "VRT": {
+  "title": "VRT: A Video Restoration Transformer",
+  "url": "https://arxiv.org/abs/2201.12288"
+ },
+ "VarFormer": {
+  "title": "Navigating Image Restoration with VAR's Distribution Alignment Prior",
+  "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Navigating_Image_Restoration_with_VARs_Distribution_Alignment_Prior_CVPR_2025_paper.html"
+ },
+ "X-Restormer": {
+  "title": "A Comparative Study of Image Restoration Networks for General Backbone Network Design",
+  "url": "https://arxiv.org/abs/2310.11881"
+ },
+ "XYScanNet": {
+  "title": "XYScanNet: A State Space Model for Single Image Deblurring",
+  "url": "https://arxiv.org/abs/2412.10338"
+ },
+ "gopro": {
+  "title": "Deep Multi-scale Convolutional Neural Network for Dynamic Scene Deblurring (GoPro, CVPR 2017); NTIRE 2019 Challenge on Video Deblurring and Super-Resolution: Dataset and Study (REDS, CVPRW 2019)",
+  "url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Nah_Deep_Multi-Scale_Convolutional_CVPR_2017_paper.html"
+ }
+}

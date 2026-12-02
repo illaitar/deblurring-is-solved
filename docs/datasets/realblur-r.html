@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RealBlur-R deblurring dataset: what it is and how methods score on it</title>
+<meta name="description" content="The RealBlur-R motion deblurring test set: how its blur is made, its size and terms, and the best of 223 deblurring model variants on it (best 42.54 dB PSNR).">
+<link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/datasets/realblur-r.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved">
+<meta property="og:title" content="RealBlur-R deblurring dataset: what it is and how methods score on it"><meta property="og:description" content="The RealBlur-R motion deblurring test set: how its blur is made, its size and terms, and the best of 223 deblurring model variants on it (best 42.54 dB PSNR)."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/datasets/realblur-r.html">
+<meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --paper: #ffffff; --paper-2: #f5f6f8; --ink: #0d0e11; --ink-72: #4a4c52; --ink-56: #6e7178;
+  --ink-40: #9a9da4; --ink-16: #d8dade; --ink-8: #ebecef; --accent: #eb6834;
+  --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top { border-bottom: 1px solid var(--ink-8); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; padding-block: .8rem; }
+header.top a { color: var(--ink-72); text-decoration: none; font-size: .92rem; }
+header.top a.home { color: var(--ink); font-weight: 600; margin-right: auto; }
+main { padding-block: 1.6rem 3rem; }
+nav.crumbs { font-size: .82rem; color: var(--ink-56); margin-bottom: .6rem; }
+nav.crumbs a { color: inherit; }
+h1 { font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.15 var(--sans); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.3rem/1.25 var(--sans); margin: 2.2rem 0 .7rem; }
+p { max-width: 46rem; }
+.sub { color: var(--ink-72); margin: 0 0 1rem; }
+.lead { font-size: 1.05rem; }
+em { font-style: normal; color: var(--accent); font-weight: 500; }
+a { color: var(--ink); text-decoration-color: var(--ink-40); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink-8); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--ink-8); white-space: nowrap; }
+th { font: 500 .72rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); background: var(--paper-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+pre { background: var(--paper-2); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+ul.facts { padding-left: 1.1rem; max-width: 46rem; }
+ul.cols { columns: 3 14rem; padding-left: 1.1rem; }
+.note { font-size: .85rem; color: var(--ink-56); }
+footer { border-top: 1px solid var(--ink-8); font-size: .85rem; color: var(--ink-56); padding-block: 1.2rem 2rem; }
+footer a { color: inherit; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deblurring is solved", "item": "https://illaitar.github.io/deblurring-is-solved/index.html"}, {"@type": "ListItem", "position": 2, "name": "Test sets", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/index.html"}, {"@type": "ListItem", "position": 3, "name": "RealBlur-R", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/realblur-r.html"}]}, {"@type": "Dataset", "name": "RealBlur-R", "description": "The same shots as RealBlur-J, made from the camera raw files with white balance and demosaicing only, so without the camera's tone curve; the sharp images are also denoised with BM3D. The images are therefore much darker.", "url": "http://cg.postech.ac.kr/research/RealBlur/", "isAccessibleForFree": true}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="../index.html">deblurring is solved</a>
+<a href="../leaderboard/index.html">Leaderboards</a><a href="../methods/index.html">Methods</a><a href="../datasets/index.html">Test sets</a>
+<a href="../benchmarks.html">Interactive table</a><a href="../download.html">Download</a></div></header>
+<main class="wrap"><nav class="crumbs"><a href="../index.html">deblurring is solved</a> / <a href="../datasets/index.html">Test sets</a> / RealBlur-R</nav>
+<h1>RealBlur-R</h1><p class="lead">The same shots as RealBlur-J, made from the camera raw files with white balance and demosaicing only, so without the camera&#x27;s tone curve; the sharp images are also denoised with BM3D. The images are therefore much darker.</p><div class="scroll"><table><tbody><tr><th>Authors</th><td style="white-space:normal">Rim, Lee, Won, Cho</td></tr><tr><th>Venue</th><td style="white-space:normal">ECCV 2020</td></tr><tr><th>Blur</th><td style="white-space:normal">Real capture: 1/2 s blurred and 1/80 s sharp shots of static scenes, hand-held shake</td></tr><tr><th>Camera</th><td style="white-space:normal">Two Sony A7R III with Samyang 14 mm lenses behind a beam splitter, raw files</td></tr><tr><th>Frames</th><td style="white-space:normal">Nominally 680×773 (downsampled by 4 and aligned)</td></tr><tr><th>Used here</th><td style="white-space:normal">Test split: 980 pairs from 50 scenes, PSNR and SSIM by the official ECC-aligned evaluation</td></tr><tr><th>Whole dataset</th><td style="white-space:normal">Train 3,758 pairs from 182 scenes; test 980 pairs from 50 scenes</td></tr><tr><th>Terms of use</th><td style="white-space:normal">CC BY 4.0</td></tr></tbody></table></div><p>Official page: <a href="http://cg.postech.ac.kr/research/RealBlur/">http://cg.postech.ac.kr/research/RealBlur/</a></p><h2>Top 15 on RealBlur-R</h2><div class="scroll"><table><thead><tr><th class="n">#</th><th>Method</th><th>Variant</th><th>Trained on</th><th class="n">PSNR</th><th class="n">SSIM</th><th class="n">LPIPS</th><th class="n">Latency</th><th class="n">Params, M</th></tr></thead><tbody><tr><td class="n">1</td><td><a href="../methods/algnet.html"><b>ALGNet</b></a></td><td>TLC</td><td>RealBlur (subset not stated)</td><td class="n">42.54</td><td class="n">0.982</td><td class="n">0.030</td><td class="n">156 ms</td><td class="n">37.7</td></tr><tr><td class="n">2</td><td><a href="../methods/miscfilter.html"><b>MISCFilter</b></a></td><td>tiled</td><td>GoPro + RealBlur (inferred, not stated by the authors)</td><td class="n">42.48</td><td class="n">0.982</td><td class="n">0.025</td><td class="n">255 ms</td><td class="n">17.1</td></tr><tr><td class="n">3</td><td><a href="../methods/algnet.html"><b>ALGNet</b></a></td><td>whole</td><td>RealBlur (subset not stated)</td><td class="n">41.72</td><td class="n">0.980</td><td class="n">0.033</td><td class="n">153 ms</td><td class="n">37.7</td></tr><tr><td class="n">4</td><td><a href="../methods/miscfilter.html"><b>MISCFilter</b></a></td><td>whole</td><td>GoPro + RealBlur (inferred, not stated by the authors)</td><td class="n">41.33</td><td class="n">0.980</td><td class="n">0.031</td><td class="n">269 ms</td><td class="n">17.1</td></tr><tr><td class="n">5</td><td><a href="../methods/evssm.html"><b>EVSSM</b></a></td><td>whole</td><td>RealBlur-R</td><td class="n">41.26</td><td class="n">0.978</td><td class="n">0.029</td><td class="n">2.7 s</td><td class="n">17.1</td></tr><tr><td class="n">6</td><td><a href="../methods/id-blau.html"><b>Stripformer + ID-Blau</b></a></td><td>whole</td><td>RealBlur-R</td><td class="n">41.08</td><td class="n">0.977</td><td class="n">0.029</td><td class="n">76.0 ms</td><td class="n">19.7</td></tr><tr><td class="n">7</td><td><a href="../methods/concertormer.html"><b>Concertormer</b></a></td><td>TLC</td><td>RealBlur-R</td><td class="n">40.78</td><td class="n">0.977</td><td class="n">0.030</td><td class="n">449 ms</td><td class="n">50.5</td></tr><tr><td class="n">8</td><td><a href="../methods/mlwnet.html"><b>MLWNet-B</b></a></td><td>TLC</td><td>RealBlur-R</td><td class="n">40.69</td><td class="n">0.976</td><td class="n">0.033</td><td class="n">99.1 ms</td><td class="n">95.1</td></tr><tr><td class="n">9</td><td><a href="../methods/ufpnet.html"><b>UFPNet</b></a></td><td>TLC</td><td>RealBlur-R</td><td class="n">40.68</td><td class="n">0.977</td><td class="n">0.037</td><td class="n">122 ms</td><td class="n">80.3</td></tr><tr><td class="n">10</td><td><a href="../methods/hi-diff.html"><b>HI-Diff</b></a></td><td>whole</td><td>RealBlur-R</td><td class="n">40.63</td><td class="n">0.977</td><td class="n">0.033</td><td class="n">139 ms</td><td class="n">28.5</td></tr><tr><td class="n">11</td><td><a href="../methods/miscfilter.html"><b>MISCFilter</b></a></td><td>tiled</td><td>RealBlur-R</td><td class="n">40.61</td><td class="n">0.975</td><td class="n">0.039</td><td class="n">255 ms</td><td class="n">17.1</td></tr><tr><td class="n">12</td><td><a href="../methods/msfs-net.html"><b>MSFS-Net</b></a></td><td>TLC</td><td>RealBlur-R</td><td class="n">40.60</td><td class="n">0.975</td><td class="n">0.037</td><td class="n">64.6 ms</td><td class="n">21.6</td></tr><tr><td class="n">13</td><td><a href="../methods/algnet.html"><b>ALGNet</b></a></td><td>TLC</td><td>GoPro + RealBlur (inferred, not stated by the authors)</td><td class="n">40.51</td><td class="n">0.975</td><td class="n">0.041</td><td class="n">156 ms</td><td class="n">37.7</td></tr><tr><td class="n">14</td><td><a href="../methods/loformer.html"><b>LoFormer-L</b></a></td><td>whole</td><td>RealBlur-R</td><td class="n">40.47</td><td class="n">0.975</td><td class="n">0.038</td><td class="n">840 ms</td><td class="n">49.0</td></tr><tr><td class="n">15</td><td><a href="../methods/id-blau.html"><b>FFTformer + ID-Blau</b></a></td><td>whole</td><td>RealBlur-R</td><td class="n">40.45</td><td class="n">0.975</td><td class="n">0.035</td><td class="n">727 ms</td><td class="n">16.6</td></tr></tbody></table></div><p><a href="../leaderboard/realblur-r.html">Full table</a></p><h2>Cite</h2><pre>@inproceedings{rim_2020_ECCV,
+ title={Real-World Blur Dataset for Learning and Benchmarking Deblurring Algorithms},
+ author={Rim, Jaesung and Lee, Haeyun and Won, Jucheol and Cho, Sunghyun},
+ booktitle={Proceedings of the European Conference on Computer Vision (ECCV)},
+ year={2020}
+}</pre>
+</main>
+<footer><div class="wrap">deblurring is solved, by Nikita Alutis and Egor Chistov. Numbers as of 2026-12-02.
+<a href="https://github.com/illaitar/deblurring-is-solved">Code</a> · <a href="https://huggingface.co/Illaitar/dbis">Weights</a> · <a href="../leaderboard.csv">Every score (CSV)</a></div></footer>
+</body></html>

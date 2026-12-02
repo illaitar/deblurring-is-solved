@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BSD deblurring dataset: what it is and how methods score on it</title>
+<meta name="description" content="The BSD motion deblurring test set: how its blur is made, its size and terms, and the best of 289 deblurring model variants on it (best 34.52 dB PSNR).">
+<link rel="canonical" href="https://illaitar.github.io/deblurring-is-solved/datasets/bsd.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="deblurring is solved">
+<meta property="og:title" content="BSD deblurring dataset: what it is and how methods score on it"><meta property="og:description" content="The BSD motion deblurring test set: how its blur is made, its size and terms, and the best of 289 deblurring model variants on it (best 34.52 dB PSNR)."><meta property="og:url" content="https://illaitar.github.io/deblurring-is-solved/datasets/bsd.html">
+<meta property="og:image" content="https://illaitar.github.io/deblurring-is-solved/collage/gopro.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --paper: #ffffff; --paper-2: #f5f6f8; --ink: #0d0e11; --ink-72: #4a4c52; --ink-56: #6e7178;
+  --ink-40: #9a9da4; --ink-16: #d8dade; --ink-8: #ebecef; --accent: #eb6834;
+  --sans: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top { border-bottom: 1px solid var(--ink-8); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; padding-block: .8rem; }
+header.top a { color: var(--ink-72); text-decoration: none; font-size: .92rem; }
+header.top a.home { color: var(--ink); font-weight: 600; margin-right: auto; }
+main { padding-block: 1.6rem 3rem; }
+nav.crumbs { font-size: .82rem; color: var(--ink-56); margin-bottom: .6rem; }
+nav.crumbs a { color: inherit; }
+h1 { font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.15 var(--sans); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 600 1.3rem/1.25 var(--sans); margin: 2.2rem 0 .7rem; }
+p { max-width: 46rem; }
+.sub { color: var(--ink-72); margin: 0 0 1rem; }
+.lead { font-size: 1.05rem; }
+em { font-style: normal; color: var(--accent); font-weight: 500; }
+a { color: var(--ink); text-decoration-color: var(--ink-40); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink-8); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--ink-8); white-space: nowrap; }
+th { font: 500 .72rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-56); background: var(--paper-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+pre { background: var(--paper-2); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font: .82rem/1.6 var(--mono); }
+ul.facts { padding-left: 1.1rem; max-width: 46rem; }
+ul.cols { columns: 3 14rem; padding-left: 1.1rem; }
+.note { font-size: .85rem; color: var(--ink-56); }
+footer { border-top: 1px solid var(--ink-8); font-size: .85rem; color: var(--ink-56); padding-block: 1.2rem 2rem; }
+footer a { color: inherit; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deblurring is solved", "item": "https://illaitar.github.io/deblurring-is-solved/index.html"}, {"@type": "ListItem", "position": 2, "name": "Test sets", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/index.html"}, {"@type": "ListItem", "position": 3, "name": "BSD", "item": "https://illaitar.github.io/deblurring-is-solved/datasets/bsd.html"}]}, {"@type": "Dataset", "name": "BSD", "description": "Real video recorded by two synchronized cameras behind a beam splitter: one takes a 16 ms blurry exposure through a neutral-density filter, the other a 2 ms sharp exposure centered inside it.", "url": "https://github.com/zzh-tech/ESTRNN", "isAccessibleForFree": true}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="../index.html">deblurring is solved</a>
+<a href="../leaderboard/index.html">Leaderboards</a><a href="../methods/index.html">Methods</a><a href="../datasets/index.html">Test sets</a>
+<a href="../benchmarks.html">Interactive table</a><a href="../download.html">Download</a></div></header>
+<main class="wrap"><nav class="crumbs"><a href="../index.html">deblurring is solved</a> / <a href="../datasets/index.html">Test sets</a> / BSD</nav>
+<h1>BSD</h1><p class="lead">Real video recorded by two synchronized cameras behind a beam splitter: one takes a 16 ms blurry exposure through a neutral-density filter, the other a 2 ms sharp exposure centered inside it.</p><div class="scroll"><table><tbody><tr><th>Authors</th><td style="white-space:normal">Zhong, Gao, Zheng, Zheng, Sato</td></tr><tr><th>Venue</th><td style="white-space:normal">IJCV 2023, first version ECCV 2020</td></tr><tr><th>Blur</th><td style="white-space:normal">Real capture with a beam-splitter rig, no synthetic averaging</td></tr><tr><th>Camera</th><td style="white-space:normal">Two cameras of the same model (not named), ND filter cutting the blurry camera&#x27;s light to 1/8</td></tr><tr><th>Frames</th><td style="white-space:normal">640×480, 8-bit PNG</td></tr><tr><th>Used here</th><td style="white-space:normal">Test split of the 2ms/16ms setting: 20 sequences × 150 frames = 3,000 pairs</td></tr><tr><th>Whole dataset</th><td style="white-space:normal">Per setting: train 60 × 100 frames, validation 20 × 100, test 20 × 150</td></tr><tr><th>Terms of use</th><td style="white-space:normal">Not stated (the repository code is MIT)</td></tr></tbody></table></div><p>Official page: <a href="https://github.com/zzh-tech/ESTRNN">https://github.com/zzh-tech/ESTRNN</a></p><h2>Top 15 on BSD</h2><div class="scroll"><table><thead><tr><th class="n">#</th><th>Method</th><th>Variant</th><th>Trained on</th><th class="n">PSNR</th><th class="n">SSIM</th><th class="n">LPIPS</th><th class="n">Latency</th><th class="n">Params, M</th></tr></thead><tbody><tr><td class="n">1</td><td><a href="../methods/stdan.html"><b>STDANet++</b></a></td><td>clip,tiled</td><td>BSD 2ms/16ms</td><td class="n">34.52</td><td class="n">0.950</td><td class="n">0.074</td><td class="n">40.3 s</td><td class="n">11.5</td></tr><tr><td class="n">2</td><td><a href="../methods/stdan.html"><b>STDANet++</b></a></td><td>clip,whole</td><td>BSD 2ms/16ms</td><td class="n">34.35</td><td class="n">0.950</td><td class="n">0.074</td><td class="n">35.9 s</td><td class="n">11.5</td></tr><tr><td class="n">3</td><td><a href="../methods/dstnet.html"><b>DSTNet+ L</b></a></td><td>clip,large</td><td>BSD 2ms/16ms</td><td class="n">33.75</td><td class="n">0.947</td><td class="n">0.079</td><td class="n">3.0 s</td><td class="n">14.1</td></tr><tr><td class="n">4</td><td><a href="../methods/catf.html"><b>CATF (DVD weights)</b></a></td><td>recurrent</td><td>BSD 1ms/8ms</td><td class="n">33.22</td><td class="n">0.939</td><td class="n">0.087</td><td class="n">175 ms</td><td class="n">23.1</td></tr><tr><td class="n">5</td><td><a href="../methods/stdan.html"><b>STDAN</b></a></td><td>window</td><td>BSD 2ms/16ms</td><td class="n">33.14</td><td class="n">0.941</td><td class="n">0.091</td><td class="n">253 ms</td><td class="n">13.8</td></tr><tr><td class="n">6</td><td><a href="../methods/dstnet.html"><b>DSTNet+ base</b></a></td><td>clip</td><td>BSD 2ms/16ms</td><td class="n">32.92</td><td class="n">0.938</td><td class="n">0.091</td><td class="n">2.0 s</td><td class="n">3.9</td></tr><tr><td class="n">7</td><td><a href="../methods/mmp-rnn.html"><b>MMP-RNN</b></a></td><td>recurrent</td><td>BSD 2ms/16ms</td><td class="n">32.89</td><td class="n">0.935</td><td class="n">0.091</td><td class="n">20.6 ms</td><td class="n">4.1</td></tr><tr><td class="n">8</td><td><a href="../methods/turtle.html"><b>Turtle</b></a></td><td>tiled</td><td>BSD 3ms/24ms</td><td class="n">32.85</td><td class="n">0.939</td><td class="n">0.087</td><td class="n">761 ms</td><td class="n">59.1</td></tr><tr><td class="n">9</td><td><a href="../methods/catf.html"><b>CATF (DVD weights)</b></a></td><td>recurrent</td><td>BSD 3ms/24ms</td><td class="n">32.84</td><td class="n">0.938</td><td class="n">0.081</td><td class="n">175 ms</td><td class="n">23.1</td></tr><tr><td class="n">10</td><td><a href="../methods/vdtr.html"><b>VDTR</b></a></td><td>window</td><td>BSD 2ms/16ms</td><td class="n">32.81</td><td class="n">0.931</td><td class="n">0.086</td><td class="n">118 ms</td><td class="n">23.1</td></tr><tr><td class="n">11</td><td><a href="../methods/cdvd-tsp.html"><b>CDVD-TSPNL</b></a></td><td>clip</td><td>BSD 1ms/8ms</td><td class="n">32.57</td><td class="n">0.930</td><td class="n">0.104</td><td class="n">1.2 s</td><td class="n">5.5</td></tr><tr><td class="n">12</td><td><a href="../methods/dstnet.html"><b>DSTNet</b></a></td><td>clip</td><td>BSD 1ms/8ms</td><td class="n">32.28</td><td class="n">0.923</td><td class="n">0.106</td><td class="n">903 ms</td><td class="n">7.5</td></tr><tr><td class="n">13</td><td><a href="../methods/estrnn.html"><b>ESTRNN</b></a></td><td>recurrent</td><td>BSD 2ms/16ms</td><td class="n">32.03</td><td class="n">0.925</td><td class="n">0.112</td><td class="n">9.0 ms</td><td class="n">2.5</td></tr><tr><td class="n">14</td><td><a href="../methods/mvssm.html"><b>MVSSM-L</b></a></td><td>clip,large</td><td>BSD (exposure not stated)</td><td class="n">32.01</td><td class="n">0.924</td><td class="n">0.113</td><td class="n">7.5 s</td><td class="n">30.2</td></tr><tr><td class="n">15</td><td><a href="../methods/unideblur.html"><b>BioIR</b></a></td><td>whole</td><td>GoPro + HIDE + REDS + RSBlur + LOLBlur + RealBlur (UniMotionDeblur)</td><td class="n">31.10</td><td class="n">0.924</td><td class="n">0.124</td><td class="n">531 ms</td><td class="n">15.8</td></tr></tbody></table></div><p><a href="../leaderboard/bsd.html">Full table</a></p><h2>Cite</h2><pre>@inproceedings{zhong2020efficient,
+  title={Efficient spatio-temporal recurrent neural network for video deblurring},
+  author={Zhong, Zhihang and Gao, Ye and Zheng, Yinqiang and Zheng, Bo},
+  booktitle={Computer Vision--ECCV 2020: 16th European Conference, Glasgow, UK, August 23--28, 2020, Proceedings, Part VI 16},
+  pages={191--207},
+  year={2020},
+  organization={Springer}
+}
+
+@article{zhong2023real,
+  title={Real-world video deblurring: A benchmark dataset and an efficient recurrent neural network},
+  author={Zhong, Zhihang and Gao, Ye and Zheng, Yinqiang and Zheng, Bo and Sato, Imari},
+  journal={International Journal of Computer Vision},
+  volume={131},
+  number={1},
+  pages={284--301},
+  year={2023},
+  publisher={Springer}
+}</pre>
+</main>
+<footer><div class="wrap">deblurring is solved, by Nikita Alutis and Egor Chistov. Numbers as of 2026-12-02.
+<a href="https://github.com/illaitar/deblurring-is-solved">Code</a> · <a href="https://huggingface.co/Illaitar/dbis">Weights</a> · <a href="../leaderboard.csv">Every score (CSV)</a></div></footer>
+</body></html>
