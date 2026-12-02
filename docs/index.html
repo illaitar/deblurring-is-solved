@@ -695,8 +695,13 @@ main#top > * { min-width: 0; }
   .bar .wrap { flex-wrap: wrap; height: auto; row-gap: .1rem; padding-block: .6rem .5rem; }
   .bar nav { order: 3; width: 100%; gap: 1.4rem; }
   .bar nav a { font-size: .95rem; padding-block: .3rem; }
-  html { scroll-padding-top: 6.5rem; }
 }
+/* the bar stays on screen in every browser (sticky fails in some phone browsers): fixed, the page starts below it;
+   --bar-h is its measured height (two rows on phones), set by the script right after the bar */
+.bar { position: fixed; top: 0; left: 0; right: 0; padding-top: env(safe-area-inset-top, 0px); }
+body { padding-top: var(--bar-h, 3.5rem); }
+html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
+@media (max-width: 40rem) { body { padding-top: var(--bar-h, 5.8rem); } html { scroll-padding-top: calc(var(--bar-h, 5.8rem) + 1rem); } }
 /* doors: one pattern for all three. A picture of what is inside, the title with an arrow (the whole door is the link),
    one line, then the same row of three links into the page */
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: 1.5rem 1rem; }
@@ -776,6 +781,10 @@ main > #start { display: none; }
     </button>
   </div>
 </header>
+<script>(function () { var b = document.querySelector("header.bar"); if (!b) return;
+  var set = function () { document.documentElement.style.setProperty("--bar-h", b.offsetHeight + "px"); }; set();
+  if ("ResizeObserver" in window) new ResizeObserver(set).observe(b); else window.addEventListener("resize", set); })();</script>
+
 
 <main id="top">
   <section class="wrap hero" aria-label="Benchmark">

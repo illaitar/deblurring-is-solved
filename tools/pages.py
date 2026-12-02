@@ -259,8 +259,13 @@ main#top > * { min-width: 0; }
   .bar .wrap { flex-wrap: wrap; height: auto; row-gap: .1rem; padding-block: .6rem .5rem; }
   .bar nav { order: 3; width: 100%; gap: 1.4rem; }
   .bar nav a { font-size: .95rem; padding-block: .3rem; }
-  html { scroll-padding-top: 6.5rem; }
 }
+/* the bar stays on screen in every browser (sticky fails in some phone browsers): fixed, the page starts below it;
+   --bar-h is its measured height (two rows on phones), set by the script right after the bar */
+.bar { position: fixed; top: 0; left: 0; right: 0; padding-top: env(safe-area-inset-top, 0px); }
+body { padding-top: var(--bar-h, 3.5rem); }
+html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
+@media (max-width: 40rem) { body { padding-top: var(--bar-h, 5.8rem); } html { scroll-padding-top: calc(var(--bar-h, 5.8rem) + 1rem); } }
 /* doors: one pattern for all three. A picture of what is inside, the title with an arrow (the whole door is the link),
    one line, then the same row of three links into the page */
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: 1.5rem 1rem; }
@@ -315,6 +320,11 @@ PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "visualizations.html": (["dbis", "pairs", "method", "frames", "data"], "#dbis > :not(#anatomy) { display: none; }"),
     "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
 }
+BARH = """
+<script>(function () { var b = document.querySelector("header.bar"); if (!b) return;
+  var set = function () { document.documentElement.style.setProperty("--bar-h", b.offsetHeight + "px"); }; set();
+  if ("ResizeObserver" in window) new ResizeObserver(set).observe(b); else window.addEventListener("resize", set); })();</script>
+"""
 REDIRECT = """<script>
   /* links to the old one-page site (README, papers, model cards) point at #section: send them on to its page */
   (function () { var m = %s, h = location.hash.slice(1); if (m[h] && m[h] !== "index.html") location.replace(m[h] + "#" + h); })();
@@ -372,6 +382,9 @@ def split(page, facts=None):
     fx = facts or {}
     wedo = WEDO.replace("{mx}", fx.get("dbisf_speed_max") or "5.6").replace("{md}", fx.get("dbisf_speed_med") or "2")
     s = s[:lede.start()] + PROBLEM + wedo + s[lede.end():]
+    # the bar's height for the page offset, measured as soon as the bar exists (no jump on load)
+    _need("</header>" in s, "end of the bar")
+    s = s.replace("</header>", "</header>" + BARH, 1)
     # 4. the phone cloud after the desktop one, the doors after the hero, the scripts at the end
     cloud = re.search(r'<div class="cloud" id="cloud".*?</p></div>', s, re.S)
     _need(cloud, "method cloud")
