@@ -167,6 +167,9 @@ years = [int(r["year"]) for r in rows if str(r["year"]).isdigit()]
 nr_names = [n for k, n in (("paq2piq", "PaQ-2-PiQ"), ("musiq", "MUSIQ"), ("clipiqa", "CLIP-IQA+"), ("maniqa", "MANIQA")) if k in iqa_have]
 FACTS = {
     "n_rows": len(rows), "n_complete": len(complete_all), "n_some": len(some), "n_none": len(none_yet),
+    # 02.12: the footer counts the unfinished variants only while there are some
+    "complete_note": ("" if len(complete_all) == len(rows) else
+                      f"<span>Numbers as of {date.today().isoformat()}. {len(complete_all)} of {len(rows)} variants scored on all their sets.</span>"),
     "n_methods": len({r["base"] for r in master}), "n_sets": len(SETS),
     "n_ckpt": len({(r["base"], r["train"]) for r in master}),
     "frames": f"{sum(FULL.values()):,}",
@@ -872,8 +875,10 @@ for ds in SETS:
     full, _ = md_table(ds)
     blocks.append(f"### {SET_LABEL[ds]}\n\n{top}\n\n<details>\n<summary>All {n} rows on {SET_LABEL[ds]}</summary>\n\n{full}\n\n</details>")
 gen = ("<!-- generated:start (tools/build_site.py writes this block; edit the script, not the text) -->\n"
-       f"> [!NOTE]\n> Numbers as of {FACTS['built']}: {FACTS['n_complete']} of {FACTS['n_rows']} variants scored on all their sets (eight for image methods, four for video methods), "
-       f"{FACTS['n_some']} on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in "
+       f"> [!NOTE]\n> Numbers as of {FACTS['built']}: "
+       + (f"all {FACTS['n_rows']} variants scored on all their sets (eight for image methods, four for video methods). " if FACTS['n_complete'] == FACTS['n_rows'] else
+          f"{FACTS['n_complete']} of {FACTS['n_rows']} variants scored on all their sets (eight for image methods, four for video methods), {FACTS['n_some']} on some. ")
+       + f"GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in "
        f"[`docs/leaderboard.csv`](docs/leaderboard.csv) and on the {site_link}.\n\n"
        + "\n\n".join(blocks) + "\n<!-- generated:end -->")
 readme = ROOT / "README.md"

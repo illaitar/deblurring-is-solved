@@ -952,6 +952,8 @@ out = net.restore(frames)</code></pre></div><h2 class="door-t"><a class="door-a"
       <li>GS-Blur: the 1,000 pairs of the authors' mini release, with the noisy blurred input (<code>input_noise</code>), each image at its own size. MIORe: only its training part has public sharp frames, so the test set is 300 of the 7,860 public training pairs, evenly spaced over the sorted file list. Both are scored like the other sets, without alignment. The GoPro checkpoints of NAFNet diverge on part of these images (outputs far outside the valid range, a PSNR of 3 to 6 dB, the same in fp32 on the CPU). Those images stay in the scores.</li>
       <li>On RealBlur, PSNR and SSIM follow the dataset's official evaluation: each output is aligned to the sharp image by an ECC homography and scored on the valid region (scikit-image 0.17.2, OpenCV 4.2, as the script requires). LPIPS and the other metrics use the unaligned output.</li>
       <li>PSNR and SSIM are computed per frame on 8-bit RGB outputs against the sharp frame and averaged over all frames of the set. LPIPS uses the AlexNet backbone.</li>
+      <li>BlurKernelSpace optimizes every frame on its own, about 14 minutes per 1280&times;720 frame on one A100, so it
+        was scored on frame subsets only. Its rows show under <i>unfinished runs</i>.</li>
       <li>A score is final when at least 95&nbsp;% of the frames of the set are scored. Runs below that are shown under <i>unfinished runs</i>.</li>
       <li>Each row is one variant of a method: the whole frame at once, tiles, test-time local converter (TLC), or the temporal scheme of a video method.</li>
       <li>Compute (GMAC) and latency are measured per output frame at 1280&times;720, batch 1, on one A100. A method that
@@ -1161,7 +1163,6 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
 <footer>
   <div class="wrap">
     <span>deblurring is solved &middot; Nikita Alutis and Egor Chistov</span>
-    <span>Numbers as of 2026-12-02. 292 of 295 variants scored on all their sets.</span>
   </div>
 </footer>
 
