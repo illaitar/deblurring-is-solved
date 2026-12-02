@@ -1639,12 +1639,18 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     var rs = visible().filter(function (r) { return r[ST.px] && cell(r)[mt] != null; });
     var pts = rs.map(function (r) { return { r: r, x: r[ST.px], y: cell(r)[mt] }; });
     // 26.11: dbisf, our fast version of a visible row: latency axis only (it keeps the parameter count; its compute is
-    // not measured), PSNR only (scored on GoPro, REDS, BSD and DVD). dbis is not drawn: it is the authors' outputs.
+    // not measured), PSNR only. dbis is not drawn: it is the authors' outputs.
+    // 02.12: on GoPro every dbisf with a measured PSNR is drawn when that PSNR is within 0.05 dB of its row's (the same
+    // tiles or windows as the row); on the other sets only the dbisf scored there.
     var vers = [];
     if (ST.px === "ms" && mt === "psnr") rs.forEach(function (r) {
       var v = dbisOf(r); if (!v) return;
       v.models.forEach(function (md) {
-        var y = md.kind === "dbisf" && md.sets ? md.sets[ST.ds] : null;
+        var y = null;
+        if (md.kind === "dbisf") {
+          if (md.sets && md.sets[ST.ds] != null) y = md.sets[ST.ds];
+          else if (ST.ds === "gopro" && md.psnr != null && Math.abs(md.psnr - cell(r).psnr) <= 0.05) y = md.psnr;
+        }
         if (md.ms != null && y != null) vers.push({ r: r, md: md, x: md.ms, y: y });
       });
     });
@@ -1748,9 +1754,10 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
     box.replaceChildren(root);
     var missing = visible().filter(function (r) { return !r[ST.px]; }).length;
     document.getElementById("pf-note").textContent = front.length + " methods on the front, " + pts.length + " drawn. Hover a point for its scores, click it to open its row." +
-      (missing ? " " + missing + " rows have no " + (ST.px === "params" ? "parameter count" : ST.px === "gmac" ? "compute measurement" : "latency measurement") + " yet and are not drawn." : "") +
+      (missing ? " " + missing + (missing === 1 ? " row has no " : " rows have no ") + (ST.px === "params" ? "parameter count" : ST.px === "gmac" ? "compute measurement" : "latency measurement") + (missing === 1 ? " yet and is not drawn." : " yet and are not drawn.") : "") +
       (vers.length ? " Orange: dbisf, our faster and lighter versions, " + vers.length + " drawn" +
-        (ofront.length > 1 ? ", and their own Pareto front (" + ofront.length + " on it)" : "") + "; a click on one opens its download." :
+        (ofront.length > 1 ? ", and their own Pareto front (" + ofront.length + " on it)" : "") + "; a click on one opens its download." +
+        (ST.ds !== "gopro" ? " dbisf are scored on GoPro; on " + LBL[ST.ds] + " only these " + vers.length + " so far." : "") :
         (Object.keys(D.dbis || {}).length ? " dbisf, our faster versions, are drawn on the latency axis with PSNR: they keep the parameter count, and their compute and other metrics are not measured." : ""));
   }
 
