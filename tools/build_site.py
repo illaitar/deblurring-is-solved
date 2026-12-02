@@ -428,6 +428,131 @@ for _s_, _names in sorted(_src.items()):
                        for _n in _names]}
 for _v in DBIS_PAY.values():     # 01.12: the terms of the source, shown next to the download buttons
     _v.setdefault("terms", (_DBIS.SOURCES.get(_v.get("source")) or {}).get("license"))
+# 01.12: the catalog of every hosted model on the Download page: one row per source (a released checkpoint), its dbis and
+# dbisf files with size, status, speed and PSNR difference from the site blocks, the terms of its code, and a filter
+def _terms(l):
+    L = (l or "").lower()
+    if not L or L.startswith("none") or "no license" in L or "states no license" in L:
+        return "none", "no license stated"
+    if any(x in L for x in ("non-commercial", "noncommercial", "by-nc", "academic public", "s-lab", "pi-lab")):
+        return "nc", "non-commercial"
+    if "gpl" in L:
+        return "gpl", "AGPL" if "agpl" in L else "GPL"
+    for k_, lab_ in (("apache", "Apache-2.0"), ("bsd", "BSD"), ("mit", "MIT"), ("cc by 4.0", "CC BY 4.0")):
+        if k_ in L:
+            return "ok", lab_
+    return "other", (l or "")[:24]
+
+
+_site_of = {}
+for _f in sorted((RES / "dbis").glob("*.json")):
+    if _f.name in ("anatomy.json", "hosted.json", "ports.json", "ports_merge.json"):
+        continue
+    _s = json.loads(_f.read_text(encoding="utf-8")).get("site") or {}
+    if _s.get("source"):
+        _site_of.setdefault(_s["source"], _s)
+_row_of = {_r["key"]: _r for _r in rows}
+_by_src = {}
+for _n, _m in _DBIS.MODELS.items():
+    if _n in HOSTED:
+        _by_src.setdefault(_m["source"], []).append(_n)
+_cat, _sp, _sz, _nst = [], [], [], {"exact": 0, "close": 0}
+for _src, _names in _by_src.items():
+    _s = _site_of.get(_src, {})
+    _L, _W, _P = _s.get("latency_ms") or {}, _s.get("weights_bytes") or {}, _s.get("gopro_psnr") or {}
+    _r = _row_of.get(_s.get("row_key"))
+    _nm = _r["name"] if _r else _src
+    _tr = _r["train"] if _r else ""
+    _tc, _tl = _terms((_DBIS.SOURCES.get(_src) or {}).get("license"))
+    _cells = {"dbis": [], "dbisf": []}
+    for _n in sorted(_names, key=lambda n: (n.startswith("dbisf-"), len(n), n)):
+        _kd = "dbisf" if _n.startswith("dbisf-") else "dbis"
+        _main = (_s.get("models") or {}).get(_kd) == _n
+        _mb = HOSTED[_n]["bytes"] / 1e6
+        _bits = [f"{_mb:.0f} MB" if _mb >= 10 else f"{_mb:.1f} MB"]
+        if _kd == "dbis" and _main:
+            _st = (_s.get("status") or {}).get("dbis") or "exact"
+            _nst[_st] = _nst.get(_st, 0) + 1
+            _bits.append(_st)
+        if _kd == "dbisf" and _main:
+            if _L.get("authors") and _L.get("dbisf"):
+                _q = _L["authors"] / _L["dbisf"]
+                _sp.append(_q)
+                _bits.append(f"<b>{_q:.1f}&times; faster</b>" if _q >= 1.05 else f"{_q:.2f}&times; speed")
+            if _W.get("authors") and _W.get("dbisf"):
+                _sz.append(_W["authors"] / _W["dbisf"])
+            if _P.get("authors") is not None and _P.get("dbisf") is not None:
+                _d = _P["dbisf"] - _P["authors"]
+                _bits.append(f"{MINUS if _d < 0 else '+'}{abs(_d):.3f}&nbsp;dB")
+        _url = DBIS_URL.format(model=_n) + _DBIS.MODELS[_n]["file"]
+        _cells[_kd].append(f'<a class="dbc-f" href="{_url}" download="{_DBIS.MODELS[_n]["file"]}" title="{_n}"><code>{_n}</code>'
+                           f'<span>{" &middot; ".join(_bits)}</span></a>')
+    _q = " ".join([_nm, _src, _tr, " ".join(_names), _tl]).lower().replace('"', "")
+    _cat.append((_nm.lower(), _tr, f'<tr data-q="{_q}" data-f="{1 if _cells["dbisf"] else 0}" data-t="{_tc}">'
+                 f'<td class="dbc-m"><b>{_nm}</b>' + (f'<span>{_tr}</span>' if _tr else "") + "</td>"
+                 f'<td>{"".join(_cells["dbis"]) or "&ndash;"}</td><td>{"".join(_cells["dbisf"]) or "&ndash;"}</td>'
+                 f'<td><span class="dbc-t {_tc}" title="{(_DBIS.SOURCES.get(_src) or {}).get("license", "").replace(chr(34), "")}">{_tl}</span></td></tr>'))
+_cat.sort(key=lambda x: (x[0], x[1]))
+_med = lambda v: sorted(v)[len(v) // 2] if v else None
+FACTS["dbisf_speed_med"] = f"{_med(_sp):.1f}" if _sp else None
+FACTS["dbisf_speed_max"] = f"{max(_sp):.0f}" if _sp else None
+FACTS["dbisf_size_med"] = f"{_med(_sz):.1f}" if _sz else None
+_n_dbis = sum(1 for n in HOSTED if not n.startswith("dbisf-"))
+_n_dbisf = len(HOSTED) - _n_dbis
+_tcount = {}
+for _src in _by_src:
+    _k = _terms((_DBIS.SOURCES.get(_src) or {}).get("license"))[0]
+    _tcount[_k] = _tcount.get(_k, 0) + 1
+FACTS["dbis_table"] = (
+    '<style>'
+    '.dbc-sum { font-size: var(--t-s); color: var(--ink-72); max-width: var(--read); margin: 0; }'
+    '.dbc-sum b { color: var(--ink); }'
+    '.dbc-ctl { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .4rem 0 .2rem; }'
+    '.dbc-ctl input { font: inherit; font-size: var(--t-s); padding: .45rem .8rem; border-radius: 999px; border: 1px solid var(--ink-16); '
+    'background: var(--paper); color: var(--ink); min-width: 0; width: min(18rem, 100%); }'
+    '.dbc-n { font-size: var(--t-xs); color: var(--ink-56); margin-left: auto; }'
+    '.dbc-wrap { overflow-x: auto; border-top: 1px solid var(--ink-8); }'
+    '.dbc { width: 100%; border-collapse: collapse; font-size: var(--t-s); min-width: 44rem; }'
+    '.dbc th { text-align: left; font: 500 var(--t-xs)/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-40); '
+    'padding: .7rem .6rem .5rem 0; border-bottom: 1px solid var(--ink-8); }'
+    '.dbc td { padding: .6rem .6rem .6rem 0; border-bottom: 1px solid var(--ink-8); vertical-align: top; }'
+    '.dbc-m b { font-weight: 600; } .dbc-m span { display: block; font-size: var(--t-xs); color: var(--ink-56); }'
+    '.dbc-f { display: grid; gap: .1rem; text-decoration: none; color: var(--ink); padding: .1rem 0; }'
+    '.dbc-f + .dbc-f { margin-top: .35rem; }'
+    '.dbc-f code { font: 500 .78rem/1.3 var(--mono); } .dbc-f:hover code { text-decoration: underline; text-decoration-color: var(--ink-40); }'
+    '.dbc-f span { font-size: var(--t-xs); color: var(--ink-56); } .dbc-f span b { color: var(--fast); font-weight: 600; }'
+    '.dbc-t { font-size: var(--t-xs); white-space: nowrap; padding: .15rem .5rem; border-radius: 999px; border: 1px solid var(--ink-16); color: var(--ink-72); }'
+    '.dbc-t.nc, .dbc-t.gpl { border-color: color-mix(in srgb, var(--fast) 55%, transparent); color: var(--fast); }'
+    '.dbc-t.none { border-style: dashed; color: var(--ink-56); }'
+    '</style>'
+    f'<p class="dbc-sum"><b>{len(HOSTED)} models</b> of <b>{len(_by_src)}</b> released checkpoints on '
+    f'<a href="https://huggingface.co/{_DBIS.HF_REPO}">Hugging Face</a>, one folder each: <b>{_n_dbis} dbis</b> '
+    f'({_nst.get("exact", 0)} give the authors\' outputs exactly, {_nst.get("close", 0)} within a small difference) and '
+    f'<b>{_n_dbisf} dbisf</b>' + (f', {FACTS["dbisf_speed_med"]}&times; faster than the authors\' code on median and up to '
+                                   f'{FACTS["dbisf_speed_max"]}&times;, weights {FACTS["dbisf_size_med"]}&times; smaller on median' if _sp else "") +
+    f'. Every file keeps the terms of its source: {_tcount.get("ok", 0)} permissive, {_tcount.get("gpl", 0)} GPL or AGPL, '
+    f'{_tcount.get("nc", 0)} non-commercial, {_tcount.get("none", 0)} with no license stated.</p>'
+    '<div class="dbc-ctl"><input type="search" id="dbc-q" placeholder="Find a method or a training set" aria-label="Find a model">'
+    '<span class="seg" role="group" aria-label="Show" id="dbc-f">'
+    '<button type="button" data-v="all" aria-pressed="true">All</button>'
+    '<button type="button" data-v="dbisf" aria-pressed="false">With dbisf</button>'
+    '<button type="button" data-v="ok" aria-pressed="false">Permissive terms</button></span>'
+    '<span class="dbc-n" id="dbc-n"></span></div>'
+    '<div class="dbc-wrap"><table class="dbc" id="dbc"><thead><tr><th scope="col">Method, trained on</th>'
+    '<th scope="col">dbis: the authors\' outputs</th><th scope="col">dbisf: faster and lighter</th><th scope="col">Terms</th></tr></thead><tbody>'
+    + "".join(x[2] for x in _cat) + '</tbody></table></div>'
+    '<script>(function () {'
+    'var q = document.getElementById("dbc-q"), seg = document.getElementById("dbc-f"), n = document.getElementById("dbc-n");'
+    'if (!q || !seg) return; var f = "all", rows = Array.prototype.slice.call(document.querySelectorAll("#dbc tbody tr"));'
+    'function apply() { var t = q.value.trim().toLowerCase(), k = 0; rows.forEach(function (r) {'
+    'var ok = (!t || r.getAttribute("data-q").indexOf(t) >= 0) && (f === "all" || (f === "dbisf" ? r.getAttribute("data-f") === "1" : r.getAttribute("data-t") === "ok"));'
+    'r.hidden = !ok; if (ok) k++; }); n.textContent = k + " of " + rows.length + " checkpoints"; }'
+    'q.addEventListener("input", apply);'
+    'seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; f = b.getAttribute("data-v");'
+    'seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); });'
+    'apply(); })();</script>'
+    '<h3 class="an-sub" style="margin-top:1.6rem">Four methods in detail: load time and speed on one A100</h3>'
+    + FACTS["dbis_table"])
 REPOS = json.loads((ROOT / "site" / "method_repos.json").read_text(encoding="utf-8"))
 DATA_CARDS = [  # set, name, pairs, size, blur, license, authors' page
     ("gopro", "GoPro", "1,111 pairs", "1280&times;720", "", "CC BY 4.0", "https://seungjunnah.github.io/Datasets/gopro.html"),
@@ -515,7 +640,7 @@ if COLLAGE.is_dir():
     for p in sorted(COLLAGE.glob("*.jpg")):
         shutil.copyfile(p, out / "collage" / p.name)
 import pages as SITEPAGES  # noqa: E402  (01.12: home page + Benchmarks, Visualizations, Download, made from the one page)
-for _name, _html in SITEPAGES.split(page).items():
+for _name, _html in SITEPAGES.split(page, {k: FACTS.get(k) for k in ("dbisf_speed_med", "dbisf_speed_max", "dbisf_size_med")}).items():
     (out / _name).write_text(_html, encoding="utf-8")
 (out / ".nojekyll").write_text("", encoding="utf-8")
 for name in ("logo.svg", "logo-dark.svg", "favicon.svg", "wordmark.svg", "wordmark-dark.svg"):

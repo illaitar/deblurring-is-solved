@@ -60,7 +60,7 @@ PROBLEM = '<p class="lede problem">Deblurring papers mostly use the old GoPro da
 WEDO = ('\n    <div class="wedo"><h2 class="wedo-h">We do</h2><ul>'
         '<li><em>Pure PyTorch</em> code</li>'
         '<li>Much <em>smaller weights</em>, with <em>parity</em> in results</li>'
-        '<li>Performance tweaks: <em>up to 5.6&times; faster</em></li>'
+        '<li>Performance tweaks: <em>up to {mx}&times; faster</em>, {md}&times; on median</li>'
         '<li>A <em>unified protocol</em>: 8 test sets, 10 metrics, one GPU</li></ul></div>')
 
 # phones get their own cloud: three rows of names that drift sideways (every method fits in ~8rem), same colours, the
@@ -345,7 +345,7 @@ def _css(show, extra):
     return "<style>" + BASE + "\n".join(rules) + "\n" + extra + "</style>"
 
 
-def split(page):
+def split(page, facts=None):
     """The built one-page site -> {file name: full HTML document} for the home page and the three pages."""
     s = page
     for k, pg in PAGES.items():
@@ -369,7 +369,9 @@ def split(page):
     s = s[:authors.end()] + TAGLINE + s[authors.end():]
     lede = re.search(r'<p class="lede">.*?</p>', s, re.S)
     _need(lede, "hero lede")
-    s = s[:lede.start()] + PROBLEM + WEDO + s[lede.end():]
+    fx = facts or {}
+    wedo = WEDO.replace("{mx}", fx.get("dbisf_speed_max") or "5.6").replace("{md}", fx.get("dbisf_speed_med") or "2")
+    s = s[:lede.start()] + PROBLEM + wedo + s[lede.end():]
     # 4. the phone cloud after the desktop one, the doors after the hero, the scripts at the end
     cloud = re.search(r'<div class="cloud" id="cloud".*?</p></div>', s, re.S)
     _need(cloud, "method cloud")

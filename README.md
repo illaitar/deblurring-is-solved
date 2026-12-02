@@ -18,7 +18,7 @@
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
 <p align="center"><a href="https://github.com/illaitar/deblurring-is-solved/stargazers"><img src="https://img.shields.io/github/stars/illaitar/deblurring-is-solved?style=flat&amp;label=stars" alt="GitHub stars"></a></p>
 
-<p align="center"><b>20,244 of 20,680 measurements done (98 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 293 variants, 8 test sets, 10 metrics, as of 2026-12-01</p>
+<p align="center"><b>20,244 of 20,680 measurements done (98 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 293 variants, 8 test sets, 10 metrics, as of 2026-12-02</p>
 <!-- progress:end -->
 
 <p align="center">
