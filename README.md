@@ -1,14 +1,29 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
-    <img src="docs/wordmark.svg" width="532" alt="deblurring is solved">
-  </picture>
+  <a href="https://deblurring.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
+      <img src="docs/wordmark.svg" width="532" alt="deblurring is solved">
+    </picture>
+  </a>
 </h1>
+
+<h3 align="center"><a href="https://deblurring.io">deblurring.io</a></h3>
 
 <p align="center">Nikita Alutis &nbsp;&middot;&nbsp; Egor Chistov</p>
 
 <p align="center">
+  <a href="https://deblurring.io"><img src="https://img.shields.io/badge/website-deblurring.io-eb6834?style=flat" alt="Website: deblurring.io"></a>
+  <a href="https://deblurring.io/benchmarks.html"><img src="https://img.shields.io/badge/leaderboard-8%20test%20sets%20%C2%B7%2010%20metrics-0d0e11?style=flat" alt="Leaderboard"></a>
+  <a href="https://huggingface.co/Illaitar/dbis"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20weights-Illaitar%2Fdbis-ffd21e?style=flat" alt="Weights on Hugging Face"></a>
+  <a href="https://github.com/illaitar/deblurring-is-solved/tags"><img src="https://img.shields.io/github/v/tag/illaitar/deblurring-is-solved?label=release&amp;style=flat" alt="Latest release"></a>
+</p>
+
+<p align="center">
   <b>Motion deblurring methods with released weights, run with one protocol on eight test sets (four video sets, plus RealBlur-J, RealBlur-R, GS-Blur and MIORe for image methods) and scored frame by frame.</b>
+</p>
+
+<p align="center">
+  <a href="https://deblurring.io"><img src="assets/site-home.png" width="900" alt="deblurring.io: every released deblurring method, the bigger the name the higher its GoPro score"></a>
 </p>
 
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
@@ -18,6 +33,7 @@
 <!-- progress:end -->
 
 <p align="center">
+  <a href="https://deblurring.io"><b>Website</b></a> &nbsp;&middot;&nbsp;
   <a href="#leaderboard">Leaderboard</a> &nbsp;&middot;&nbsp;
   <a href="DBIS.md">dbis models</a> &nbsp;&middot;&nbsp;
   <a href="docs/leaderboard.csv">All results (CSV)</a> &nbsp;&middot;&nbsp;
@@ -61,6 +77,14 @@ enc = dbis.load_encoder("dbisf-NAFNet-64")  # the encoder alone: enc(x) -> featu
 ```
 
 ## Leaderboard
+
+<p align="center">
+  <a href="https://deblurring.io/benchmarks.html"><img src="assets/pareto-gopro.png" width="900" alt="Pareto front on GoPro: PSNR against latency per 720p frame on one A100; our faster dbisf versions in orange"></a>
+</p>
+
+The interactive leaderboard, with all 8 test sets, filters, 10 metrics and the Pareto front of each set:
+**[deblurring.io/benchmarks.html](https://deblurring.io/benchmarks.html)**. Static tables of every set:
+[deblurring.io/leaderboard](https://deblurring.io/leaderboard/index.html).
 
 <!-- generated:start (tools/build_site.py writes this block; edit the script, not the text) -->
 > [!NOTE]
@@ -1142,8 +1166,8 @@ Candidates to add: BSD 1ms8ms and 3ms24ms, HIDE.
 
 ## The site
 
-The interactive leaderboard lives in [`docs/`](docs/), a single static page with the data inside it, ready for GitHub
-Pages (Settings, Pages, deploy from the `docs/` folder of the default branch). One tab per test set, filters by method
+The site is **[deblurring.io](https://deblurring.io)**: built into [`docs/`](docs/) and served by GitHub Pages from the
+default branch, with static pages per method and test set next to it for search engines and AI crawlers. One tab per test set, filters by method
 type and family, sorting by any column, each method's score per test sequence, and the Pareto front of score against
 parameters, compute or latency.
 
