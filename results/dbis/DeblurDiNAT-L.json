@@ -47,11 +47,54 @@
    "gopro_psnr": 33.6259,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 235.549,
    "authors_bytes": null
+  },
+  "dbisf-DeblurDiNAT-L": {
+   "kind": "dbisf",
+   "source": "DeblurDiNAT-L",
+   "method": "DeblurDiNAT",
+   "venue": "arXiv 2024",
+   "paper": "DeblurDiNAT: A Compact Model with Exceptional Generalization and Visual Fidelity on Unseen Domains",
+   "code": "https://github.com/HanzhouLiu/DeblurDiNAT",
+   "trained_on": "GoPro",
+   "row": "DeblurDiNAT-L",
+   "file": "dbisf-DeblurDiNAT-L.wpk",
+   "store": "qc64",
+   "sha256": "45b3b271441b746857979f75dbd86bfd4bd102490a65daf19f535143b9d3c525",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeblurDiNAT-L/dbisf-DeblurDiNAT-L.wpk",
+   "bytes": 16938144,
+   "authors_gopro_psnr": 33.6259,
+   "license": "MIT, Copyright (c) 2024 Hanzhou Liu",
+   "port": "deblurdinat",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7772,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00587,
+   "gopro_psnr": 33.62003,
+   "sets_delta_db": {
+    "gopro": -0.00587,
+    "reds_val": -0.00254,
+    "bsd2": -0.01423,
+    "dvd": 0.00215,
+    "realblur_j": -0.00111,
+    "realblur_r": -0.00343,
+    "gsblur": -0.0006,
+    "miore": -0.01056
+   },
+   "latency_ms": 143.14,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 235.549,
+   "latency_source": "leaderboard (master.json ms_720p = results/unified_bench best mode of the authors' code with the adapter's PyTorch NATTEN replacement, A100)",
+   "authors_bytes": 64830000,
+   "status": "done",
+   "report_status": "done"
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "DeblurDiNAT, GoPro weights",
   "row_key": "DeblurDiNAT-L",
@@ -59,32 +102,36 @@
   "checkpoint": "DeblurDiNATL.pth",
   "pip": "torch numpy safetensors zstandard",
   "models": {
-   "dbis": "dbis-DeblurDiNAT-L"
+   "dbis": "dbis-DeblurDiNAT-L",
+   "dbisf": "dbisf-DeblurDiNAT-L"
   },
   "all_models": [
-   "dbis-DeblurDiNAT-L"
+   "dbis-DeblurDiNAT-L",
+   "dbisf-DeblurDiNAT-L"
   ],
   "ext": {
-   "dbis": ".safetensors"
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
   },
   "latency_ms": {
-   "authors": null,
+   "authors": 235.549,
    "dbis": null,
-   "dbisf": null
+   "dbisf": 143.14
   },
   "weights_bytes": {
-   "authors": null,
+   "authors": 64830000,
    "dbis": 64630472,
-   "dbisf": null
+   "dbisf": 16938144
   },
   "load_s": null,
   "gopro_psnr": {
    "authors": 33.6259,
    "dbis": 33.6259,
-   "dbisf": null
+   "dbisf": 33.62003
   },
   "status": {
-   "dbis": "exact"
+   "dbis": "exact",
+   "dbisf": "done"
   },
   "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
  }

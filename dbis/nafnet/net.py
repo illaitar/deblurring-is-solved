@@ -14,16 +14,18 @@ from .encoder import NAFNetEncoder, tlc_window
 class NAFNet(Restorer, NAFNetEncoder):
     """U-Net of NAFBlocks (its first half: NAFNetEncoder). Defaults: NAFNet-64 of the GoPro release (enc 1, 1, 1, 28; middle 1; dec 1, 1, 1, 1).
     tlc: None (plain NAFNet), "exact" (dbis, the authors' test configuration) or "fast" (dbisf).
-    layout: "nchw" (dbis and dbisf-NAFNet-64) or "nhwc" (the later dbisf models: the blocks on channels-last token
-    maps, 1x1 convs as matrix products, restore() in float16 by default; the same weights).
+    layout: "nchw" (dbis, dbisf-NAFNet-64, dbisf-NAFNet, dbisf-NAFNet32) or "nhwc" (dbisf-NAFNet32plain,
+    dbisf-NAFNet64plain: the blocks on channels-last token maps, 1x1 convs as matrix products; the same weights).
+    dbisf: the plan of the dbisf models of 01.12 (all but dbisf-NAFNet-64): restore() in float16 autocast by default
+    (as their quality was measured) and torch.compile with inductor freezing.
     restore(frames, ...) is the inference call (dbis/restore.py); forward(x) takes [B, 3, H, W] in [0, 1], any H, W
     (zero-padded to a multiple of 16 inside, as the authors do). Defaults of restore: the whole frame, one frame per
-    call, float32 (as the quality of dbis and dbisf-NAFNet-64 was measured; layout "nhwc": float16)."""
+    call, float32 (as the quality of dbis and dbisf-NAFNet-64 was measured; dbisf=True: float16)."""
     kind = "image"
     train_checkpoint = ("Block",)          # blocks recomputed in the backward pass with activation checkpointing (train.py)
 
     def __init__(self, width=64, enc=(1, 1, 1, 28), middle=1, dec=(1, 1, 1, 1), tlc=None, train_crop=256, pad="zero",
-                 layout="nchw"):
+                 layout="nchw", dbisf=False, tlc_cell=8):
         super().__init__(width, enc, middle, tlc, train_crop)      # intro, encoders, downs, middle_blks (encoder.py)
         fast = tlc == "fast"
         self.ups, self.decoders = nn.ModuleList(), nn.ModuleList()
@@ -38,12 +40,41 @@ class NAFNet(Restorer, NAFNetEncoder):
         if layout not in ("nchw", "nhwc"):
             raise ValueError(f"layout: 'nchw' or 'nhwc', not {layout!r}")
         self.layout = layout
+        self.dbisf = dbisf
+        if tlc_cell != 8:                  # the largest cell of the fast TLC (dbisf-NAFNet-64: 8)
+            for m in self.modules():
+                if isinstance(m, Block):
+                    m.rmax = tlc_cell
 
     def _defaults(self):
         d = super()._defaults()
-        if self.layout == "nhwc":
+        if self.dbisf:
             d["precision"] = "fp16"
         return d
+
+    def _run_images(self, t, o):
+        """dbisf=True: a frame whose float16 output is not finite (an activation beyond the float16 range, which happens
+        only outside the training data) is run again in float32, eager, as dbisf-BSSTNet does with its patches."""
+        y = super()._run_images(t, o)
+        if self.dbisf and o["precision"] == "fp16":
+            bad = ~torch.isfinite(y).flatten(1).all(1)
+            if bad.any():
+                y[bad] = self.forward(t[bad]).float()
+        return y
+
+    def _compile(self, mode):
+        """dbisf=True: compiled with inductor freezing (the weights become constants: their float16 casts and layouts
+        are made once at compilation instead of in every call)."""
+        if not self.dbisf:
+            return super()._compile(mode)
+        if getattr(self, "_compiled", None) is None:
+            import torch._inductor.config as icfg
+            f = torch.compile(self.forward, mode=mode, dynamic=False)
+
+            def frozen(x):
+                with icfg.patch(freezing=True):
+                    return f(x)
+            object.__setattr__(self, "_compiled", frozen)
 
     def forward(self, inp):
         h, w = inp.shape[-2:]

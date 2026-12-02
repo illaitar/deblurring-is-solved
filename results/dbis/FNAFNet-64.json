@@ -34,11 +34,11 @@
    "gopro_psnr": 33.8526,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 75.74,
    "authors_bytes": null
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "F-NAFNet, GoPro weights",
   "row_key": "FNAFNet-64",
@@ -55,7 +55,7 @@
    "dbis": ".safetensors"
   },
   "latency_ms": {
-   "authors": null,
+   "authors": 75.74,
    "dbis": null,
    "dbisf": null
   },

@@ -7,6 +7,10 @@ dbis-FSNet gives the outputs of the authors' Motion_deblurring/models/FSNet.py (
 reflect pad to a multiple of 8, eval.py). The local means AvgPool2d(base_size=80) take a kernel of feature size * 80 / 256,
 recomputed for every input shape.
 
+dbisf-FSNet (FSNet(fast=True)): the same weights run by blocks/fast.py (local means as band-matrix products, the
+dynamic filter as a depthwise conv, no coarse outputs), float16, compiled with max-autotune and CUDA graphs, weights
+stored qc48 (13.2 MB). On the 8 test sets of the leaderboard row within -0.010 dB of the authors (worst: DVD).
+
 Layout: net.py (FSNet, fold), encoder.py (FSNetEncoder: SCM/FAM, feat_extract, the three encoder stages),
 blocks/ (layers.py, frequency.py, resblock.py, heads.py).
 """

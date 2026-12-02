@@ -47,11 +47,54 @@
    "gopro_psnr": 33.0861,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 38.8,
    "authors_bytes": null
+  },
+  "dbisf-IRNeXt": {
+   "kind": "dbisf",
+   "source": "IRNeXt-GoPro14",
+   "method": "IRNeXt",
+   "venue": "ICML 2023",
+   "paper": "IRNeXt: Rethinking Convolutional Network Design for Image Restoration",
+   "code": "https://github.com/c-yn/IRNeXt",
+   "trained_on": "GoPro",
+   "row": "IRNeXt",
+   "file": "dbisf-IRNeXt.wpk",
+   "store": "qc32",
+   "sha256": "5cfc9f5f687127cc0f06c64b5eb1ed6502bdd276ffa34e7ab5a8cb0090c48e95",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-IRNeXt/dbisf-IRNeXt.wpk",
+   "bytes": 11972171,
+   "authors_gopro_psnr": 33.0861,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "irnext",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.2267,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00164,
+   "gopro_psnr": 33.08446,
+   "sets_delta_db": {
+    "gopro": -0.00164,
+    "reds_val": -0.00076,
+    "bsd2": 0.02781,
+    "dvd": -0.00741,
+    "realblur_j": 0.00134,
+    "realblur_r": 0.01702,
+    "gsblur": 0.00297,
+    "miore": -0.01673
+   },
+   "latency_ms": 32.67,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 38.8,
+   "latency_source": "same node",
+   "authors_bytes": 53080000,
+   "status": "done",
+   "report_status": "done"
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "IRNeXt, GoPro weights",
   "row_key": "IRNeXt",
@@ -59,32 +102,36 @@
   "checkpoint": "gopro14.pkl",
   "pip": "torch numpy safetensors zstandard",
   "models": {
-   "dbis": "dbis-IRNeXt"
+   "dbis": "dbis-IRNeXt",
+   "dbisf": "dbisf-IRNeXt"
   },
   "all_models": [
-   "dbis-IRNeXt"
+   "dbis-IRNeXt",
+   "dbisf-IRNeXt"
   ],
   "ext": {
-   "dbis": ".safetensors"
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
   },
   "latency_ms": {
-   "authors": null,
+   "authors": 38.8,
    "dbis": null,
-   "dbisf": null
+   "dbisf": 32.67
   },
   "weights_bytes": {
-   "authors": null,
+   "authors": 53080000,
    "dbis": 52895220,
-   "dbisf": null
+   "dbisf": 11972171
   },
   "load_s": null,
   "gopro_psnr": {
    "authors": 33.0861,
    "dbis": 33.0861,
-   "dbisf": null
+   "dbisf": 33.08446
   },
   "status": {
-   "dbis": "exact"
+   "dbis": "exact",
+   "dbisf": "done"
   },
   "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
  }

@@ -29,6 +29,9 @@ class LayerNorm(nn.Module):
 
     def forward(self, x):
         b, c, h, w = x.shape
+        if getattr(self, "fast", False):                   # dbisf: F.layer_norm over C (same statistics, float32)
+            y = F.layer_norm(x.permute(0, 2, 3, 1).float(), (c,), self.body.weight, self.body.bias, 1e-5)
+            return y.to(x.dtype).permute(0, 3, 1, 2)
         y = self.body(x.flatten(2).transpose(1, 2))
         return y.transpose(1, 2).reshape(b, c, h, w)
 
@@ -57,6 +60,13 @@ class DMFN(nn.Module):
     def forward(self, x):
         x1, x2 = self.dwconv(self.project_in(x)).chunk(2, dim=1)
         return self.project_out(x1 * x2)
+
+    def forward_bhwc(self, x):
+        """dbisf: x [B, H, W, C]; the 1x1 convs as linear layers, the depthwise conv on the channels_last view."""
+        h = F.linear(x, self.project_in.weight.flatten(1), self.project_in.bias)
+        h = self.dwconv(h.permute(0, 3, 1, 2)).permute(0, 2, 3, 1)
+        x1, x2 = h.chunk(2, dim=-1)
+        return F.linear(x1 * x2, self.project_out.weight.flatten(1), self.project_out.bias)
 
 
 class LGFF(nn.Module):
@@ -90,3 +100,14 @@ class TransBlock(nn.Module):
         s = self.conv(s.squeeze(-1).transpose(-1, -2)).transpose(-1, -2).unsqueeze(-1).sigmoid()
         x = x + a * s.expand_as(n)
         return x + self.ffn(self.norm2(x))
+
+    def forward_bhwc(self, x):
+        """dbisf: the same block on x [B, H, W, C] (no layout changes inside; Decoder.forward_fast permutes once per
+        stage)."""
+        C = x.shape[-1]
+        n = F.layer_norm(x.float(), (C,), self.norm1.body.weight, self.norm1.body.bias, 1e-5).to(x.dtype)
+        a = self.na2d(n)
+        s = F.conv1d(n.float().mean((1, 2))[:, None, :], self.conv.weight.float(), padding=1).sigmoid()
+        x = x + a * s[:, 0, None, None, :].to(a.dtype)
+        n = F.layer_norm(x.float(), (C,), self.norm2.body.weight, self.norm2.body.bias, 1e-5).to(x.dtype)
+        return x + self.ffn.forward_bhwc(n)

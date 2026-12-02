@@ -1,15 +1,19 @@
 """The fast path of FSNet (dbisf-FSNet): the same weights as dbis-FSNet, inference only.
 
 What it changes (each the same function up to float rounding):
-- The local means AvgPool2d(base_size=80) (Gap, Patch_ap, SFconv) as box sums. BOX = "mm": two matrix products with
-  0/1 band matrices built once per shape (the replicate padding of the authors' output is in the matrices: the rows of
-  the border repeat the first or last full window), float16 inputs with float32 accumulation; "cs": the authors'
-  cumulative sums in float32, separable (one difference per axis).
+- The local means AvgPool2d(base_size=80) (Gap, Patch_ap, SFconv) as box sums. BOX = "mm" (dbisf): two matrix
+  products with band matrices of 1/k (one row per distinct window, n - k + 1 of them), built once per shape outside
+  the compiled graph (prepare), float16 inputs with float32 accumulation and the rounding of 1/k corrected in float32;
+  the border rows and columns then repeat the first or last window (index_select), which is the authors' replicate
+  padding of the valid output. "cs": the authors' cumulative sums in float32 (torch.compile fails on them in this
+  PyTorch, as on the authors' code; eager only). In the authors' eager fp16 code the scans, pads and gathers of these
+  means take about 40 % of the time.
 - Patch_ap splits the map into 2x2 quadrants (einops '(p1 w1) (p2 w2)'): the means are taken inside each quadrant on a
   view of the map, with no rearranging copies.
 - Gap and Patch_ap: x_d * fd + (x - x_d) * (fh + 1) = (fh + 1) * x + (fd - fh - 1) * x_d (per channel).
 - dynamic_filter: the filter is one softmax-normalised k x k kernel per group (its input is the global mean), so the
-  unfold (k^2 copies of the map) becomes one depthwise conv of the reflect-padded map. SFconv's local mean is taken of
+  unfold (k^2 copies of the map) becomes one depthwise conv of the reflect-padded map (DYN = "conv"; k^2 shifted
+  products fused by inductor, "shift", were slower: 73 ms against 69). SFconv's local mean is taken of
   low + high = its input.
 - The coarse outputs of the decoder (1/4 and 1/2, used only by the training loss) are not computed; the 0.5x nearest
   input pyramid is strided slicing.
@@ -24,7 +28,7 @@ import torch.nn.functional as F
 TRAIN_SIZE = 256
 BOX = os.environ.get("FSNET_BOX", "mm")
 RED = os.environ.get("FSNET_RED", "1") == "1"        # products with the distinct windows only, then replicated
-DYN = os.environ.get("FSNET_DYN", "auto")   # dynamic filter: "shift" (k*k shifted products, fused when compiled),
+DYN = os.environ.get("FSNET_DYN", "conv")   # dynamic filter: "shift" (k*k shifted products, fused when compiled),
 #                                             "conv" (depthwise conv), "auto" (shift when compiled, else conv)
 _MATS = {}
 

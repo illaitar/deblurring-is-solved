@@ -609,6 +609,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 .dl-chart:hover { color: var(--ink); border-color: var(--ink-40); }
 .dl-chart:disabled { opacity: .5; cursor: progress; }
 .dl-chart svg { width: 1rem; height: 1rem; }
+.fvfig { margin: 0; min-width: 0; }
 .dcc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
 @media (max-width: 60rem) { .dcc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dcc { all: unset; box-sizing: border-box; display: grid; align-content: start; gap: .3rem; padding: .55rem .55rem .75rem; border-radius: 14px;
@@ -941,8 +942,8 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
         <button type="button" data-v="8" aria-pressed="false">8×</button>
       </span>
     </div>
-    <div class="fv-stage" id="fv-stage"></div>
-    <p class="fig-note" id="fv-note"></p>
+    <figure class="fvfig"><div class="fv-stage" id="fv-stage"></div>
+    <p class="fig-note" id="fv-note"></p></figure>
   </section>
 
   <section class="wrap sec" id="dbis" aria-label="dbis and dbisf">

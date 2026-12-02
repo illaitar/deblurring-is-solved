@@ -47,11 +47,54 @@
    "gopro_psnr": 32.658,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 149.768,
    "authors_bytes": 80517630
+  },
+  "dbisf-MPRNet": {
+   "kind": "dbisf",
+   "source": "MPRNet",
+   "method": "MPRNet",
+   "venue": "CVPR 2021",
+   "paper": "Multi-Stage Progressive Image Restoration",
+   "code": "https://github.com/swz30/MPRNet",
+   "trained_on": "GoPro",
+   "row": "MPRNet",
+   "file": "dbisf-MPRNet.wpk",
+   "store": "qc64",
+   "sha256": "b92a426a0b0ecd5b218f6169896cd5ad0e8cb2800a93f0a3dd6fbe8e83713d82",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MPRNet/dbisf-MPRNet.wpk",
+   "bytes": 20554670,
+   "authors_gopro_psnr": 32.658,
+   "license": "Academic Public License (non-commercial only, same-license redistribution), Copyright the MPRNet authors",
+   "port": "mprnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5374,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.0015,
+   "gopro_psnr": 32.6565,
+   "sets_delta_db": {
+    "gopro": -0.0015,
+    "reds_val": -0.00688,
+    "bsd2": 0.03966,
+    "dvd": -0.00571,
+    "realblur_j": -0.00143,
+    "realblur_r": -0.00257,
+    "gsblur": 0.00418,
+    "miore": 0.01465
+   },
+   "latency_ms": 143.031,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 149.768,
+   "latency_source": "same node",
+   "authors_bytes": 80520000,
+   "status": "done",
+   "report_status": "done"
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "MPRNet, GoPro weights",
   "row_key": "MPRNet",
@@ -59,32 +102,36 @@
   "checkpoint": "model_deblurring.pth",
   "pip": "torch numpy safetensors zstandard",
   "models": {
-   "dbis": "dbis-MPRNet"
+   "dbis": "dbis-MPRNet",
+   "dbisf": "dbisf-MPRNet"
   },
   "all_models": [
-   "dbis-MPRNet"
+   "dbis-MPRNet",
+   "dbisf-MPRNet"
   ],
   "ext": {
-   "dbis": ".safetensors"
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
   },
   "latency_ms": {
-   "authors": null,
+   "authors": 149.768,
    "dbis": null,
-   "dbisf": null
+   "dbisf": 143.031
   },
   "weights_bytes": {
    "authors": 80517630,
    "dbis": 80545128,
-   "dbisf": null
+   "dbisf": 20554670
   },
   "load_s": null,
   "gopro_psnr": {
    "authors": 32.658,
    "dbis": 32.658,
-   "dbisf": null
+   "dbisf": 32.6565
   },
   "status": {
-   "dbis": "exact"
+   "dbis": "exact",
+   "dbisf": "done"
   },
   "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
  }

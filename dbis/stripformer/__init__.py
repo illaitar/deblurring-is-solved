@@ -12,7 +12,8 @@ module and weight names, so fold() only strips the "module." prefix.
 Layout (the same for every method of dbis):
   net.py        Stripformer (restore()), fold()
   encoder.py    StripformerEncoder: Embeddings and Trans_block_1..12 (features at 1, 1/2, 1/4)
-  blocks/       attention.py, intra_sa.py, inter_sa.py, embeddings.py
+  blocks/       attention.py, intra_sa.py, inter_sa.py, embeddings.py; fast.py (dbisf: Stripformer(fast=True), the
+                same weights on a folded, channels-last, compiled path)
 """
 from .encoder import StripformerEncoder
 from .net import Stripformer, fold

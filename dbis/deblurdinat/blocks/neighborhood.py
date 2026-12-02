@@ -66,6 +66,20 @@ class NeighborhoodAttention2D(nn.Module):
         if pad_r or pad_b:
             x = F.pad(x, (0, 0, 0, pad_r, 0, pad_b))
         _, H, W, _ = x.shape
+        if getattr(self, "fast", False):                   # dbisf: one gather per pass (fastna.py)
+            from .fastna import na2d_flat, na2d_fused
+            if self.fast == "triton" and x.is_cuda:
+                qkv = self.qkv(x).reshape(B, H * W, 3 * C)
+                x = na2d_fused(qkv, self.rpb, self.kernel_size, self.dilation, H, W, self.num_heads,
+                               self.scale).reshape(B, H, W, C)
+            else:
+                qkv = self.qkv(x).reshape(B, H * W, 3, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
+                o = na2d_flat(qkv[0] * self.scale, qkv[1], qkv[2], self.rpb, self.kernel_size, self.dilation, H, W,
+                              getattr(self, "chunk", None))
+                x = o.to(qkv.dtype).transpose(1, 2).reshape(B, H, W, C)
+            if pad_r or pad_b:
+                x = x[:, :Hp, :Wp, :]
+            return self.proj(x)
         qkv = self.qkv(x).reshape(B, H, W, 3, self.num_heads, self.head_dim).permute(3, 0, 4, 1, 2, 5)
         q, k, v = qkv[0] * self.scale, qkv[1], qkv[2]
         x = na2d(q, k, v, self.rpb, self.kernel_size, self.dilation)

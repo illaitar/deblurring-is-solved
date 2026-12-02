@@ -10,7 +10,8 @@ einops, basicsr); weights keep the authors' names.
 Layout:
   net.py        MLWNet (restore()), Fusion, Decoder, fold()
   encoder.py    MLWNetEncoder (the authors' Encoder under `encoder.`: NAFBlocks at 1/1..1/8)
-  blocks/       common.py (LayerNorm2d, global / TLC pool), nafblock.py, wavelet.py (LWN, WaveletBlock)
+  blocks/       common.py (LayerNorm2d, global / TLC pool), nafblock.py, wavelet.py (LWN, WaveletBlock),
+                fast.py (the dbisf inference path: MLWNet(fast=True), dbisf-MLWNet-B and dbisf-MLWNet-BTLC)
 """
 from .encoder import MLWNetEncoder
 from .net import MLWNet, fold

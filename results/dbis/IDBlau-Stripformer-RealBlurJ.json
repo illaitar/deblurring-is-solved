@@ -33,12 +33,12 @@
    },
    "gopro_psnr": 24.5953,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
    "authors_bytes": null
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "Stripformer + ID-Blau, RealBlur-J weights",
   "row_key": "IDBlau-Stripformer@RealBlurJ",
@@ -55,8 +55,8 @@
    "dbis": ".safetensors"
   },
   "latency_ms": {
-   "authors": null,
-   "dbis": null,
+   "authors": 76.054,
+   "dbis": 75.596,
    "dbisf": null
   },
   "weights_bytes": {

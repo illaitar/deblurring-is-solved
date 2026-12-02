@@ -1,5 +1,5 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "about": "Every ported dbis / dbisf model (01.12): source, leaderboard row, file, sha256, Hugging Face URL, GoPro PSNR (dbis: the leaderboard row of the authors' code, which the port reproduces; dbisf: that row plus the port's measured difference), time per 720p frame (report_dbisf.json of the port), status (dbis: the equality check, exact or close; dbisf: done, or partial when a number is missing), and the check of the merged package (verified: built, loaded strictly, finite on a 256x384 GoPro crop).",
  "models": {
   "dbis-AdaIR": {
@@ -1882,8 +1882,51 @@
    "gopro_psnr": 33.6259,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 235.549,
    "authors_bytes": null
+  },
+  "dbisf-DeblurDiNAT-L": {
+   "kind": "dbisf",
+   "source": "DeblurDiNAT-L",
+   "method": "DeblurDiNAT",
+   "venue": "arXiv 2024",
+   "paper": "DeblurDiNAT: A Compact Model with Exceptional Generalization and Visual Fidelity on Unseen Domains",
+   "code": "https://github.com/HanzhouLiu/DeblurDiNAT",
+   "trained_on": "GoPro",
+   "row": "DeblurDiNAT-L",
+   "file": "dbisf-DeblurDiNAT-L.wpk",
+   "store": "qc64",
+   "sha256": "45b3b271441b746857979f75dbd86bfd4bd102490a65daf19f535143b9d3c525",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-DeblurDiNAT-L/dbisf-DeblurDiNAT-L.wpk",
+   "bytes": 16938144,
+   "authors_gopro_psnr": 33.6259,
+   "license": "MIT, Copyright (c) 2024 Hanzhou Liu",
+   "port": "deblurdinat",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.7772,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00587,
+   "gopro_psnr": 33.62003,
+   "sets_delta_db": {
+    "gopro": -0.00587,
+    "reds_val": -0.00254,
+    "bsd2": -0.01423,
+    "dvd": 0.00215,
+    "realblur_j": -0.00111,
+    "realblur_r": -0.00343,
+    "gsblur": -0.0006,
+    "miore": -0.01056
+   },
+   "latency_ms": 143.14,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 235.549,
+   "latency_source": "leaderboard (master.json ms_720p = results/unified_bench best mode of the authors' code with the adapter's PyTorch NATTEN replacement, A100)",
+   "authors_bytes": 64830000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-DeblurGANv2-Inception": {
    "kind": "dbis",
@@ -5767,7 +5810,7 @@
    "gopro_psnr": 33.1235,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 55.01,
    "authors_bytes": null
   },
   "dbis-FNAFNet-64": {
@@ -5804,7 +5847,7 @@
    "gopro_psnr": 33.8526,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 75.74,
    "authors_bytes": null
   },
   "dbis-FSNet": {
@@ -5833,10 +5876,10 @@
      "report_status": "exact",
      "psnr_dbis_report": 34.02882109435471,
      "psnr_authors_report": 34.02882038704561,
-     "psnr_now": 34.02882,
+     "psnr_now": 34.02881,
      "frames_used": "all",
      "per_frame": [
-      33.8704,
+      33.8703,
       33.7778,
       34.4383
      ],
@@ -5853,9 +5896,52 @@
    },
    "gopro_psnr": 33.2609,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 247.71,
+   "authors_latency_ms": 248.28,
    "authors_bytes": null
+  },
+  "dbisf-FSNet": {
+   "kind": "dbisf",
+   "source": "FSNet",
+   "method": "FSNet",
+   "venue": "TPAMI 2024",
+   "paper": "Image Restoration via Frequency Selection",
+   "code": "https://github.com/c-yn/FSNet",
+   "trained_on": "GoPro",
+   "row": "FSNet",
+   "file": "dbisf-FSNet.wpk",
+   "store": "qc48",
+   "sha256": "35c5c965bed2b51e744667dcfcb89683dbd3a697b174618cc09f183687737da7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-FSNet/dbisf-FSNet.wpk",
+   "bytes": 13158527,
+   "authors_gopro_psnr": 33.2609,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "fsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.8848,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00197,
+   "gopro_psnr": 33.26287,
+   "sets_delta_db": {
+    "gopro": 0.00197,
+    "reds_val": -0.00055,
+    "bsd2": 0.00216,
+    "dvd": -0.00976,
+    "realblur_j": 0.00077,
+    "realblur_r": 0.00372,
+    "gsblur": -0.00612,
+    "miore": 0.00391
+   },
+   "latency_ms": 66.1,
+   "dbis_latency_ms": 247.71,
+   "authors_latency_ms": 248.28,
+   "latency_source": "same node",
+   "authors_bytes": 53530000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-Ghost-DeblurGAN": {
    "kind": "dbis",
@@ -6715,7 +6801,7 @@
    "gopro_psnr": 33.0861,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 38.8,
    "authors_bytes": null
   },
   "dbis-IRNeXt-N16": {
@@ -6752,8 +6838,94 @@
    "gopro_psnr": 33.1203,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 96.791,
    "authors_bytes": null
+  },
+  "dbisf-IRNeXt": {
+   "kind": "dbisf",
+   "source": "IRNeXt-GoPro14",
+   "method": "IRNeXt",
+   "venue": "ICML 2023",
+   "paper": "IRNeXt: Rethinking Convolutional Network Design for Image Restoration",
+   "code": "https://github.com/c-yn/IRNeXt",
+   "trained_on": "GoPro",
+   "row": "IRNeXt",
+   "file": "dbisf-IRNeXt.wpk",
+   "store": "qc32",
+   "sha256": "5cfc9f5f687127cc0f06c64b5eb1ed6502bdd276ffa34e7ab5a8cb0090c48e95",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-IRNeXt/dbisf-IRNeXt.wpk",
+   "bytes": 11972171,
+   "authors_gopro_psnr": 33.0861,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "irnext",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.2267,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00164,
+   "gopro_psnr": 33.08446,
+   "sets_delta_db": {
+    "gopro": -0.00164,
+    "reds_val": -0.00076,
+    "bsd2": 0.02781,
+    "dvd": -0.00741,
+    "realblur_j": 0.00134,
+    "realblur_r": 0.01702,
+    "gsblur": 0.00297,
+    "miore": -0.01673
+   },
+   "latency_ms": 32.67,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 38.8,
+   "latency_source": "same node",
+   "authors_bytes": 53080000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-IRNeXt-N16": {
+   "kind": "dbisf",
+   "source": "IRNeXt-GoPro16",
+   "method": "IRNeXt",
+   "venue": "ICML 2023",
+   "paper": "IRNeXt: Rethinking Convolutional Network Design for Image Restoration",
+   "code": "https://github.com/c-yn/IRNeXt",
+   "trained_on": "GoPro",
+   "row": "IRNeXt-N16",
+   "file": "dbisf-IRNeXt-N16.wpk",
+   "store": "qc32",
+   "sha256": "9b5ddea09d9fb5ee513c811883fa50b61834aa0efa519aadc03b85a8ed2c5bfd",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-IRNeXt-N16/dbisf-IRNeXt-N16.wpk",
+   "bytes": 13370991,
+   "authors_gopro_psnr": 33.1203,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "irnext",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.305,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00581,
+   "gopro_psnr": 33.11449,
+   "sets_delta_db": {
+    "gopro": -0.00581,
+    "reds_val": -0.00784,
+    "bsd2": 0.00819,
+    "dvd": 0.00834,
+    "realblur_j": -0.0018,
+    "realblur_r": -0.00089,
+    "gsblur": 0.00738,
+    "miore": -0.02868
+   },
+   "latency_ms": 36.07,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 96.791,
+   "latency_source": "same node, mode c (fp16 eager): the authors' best valid mode; mode a crashes (illegal memory access in inductor's split-cumsum kernel of their TLC pooling, here and on the leaderboard), mode b runs but fails the 0.05 dB validity check on the leaderboard (45.03 ms there)",
+   "authors_bytes": 59300000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-IR-SDE": {
    "kind": "dbis",
@@ -8879,7 +9051,7 @@
    "gopro_psnr": 33.3744,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 86.306,
    "authors_bytes": null
   },
   "dbis-MLWNet-BTLC": {
@@ -8916,7 +9088,7 @@
    "gopro_psnr": 33.8258,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 99.091,
    "authors_bytes": null
   },
   "dbis-MLWNet-B-RealBlurJ": {
@@ -8953,7 +9125,7 @@
    "gopro_psnr": 24.4884,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 99.091,
    "authors_bytes": null
   },
   "dbis-MLWNet-BTLC-RealBlurJ": {
@@ -8990,7 +9162,7 @@
    "gopro_psnr": 24.6047,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 99.091,
    "authors_bytes": null
   },
   "dbis-MLWNet-B-RealBlurR": {
@@ -9027,7 +9199,7 @@
    "gopro_psnr": 23.8238,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 99.091,
    "authors_bytes": null
   },
   "dbis-MLWNet-BTLC-RealBlurR": {
@@ -9064,8 +9236,94 @@
    "gopro_psnr": 24.1093,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 99.091,
    "authors_bytes": null
+  },
+  "dbisf-MLWNet-B": {
+   "kind": "dbisf",
+   "source": "MLWNet-B",
+   "method": "MLWNet",
+   "venue": "CVPR 2024",
+   "paper": "Efficient Multi-Scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+   "code": "https://github.com/thqiu0419/MLWNet",
+   "trained_on": "GoPro",
+   "row": "MLWNet-B",
+   "file": "dbisf-MLWNet-B.wpk",
+   "store": "f16",
+   "sha256": "e38c4491e5dfdea30e19fd48c2c145a60c37c1fa035256f6d125c7551922f47d",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MLWNet-B/dbisf-MLWNet-B.wpk",
+   "bytes": 163280865,
+   "authors_gopro_psnr": 33.3744,
+   "license": "MIT, Copyright (c) 2022 megvii-model (repository LICENSE)",
+   "port": "mlwnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0061,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -2e-05,
+   "gopro_psnr": 33.37438,
+   "sets_delta_db": {
+    "gopro": -2e-05,
+    "reds_val": -0.00147,
+    "bsd2": 0.00056,
+    "dvd": 0.00026,
+    "realblur_j": -0.00712,
+    "realblur_r": -0.00022,
+    "gsblur": -0.00155,
+    "miore": 0.00022
+   },
+   "latency_ms": 49.02,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 86.306,
+   "latency_source": "leaderboard",
+   "authors_bytes": 380690000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-MLWNet-BTLC": {
+   "kind": "dbisf",
+   "source": "MLWNet-B",
+   "method": "MLWNet",
+   "venue": "CVPR 2024",
+   "paper": "Efficient Multi-Scale Network with Learnable Discrete Wavelet Transform for Blind Motion Deblurring",
+   "code": "https://github.com/thqiu0419/MLWNet",
+   "trained_on": "GoPro",
+   "row": "MLWNet-B_TLC",
+   "file": "dbisf-MLWNet-B.wpk",
+   "store": "f16",
+   "sha256": "e38c4491e5dfdea30e19fd48c2c145a60c37c1fa035256f6d125c7551922f47d",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MLWNet-BTLC/dbisf-MLWNet-B.wpk",
+   "bytes": 163280865,
+   "authors_gopro_psnr": 33.8258,
+   "license": "MIT, Copyright (c) 2022 megvii-model (repository LICENSE)",
+   "port": "mlwnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.0058,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.0,
+   "gopro_psnr": 33.8258,
+   "sets_delta_db": {
+    "gopro": 0.0,
+    "reds_val": -0.00761,
+    "bsd2": 0.00059,
+    "dvd": 0.00036,
+    "realblur_j": -0.00252,
+    "realblur_r": -3e-05,
+    "gsblur": -0.00502,
+    "miore": -0.01091
+   },
+   "latency_ms": 59.3,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 99.091,
+   "latency_source": "leaderboard",
+   "authors_bytes": 380690000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-MMP-RNN-GoPro": {
    "kind": "dbis",
@@ -9368,9 +9626,52 @@
    },
    "gopro_psnr": 31.0736,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 76.065,
+   "authors_latency_ms": 141.377,
    "authors_bytes": 26272878
+  },
+  "dbisf-Motion-ETR": {
+   "kind": "dbisf",
+   "source": "Motion-ETR",
+   "method": "Motion-ETR",
+   "venue": "TPAMI 2021",
+   "paper": "Exposure Trajectory Recovery from Motion Blur",
+   "code": "https://github.com/yjzhang96/Motion-ETR",
+   "trained_on": "GoPro",
+   "row": "Motion-ETR",
+   "file": "dbisf-Motion-ETR.wpk",
+   "store": "qc32",
+   "sha256": "11d66c883300d20d8c25d7c5e57389edb1cf47ea69330878beae40324e89a1be",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Motion-ETR/dbisf-Motion-ETR.wpk",
+   "bytes": 6105793,
+   "authors_gopro_psnr": 31.0736,
+   "license": "none stated in the repository (no LICENSE file); DCN_v2 part BSD-3-Clause (CharlesShang/DCNv2), replaced by torchvision",
+   "port": "motionetr",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.0371,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.02138,
+   "gopro_psnr": 31.05222,
+   "sets_delta_db": {
+    "gopro": -0.02138,
+    "reds_val": -0.01473,
+    "bsd2": -0.0058,
+    "dvd": -0.02837,
+    "realblur_j": -0.00472,
+    "realblur_r": -0.0063,
+    "gsblur": -0.01124,
+    "miore": -0.01372
+   },
+   "latency_ms": 18.866,
+   "dbis_latency_ms": 76.065,
+   "authors_latency_ms": 141.377,
+   "latency_source": "same node",
+   "authors_bytes": 26270000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-MPRNet": {
    "kind": "dbis",
@@ -9419,8 +9720,51 @@
    "gopro_psnr": 32.658,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 149.768,
    "authors_bytes": 80517630
+  },
+  "dbisf-MPRNet": {
+   "kind": "dbisf",
+   "source": "MPRNet",
+   "method": "MPRNet",
+   "venue": "CVPR 2021",
+   "paper": "Multi-Stage Progressive Image Restoration",
+   "code": "https://github.com/swz30/MPRNet",
+   "trained_on": "GoPro",
+   "row": "MPRNet",
+   "file": "dbisf-MPRNet.wpk",
+   "store": "qc64",
+   "sha256": "b92a426a0b0ecd5b218f6169896cd5ad0e8cb2800a93f0a3dd6fbe8e83713d82",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MPRNet/dbisf-MPRNet.wpk",
+   "bytes": 20554670,
+   "authors_gopro_psnr": 32.658,
+   "license": "Academic Public License (non-commercial only, same-license redistribution), Copyright the MPRNet authors",
+   "port": "mprnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5374,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.0015,
+   "gopro_psnr": 32.6565,
+   "sets_delta_db": {
+    "gopro": -0.0015,
+    "reds_val": -0.00688,
+    "bsd2": 0.03966,
+    "dvd": -0.00571,
+    "realblur_j": -0.00143,
+    "realblur_r": -0.00257,
+    "gsblur": 0.00418,
+    "miore": 0.01465
+   },
+   "latency_ms": 143.031,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 149.768,
+   "latency_source": "same node",
+   "authors_bytes": 80520000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-MSDI-Net": {
    "kind": "dbis",
@@ -9641,8 +9985,8 @@
    },
    "gopro_psnr": 32.7166,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
   },
   "dbis-MSFS-Net-RealBlurJ": {
@@ -9678,8 +10022,8 @@
    },
    "gopro_psnr": 24.7701,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
   },
   "dbis-MSFS-Net-RealBlurR": {
@@ -9715,8 +10059,8 @@
    },
    "gopro_psnr": 24.6002,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
   },
   "dbis-MSFS-NetTLC": {
@@ -9752,8 +10096,8 @@
    },
    "gopro_psnr": 33.4439,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 69.05,
+   "authors_latency_ms": 64.4,
    "authors_bytes": null
   },
   "dbis-MSFS-NetTLC-RealBlurJ": {
@@ -9789,8 +10133,8 @@
    },
    "gopro_psnr": 25.0801,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
   },
   "dbis-MSFS-NetTLC-RealBlurR": {
@@ -9826,9 +10170,95 @@
    },
    "gopro_psnr": 25.0214,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
+  },
+  "dbisf-MSFS-Net": {
+   "kind": "dbisf",
+   "source": "MSFS-Net",
+   "method": "MSFS-Net",
+   "venue": "IEEE TCSVT 2023",
+   "paper": "Multi-scale frequency separation network for image deblurring (Li et al.)",
+   "code": "https://github.com/LiQiang0307/MSFS-Net",
+   "trained_on": "GoPro",
+   "row": "MSFS-Net",
+   "file": "dbisf-MSFS-Net.wpk",
+   "store": "qc128",
+   "sha256": "e43d8e6d436c91b32aa94ed831a41392ad82e569961c0b359d84b9a5b7746e07",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MSFS-Net/dbisf-MSFS-Net.wpk",
+   "bytes": 24931240,
+   "authors_gopro_psnr": 32.7166,
+   "license": "Apache-2.0 (LICENSE of the repository)",
+   "port": "msfsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4965,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00188,
+   "gopro_psnr": 32.71472,
+   "sets_delta_db": {
+    "gopro": -0.00188,
+    "reds_val": 0.00943,
+    "bsd2": 0.00438,
+    "dvd": -0.0077,
+    "realblur_j": 0.00256,
+    "realblur_r": 0.00144,
+    "gsblur": 0.00676,
+    "miore": -0.00086
+   },
+   "latency_ms": 38.13,
+   "dbis_latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
+   "latency_source": "same node",
+   "authors_bytes": 259840000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-MSFS-NetTLC": {
+   "kind": "dbisf",
+   "source": "MSFS-Net",
+   "method": "MSFS-Net",
+   "venue": "IEEE TCSVT 2023",
+   "paper": "Multi-scale frequency separation network for image deblurring (Li et al.)",
+   "code": "https://github.com/LiQiang0307/MSFS-Net",
+   "trained_on": "GoPro",
+   "row": "MSFS-Net_TLC",
+   "file": "dbisf-MSFS-Net.wpk",
+   "store": "qc128",
+   "sha256": "e43d8e6d436c91b32aa94ed831a41392ad82e569961c0b359d84b9a5b7746e07",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-MSFS-NetTLC/dbisf-MSFS-Net.wpk",
+   "bytes": 24931240,
+   "authors_gopro_psnr": 33.4439,
+   "license": "Apache-2.0 (LICENSE of the repository)",
+   "port": "msfsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.4967,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00293,
+   "gopro_psnr": 33.44097,
+   "sets_delta_db": {
+    "gopro": -0.00293,
+    "reds_val": 0.00624,
+    "bsd2": 0.00557,
+    "dvd": -0.00954,
+    "realblur_j": 0.00429,
+    "realblur_r": 0.00342,
+    "gsblur": 0.00561,
+    "miore": 0.02811
+   },
+   "latency_ms": 44.65,
+   "dbis_latency_ms": 69.05,
+   "authors_latency_ms": 64.4,
+   "latency_source": "same node",
+   "authors_bytes": 259840000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-MSSNet": {
    "kind": "dbis",
@@ -10535,7 +10965,7 @@
    "gopro_psnr": 33.71,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 35.68,
    "authors_bytes": null
   },
   "dbis-NAFNet64plain": {
@@ -10572,7 +11002,7 @@
    "gopro_psnr": 33.0804,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 25.79,
    "authors_bytes": null
   },
   "dbis-NAFNet32": {
@@ -10609,7 +11039,7 @@
    "gopro_psnr": 32.8705,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 16.85,
    "authors_bytes": null
   },
   "dbis-NAFNet32plain": {
@@ -10646,7 +11076,7 @@
    "gopro_psnr": 32.2939,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 12.17,
    "authors_bytes": null
   },
   "dbis-DCPT-NAFNet": {
@@ -10683,7 +11113,7 @@
    "gopro_psnr": 29.2198,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 35.68,
    "authors_bytes": null
   },
   "dbis-NAFNet64plain-REDSjpeg": {
@@ -10720,7 +11150,7 @@
    "gopro_psnr": 26.9395,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 35.68,
    "authors_bytes": null
   },
   "dbis-NAFNet-REDSjpeg": {
@@ -10757,7 +11187,7 @@
    "gopro_psnr": 26.7602,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 35.68,
    "authors_bytes": null
   },
   "dbis-DCPT-PromptIR": {
@@ -12088,7 +12518,7 @@
    "gopro_psnr": 32.7705,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 70.64,
    "authors_bytes": null
   },
   "dbis-SFNetTLC": {
@@ -12125,8 +12555,51 @@
    "gopro_psnr": 33.2252,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 89.174,
    "authors_bytes": null
+  },
+  "dbisf-SFNet": {
+   "kind": "dbisf",
+   "source": "SFNet-GoPro",
+   "method": "SFNet",
+   "venue": "ICLR 2023",
+   "paper": "Selective Frequency Network for Image Restoration",
+   "code": "https://github.com/c-yn/SFNet",
+   "trained_on": "GoPro",
+   "row": "SFNet",
+   "file": "dbisf-SFNet.wpk",
+   "store": "qc64",
+   "sha256": "385b10243bc8f5ff6c9b117c82df3c49a8a7a0232619ab50907e947bfff67c40",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-SFNet/dbisf-SFNet.wpk",
+   "bytes": 13863144,
+   "authors_gopro_psnr": 32.7705,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "sfnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.693,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.01864,
+   "gopro_psnr": 32.78914,
+   "sets_delta_db": {
+    "gopro": 0.01864,
+    "reds_val": 0.00047,
+    "bsd2": 0.00362,
+    "dvd": 0.00325,
+    "realblur_j": 0.00075,
+    "realblur_r": -0.00186,
+    "gsblur": -0.00188,
+    "miore": 0.01386
+   },
+   "latency_ms": 42.746,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 70.64,
+   "latency_source": "same node (adapter builder fastbl.b_sfnet through factory authors-SFNet, dbisf_bench.py)",
+   "authors_bytes": 160230000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-Shift-NetPlus": {
    "kind": "dbis",
@@ -13515,8 +13988,8 @@
    },
    "gopro_psnr": 33.0833,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
    "authors_bytes": null
   },
   "dbis-Stripformer-RealBlurJ": {
@@ -13552,8 +14025,8 @@
    },
    "gopro_psnr": 24.6349,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
    "authors_bytes": null
   },
   "dbis-Stripformer-RealBlurR": {
@@ -13589,8 +14062,8 @@
    },
    "gopro_psnr": 24.6472,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
    "authors_bytes": null
   },
   "dbis-IDBlau-Stripformer": {
@@ -13627,7 +14100,7 @@
    "gopro_psnr": 33.6576,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 75.774,
    "authors_bytes": null
   },
   "dbis-IDBlau-Stripformer-RealBlurJ": {
@@ -13663,8 +14136,8 @@
    },
    "gopro_psnr": 24.5953,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
    "authors_bytes": null
   },
   "dbis-IDBlau-Stripformer-RealBlurR": {
@@ -13700,9 +14173,95 @@
    },
    "gopro_psnr": 24.9299,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
    "authors_bytes": null
+  },
+  "dbisf-Stripformer": {
+   "kind": "dbisf",
+   "source": "Stripformer",
+   "method": "Stripformer",
+   "venue": "ECCV 2022",
+   "paper": "Stripformer: Strip Transformer for Fast Image Deblurring",
+   "code": "https://github.com/pp00704831/Stripformer-ECCV-2022-",
+   "trained_on": "GoPro",
+   "row": "Stripformer",
+   "file": "dbisf-Stripformer.wpk",
+   "store": "qc48",
+   "sha256": "b9d9cf4539307b4ea5ea0e99b3d899223def278bd2d63b695dcff1e9c110d373",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Stripformer/dbisf-Stripformer.wpk",
+   "bytes": 19376164,
+   "authors_gopro_psnr": 33.0833,
+   "license": "MIT-style, non-commercial use only, Copyright (c) 2022 Fu-Jen Tsai",
+   "port": "stripformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.2571,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00386,
+   "gopro_psnr": 33.07944,
+   "sets_delta_db": {
+    "gopro": -0.00386,
+    "reds_val": 0.01424,
+    "bsd2": -0.00712,
+    "dvd": 0.00779,
+    "realblur_j": 0.01158,
+    "realblur_r": 0.00618,
+    "gsblur": 0.00881,
+    "miore": -0.00051
+   },
+   "latency_ms": 55.221,
+   "dbis_latency_ms": 75.596,
+   "authors_latency_ms": 76.054,
+   "latency_source": "same node",
+   "authors_bytes": 78970000,
+   "status": "done",
+   "report_status": "done"
+  },
+  "dbisf-IDBlau-Stripformer": {
+   "kind": "dbisf",
+   "source": "IDBlau-Stripformer",
+   "method": "Stripformer + ID-Blau",
+   "venue": "CVPR 2024",
+   "paper": "ID-Blau: Image Deblurring by Implicit Diffusion-based reBLurring AUgmentation",
+   "code": "https://github.com/plusgood-steven/ID-Blau",
+   "trained_on": "GoPro",
+   "row": "IDBlau-Stripformer",
+   "file": "dbisf-IDBlau-Stripformer.wpk",
+   "store": "qc128",
+   "sha256": "fd9cd67abfdcec5eb706a5d2c8e211b81948c56a64f03b0f1b77c1210c0a7216",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-IDBlau-Stripformer/dbisf-IDBlau-Stripformer.wpk",
+   "bytes": 22905620,
+   "authors_gopro_psnr": 33.6576,
+   "license": "none stated in the ID-Blau repository (network: Stripformer, non-commercial)",
+   "port": "stripformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.8127,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00078,
+   "gopro_psnr": 33.65682,
+   "sets_delta_db": {
+    "gopro": -0.00078,
+    "reds_val": 0.0022,
+    "bsd2": -0.01037,
+    "dvd": 0.005,
+    "realblur_j": -0.00254,
+    "realblur_r": -0.00172,
+    "gsblur": -0.00271,
+    "miore": -0.00214
+   },
+   "latency_ms": 55.215,
+   "dbis_latency_ms": null,
+   "authors_latency_ms": 75.774,
+   "latency_source": "same node",
+   "authors_bytes": 78970000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-DCPT-SwinIR": {
    "kind": "dbis",
@@ -13945,7 +14504,7 @@
    "gopro_psnr": 33.4578,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 113.36011812090874,
    "authors_bytes": null
   },
   "dbis-UFPNet-RealBlurJ": {
@@ -14056,7 +14615,7 @@
    "gopro_psnr": 34.0856,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 121.94872833788395,
    "authors_bytes": null
   },
   "dbis-UFPNetTLC-RealBlurJ": {
@@ -14561,9 +15120,52 @@
    },
    "gopro_psnr": 33.3657,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 214.77,
+   "authors_latency_ms": 213.79,
    "authors_bytes": null
+  },
+  "dbisf-X-Restormer": {
+   "kind": "dbisf",
+   "source": "X-Restormer",
+   "method": "X-Restormer",
+   "venue": "ECCV 2024",
+   "paper": "A Comparative Study of Image Restoration Networks for General Backbone Network Design",
+   "code": "https://github.com/Andrew0613/X-Restormer",
+   "trained_on": "GoPro",
+   "row": "X-Restormer",
+   "file": "dbisf-X-Restormer.wpk",
+   "store": "qc32",
+   "sha256": "e167d6d0f32fdd3e029b619c7e78b997a340afecea295a5e0a377d1a4842b122",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-X-Restormer/dbisf-X-Restormer.wpk",
+   "bytes": 24008553,
+   "authors_gopro_psnr": 33.3657,
+   "license": "MIT, Copyright (c) 2021 Xintao Wang and BasicSR-examples contributors",
+   "port": "xrestormer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 32.2607,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": -0.00027,
+   "gopro_psnr": 33.36543,
+   "sets_delta_db": {
+    "gopro": -0.00027,
+    "reds_val": -0.00657,
+    "bsd2": 0.0269,
+    "dvd": 0.00784,
+    "realblur_j": 0.00122,
+    "realblur_r": 0.00785,
+    "gsblur": -0.00116,
+    "miore": -0.00835
+   },
+   "latency_ms": 162.72,
+   "dbis_latency_ms": 214.77,
+   "authors_latency_ms": 213.79,
+   "latency_source": "same node",
+   "authors_bytes": 104410000,
+   "status": "done",
+   "report_status": "done"
   },
   "dbis-XYScanNet": {
    "kind": "dbis",

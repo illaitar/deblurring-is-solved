@@ -47,7 +47,7 @@
    "gopro_psnr": 33.4578,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 113.36011812090874,
    "authors_bytes": null
   },
   "dbis-UFPNetTLC": {
@@ -84,11 +84,11 @@
    "gopro_psnr": 34.0856,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 121.94872833788395,
    "authors_bytes": null
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "UFPNet, GoPro weights",
   "row_key": "UFPNet",
@@ -106,7 +106,7 @@
    "dbis": ".safetensors"
   },
   "latency_ms": {
-   "authors": null,
+   "authors": 113.36011812090874,
    "dbis": null,
    "dbisf": null
   },

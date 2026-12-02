@@ -1111,6 +1111,10 @@
   "bytes": 4041807,
   "file": "dbisf-DSTNetPlus-base.wpk"
  },
+ "dbisf-DeblurDiNAT-L": {
+  "bytes": 16938144,
+  "file": "dbisf-DeblurDiNAT-L.wpk"
+ },
  "dbisf-DeblurGANv2-Inception": {
   "bytes": 36886893,
   "file": "dbisf-DeblurGANv2-Inception.wpk"
@@ -1211,6 +1215,10 @@
   "bytes": 16554878,
   "file": "dbisf-FGST.wpk"
  },
+ "dbisf-FSNet": {
+  "bytes": 13158527,
+  "file": "dbisf-FSNet.wpk"
+ },
  "dbisf-GRL-B": {
   "bytes": 23804858,
   "file": "dbisf-GRL-B.wpk"
@@ -1243,9 +1251,21 @@
   "bytes": 25791384,
   "file": "dbisf-IDBlau-Restormer.wpk"
  },
+ "dbisf-IDBlau-Stripformer": {
+  "bytes": 22905620,
+  "file": "dbisf-IDBlau-Stripformer.wpk"
+ },
  "dbisf-IR-SDE": {
   "bytes": 232324554,
   "file": "dbisf-IR-SDE.wpk"
+ },
+ "dbisf-IRNeXt": {
+  "bytes": 11972171,
+  "file": "dbisf-IRNeXt.wpk"
+ },
+ "dbisf-IRNeXt-N16": {
+  "bytes": 13370991,
+  "file": "dbisf-IRNeXt-N16.wpk"
  },
  "dbisf-LaKDNet-L": {
   "bytes": 43936689,
@@ -1295,9 +1315,21 @@
   "bytes": 16952116,
   "file": "dbisf-MISCFilter.wpk"
  },
+ "dbisf-MLWNet-B": {
+  "bytes": 163280865,
+  "file": "dbisf-MLWNet-B.wpk"
+ },
+ "dbisf-MLWNet-BTLC": {
+  "bytes": 163280865,
+  "file": "dbisf-MLWNet-B.wpk"
+ },
  "dbisf-MMP-RNN-GoPro": {
   "bytes": 4231258,
   "file": "dbisf-MMP-RNN-GoPro.wpk"
+ },
+ "dbisf-MPRNet": {
+  "bytes": 20554670,
+  "file": "dbisf-MPRNet.wpk"
  },
  "dbisf-MSDI-Net": {
   "bytes": 200783519,
@@ -1306,6 +1338,14 @@
  "dbisf-MSDI-Nettiled": {
   "bytes": 200783519,
   "file": "dbisf-MSDI-Net.wpk"
+ },
+ "dbisf-MSFS-Net": {
+  "bytes": 24931240,
+  "file": "dbisf-MSFS-Net.wpk"
+ },
+ "dbisf-MSFS-NetTLC": {
+  "bytes": 24931240,
+  "file": "dbisf-MSFS-Net.wpk"
  },
  "dbisf-MSSNet": {
   "bytes": 13993994,
@@ -1334,6 +1374,10 @@
  "dbisf-MemDeblur": {
   "bytes": 6409995,
   "file": "dbisf-MemDeblur.wpk"
+ },
+ "dbisf-Motion-ETR": {
+  "bytes": 6105793,
+  "file": "dbisf-Motion-ETR.wpk"
  },
  "dbisf-NAFNet-64": {
   "bytes": 65735362,
@@ -1366,6 +1410,10 @@
  "dbisf-RevD-S": {
   "bytes": 105121292,
   "file": "dbisf-RevD-S.wpk"
+ },
+ "dbisf-SFNet": {
+  "bytes": 13863144,
+  "file": "dbisf-SFNet.wpk"
  },
  "dbisf-SIUN": {
   "bytes": 6127450,
@@ -1415,6 +1463,10 @@
   "bytes": 45930917,
   "file": "dbisf-Stoformer.wpk"
  },
+ "dbisf-Stripformer": {
+  "bytes": 19376164,
+  "file": "dbisf-Stripformer.wpk"
+ },
  "dbisf-TSRN-RTVD": {
   "bytes": 4531616,
   "file": "dbisf-TSRN-RTVD.wpk"
@@ -1430,6 +1482,10 @@
  "dbisf-VRNN": {
   "bytes": 4603686,
   "file": "dbisf-VRNN.wpk"
+ },
+ "dbisf-X-Restormer": {
+  "bytes": 24008553,
+  "file": "dbisf-X-Restormer.wpk"
  },
  "dbisf-XYScanNet": {
   "bytes": 73453796,

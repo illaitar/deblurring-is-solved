@@ -3,6 +3,7 @@ import torch
 import torch.nn as nn
 
 from ..restore import Restorer
+from .blocks import fast as FB
 from .blocks.common import tlc_window
 from .blocks.wavelet import WaveletBlock
 from .encoder import MLWNetEncoder
@@ -58,23 +59,80 @@ class Decoder(nn.Module):
 class MLWNet(Restorer, MLWNetEncoder):
     """MLWNet (Gao et al., CVPR 2024), width dim (64 = MLWNet-B). tlc=True: MLWNet_Local(base_size=384), the
     authors' eval configuration (TLC windows 384/192/96/48 at 1/1..1/8). forward(x [B, 3, H, W] in [0, 1]) pads to a
-    multiple of 16 by replication (as the benchmark adapter) and crops back; returns the full-resolution output."""
+    multiple of 16 by replication (as the benchmark adapter) and crops back; returns the full-resolution output.
+    fast=True (dbisf): the same weights and state dict, run on channels-last token maps with folded weights
+    (blocks/fast.py; the TLC window on a cell map); restore() then runs in float16 and compiles by default
+    (torch.compile, mode compile_mode). scales: {"stream_scale": S, "sca_scale": A} for the float16 weight copies
+    (blocks/fast.py). tlc_cell: the approximate cell-map TLC window (off: it fails the quality budget)."""
     kind = "image"
     train_checkpoint = ("NAFBlock", "WaveletBlock")
 
-    def __init__(self, dim=64, tlc=False):
+    def __init__(self, dim=64, tlc=False, fast=False, compile_mode="max-autotune", scales=None, tlc_cell=False):
         super().__init__(dim, tlc)
         self.fusion = Fusion(dim, tlc)
         self.decoder = Decoder(dim, tlc)
+        self.fast, self.compile_mode, self.scales, self.tlc_cell = fast, compile_mode, scales, tlc_cell
+        if fast:
+            self.register_load_state_dict_post_hook(lambda m, _: FB.prepare(m))
+
+    def _defaults(self):
+        return {"tile": None, "tile_overlap": 32, "window": None, "batch": 1,
+                "precision": "fp16" if self.fast else "fp32"}
+
+    # ---------------------------------------------------------------- dbisf
+    def prepare(self):
+        """dbisf: the folded float32 / float16 weight copies (done by load_state_dict; call again after changing the
+        weights)."""
+        FB.prepare(self)
+
+    def restore(self, frames, *, compile=None, **kw):
+        """dbisf compiles by default (compile=False runs it eager); dbis runs eager by default."""
+        if compile is None:
+            compile = self.compile_mode if self.fast else False
+        object.__setattr__(self, "_use_compiled", bool(compile))
+        return super().restore(frames, compile=compile, **kw)
+
+    def _compile(self, mode):
+        if getattr(self, "_compiled", None) is None:
+            cfg = torch._dynamo.config
+            key = "recompile_limit" if hasattr(cfg, "recompile_limit") else "cache_size_limit"
+            setattr(cfg, key, max(getattr(cfg, key), 64))
+            fn = self._fast_padded if self.fast else self.forward
+            object.__setattr__(self, "_compiled", torch.compile(fn, mode=mode, dynamic=False))
+
+    def _fast_padded(self, x):
+        return FB.forward(self, x)
+
+    def _run_images(self, t, o):
+        if not self.fast:
+            return super()._run_images(t, o)
+        fwd = getattr(self, "_compiled", None)
+        fp16 = o["precision"] == "fp16"
+        if fwd is None or not getattr(self, "_use_compiled", True):
+            with torch.autocast(t.device.type, dtype=torch.float16, enabled=fp16):
+                return self.forward(t).float()
+        h, w = t.shape[-2:]
+        t = self.pad(t)
+        torch.compiler.cudagraph_mark_step_begin()
+        with torch.autocast(t.device.type, dtype=torch.float16, enabled=fp16):
+            return fwd(t)[..., :h, :w].float().clone()
 
     def forward(self, inp):
         h, w = inp.shape[-2:]
         x = self.pad(inp)
+        if self.fast:
+            return FB.forward(self, x)[..., :h, :w]
         y = self.decoder(*self.fusion(*self.encoder(x))) + x
         return y[..., :h, :w]
 
     def train_forward(self, x):
-        return self(x)
+        """Training (dbis/train.py) runs the authors' graph for dbis and dbisf alike (the dbis path of forward)."""
+        fast = self.fast
+        object.__setattr__(self, "fast", False)
+        try:
+            return self(x)
+        finally:
+            object.__setattr__(self, "fast", fast)
 
 
 def fold(sd):

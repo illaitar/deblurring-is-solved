@@ -33,8 +33,8 @@
    },
    "gopro_psnr": 24.6002,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
   },
   "dbis-MSFS-NetTLC-RealBlurR": {
@@ -70,12 +70,12 @@
    },
    "gopro_psnr": 25.0214,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 46.76,
+   "authors_latency_ms": 43.66,
    "authors_bytes": null
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "MSFS-Net, RealBlur-R weights",
   "row_key": "MSFS-Net@RealBlurR",
@@ -93,8 +93,8 @@
    "dbis": ".safetensors"
   },
   "latency_ms": {
-   "authors": null,
-   "dbis": null,
+   "authors": 43.66,
+   "dbis": 46.76,
    "dbisf": null
   },
   "weights_bytes": {

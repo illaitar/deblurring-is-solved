@@ -26,10 +26,10 @@
      "report_status": "exact",
      "psnr_dbis_report": 34.02882109435471,
      "psnr_authors_report": 34.02882038704561,
-     "psnr_now": 34.02882,
+     "psnr_now": 34.02881,
      "frames_used": "all",
      "per_frame": [
-      33.8704,
+      33.8703,
       33.7778,
       34.4383
      ],
@@ -46,12 +46,55 @@
    },
    "gopro_psnr": 33.2609,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
-   "latency_ms": null,
-   "authors_latency_ms": null,
+   "latency_ms": 247.71,
+   "authors_latency_ms": 248.28,
    "authors_bytes": null
+  },
+  "dbisf-FSNet": {
+   "kind": "dbisf",
+   "source": "FSNet",
+   "method": "FSNet",
+   "venue": "TPAMI 2024",
+   "paper": "Image Restoration via Frequency Selection",
+   "code": "https://github.com/c-yn/FSNet",
+   "trained_on": "GoPro",
+   "row": "FSNet",
+   "file": "dbisf-FSNet.wpk",
+   "store": "qc48",
+   "sha256": "35c5c965bed2b51e744667dcfcb89683dbd3a697b174618cc09f183687737da7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-FSNet/dbisf-FSNet.wpk",
+   "bytes": 13158527,
+   "authors_gopro_psnr": 33.2609,
+   "license": "MIT, Copyright (c) 2023 Yuning Cui",
+   "port": "fsnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.8848,
+    "crop_psnr_input": 21.4279
+   },
+   "gopro_delta_db": 0.00197,
+   "gopro_psnr": 33.26287,
+   "sets_delta_db": {
+    "gopro": 0.00197,
+    "reds_val": -0.00055,
+    "bsd2": 0.00216,
+    "dvd": -0.00976,
+    "realblur_j": 0.00077,
+    "realblur_r": 0.00372,
+    "gsblur": -0.00612,
+    "miore": 0.00391
+   },
+   "latency_ms": 66.1,
+   "dbis_latency_ms": 247.71,
+   "authors_latency_ms": 248.28,
+   "latency_source": "same node",
+   "authors_bytes": 53530000,
+   "status": "done",
+   "report_status": "done"
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "FSNet, GoPro weights",
   "row_key": "FSNet",
@@ -59,32 +102,36 @@
   "checkpoint": "gopro.pkl",
   "pip": "torch numpy safetensors zstandard",
   "models": {
-   "dbis": "dbis-FSNet"
+   "dbis": "dbis-FSNet",
+   "dbisf": "dbisf-FSNet"
   },
   "all_models": [
-   "dbis-FSNet"
+   "dbis-FSNet",
+   "dbisf-FSNet"
   ],
   "ext": {
-   "dbis": ".safetensors"
+   "dbis": ".safetensors",
+   "dbisf": ".wpk"
   },
   "latency_ms": {
-   "authors": null,
-   "dbis": null,
-   "dbisf": null
+   "authors": 248.28,
+   "dbis": 247.71,
+   "dbisf": 66.1
   },
   "weights_bytes": {
-   "authors": null,
+   "authors": 53530000,
    "dbis": 53224252,
-   "dbisf": null
+   "dbisf": 13158527
   },
   "load_s": null,
   "gopro_psnr": {
    "authors": 33.2609,
    "dbis": 33.2609,
-   "dbisf": null
+   "dbisf": 33.26287
   },
   "status": {
-   "dbis": "exact"
+   "dbis": "exact",
+   "dbisf": "done"
   },
   "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
  }

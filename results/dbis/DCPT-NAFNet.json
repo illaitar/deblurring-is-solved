@@ -34,11 +34,11 @@
    "gopro_psnr": 29.2198,
    "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
    "latency_ms": null,
-   "authors_latency_ms": null,
+   "authors_latency_ms": 35.68,
    "authors_bytes": null
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "DCPT (NAFNet backbone), 5-task all-in-one mix (incl. GoPro) weights",
   "row_key": "DCPT-NAFNet",
@@ -55,7 +55,7 @@
    "dbis": ".safetensors"
   },
   "latency_ms": {
-   "authors": null,
+   "authors": 35.68,
    "dbis": null,
    "dbisf": null
   },

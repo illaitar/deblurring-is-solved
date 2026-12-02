@@ -51,9 +51,10 @@ def window_mean(x, k):
     return F.pad(out, ((k2 - 1) // 2, k2 // 2, (k1 - 1) // 2, k1 // 2), mode="replicate")
 
 
-def cell(k, h, w):
-    """Cell size for dbisf: the largest of 8, 4, 2 that divides the map and keeps at least 12 cells per window; 1 = exact."""
-    return next((r for r in (8, 4, 2) if k // r >= 12 and h % r == 0 and w % r == 0), 1)
+def cell(k, h, w, rmax=8):
+    """Cell size for dbisf: the largest of 8, 4, 2 (at most rmax) that divides the map and keeps at least 12 cells per
+    window; 1 = exact."""
+    return next((r for r in (8, 4, 2) if r <= rmax and k // r >= 12 and h % r == 0 and w % r == 0), 1)
 
 
 def _lin(conv):
@@ -78,7 +79,7 @@ class Block(nn.Module):
         h, w = x.shape[-2:]
         if self.k is None or (self.k >= h and self.k >= w):
             return self.sca(F.adaptive_avg_pool2d(x, 1))
-        r = cell(self.k, h, w) if self.fast else 1
+        r = cell(self.k, h, w, getattr(self, "rmax", 8)) if self.fast else 1
         if r == 1:
             return self.sca(window_mean(x, self.k))
         a = self.sca(window_mean(F.avg_pool2d(x, r), self.k // r))

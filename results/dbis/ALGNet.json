@@ -174,7 +174,7 @@
    "report_status": "done"
   }
  },
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "site": {
   "title": "ALGNet, GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) weights",
   "row_key": "ALGNet",

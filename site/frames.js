@@ -399,6 +399,66 @@
     var nm = k === "sharp" ? "Sharp frame" : k === "input" ? "Blurry input" : rowName(k);
     return nm + (k !== "sharp" ? ps(e, k) : "") + (FV.err && k !== "sharp" ? " · error ×" + FV.gain : "");
   }
+  /* 02.12: Side by side has a download button like every chart: what the viewer shows, drawn again at the frames' own
+     size on white, with the names under the frames (divider: one frame; side by side: two; with zoom: the two windows too) */
+  function exportStage() {
+    if (!FV.imgs || FV.right == null) return null;
+    var hd = FV.imgs.head, iw = hd.w, ih = hd.h, L = FV.left, R = FV.right;
+    var fs = Math.max(14, Math.round(iw / 64)), LB = Math.round(fs * 2.2), G = Math.round(fs * 0.8);
+    var cv = document.createElement("canvas"), c;
+    var lab = function (t, x, y, right) {
+      c.font = "600 " + fs + "px Geologica, system-ui, sans-serif"; c.fillStyle = "#0d0e11"; c.textBaseline = "middle";
+      c.textAlign = right ? "right" : "left"; c.fillText(t, x, y);
+    };
+    if (FV.mode === "slider") {
+      cv.width = iw; cv.height = ih + LB; c = cv.getContext("2d");
+      c.fillStyle = "#ffffff"; c.fillRect(0, 0, cv.width, cv.height);
+      var sx = Math.round(FV.split * iw);
+      c.drawImage(source(L), 0, 0, iw, ih);
+      c.save(); c.beginPath(); c.rect(sx, 0, iw - sx, ih); c.clip(); c.drawImage(source(R), 0, 0, iw, ih); c.restore();
+      c.fillStyle = "#ffffff"; c.fillRect(sx - 1, 0, 2, ih);
+      lab("← " + label(L), 2, ih + LB / 2, false);
+      lab(label(R) + " →", iw - 2, ih + LB / 2, true);
+    } else {
+      var r = FV.mode === "zoom" ? FV.reg : null, zh = r ? Math.round(iw * r[3] / r[2]) : 0;
+      cv.width = 2 * iw + G; cv.height = ih + LB + (zh ? zh + LB : 0); c = cv.getContext("2d");
+      c.fillStyle = "#ffffff"; c.fillRect(0, 0, cv.width, cv.height);
+      [[L, 0], [R, iw + G]].forEach(function (q) {
+        c.drawImage(source(q[0]), q[1], 0, iw, ih);
+        lab(label(q[0]), q[1] + 2, ih + LB / 2, false);
+        if (!zh) return;
+        c.strokeStyle = "#ffffff"; c.lineWidth = Math.max(2, Math.round(iw / 400)); c.strokeRect(q[1] + r[0], r[1], r[2], r[3]);
+        c.imageSmoothingEnabled = false;
+        c.drawImage(source(q[0]), r[0], r[1], r[2], r[3], q[1], ih + LB, iw, zh);
+        c.imageSmoothingEnabled = true;
+        lab(label(q[0]) + " · window ×" + Math.round(iw / r[2]), q[1] + 2, ih + LB + zh + LB / 2, false);
+      });
+    }
+    return cv;
+  }
+  (function () {
+    var fig = stage.parentNode;
+    if (!fig || fig.tagName !== "FIGURE") return;
+    var b = h("button", { type: "button", class: "dl-chart", title: "Download these frames as PNG", "aria-label": "Download these frames as PNG" });
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var safe = function (t) { return String(t).replace(/[^a-z0-9_.+-]+/gi, "-"); };
+    b.addEventListener("click", function () {
+      var cv = exportStage();
+      if (!cv) return;
+      var e = framesOf(B.ds())[FV.n] || {};
+      var name = ["side-by-side", B.ds(), e.seq, e.stem, FV.left, "vs", FV.right].map(safe).join("_") + (FV.err ? "_error-x" + FV.gain : "") + ".png";
+      b.disabled = true;
+      cv.toBlob(function (bl) {
+        b.disabled = false;
+        if (!bl) return;
+        var u = URL.createObjectURL(bl), a = h("a", { href: u, download: name });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      }, "image/png");
+    });
+    fig.classList.add("dl-host");
+    fig.append(b);
+  })();
   function fitCanvas(cv, w, hgt) {
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr); cv.style.width = w + "px"; cv.style.height = hgt + "px";
@@ -454,7 +514,7 @@
             var x0 = Math.max(0, Math.min(iw - rw, FV.cx * iw - rw / 2)), y0 = Math.max(0, Math.min(ih - rh, FV.cy * ih - rh / 2)), sc = pw2 / iw;
             p.c.strokeStyle = "#ffffff"; p.c.lineWidth = 2; p.c.strokeRect(x0 * sc, y0 * sc, rw * sc, rh * sc);
             p.c.strokeStyle = "rgba(0,0,0,.5)"; p.c.lineWidth = 1; p.c.strokeRect(x0 * sc - 1.5, y0 * sc - 1.5, rw * sc + 3, rh * sc + 3);
-            p.reg = [x0, y0, rw, rh];
+            p.reg = [x0, y0, rw, rh]; FV.reg = p.reg;
           }
         });
         if (zbox) [[ZA, A], [ZB, Bp]].forEach(function (q) {

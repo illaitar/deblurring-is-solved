@@ -17,6 +17,15 @@ upsamples bilinearly. Both steps are linear and the upsampling weights sum to 1,
 upsampling changes nothing; the cell pooling is the only approximation (see DBIS.md for its cost in dB).
 tlc=None is the plain NAFNet (global channel attention).
 
+The dbisf models of 01.12 (dbisf-NAFNet, dbisf-NAFNet32, dbisf-NAFNet32plain, dbisf-NAFNet64plain; dbisf=True) add
+float16 autocast as the default of restore() (their quality was measured so), a float32 rerun of any frame whose
+float16 output is not finite (outside GoPro some activations leave the float16 range), and inductor freezing when
+compiled. The plain ones run their blocks on channels-last token maps (layout="nhwc": 1x1 convs as matrix products,
+normalisation statistics in float32, cudnn's depthwise conv on the NCHW view of the same memory), which is faster for
+them; with the fast TLC the NCHW layout is faster. Weights: store qc48 (per output channel std / 48), as
+dbisf-NAFNet-64, except dbisf-NAFNet32: float16 weights and fast-TLC cells of at most 2x2 (tlc_cell=2), because
+NAFNet-32 with TLC is unstable on some MiORe frames (qc48 rounding or 8x8 cells cost 0.12-0.14 dB there).
+
 Leaderboard variants (registry.json): dbis-NAFNet / dbis-NAFNet32 (TLC, widths 64 / 32), dbis-NAFNet64plain /
 dbis-NAFNet32plain (global attention), the REDS-trained width64 (dbis-NAFNet-REDSjpeg, dbis-NAFNet64plain-REDSjpeg),
 and dbis-DCPT-NAFNet: the plain NAFNet-64 trained by DCPT (Hu et al., "Universal Image Restoration Pre-training via
@@ -28,7 +37,7 @@ Layout (the same for every method of dbis):
   net.py        the full network: NAFNet (restore()), fold() (the authors' checkpoint -> the state dict of NAFNet)
   encoder.py    NAFNetEncoder: intro, the four encoder stages and the middle blocks (features at 1, 1/2, 1/4, 1/8,
                 1/16 of the frame size), which dbis.load_encoder() loads alone
-  blocks/       nafblock.py: the NAFBlock, its normalisation and the TLC window mean
+  blocks/       nafblock.py: the NAFBlock (also on token maps), its normalisation and the TLC window mean
 """
 from .encoder import NAFNetEncoder
 from .net import NAFNet, fold
