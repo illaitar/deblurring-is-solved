@@ -46,7 +46,7 @@ DOOR = {
 }
 FIG = {
     "benchmarks.html": '<svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg>',
-    "visualizations.html": '<img src="collage/gopro.jpg" alt="Blurry test frames of GoPro" loading="lazy" decoding="async">',
+    "visualizations.html": '<img src="collage/gopro_door.webp" width="1136" height="320" alt="Blurry test frames of GoPro" loading="lazy" decoding="async">',   # 03.12: small copy (build_site.py)
     "download.html": ('<pre class="code"><code><span class="c"># every model the same way</span>\nimport dbis\n'
                       'net = dbis.load("dbisf-Turtle")\nout = net.restore(frames)</code></pre>'),
 }
@@ -63,6 +63,9 @@ main > #sets { padding-top: 1rem; }
 #sets > .tabs { order: 1; } #sets > .controls { order: 2; } #sets > #pareto { order: 3; }
 #sets > #leaderboard { order: 4; } #sets > .dcard { order: 5; }
 #protocol > .chips2 { display: none; }
+/* 03.12 (speed): below the first screen, laid out only when they come near it (the leaderboard alone is ~8,000 boxes) */
+#lb-panel { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
+main > #protocol, main > #metrics, #sets > .dcard { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 """
 TAGLINE = '\n    <p class="tagline">Universal Deblurring Framework</p>'
 PROBLEM = '<p class="lede problem">Deblurring papers mostly use the old GoPro dataset, different implementations and different metrics.</p>'
@@ -82,7 +85,7 @@ MSCRIPT = """
      dealt round-robin into three rows that drift in turn left and right; the front lights up in turn as above */
   (function () {
     var box = document.getElementById("mcloud"), rows = document.getElementById("mc-rows"), cap = document.getElementById("mc-cap");
-    if (!box || !rows || !window.DBIS || !box.getClientRects().length) return;   /* 03.12: phones on the home page only */
+    if (!box || !rows || !window.DBIS || !dbisShown(box) || !matchMedia("(max-width: 40rem)").matches) return;   /* 03.12: phones on the home page only */
     var best = {};
     DBIS.rows.forEach(function (r) {
       var c = r.gopro_trained && r.s.gopro;
@@ -386,12 +389,31 @@ def _links(page, here):
     return '<ul class="door-links">' + "".join(out) + "</ul>"
 
 
-def _css(show, extra):
+HIDE = {"download.html": ["anatomy"]}   # parts hidden inside a shown section by the page's own rules (PLAN)
+SHOWN = """<script>
+  /* 03.12 (speed): is a part of the one-page site shown on this page? From the page's own list, not from layout: asking
+     the layout (getClientRects) while the page is still being built made the browser lay out the whole page several times */
+  window.DBIS_SHOW = %s; window.DBIS_HIDE = %s;
+  window.dbisShown = function (e) {
+    e = typeof e === "string" ? document.getElementById(e) : e;
+    if (!e) return false;
+    for (var a = e; a; a = a.parentElement) {
+      if (a.id && DBIS_HIDE.indexOf(a.id) >= 0) return false;
+      var p = a.parentElement;
+      if (p && p.tagName === "MAIN") return DBIS_SHOW.indexOf(a.id || (a.classList.contains("hero") ? "hero" : a.classList.contains("why") ? "why" : "")) >= 0;
+    }
+    return true;
+  };
+</script>"""
+
+
+def _css(show, extra, name=""):
     rules = []
     for k in SECTIONS:
         sel = SEL.get(k, f"#{k}")
         rules.append(f"main > {sel} {{ order: {show.index(k)}; }}" if k in show else f"main > {sel} {{ display: none; }}")
-    return "<style>" + BASE + "\n".join(rules) + "\n" + extra + "</style>"
+    return ("<style>" + BASE + "\n".join(rules) + "\n" + extra + "</style>\n"
+            + SHOWN % (json.dumps(show), json.dumps(HIDE.get(name, []))))
 
 
 def split(page, facts=None):
@@ -448,7 +470,7 @@ def split(page, facts=None):
     for name, (show, extra) in PLAN.items():
         if name == "history.html" and not HISTORY.load():
             continue
-        p = _prune(s.replace("</head>", _css(show, extra) + "\n</head>", 1), name, show)
+        p = _prune(s.replace("</head>", _css(show, extra, name) + "\n</head>", 1), name, show)
         if name == "history.html":       # 03.12: the History section and its script, on this page only
             p = p.replace("</main>", HISTORY.section() + "</main>", 1).replace("</body>", HISTORY.JS + "</body>", 1)
         if name == "index.html":

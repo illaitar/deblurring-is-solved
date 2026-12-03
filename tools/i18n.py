@@ -478,16 +478,20 @@ RUNTIME = r"""
   }
   var done = new WeakMap();
   function text(nd) {
-    if (done.get(nd) === nd.data) return;
+    var d = nd.data;
+    if (done.get(nd) === d) return;
+    if (!LET.test(d)) { done.set(nd, d); return; }   /* 03.12 (speed): the cheap test first: no Latin word, nothing to do */
     var p = nd.parentElement; if (!p || p.closest(SKIP)) return;
-    var t = tr(nd.data);
+    var t = tr(d);
     if (t != null && t !== nd.data) nd.data = t;
     done.set(nd, nd.data);
   }
   var AT = ["title", "aria-label", "placeholder", "alt"];
   function attrs(el) {
-    if (el.closest && el.closest("[translate=no],.notranslate")) return;
-    for (var i = 0; i < AT.length; i++) {
+    if (!el.getAttribute) return;
+    for (var i = 0, any = false; i < AT.length && !any; i++) { var a = el.getAttribute(AT[i]); any = !!(a && LET.test(a)); }
+    if (!any || (el.closest && el.closest("[translate=no],.notranslate"))) return;   /* 03.12 (speed): the cheap test first */
+    for (i = 0; i < AT.length; i++) {
       var v = el.getAttribute && el.getAttribute(AT[i]);
       if (v && LET.test(v)) { var t = tr(v); if (t != null && t !== v) el.setAttribute(AT[i], t); }
     }
@@ -511,8 +515,8 @@ RUNTIME = r"""
       });
     } finally { busy = false; }
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: AT });
-  if (document.body) walk(document.body);
-  document.addEventListener("DOMContentLoaded", function () { walk(document.body); });
+  /* 03.12 (speed): no walk over the whole page: its static text is translated at build time, and this file loads before
+     the scripts that write text (tools/i18n.py check: the walk changed nothing on any page) */
 })();
 """
 

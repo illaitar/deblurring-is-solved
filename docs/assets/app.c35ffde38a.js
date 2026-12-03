@@ -1,4 +1,6 @@
 
+/* 03.12 (speed): the pages define dbisShown from their own list of sections (tools/pages.py); the one-page build asks the layout */
+window.dbisShown = window.dbisShown || function (e) { e = typeof e === "string" ? document.getElementById(e) : e; return !!(e && e.getClientRects().length); };
 (function () {
   "use strict";
   var D = window.__DBIS_PAYLOAD || JSON.parse(document.getElementById("payload").textContent);  /* 03.12: assets/payload.*.js */
@@ -121,7 +123,7 @@
     ST.ds = d; ST.open = {};
     tabs.querySelectorAll("button").forEach(function (b) { var on = b.id === "tab-" + d; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
     document.getElementById("lb-panel").setAttribute("aria-labelledby", "tab-" + d);
-    renderTable(); drawPareto(); renderCard();
+    drawPareto(); renderTable(); renderCard();
     document.dispatchEvent(new CustomEvent("dbis:set", { detail: d }));
   }
 
@@ -147,7 +149,7 @@
      (complete scores only), on one PSNR scale; groups as the cards below */
   (function () {
     var box = document.getElementById("dsum");
-    if (!box || !box.getClientRects().length) return;   /* 03.12: only where the Datasets section shows */
+    if (!box || !dbisShown(box)) return;   /* 03.12: only where the Datasets section shows */
     var GROUPS = [["Averaged from high-speed video", ["gopro", "reds_val", "dvd", "miore"]],
                   ["Captured with a beam splitter", ["bsd2", "realblur_j", "realblur_r"]], ["Rendered from 3D scenes", ["gsblur"]]];
     var stat = {};
@@ -206,11 +208,14 @@
   /* our versions of a method: "dbis available" in its row, the dbis latency in orange, the download popup */
   var DL_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function dbisOf(r) { return (D.dbis || {})[r.key] || null; }
+  var DAV = null;   /* 03.12 (speed): parsed once, cloned per row */
   function dtags(r) {
     if (!dbisOf(r)) return null;
-    var sp = h("span", { class: "dav", title: "Our version of this method is available: the download button of this row" });
-    sp.innerHTML = D.tags.dbis + "<span>available</span>";
-    return sp;
+    if (!DAV) {
+      DAV = h("span", { class: "dav", title: "Our version of this method is available: the download button of this row" });
+      DAV.innerHTML = D.tags.dbis + "<span>available</span>";
+    }
+    return DAV.cloneNode(true);
   }
   function fastMs(r) {
     var v = dbisOf(r), b = null;
@@ -411,20 +416,20 @@
   var types = document.getElementById("types");
   [["image", "Image"], ["video", "Video"]].forEach(function (t) {
     var b = h("button", { type: "button", class: "toggle", "aria-pressed": "true" }, h("i", { class: "sw " + t[0] }), t[1] + " methods");
-    b.addEventListener("click", function () { ST.types[t[0]] = !ST.types[t[0]]; b.setAttribute("aria-pressed", ST.types[t[0]] ? "true" : "false"); renderTable(); drawPareto(); });
+    b.addEventListener("click", function () { ST.types[t[0]] = !ST.types[t[0]]; b.setAttribute("aria-pressed", ST.types[t[0]] ? "true" : "false"); drawPareto(); renderTable(); });
     types.append(b, " ");
   });
   var fam = document.getElementById("fam");
   Array.from(new Set(ROWS.map(function (r) { return r.family; }))).sort().forEach(function (f) { fam.append(h("option", { value: f }, f)); });
-  fam.addEventListener("change", function () { ST.fam = fam.value; renderTable(); drawPareto(); });
+  fam.addEventListener("change", function () { ST.fam = fam.value; drawPareto(); renderTable(); });
   var trSel = document.getElementById("tr");
   /* single datasets only: a checkpoint trained on a mix of sets shows under "any set or mix", with its exact label in the row */
   var domOpt = trSel.querySelector('option[value="dom"]');
   (D.trainGroups || []).forEach(function (g) { trSel.insertBefore(h("option", { value: "g:" + g }, g), domOpt); });
-  trSel.addEventListener("change", function () { ST.tr = trSel.value; ST.open = {}; renderTable(); drawPareto(); });
+  trSel.addEventListener("change", function () { ST.tr = trSel.value; ST.open = {}; drawPareto(); renderTable(); });
   [["realblur_j", "in-rbj"], ["realblur_r", "in-rbr"], ["gsblur", "in-gsb"], ["miore", "in-mio"]].forEach(function (p) { var e = document.getElementById(p[1]); if (e && IN[p[0]] != null) e.textContent = IN[p[0]].toFixed(2); });
-  document.getElementById("partial").addEventListener("change", function (e) { ST.partial = e.target.checked; renderTable(); drawPareto(); });
-  document.getElementById("q").addEventListener("input", function (e) { ST.q = e.target.value; renderTable(); drawPareto(); });
+  document.getElementById("partial").addEventListener("change", function (e) { ST.partial = e.target.checked; drawPareto(); renderTable(); });
+  document.getElementById("q").addEventListener("input", function (e) { ST.q = e.target.value; drawPareto(); renderTable(); });
 
   /* ---------- leaderboard ---------- */
   var thead = document.querySelector("#lb thead"), tbody = document.querySelector("#lb tbody");
@@ -445,7 +450,7 @@
   function pickGroup(v) {
     ST.mg = v;
     var ms = gm(); if (METRIC[ST.sort] && ms.indexOf(ST.sort) < 0) { ST.sort = ms[0]; ST.asc = !METRIC[ms[0]].up; }
-    ST.pm = ms[0]; setCols(); head(); pfButtons(); renderTable(); drawPareto();
+    ST.pm = ms[0]; setCols(); head(); pfButtons(); drawPareto(); renderTable();
   }
   function head() {
     var tr = h("tr", null, h("th", { class: "c-rank", scope: "col" }, "#"), h("th", { class: "c-name", scope: "col" }, "Method"), h("th", { scope: "col" }, "Type"));
@@ -483,7 +488,7 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   });
-  function renderTable() { if (!document.getElementById("sets").getClientRects().length) return;   /* 03.12: not on this page */
+  function renderTable() { if (!dbisShown("sets")) return;   /* 03.12: not on this page */
     markHead();
     document.getElementById("lb-title").textContent = "Leaderboard on " + LBL[ST.ds];
     var rs = visible();
@@ -619,7 +624,7 @@
   }
   seg("pf-x", function (v) { ST.px = v; drawPareto(); });
   seg("pf-m", function (v) { ST.pm = v; drawPareto(); });
-  function drawPareto() { if (!document.getElementById("sets").getClientRects().length) return;   /* 03.12: not on this page */
+  function drawPareto() { if (!dbisShown("sets")) return;   /* 03.12: not on this page */
     var box = document.getElementById("pf"), W = Math.max(300, box.clientWidth), H = W < 520 ? 360 : 480;
     var m = { l: 50, r: 18, t: 30, b: 36 }, mt = ST.pm, up = METRIC[mt].up;
     document.getElementById("pf-title").textContent = "Pareto front on " + LBL[ST.ds];
@@ -785,7 +790,7 @@
     vals.forEach(function (x) { if (x[0] === ST.ds) svg.append(s("circle", { cx: X(x[1]), cy: 7, r: 4, class: "strip-me" })); });
     return svg;
   }
-  function renderCard() { if (!document.getElementById("sets").getClientRects().length) return;   /* 03.12: not on this page */
+  function renderCard() { if (!dbisShown("sets")) return;   /* 03.12: not on this page */
     var box = document.getElementById("dcard"), c = DSC[ST.ds] || {}, kids = [];
     var main = h("div", { class: "dc-main" });
     main.append(h("p", { class: "dc-head" }, h("b", {}, c.name || LBL[ST.ds]), [c.authors_short, c.venue && c.year ? c.venue + " " + c.year : c.year].filter(Boolean).join(" · ")));
@@ -819,7 +824,7 @@
     meas.append(h("p", { class: "dc-src" }, "Measured the same way on every set; the strip places " + LBL[ST.ds] + " (dark dot) among the other test sets."));
     var side = h("div", { class: "dc-side" }), g = c.collage, gsrc = g ? (window.DBIS_ROOT || "") + g.src : "";   /* 03.12: language pages are one folder down */
     if (g) {
-      var img = h("img", { src: gsrc, width: g.w, height: g.h, decoding: "async",
+      var img = h("img", { src: gsrc, width: g.w, height: g.h, decoding: "async", loading: "lazy",
         alt: "Eight blurry test frames of " + (c.name || LBL[ST.ds]) + ", from the strongest to the weakest blur" });
       side.append(h("figure", { class: "dc-shot" },
         h("a", { href: gsrc, target: "_blank", rel: "noopener", title: "Open the collage in full size" }, img),
@@ -907,7 +912,7 @@
     }
     var DD = D.dsDist || { chars: [], sets: {} }, CH = DD.chars, SS = SETS.filter(function (d) { return DD.sets[d]; });
     var radar = document.getElementById("ds-radar"), vio = document.getElementById("ds-violin");
-    if (!CH.length || !SS.length || !radar || !radar.getClientRects().length) return;   /* 03.12: hidden here */
+    if (!CH.length || !SS.length || !radar || !dbisShown(radar)) return;   /* 03.12: hidden here */
     /* profiles: per characteristic the median of each set, scaled from the lowest set (centre) to the highest (edge);
        blur and detail are turned round so that further out always means harder */
     if (radar) {
@@ -1069,10 +1074,13 @@
   })();
   window.DBIS = { pick: function (d) { if (SETS.indexOf(d) >= 0) pickSet(d); }, imgBase: D.imgBase || "", ds: function () { return ST.ds; }, rows: ROWS, metric: METRIC, label: LBL, h: h, s: s, bindTip: bindTip, esc: esc, fx: fx, minus: minus, sel: function (k) { ST.tr = "any"; var t = document.getElementById("tr"); if (t) t.value = "any"; ST.open[k] = true; ST.all = true; renderTable(); } };
   if (GROUPS.length > 1) seg("mg", pickGroup);
-  setCols(); head(); pfButtons(); renderTable(); drawPareto(); renderCard();
-  var lastW = document.documentElement.clientWidth, pending = 0;
+  /* 03.12 (speed): the chart first, then the table: the chart reads its width while the page has no table yet, and the
+     table's ~8,000 boxes are laid out once, with the frame (same order in every handler below) */
+  setCols(); head(); pfButtons(); drawPareto(); renderTable(); renderCard();
+  var lastW = -1, pending = 0;   /* the width is first read in the observer's own first call, after layout */
   new ResizeObserver(function () {
     var w = document.documentElement.clientWidth;
+    if (lastW < 0) { lastW = w; return; }
     if (Math.abs(w - lastW) < 8) return;
     lastW = w; cancelAnimationFrame(pending);
     pending = requestAnimationFrame(function () { drawPareto(); tbody.querySelectorAll("[data-strip]").forEach(function (b) { drawStrip(b, ROWS.find(function (r) { return r.key === b.getAttribute("data-strip"); })); }); });

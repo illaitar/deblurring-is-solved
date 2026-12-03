@@ -115,3 +115,6 @@ main > #sets { padding-top: 1rem; }
 #sets > .tabs { order: 1; } #sets > .controls { order: 2; } #sets > #pareto { order: 3; }
 #sets > #leaderboard { order: 4; } #sets > .dcard { order: 5; }
 #protocol > .chips2 { display: none; }
+/* 03.12 (speed): below the first screen, laid out only when they come near it (the leaderboard alone is ~8,000 boxes) */
+#lb-panel { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
+main > #protocol, main > #metrics, #sets > .dcard { content-visibility: auto; contain-intrinsic-size: auto 1400px; }

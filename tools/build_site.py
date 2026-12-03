@@ -658,7 +658,7 @@ FACTS["dbis_table"] = (
     '<button type="button" data-v="all" aria-pressed="true">All</button>'
     '<button type="button" data-v="dbisf" aria-pressed="false">With dbisf</button>'
     '<button type="button" data-v="ok" aria-pressed="false">Permissive terms</button></span>'
-    '<span class="dbc-n" id="dbc-n"></span></div>'
+    f'<span class="dbc-n" id="dbc-n">{len(_cat)} of {len(_cat)} methods</span></div>'   # 03.12: in the HTML, so the page translations have it
     '<div class="dbc-wrap"><table class="dbc" id="dbc"><thead><tr><th scope="col">Method</th><th scope="col">Trained on</th>'
     f'<th scope="col" class="dbc-h"><span class="dbc-logo">{FACTS["tag_dbis"]}</span><span>the authors\' outputs</span></th>'
     f'<th scope="col" class="dbc-h"><span class="dbc-logo">{FACTS["tag_dbisf"]}</span><span>faster and lighter</span></th>'
@@ -673,7 +673,7 @@ FACTS["dbis_table"] = (
     'q.addEventListener("input", apply);'
     'seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; f = b.getAttribute("data-v");'
     'seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); });'
-    'apply();'
+    'if (q.value) apply();'   # 03.12: the count is in the HTML; a search box the browser refilled still filters
     'var cp = document.getElementById("dl-copy"), pre = document.getElementById("dl-pip");'
     'if (cp && pre) cp.addEventListener("click", function () { var t = pre.textContent.replace(/ +#.*$/gm, "");'
     'var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy"; }, 1500); };'
@@ -827,6 +827,11 @@ if COLLAGE.is_dir():
     (out / "collage").mkdir(exist_ok=True)
     for p in sorted(COLLAGE.glob("*.jpg")):
         shutil.copyfile(p, out / "collage" / p.name)
+    # 03.12 (speed): the home page's door shows the GoPro collage 152 px tall; a 320 px WebP instead of the full JPEG
+    if (COLLAGE / "gopro.jpg").exists():
+        from PIL import Image
+        _im = Image.open(COLLAGE / "gopro.jpg").convert("RGB")
+        _im.resize((round(_im.width * 320 / _im.height), 320), Image.LANCZOS).save(out / "collage" / "gopro_door.webp", "WEBP", quality=80, method=6)
 import pages as SITEPAGES  # noqa: E402  (01.12: home page + Benchmarks, Visualizations, Download, made from the one page)
 for _name, _html in SITEPAGES.split(page, {k: FACTS.get(k) for k in ("dbisf_speed_med", "dbisf_speed_max", "dbisf_size_med")}).items():
     (out / _name).write_text(_html, encoding="utf-8")

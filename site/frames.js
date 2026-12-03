@@ -66,7 +66,7 @@
   var IMGIDX = null;
   /* 03.12 (speed): only a page that shows one of these sections loads frame data, and the viewer's pictures (MBs) only
      once the viewer is near the screen; on the other pages nothing of this file fetches or draws */
-  function onPage(id) { var e = document.getElementById(id); return !!(e && e.getClientRects().length); }
+  function onPage(id) { return window.dbisShown ? dbisShown(id) : !!(document.getElementById(id) || { getClientRects: function () { return []; } }).getClientRects().length; }
   function startFrames() {
     getJSON("img/index.json").then(function (j) { IMGIDX = j; renderViewer(); drawPairs(); }).catch(function () { IMGIDX = {}; renderViewer(); });
   }
@@ -351,32 +351,84 @@
     if (FV.n < 0) loadFrame(shown.length ? shown[0][1] : 0);
   }
 
+  /* 03.12 (speed): a frame's bundle holds every picture of the frame, ~4 MB with the error maps. The viewer reads the
+     header and then only the pictures it shows, by byte range (two pictures, ~0.15 MB); a host that ignores ranges sends
+     the whole file once, which is then cut here as before */
+  var bundles = {};
+  function rangeGet(u, a, b) {
+    return fetch(root(u), { headers: { Range: "bytes=" + a + "-" + (b - 1) } }).then(function (r) {
+      if (!r.ok) throw new Error(u + ": " + r.status);
+      return r.arrayBuffer().then(function (buf) { return { buf: buf, whole: r.status !== 206 }; });
+    });
+  }
+  function bundle(u) {
+    if (bundles[u]) return bundles[u];
+    var whole = null, first;
+    if (window.DBIS_B64 || !window.fetch) first = getBuf(u).then(function (buf) { whole = buf; return buf; });
+    else first = rangeGet(u, 0, 8192).then(function (x) {
+      if (x.whole) { whole = x.buf; return x.buf; }
+      var hl = new DataView(x.buf).getUint32(4, true);
+      if (8 + hl <= x.buf.byteLength) return x.buf;
+      return rangeGet(u, 0, 8 + hl).then(function (y) { if (y.whole) whole = y.buf; return y.buf; });
+    });
+    bundles[u] = first.then(function (buf) {
+      var hl = new DataView(buf).getUint32(4, true), base = 8 + hl, parts = {};
+      var head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl)));
+      var cut = function (it) { return new Blob([new Uint8Array(whole, base + it.off, it.len)], { type: "image/webp" }); };
+      return { head: head, part: function (it) {
+        var k = it.kind + ":" + it.key;
+        if (!parts[k]) {
+          parts[k] = (whole ? Promise.resolve(cut(it)) : rangeGet(u, base + it.off, base + it.off + it.len).then(function (x) {
+            if (x.whole) { whole = x.buf; return cut(it); }
+            return new Blob([x.buf], { type: "image/webp" });
+          })).then(function (bl) {
+            var im = new Image(); im.src = URL.createObjectURL(bl);
+            return im.decode().then(function () { return im; });
+          });
+          parts[k].catch(function () { delete parts[k]; });   /* a failed picture is asked for again next time */
+        }
+        return parts[k];
+      } };
+    });
+    bundles[u].catch(function () { delete bundles[u]; });
+    return bundles[u];
+  }
+  /* the pictures the stage draws now: the two frames, and their error maps when those are on */
+  function ensure() {
+    var I = FV.imgs, miss = [];
+    [FV.left, FV.right].forEach(function (k) {
+      if (k == null) return;
+      [["img", k]].concat(FV.err && k !== "sharp" ? [["err", k]] : []).forEach(function (q) {
+        var it = I.items[q[0] + ":" + q[1]];
+        if (it && !I[q[0]][q[1]]) miss.push(it);
+      });
+    });
+    if (!miss.length) return true;
+    Promise.all(miss.map(function (it) { return I.bd.part(it).then(function (im) { I[it.kind][it.key] = im; }); })).then(function () {
+      if (FV.imgs === I) drawStage();
+    }).catch(function (err) { if (FV.imgs === I) stage.replaceChildren(h("p", { class: "fig-note" }, "Could not load this frame: " + err.message)); });
+    return false;
+  }
   function loadFrame(i, want) {
     var ds = B.ds(), e = framesOf(ds)[i];
     if (!e) return;
-    FV.n = i; FV.want = want || null;
+    FV.n = i; FV.want = want || null; FV.imgs = null;
     strip.querySelectorAll(".fv-card").forEach(function (c, k) { c.setAttribute("aria-pressed", "false"); });
     renderStripPressed();
-    stage.replaceChildren(h("p", { class: "fig-note" }, "Loading " + e.seq + " · " + e.stem + " (" + e.mb + " MB)…"));
-    getBuf((B.imgBase || "") + e.file).then(function (buf) {
-      var dv = new DataView(buf), hl = dv.getUint32(4, true);
-      var head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl))), base = 8 + hl, jobs = [], imgs = { head: head, img: {}, err: {} };
-      head.items.forEach(function (it) {
-        var url = URL.createObjectURL(new Blob([new Uint8Array(buf, base + it.off, it.len)], { type: "image/webp" }));
-        var im = new Image(); im.src = url;
-        jobs.push(im.decode().then(function () { imgs[it.kind][it.key] = im; }));
-      });
-      return Promise.all(jobs).then(function () {
-        if (FV.n !== i || B.ds() !== ds) return;
-        FV.imgs = imgs; FV.errCache = {};
-        var keys = Object.keys(imgs.img).filter(function (k) { return k !== "sharp" && k !== "input"; });
-        var opts = [["sharp", "Sharp frame"], ["input", "Blurry input" + ps(e, "input")]].concat(keys.map(function (k) { return [k, rowName(k) + ps(e, k)]; }));
-        var w = FV.want;
-        FV.left = w && imgs.img[w[0]] ? w[0] : (imgs.img[FV.left] ? FV.left : "input");
-        FV.right = w && imgs.img[w[1]] ? w[1] : (FV.right && imgs.img[FV.right] && FV.right !== FV.left ? FV.right : keys[0]);
-        setOptions(fvL, opts, FV.left); setOptions(fvR, opts, FV.right);
-        drawStage();
-      });
+    stage.replaceChildren(h("p", { class: "fig-note" }, "Loading " + e.seq + " · " + e.stem + "…"));
+    bundle((B.imgBase || "") + e.file).then(function (bd) {
+      if (FV.n !== i || B.ds() !== ds) return;
+      var items = {};
+      bd.head.items.forEach(function (it) { items[it.kind + ":" + it.key] = it; });
+      var has = function (k) { return k != null && !!items["img:" + k]; };
+      var keys = bd.head.items.filter(function (it) { return it.kind === "img" && it.key !== "sharp" && it.key !== "input"; }).map(function (it) { return it.key; });
+      var opts = [["sharp", "Sharp frame"], ["input", "Blurry input" + ps(e, "input")]].concat(keys.map(function (k) { return [k, rowName(k) + ps(e, k)]; }));
+      var w = FV.want;
+      FV.left = w && has(w[0]) ? w[0] : (has(FV.left) ? FV.left : "input");
+      FV.right = w && has(w[1]) ? w[1] : (has(FV.right) && FV.right !== FV.left ? FV.right : keys[0]);
+      FV.imgs = { head: bd.head, img: {}, err: {}, items: items, bd: bd }; FV.errCache = {};
+      setOptions(fvL, opts, FV.left); setOptions(fvR, opts, FV.right);
+      drawStage();
     }).catch(function (err) { stage.replaceChildren(h("p", { class: "fig-note" }, "Could not load this frame: " + err.message)); });
   }
   function renderStripPressed() {
@@ -419,7 +471,7 @@
   /* 02.12: Side by side has a download button like every chart: what the viewer shows, drawn again at the frames' own
      size on white, with the names under the frames (divider: one frame; side by side: two; with zoom: the two windows too) */
   function exportStage() {
-    if (!FV.imgs || FV.right == null) return null;
+    if (!FV.imgs || FV.right == null || !ensure()) return null;   /* still loading a picture: nothing to export yet */
     var hd = FV.imgs.head, iw = hd.w, ih = hd.h, L = FV.left, R = FV.right;
     var fs = Math.max(14, Math.round(iw / 64)), LB = Math.round(fs * 2.2), G = Math.round(fs * 0.8);
     var cv = document.createElement("canvas"), c;
@@ -482,7 +534,7 @@
     var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.imageSmoothingQuality = "high"; return c;
   }
   function drawStage() {
-    if (!FV.imgs) return;
+    if (!FV.imgs || !ensure()) return;   /* ensure() draws again once the missing pictures are in */
     var hd = FV.imgs.head, iw = hd.w, ih = hd.h, W = stage.clientWidth, maxH = Math.max(420, window.innerHeight * 0.78);
     document.getElementById("fv-zoom").hidden = FV.mode !== "zoom";
     var L = FV.left, R = FV.right;
@@ -756,9 +808,10 @@
   /* ================================================================ wiring */
   function all() { drawPairs(); drawOne(); renderViewer(); }
   document.addEventListener("dbis:set", all);
-  var lastW = document.documentElement.clientWidth, pend = 0;
+  var lastW = -1, pend = 0;   /* 03.12 (speed): the width is first read in the observer's own first call, after layout */
   new ResizeObserver(function () {
     var w = document.documentElement.clientWidth;
+    if (lastW < 0) { lastW = w; return; }
     if (Math.abs(w - lastW) < 8) return;
     lastW = w; cancelAnimationFrame(pend);
     pend = requestAnimationFrame(function () { drawPairs(); drawOne(); drawStage(); });

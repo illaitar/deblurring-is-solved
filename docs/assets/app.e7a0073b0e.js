@@ -37,13 +37,16 @@
     /* sparks: one fixed canvas, particles kept in page coordinates so a scroll during a burst keeps them on the dot */
     var cv = document.getElementById("h-fx"), cx = cv && cv.getContext && cv.getContext("2d"), parts = [], rings = [], fxOn = false;
     var DPR = 1;
-    function size() { if (!cv) return; DPR = Math.min(2, window.devicePixelRatio || 1); cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; }
-    size();
-    window.addEventListener("resize", size);
+    /* 03.12 (speed): the canvas gets its size at the first burst, not while the page loads (reading the window size then
+       made the browser lay out the page early) */
+    var sized = false;
+    function size() { if (!cv) return; DPR = Math.min(2, window.devicePixelRatio || 1); cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; sized = true; }
+    window.addEventListener("resize", function () { if (fxOn) size(); else sized = false; });
     function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#eb6834"; }
-    function burst(el) {
+    function burst(r) {   /* r: the dot's rectangle, read by frame() with its other reads */
       if (!cx) return;
-      var r = el.getBoundingClientRect(), x = r.left + r.width / 2 + scrollX, y = r.top + r.height / 2 + scrollY;
+      if (!sized) size();
+      var x = r.left + r.width / 2 + scrollX, y = r.top + r.height / 2 + scrollY;
       rings.push({ x: x, y: y, t: 0 });
       if (!reduce) {
         var cols = [css("--ours"), css("--ours"), css("--ink"), css("--ds-miore"), css("--ds-gopro"), css("--ds-reds_val")];
@@ -84,22 +87,26 @@
     }
 
     var fired = new WeakSet(), ticking = false;
+    var dots = ms.map(function (m) { return m.querySelector(".h-dot"); });
     function frame() {
       ticking = false;
-      /* the dots light up where the dark segment ends (its bottom: the 55 % line, the line's top before it, its end after) */
+      /* the dots light up where the dark segment ends (its bottom: the 55 % line, the line's top before it, its end after).
+         03.12 (speed): every layout read first, then the writes; a class change between two reads made the browser
+         recompute the page's style once per dot */
       var vh = innerHeight, mid = fill ? fill.getBoundingClientRect().bottom : vh * 0.55;
-      if (tl && fill) {
-        var r = tl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
+      var r = tl && fill ? tl.getBoundingClientRect() : null;
+      var rs = dots.map(function (d) { return d.getBoundingClientRect(); });
+      if (r) {
+        var f = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
         if (pEl) pEl.style.transform = "scaleX(" + f.toFixed(4) + ")";
         if (nowBar) nowBar.classList.toggle("show", r.top < vh * 0.35 && r.bottom > vh * 0.45);
       }
       var cur = null;
       for (var i = 0; i < ms.length; i++) {
-        var d = ms[i].querySelector(".h-dot").getBoundingClientRect();
-        var on = d.top < mid;
+        var d = rs[i], on = d.top < mid;
         ms[i].classList.toggle("on", on);
         if (on) cur = ms[i];
-        if (on && ms[i].classList.contains("bt") && !fired.has(ms[i]) && d.top > vh * 0.25) { fired.add(ms[i]); burst(ms[i].querySelector(".h-dot")); }
+        if (on && ms[i].classList.contains("bt") && !fired.has(ms[i]) && d.top > vh * 0.25) { fired.add(ms[i]); burst(d); }
       }
       if (cur && cur !== shown) {
         shown = cur;
@@ -155,7 +162,7 @@
     } else scrubs.forEach(function (s) { setP(s, 1); s.classList.add("done"); });
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
-    frame();
+    req();   /* 03.12 (speed): the first look in the first frame, not while the scripts still run */
 
     /* the closing chart: the best GoPro PSNR among GoPro-trained checkpoints published up to each year, from DBIS.rows */
     function chart() {
@@ -209,6 +216,15 @@
         sv.textContent = sv.getAttribute("data-tpl").replace("{rho}", (rho < 0 ? "−" : "") + Math.abs(rho).toFixed(2)).replace("{n}", n).replace("{below}", below == null ? "?" : below);
       }
     }
-    chart();
-    if ("ResizeObserver" in window) { var lastW = 0; new ResizeObserver(function () { var w = document.getElementById("h-chart").clientWidth; if (Math.abs(w - lastW) > 8) { lastW = w; chart(); } }).observe(document.getElementById("h-chart")); }
+    /* 03.12 (speed): the closing chart is drawn when it comes near the screen, by the resize observer's first call (it was
+       drawn twice on load, once directly and once by that call) */
+    var hc = document.getElementById("h-chart");
+    var startChart = function () {
+      if ("ResizeObserver" in window) { var lastW = 0; new ResizeObserver(function () { var w = hc.clientWidth; if (Math.abs(w - lastW) > 8) { lastW = w; chart(); } }).observe(hc); }
+      else chart();
+    };
+    if (hc && "IntersectionObserver" in window) {
+      var cio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { cio.disconnect(); startChart(); } }, { rootMargin: "1500px 0px" });
+      cio.observe(hc);
+    } else startChart();
   })();

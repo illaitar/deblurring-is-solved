@@ -254,6 +254,10 @@ table.lb { border-collapse: separate; border-spacing: 0; width: 100%; min-width:
 .sub { font-size: var(--t-xs); color: var(--ink-56); }
 .chip { display: inline-block; font: 500 10.5px/1 var(--sans); padding: 3px 6px; border-radius: 3px; background: var(--ink-8); color: var(--ink-72); margin-left: .3rem; font-style: normal; }
 .ty { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink-72); white-space: nowrap; }
+/* 03.12: the table's type mark is a round dot with a thin ring in its own color for both types (the video square
+   looked crude next to text); the chart and its legend keep circle / square, where the shape tells the types apart */
+.ty .sw { width: .6rem; height: .6rem; border-radius: 50%; outline: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent); outline-offset: 2px; }
+.ty .sw.image { --c: var(--img); } .ty .sw.video { --c: var(--vid); }
 td.sc { min-width: 5.4rem; }
 td.sc .v { display: block; }
 td.sc .bar { display: block; height: 3px; border-radius: 2px; margin-top: .3rem; background: var(--ink-8); position: relative; overflow: hidden; }

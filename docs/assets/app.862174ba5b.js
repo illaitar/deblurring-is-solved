@@ -3,7 +3,7 @@
      the methods on the GoPro Pareto front (latency against PSNR) light up in turn and a click opens the method's row */
   (function () {
     var box = document.getElementById("cloud"), inn = document.getElementById("cloud-in"), cap = document.getElementById("cloud-cap");
-    if (!box || !inn || !window.DBIS || !box.getClientRects().length) return;   /* 03.12: the home page only */
+    if (!box || !inn || !window.DBIS || !dbisShown(box) || matchMedia("(max-width: 40rem)").matches) return;   /* 03.12: the home page only, not on phones */
     var best = {};
     DBIS.rows.forEach(function (r) {
       var c = r.gopro_trained && r.s.gopro;
@@ -179,6 +179,6 @@
     var els = document.querySelectorAll("[data-stars]");
     if (!els.length || !window.fetch) return;
     fetch("https://api.github.com/repos/illaitar/deblurring-is-solved").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (j && typeof j.stargazers_count === "number") els.forEach(function (e) { e.textContent = j.stargazers_count.toLocaleString("en-US"); });
+      if (j && typeof j.stargazers_count === "number") els.forEach(function (e) { e.textContent = String(j.stargazers_count).replace(/\B(?=(\d{3})+$)/g, ","); });
     }).catch(function () { /* offline or rate-limited: keep the number of the build */ });
   })();
