@@ -224,8 +224,12 @@ html:has(#h-now) { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 3.9rem); }
 
 /* the line and its cards: two columns around the line on wide screens, one column right of it on phones */
 .tl { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 2.4rem; }
-.tl-line { position: absolute; top: 0; bottom: 0; left: var(--tl-x); width: 2px; margin-left: -1px; background: var(--ink-8); }
-.tl-line > i { position: absolute; inset: 0; background: var(--ink); transform-origin: top; transform: scaleY(0); }
+.tl-line { position: absolute; top: 0; bottom: 0; left: var(--tl-x); width: 2px; margin-left: -1px; background: var(--ink-8); overflow: clip; }
+/* 03.12 (user: no animation): the dark part is a still segment from the top of the screen to its 55 % line, where the
+   dots light up. It is sticky inside the line and starts one screen above it, so it shows only where the line is,
+   from the line's top or the screen's top down to the 55 % line, and stops at the line's end; no script moves it */
+.tl-line > i { display: block; position: sticky; top: -45vh; top: -45dvh; height: 100vh; height: 100dvh; margin-top: -100vh;
+  margin-top: -100dvh; background: var(--ink); }
 .h-era { position: relative; z-index: 1; text-align: center; padding: 2.2rem 1rem 1.2rem; background: var(--paper); margin-inline: auto;
   max-width: 40rem; }
 .h-era-y { font: 500 var(--t-xs)/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fast); margin-bottom: .55rem; }
@@ -430,7 +434,6 @@ JS = r"""
       var vh = innerHeight, mid = vh * 0.55;
       if (tl && fill) {
         var r = tl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
-        fill.style.transform = "scaleY(" + f.toFixed(4) + ")";
         if (pEl) pEl.style.transform = "scaleX(" + f.toFixed(4) + ")";
         if (nowBar) nowBar.classList.toggle("show", r.top < vh * 0.35 && r.bottom > vh * 0.45);
       }

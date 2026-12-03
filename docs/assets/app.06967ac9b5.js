@@ -89,7 +89,6 @@
       var vh = innerHeight, mid = vh * 0.55;
       if (tl && fill) {
         var r = tl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
-        fill.style.transform = "scaleY(" + f.toFixed(4) + ")";
         if (pEl) pEl.style.transform = "scaleX(" + f.toFixed(4) + ")";
         if (nowBar) nowBar.classList.toggle("show", r.top < vh * 0.35 && r.bottom > vh * 0.45);
       }
