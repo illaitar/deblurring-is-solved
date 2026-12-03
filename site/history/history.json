@@ -185,7 +185,89 @@
   "chart_caption": "Every GoPro-trained checkpoint of the benchmark by its year (blue: image methods, green: video methods) and the best one so far (line). PSNR on the GoPro test set, measured by this site with one protocol.",
   "solved": "The other test sets tell a different story. Across {n} GoPro-trained checkpoints, the ranking on GoPro and the ranking on BSD, real blur captured with a beam splitter, correlate at ρ = {rho}, and {below} of them return BSD frames worse than the blurry input.",
   "cta": "See every method on all eight test sets",
-  "sources": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits: Wikimedia Commons under the licences shown, otherwise the homepage, paper or Scholar page linked under each photo."
+  "sources": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits: Wikimedia Commons under the licences shown, otherwise the homepage, paper or Scholar page linked under each photo.",
+  "next": {
+   "title": "New metrics, new challenges",
+   "text": "PSNR rewards a careful, slightly smooth answer and needs a sharp frame to compare with. Newer metrics judge what a viewer sees, some with no reference at all, and the challenges of recent years moved to the kinds of blur the old test sets do not have. This benchmark scores every checkpoint with all of these metrics.",
+   "metrics_title": "New metrics",
+   "metrics": [
+    {
+     "year": 2018,
+     "name": "LPIPS",
+     "venue": "CVPR 2018",
+     "text": "Distance between deep network features, closer to human judgements of similarity than PSNR or SSIM."
+    },
+    {
+     "year": 2020,
+     "name": "PaQ-2-PiQ",
+     "venue": "CVPR 2020",
+     "text": "Rates picture quality with no reference, learned from human ratings of whole pictures and of their patches."
+    },
+    {
+     "year": 2021,
+     "name": "MUSIQ",
+     "venue": "ICCV 2021",
+     "text": "A transformer that rates quality with no reference, at the picture's own resolution and aspect ratio."
+    },
+    {
+     "year": 2022,
+     "name": "DISTS",
+     "venue": "TPAMI 2022",
+     "text": "Compares structure and texture, so a texture that differs pixel by pixel but looks the same is not punished."
+    },
+    {
+     "year": 2023,
+     "name": "CLIP-IQA",
+     "venue": "AAAI 2023",
+     "text": "Asks a vision-language model how good and how sharp a picture looks, with no reference."
+    },
+    {
+     "year": 2023,
+     "name": "BASED",
+     "venue": "VCIP 2023",
+     "text": "A no-reference measure made for deblurring, its features fitted to people's judgements of deblurred results."
+    }
+   ],
+   "metrics_link": "Citations of every metric",
+   "challenges_title": "Challenges",
+   "challenges": [
+    {
+     "year": 2019,
+     "name": "NTIRE",
+     "venue": "CVPR Workshops 2019",
+     "text": "Video deblurring on REDS, the first challenge of its kind.",
+     "source": "https://openaccess.thecvf.com/content_CVPRW_2019/html/NTIRE/Nah_NTIRE_2019_Challenge_on_Video_Deblurring_and_Super-Resolution_Dataset_and_CVPRW_2019_paper.html"
+    },
+    {
+     "year": 2020,
+     "name": "NTIRE",
+     "venue": "CVPR Workshops 2020",
+     "text": "Image and video deblurring, with a track run on a mobile phone that weighed speed against accuracy.",
+     "source": "https://openaccess.thecvf.com/content_CVPRW_2020/html/w31/Nah_NTIRE_2020_Challenge_on_Image_and_Video_Deblurring_CVPRW_2020_paper.html"
+    },
+    {
+     "year": 2021,
+     "name": "NTIRE",
+     "venue": "CVPR Workshops 2021",
+     "text": "Blur combined with other losses: low resolution in one track, JPEG compression in the other.",
+     "source": "https://openaccess.thecvf.com/content/CVPR2021W/NTIRE/html/Nah_NTIRE_2021_Challenge_on_Image_Deblurring_CVPRW_2021_paper.html"
+    },
+    {
+     "year": 2025,
+     "name": "NTIRE",
+     "venue": "CVPR Workshops 2025",
+     "text": "Deblurring with an event camera's stream recorded next to the blurry frame (the HighREV dataset).",
+     "source": "https://arxiv.org/abs/2504.12401"
+    },
+    {
+     "year": 2025,
+     "name": "AIM",
+     "venue": "ICCV Workshops 2025",
+     "text": "High-FPS motion deblurring on MIORe and VAR-MIORe, whose blur is up to four times stronger than MIORe's.",
+     "source": "https://openaccess.thecvf.com/content/ICCV2025W/AIM/html/Ciubotariu_AIM_2025_Challenge_on_High_FPS_Motion_Deblurring_Methods_and_ICCVW_2025_paper.html"
+    }
+   ]
+  }
  },
  "milestones": [
   {
@@ -968,8 +1050,8 @@
    "short": "NAFNet",
    "authors": "Liangyu Chen et al.",
    "venue": "ECCV 2022",
-   "significance": "Showed a simple convolutional baseline without nonlinear activations reaches 33.69 dB on GoPro at 8.4% of the previous best model's compute.",
-   "breakthrough": false,
+   "significance": "A plain convolutional network without nonlinear activations that beat heavier models on GoPro. Four years on, NAFNet-32 and NAFNet-64 are still on this benchmark's speed and quality front on GoPro (16 and 35 ms per 720p frame), and its simple blocks port easily: four later methods here are built on them.",
+   "breakthrough": true,
    "source": "https://arxiv.org/abs/2204.04676",
    "extra_sources": [
     "https://doi.org/10.1007/978-3-031-20071-7_2"

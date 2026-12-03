@@ -1325,11 +1325,172 @@
    ]
   },
   {
+   "k": "<t0/>Download",
+   "kind": "html",
+   "ex": "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Download",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "<t0>dbis</t0> gives the authors' outputs from plain PyTorch and a safetensors file, every method in the same layout with an encoder that loads on its own. <t1>dbisf</t1> is faster and lighter, and its mean PSNR is never more than {0} dB below the authors' code on any test set. What changed in each method: <t2>DBIS.md</t2>.",
+   "kind": "html",
+   "ex": "<b>dbis</b> gives the authors' outputs from plain PyTorch and a safetensors file, every method in the same layout with an encoder that loads on its own. <b>dbisf</b> is faster and lighter, and its mean PSNR is never more than 0.05&nbsp;dB below the authors' code on any test set. What changed in each",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "<t0>{0} models</t0> of <t1>{1}</t1> released checkpoints: <t2>{2} dbis</t2> ({3} give the authors' outputs exactly, {4} within a small difference) and <t3>{5} dbisf</t3>, {6}× faster than the authors' code on median and up to {7}×, weights {8}× smaller on median. Every file keeps the terms of its source: {9} permissive, {10} GPL or AGPL, {11} non-commercial, {12} with no license stated.",
+   "kind": "html",
+   "ex": "<b>374 models</b> of <b>211</b> released checkpoints: <b>258 dbis</b> (182 give the authors' outputs exactly, 26 within a small difference) and <b>116 dbisf</b>, 2.0&times; faster than the authors' code on median and up to 35&times;, weights 4.1&times; smaller on median. Every file keeps the terms o",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "<t0>🤗</t0>Browse the {0} models ↗",
+   "kind": "html",
+   "ex": "<span class=\"dl-hf\" aria-hidden=\"true\">&#129303;</span>Browse the 374 models &nearr;",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "<t0>🤗</t0>Hugging Face ↗",
+   "kind": "html",
+   "ex": "<span class=\"dl-hf\" aria-hidden=\"true\">&#129303;</span>Hugging Face &nearr;",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
+   "kind": "attr:title",
+   "ex": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), {0} authors",
+   "kind": "attr:title",
+   "ex": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "AGPL",
+   "kind": "html",
+   "ex": "AGPL",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice",
+   "kind": "attr:title",
+   "ex": "Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "kind": "attr:title",
+   "ex": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Apache License {0} (LICENSE.txt of the repository)",
+   "kind": "attr:title",
+   "ex": "Apache License 2.0 (LICENSE.txt of the repository)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "Authors' code",
    "kind": "dom",
    "ex": "Authors' code",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "CC {0} {1} (non-commercial, share-alike), as stated in the repository README",
+   "kind": "attr:title",
+   "ex": "CC BY-NC-SA 4.0 (non-commercial, share-alike), as stated in the repository README",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Copy",
+   "kind": "html",
+   "ex": "Copy",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "DSTNetPlus-base",
+   "kind": "html",
+   "ex": "DSTNetPlus-base",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "DSTNetPlus-base-BSD2",
+   "kind": "html",
+   "ex": "DSTNetPlus-base-BSD2",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "DSTNetPlus-base-DVD",
+   "kind": "html",
+   "ex": "DSTNetPlus-base-DVD",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1357,11 +1518,173 @@
    ]
   },
   {
+   "k": "Download {0}",
+   "kind": "attr:aria-label",
+   "ex": "Download dbis-AdaIR",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Each model is a folder on Hugging Face: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON card and the terms of its source. The Download button of a row below lists its files.",
+   "kind": "html",
+   "ex": "Each model is a folder on Hugging Face: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON card and the terms of its source. The Download button of a row below lists its files.",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "Every deblurring model of the benchmark in plain PyTorch: pip install, one-line loading, raw weights on Hugging Face, faster dbisf versions.",
    "kind": "attr:content",
    "ex": "Every deblurring model of the benchmark in plain PyTorch: pip install, one-line loading, raw weights on Hugging Face, faster dbisf versions.",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "Every score (CSV)",
+   "kind": "html",
+   "ex": "Every score (CSV)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Find a method or a training set",
+   "kind": "attr:placeholder",
+   "ex": "Find a method or a training set",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Find a model",
+   "kind": "attr:aria-label",
+   "ex": "Find a model",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Four methods in detail: load time and speed on one A100",
+   "kind": "html",
+   "ex": "Four methods in detail: load time and speed on one A100",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "GitHub ↗",
+   "kind": "html",
+   "ex": "GitHub &nearr;",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "How to use",
+   "kind": "html",
+   "ex": "How to use",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Load",
+   "kind": "html",
+   "ex": "Load",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Load: a fresh process, from CUDA ready to the network with its weights on the GPU. Time: the benchmark's latency harness on one A100, {0}×{1}, batch {2}, the three versions of a method on the same node. {3}: fp16 with torch.compile and CUDA graphs. {4}: one window per output frame as in the leaderboard ({5} frames for the authors' code and dbis, {6} for dbisf), each version in its fastest mode that runs (the authors' code fp16 with torch.compile, dbis fp16 eager, dbisf fp16 with its heavy blocks compiled). {7}: a {8}-frame window for every output frame as in the leaderboard; the authors' code and dbis in float32 (the authors' CuPy kernel has no float16), dbisf in float16 with its propagation blocks compiled. {9}: one frame per step with the history carried, as the authors' tiled inference; each version in its fastest valid mode. PSNR: all {10} {11} test frames. Every number: <t0>results/dbis/{12}.json</t0>, <t1>results/dbis/{13}.json</t1>, <t2>results/dbis/{14}.json</t2>, <t3>results/dbis/{15}.json</t3>.",
+   "kind": "html",
+   "ex": "Load: a fresh process, from CUDA ready to the network with its weights on the GPU. Time: the benchmark's latency harness on one A100, 1280&times;720, batch 1, the three versions of a method on the same node. NAFNet-64: fp16 with torch.compile and CUDA graphs. BSSTNet: one window per output frame as ",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "MIT",
+   "kind": "html",
+   "ex": "MIT",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "MIT (stated in the README of the repository)",
+   "kind": "attr:title",
+   "ex": "MIT (stated in the README of the repository)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "MIT (stated in the README; no LICENSE file, no copyright line)",
+   "kind": "attr:title",
+   "ex": "MIT (stated in the README; no LICENSE file, no copyright line)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Method",
+   "kind": "html",
+   "ex": "Method",
+   "where": [
+    "download.html",
+    "history.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
+   "k": "Model",
+   "kind": "html",
+   "ex": "Model",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1373,11 +1696,77 @@
    ]
   },
   {
+   "k": "One call for every one of the {0} models. The weight file comes from Hugging Face on first use, its sha256 is checked, and the network runs in plain PyTorch with the settings of the leaderboard (tiles, windows, precision).",
+   "kind": "html",
+   "ex": "One call for every one of the 374 models. The weight file comes from Hugging Face on first use, its sha256 is checked, and the network runs in plain PyTorch with the settings of the leaderboard (tiles, windows, precision).",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Or by hand",
+   "kind": "html",
+   "ex": "Or by hand",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "Original",
    "kind": "dom",
    "ex": "Original",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "Permissive terms",
+   "kind": "html",
+   "ex": "Permissive terms",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "RSBlur",
+   "kind": "html",
+   "ex": "RSBlur",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "RealBlur (subset not stated)",
+   "kind": "html",
+   "ex": "RealBlur (subset not stated)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "Recommended",
+   "kind": "html",
+   "ex": "Recommended",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1405,6 +1794,17 @@
    ]
   },
   {
+   "k": "Terms",
+   "kind": "html",
+   "ex": "Terms",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "The folder of {0} on Hugging Face",
    "kind": "dom:title",
    "ex": "The folder of dbis-AdaIR on Hugging Face",
@@ -1421,11 +1821,33 @@
    ]
   },
   {
+   "k": "Time per 720p frame",
+   "kind": "html",
+   "ex": "Time per 720p frame",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "Train",
    "kind": "dom",
    "ex": "Train",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "Trained on",
+   "kind": "html",
+   "ex": "Trained on",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1437,9 +1859,218 @@
    ]
   },
   {
+   "k": "Weights",
+   "kind": "html",
+   "ex": "Weights",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "What changed ↗",
    "kind": "dom",
    "ex": "What changed ↗",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "With dbisf",
+   "kind": "html",
+   "ex": "With dbisf",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "all-in-one mix",
+   "kind": "html",
+   "ex": "all-in-one mix",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "also <t0>ALGNetTLC</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNetTLC/dbis-ALGNetTLC.safetensors\" download title=\"dbis-ALGNetTLC\">ALGNetTLC</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>DeepRFTPluswin</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTPluswin/dbis-DeepRFTPluswin.safetensors\" download title=\"dbis-DeepRFTPluswin\">DeepRFTPluswin</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>DeepRFTwin</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTwin/dbis-DeepRFTwin.safetensors\" download title=\"dbis-DeepRFTwin\">DeepRFTwin</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>MISCFiltertiled</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MISCFiltertiled/dbis-MISCFiltertiled.safetensors\" download title=\"dbis-MISCFiltertiled\">MISCFiltertiled</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>NAFNet32plain</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet32plain/dbis-NAFNet32plain.safetensors\" download title=\"dbis-NAFNet32plain\">NAFNet32plain</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>SFNetTLC</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SFNetTLC/dbis-SFNetTLC.safetensors\" download title=\"dbis-SFNetTLC\">SFNetTLC</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>STDANetPPtiled</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-STDANetPPtiled/dbis-STDANetPPtiled.safetensors\" download title=\"dbis-STDANetPPtiled\">STDANetPPtiled</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>ShuffleFormerr1</t0> <t1>ShuffleFormertiled</t1>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormerr1/dbis-ShuffleFormer.safetensors\" download title=\"dbis-ShuffleFormerr1\">ShuffleFormerr1</a> <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormertiled/dbis-ShuffleFo",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>Stoformertiled</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Stoformertiled/dbis-Stoformertiled.safetensors\" download title=\"dbis-Stoformertiled\">Stoformertiled</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>UFPNetTLC</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UFPNetTLC/dbis-UFPNetTLC.safetensors\" download title=\"dbis-UFPNetTLC\">UFPNetTLC</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-BTLC-RealBlurJ</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC-RealBlurJ/dbis-MLWNet-BTLC-RealBlurJ.safetensors\" download title=\"dbis-MLWNet-BTLC-RealBlurJ\">MLWNet-BTLC-RealBlurJ</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-BTLC-RealBlurR</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC-RealBlurR/dbis-MLWNet-BTLC-RealBlurR.safetensors\" download title=\"dbis-MLWNet-BTLC-RealBlurR\">MLWNet-BTLC-RealBlurR</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-BTLC</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC/dbis-MLWNet-BTLC.safetensors\" download title=\"dbis-MLWNet-BTLC\">MLWNet-BTLC</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-Btiled-RealBlurJ</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-Btiled-RealBlurJ/dbis-GRL-Btiled-RealBlurJ.safetensors\" download title=\"dbis-GRL-Btiled-RealBlurJ\">GRL-Btiled-RealBlurJ</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-Btiled-RealBlurR</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-Btiled-RealBlurR/dbis-GRL-Btiled-RealBlurR.safetensors\" download title=\"dbis-GRL-Btiled-RealBlurR\">GRL-Btiled-RealBlurR</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-Btiled</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-AdaRevD-Btiled/dbis-AdaRevD-B.safetensors\" download title=\"dbis-AdaRevD-Btiled\">AdaRevD-Btiled</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-REDSjpeg</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet-REDSjpeg/dbis-NAFNet-REDSjpeg.safetensors\" download title=\"dbis-NAFNet-REDSjpeg\">NAFNet-REDSjpeg</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-Stiled</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMO-Stiled/dbis-F-MIMO-Stiled.safetensors\" download title=\"dbis-F-MIMO-Stiled\">F-MIMO-Stiled</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-Swin</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFT-Swin/dbis-DeepRFT-Swin.safetensors\" download title=\"dbis-DeepRFT-Swin\">DeepRFT-Swin</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}-TLC</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Concertormer-TLC/dbisf-Concertormer.wpk\" download title=\"dbisf-Concertormer-TLC\">Concertormer-TLC</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}</t0>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNetTLC-RealBlur/dbis-ALGNetTLC-RealBlur.safetensors\" download title=\"dbis-ALGNetTLC-RealBlur\">ALGNetTLC-RealBlur</a>",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "also <t0>{0}</t0> <t1>NAFNet64plain</t1>",
+   "kind": "html",
+   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet/dbis-NAFNet.safetensors\" download title=\"dbis-NAFNet\">NAFNet</a> <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet64plain/dbis-NAFNet64plain.safetensors\" download title=\"dbis-",
    "where": [
     "download.html"
    ]
@@ -1450,6 +2081,17 @@
    "ex": "as scored in the leaderboard",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "authors' code",
+   "kind": "html",
+   "ex": "authors' code",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1517,11 +2159,33 @@
    ]
   },
   {
+   "k": "faster and lighter",
+   "kind": "html",
+   "ex": "faster and lighter",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "float16 (the CuPy kernel had none), the encoder folded into two convs, the propagation in {0} with its blocks compiled, weights rounded per channel; computes only the frame it emits. {1} GiB of GPU memory ({2} GiB for the authors' code).",
    "kind": "dom:title",
    "ex": "float16 (the CuPy kernel had none), the encoder folded into two convs, the propagation in channels_last with its blocks compiled, weights rounded per channel; computes only the frame it emits. 3.8 GiB of GPU memory (18.8 GiB for the authors' code).",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "no license stated",
+   "kind": "html",
+   "ex": "no license stated",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1533,11 +2197,283 @@
    ]
   },
   {
+   "k": "non-commercial",
+   "kind": "html",
+   "ex": "non-commercial",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
+   "kind": "attr:title",
+   "ex": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (no LICENSE file in the repository): all rights reserved by the authors, research use only",
+   "kind": "attr:title",
+   "ex": "none stated (no LICENSE file in the repository): all rights reserved by the authors, research use only",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "kind": "attr:title",
+   "ex": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (no license file in the repository; all rights reserved by the authors)",
+   "kind": "attr:title",
+   "ex": "none stated (no license file in the repository; all rights reserved by the authors)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (the repository has no LICENSE file and its README states no license)",
+   "kind": "attr:title",
+   "ex": "none stated (the repository has no LICENSE file and its README states no license)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (the repository has no LICENSE file)",
+   "kind": "attr:title",
+   "ex": "none stated (the repository has no LICENSE file)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated (the repository has no LICENSE file); all rights with the authors",
+   "kind": "attr:title",
+   "ex": "none stated (the repository has no LICENSE file); all rights with the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated by the repository (no LICENSE file): all rights reserved by the authors",
+   "kind": "attr:title",
+   "ex": "none stated by the repository (no LICENSE file): all rights reserved by the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated by the repository (no LICENSE file); all rights reserved by the authors",
+   "kind": "attr:title",
+   "ex": "none stated by the repository (no LICENSE file); all rights reserved by the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated by the repository (no LICENSE file); built on {0} and {1} (MIT)",
+   "kind": "attr:title",
+   "ex": "none stated by the repository (no LICENSE file); built on VDTR and NAFNet (MIT)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated by the repository (no LICENSE file; code based on {0}, MIT); all rights reserved by the authors",
+   "kind": "attr:title",
+   "ex": "none stated by the repository (no LICENSE file; code based on MPRNet, MIT); all rights reserved by the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the DCPT repository ({0} itself: {1}.0, JingyunLiang/{2})",
+   "kind": "attr:title",
+   "ex": "none stated in the DCPT repository (SwinIR itself: Apache-2.0, JingyunLiang/SwinIR)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (all rights reserved by the authors)",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (all rights reserved by the authors)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (all rights reserved by the authors); generator code derived from ESRGAN/BasicSR",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (all rights reserved by the authors); generator code derived from ESRGAN/BasicSR",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (all rights reserved by the authors); {0} parts under {1}'s non-commercial Academic Public License",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (all rights reserved by the authors); Restormer parts under Restormer's non-commercial Academic Public License",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (architecture MIT, {0})",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (architecture MIT, Restormer)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (no LICENSE file); CLIP part from {0} (MIT)",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (no LICENSE file); CLIP part from open_clip (MIT)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (no LICENSE file); all rights with the authors",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (no LICENSE file); all rights with the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the repository (no LICENSE file); {0} part {1}-{2}-Clause (CharlesShang/DCNv2), replaced by torchvision",
+   "kind": "attr:title",
+   "ex": "none stated in the repository (no LICENSE file); DCN_v2 part BSD-3-Clause (CharlesShang/DCNv2), replaced by torchvision",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "none stated in the {0} repository (network: {1}, non-commercial)",
+   "kind": "attr:title",
+   "ex": "none stated in the ID-Blau repository (network: Stripformer, non-commercial)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "one patch per call as the authors; runs eager (torch.compile fails on it)",
    "kind": "dom:title",
    "ex": "one patch per call as the authors; runs eager (torch.compile fails on it)",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "our versions of the methods",
+   "kind": "html",
+   "ex": "our versions of the methods",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "terms",
+   "kind": "attr:data-l",
+   "ex": "terms",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "the authors' outputs",
+   "kind": "html",
+   "ex": "the authors' outputs",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1552,6 +2488,14 @@
    "k": "the files the package fetches, to download by hand",
    "kind": "dom",
    "ex": "the files the package fetches, to download by hand",
+   "where": [
+    "download.html"
+   ]
+  },
+  {
+   "k": "trained on",
+   "kind": "attr:data-l",
+   "ex": "trained on",
    "where": [
     "download.html"
    ]
@@ -1677,11 +2621,110 @@
    ]
   },
   {
+   "k": "{0} (exposure not stated)",
+   "kind": "html",
+   "ex": "BSD (exposure not stated)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} (retrained by us)",
+   "kind": "html",
+   "ex": "REDS (retrained by us)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} + RealBlur (inferred, not stated by the authors)",
+   "kind": "html",
+   "ex": "GoPro + RealBlur (inferred, not stated by the authors)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} + {1} + NFS",
+   "kind": "html",
+   "ex": "GoPro + DVD + NFS",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} 1ms/8ms",
+   "kind": "html",
+   "ex": "BSD 1ms/8ms",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} 3ms/24ms",
+   "kind": "html",
+   "ex": "BSD 3ms/24ms",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "{0} M parameters · {1} ms per 720p frame",
    "kind": "dom",
    "ex": "28.8 M parameters · 676.7 ms per 720p frame",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "{0} MB",
+   "kind": "html",
+   "ex": "59&nbsp;MB",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} MB · close to the authors",
+   "kind": "html",
+   "ex": "133&nbsp;MB &middot; close to the authors",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} MB · the authors' outputs",
+   "kind": "html",
+   "ex": "115&nbsp;MB &middot; the authors' outputs",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1725,11 +2768,165 @@
    ]
   },
   {
+   "k": "{0} MB · {1} {2} dB",
+   "kind": "html",
+   "ex": "148&nbsp;MB &middot; GoPro −0.008&nbsp;dB",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} PSNR",
+   "kind": "html",
+   "ex": "GoPro PSNR",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} ms",
+   "kind": "html",
+   "ex": "34.9 ms",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0} with JPEG (NTIRE {1})",
+   "kind": "html",
+   "ex": "REDS with JPEG (NTIRE 2021)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}, {1} weights",
+   "kind": "html",
+   "ex": "NAFNet-64, GoPro weights",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}-BSD1",
+   "kind": "html",
+   "ex": "DSTNet-BSD1",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}-DVD",
+   "kind": "html",
+   "ex": "DSTNet-DVD",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}-REDS-ours",
+   "kind": "html",
+   "ex": "ESTRNN-REDS-ours",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
    "k": "{0}-frame windows instead of {1}, flows reused between windows, TF32 and fused attention, heavy blocks compiled, weights rounded per channel, failed patches redone. {2} GiB of GPU memory ({3} GiB for the authors' code).",
    "kind": "dom:title",
    "ex": "24-frame windows instead of 48, flows reused between windows, TF32 and fused attention, heavy blocks compiled, weights rounded per channel, failed patches redone. 18 GiB of GPU memory (9.4 GiB for the authors' code).",
    "where": [
     "download.html"
+   ]
+  },
+  {
+   "k": "{0}.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
+   "kind": "attr:title",
+   "ex": "AGPL-3.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}.0 (GNU Affero General Public License v3.0)",
+   "kind": "attr:title",
+   "ex": "AGPL-3.0 (GNU Affero General Public License v3.0)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}.0 (LICENSE of the repository)",
+   "kind": "attr:title",
+   "ex": "Apache-2.0 (LICENSE of the repository)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}.0 (repository LICENSE)",
+   "kind": "attr:title",
+   "ex": "Apache-2.0 (repository LICENSE)",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}× faster · {1}× smaller",
+   "kind": "html",
+   "ex": "2.9&times; faster &middot; 8.0&times; smaller",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
+   ]
+  },
+  {
+   "k": "{0}× smaller",
+   "kind": "html",
+   "ex": "3.9&times; smaller",
+   "where": [
+    "download.html",
+    "index.html",
+    "benchmarks.html",
+    "visualizations.html"
    ]
   },
   {
@@ -1821,9 +3018,57 @@
    ]
   },
   {
+   "k": "A no-reference measure made for deblurring, its features fitted to people's judgements of deblurred results.",
+   "kind": "html",
+   "ex": "A no-reference measure made for deblurring, its features fitted to people&#x27;s judgements of deblurred results.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "A plain convolutional network without nonlinear activations that beat heavier models on {0}. Four years on, {1} and {2} are still on this benchmark's speed and quality front on {3} ({4} and {5} ms per 720p frame), and its simple blocks port easily: four later methods here are built on them.",
+   "kind": "html",
+   "ex": "A plain convolutional network without nonlinear activations that beat heavier models on GoPro. Four years on, NAFNet-32 and NAFNet-64 are still on this benchmark&#x27;s speed and quality front on GoPro (16 and 35 ms per 720p frame), and its simple blocks port easily: four later methods here are buil",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "A transformer that rates quality with no reference, at the picture's own resolution and aspect ratio.",
+   "kind": "html",
+   "ex": "A transformer that rates quality with no reference, at the picture&#x27;s own resolution and aspect ratio.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Anat Levin",
+   "kind": "attr:alt",
+   "ex": "Anat Levin",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Andrey Nikolayevich Tikhonov",
+   "kind": "attr:alt",
+   "ex": "Andrey Nikolayevich Tikhonov",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Applied mathematician who, with {0} Wong, extended total-variation regularization to blind deconvolution.",
    "kind": "html",
    "ex": "Applied mathematician who, with Chiu-Kwong Wong, extended total-variation regularization to blind deconvolution.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Asks a vision-language model how good and how sharp a picture looks, with no reference.",
+   "kind": "html",
+   "ex": "Asks a vision-language model how good and how sharp a picture looks, with no reference.",
    "where": [
     "history.html"
    ]
@@ -1856,6 +3101,14 @@
    "k": "Blind deconvolution",
    "kind": "html",
    "ex": "Blind deconvolution",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Blur combined with other losses: low resolution in one track, JPEG compression in the other.",
+   "kind": "html",
+   "ex": "Blur combined with other losses: low resolution in one track, JPEG compression in the other.",
    "where": [
     "history.html"
    ]
@@ -1912,6 +3165,22 @@
    ]
   },
   {
+   "k": "CC {0} {1}",
+   "kind": "html",
+   "ex": "CC BY-SA 3.0",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "CC {0} {1} de",
+   "kind": "html",
+   "ex": "CC BY-SA 2.0 de",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "CNN blur estimation",
    "kind": "html",
    "ex": "CNN blur estimation",
@@ -1931,6 +3200,22 @@
    "k": "Captured geometrically aligned pairs of real blurred and sharp images with a dedicated acquisition system, showing that training on real pairs improves real-world deblurring.",
    "kind": "html",
    "ex": "Captured geometrically aligned pairs of real blurred and sharp images with a dedicated acquisition system, showing that training on real pairs improves real-world deblurring.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Challenges",
+   "kind": "html",
+   "ex": "Challenges",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Citations of every metric →",
+   "kind": "html",
+   "ex": "Citations of every metric&nbsp;&rarr;",
    "where": [
     "history.html"
    ]
@@ -1984,6 +3269,14 @@
    ]
   },
   {
+   "k": "Compares structure and texture, so a texture that differs pixel by pixel but looks the same is not punished.",
+   "kind": "html",
+   "ex": "Compares structure and texture, so a texture that differs pixel by pixel but looks the same is not punished.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Computed attention as element-wise products in the frequency domain and added a gated frequency-domain feed-forward network for deblurring.",
    "kind": "html",
    "ex": "Computed attention as element-wise products in the frequency domain and added a gated frequency-domain feed-forward network for deblurring.",
@@ -2016,6 +3309,14 @@
    ]
   },
   {
+   "k": "Deblurring with an event camera's stream recorded next to the blurry frame (the HighREV dataset).",
+   "kind": "html",
+   "ex": "Deblurring with an event camera&#x27;s stream recorded next to the blurry frame (the HighREV dataset).",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Derived an iterative image restoration from Bayes's theorem, treating images and blur as probability distributions. One half of {0} deconvolution.",
    "kind": "html",
    "ex": "Derived an iterative image restoration from Bayes&#x27;s theorem, treating images and blur as probability distributions. One half of Richardson-Lucy deconvolution.",
@@ -2027,6 +3328,14 @@
    "k": "Diffusion deblurring",
    "kind": "html",
    "ex": "Diffusion deblurring",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Distance between deep network features, closer to human judgements of similarity than PSNR or SSIM.",
+   "kind": "html",
+   "ex": "Distance between deep network features, closer to human judgements of similarity than PSNR or SSIM.",
    "where": [
     "history.html"
    ]
@@ -2096,9 +3405,33 @@
    ]
   },
   {
+   "k": "First author of the dark channel prior ({0}) and senior author of {1} ({2}) and {3} ({4}).",
+   "kind": "html",
+   "ex": "First author of the dark channel prior (2016) and senior author of FFTformer (2023) and EVSSM (2025).",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "First author of the {0} single-photograph camera-shake removal and senior author of the {1} normalized-sparsity blind deconvolution.",
    "kind": "html",
    "ex": "First author of the 2006 single-photograph camera-shake removal and senior author of the 2011 normalized-sparsity blind deconvolution.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "First author of the {0} video deblurring network and dataset ({1}).",
+   "kind": "html",
+   "ex": "First author of the DVD video deblurring network and dataset (2017).",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "First author of {0} ({1}) and {2} ({3}).",
+   "kind": "html",
+   "ex": "First author of MPRNet (2021) and Restormer (2022).",
    "where": [
     "history.html"
    ]
@@ -2152,6 +3485,14 @@
    ]
   },
   {
+   "k": "George M. Bergman, Wikimedia Commons (also opc.mfo.de {0}={1}), CC {2} {3}",
+   "kind": "attr:title",
+   "ex": "George M. Bergman, Wikimedia Commons (also opc.mfo.de photo_id=3157), CC BY-SA 4.0",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "High-quality deblurring",
    "kind": "html",
    "ex": "High-quality deblurring",
@@ -2187,6 +3528,14 @@
    "k": "Identified uniform camera-motion and out-of-focus blur from the image power cepstrum and deblurred photographs blurred in the camera.",
    "kind": "html",
    "ex": "Identified uniform camera-motion and out-of-focus blur from the image power cepstrum and deblurred photographs blurred in the camera.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Image and video deblurring, with a track run on a mobile phone that weighed speed against accuracy.",
+   "kind": "html",
+   "ex": "Image and video deblurring, with a track run on a mobile phone that weighed speed against accuracy.",
    "where": [
     "history.html"
    ]
@@ -2272,6 +3621,54 @@
    ]
   },
   {
+   "k": "Jiaya Jia",
+   "kind": "attr:alt",
+   "ex": "Jiaya Jia",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Jinshan Pan",
+   "kind": "attr:alt",
+   "ex": "Jinshan Pan",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Joi Ito from Cambridge, MA, USA (Flickr photo {0}), uploaded to Commons by Mrjohncummings, CC BY {1}",
+   "kind": "attr:title",
+   "ex": "Joi Ito from Cambridge, MA, USA (Flickr photo 11539797465), uploaded to Commons by Mrjohncummings, CC BY 2.0",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Konrad Jacobs, Erlangen; Mathematisches Forschungsinstitut Oberwolfach (MFO), opc.mfo.de photoID={0}, Wikimedia Commons, CC {1} {2} de",
+   "kind": "attr:title",
+   "ex": "Konrad Jacobs, Erlangen; Mathematisches Forschungsinstitut Oberwolfach (MFO), opc.mfo.de photoID=4215, Wikimedia Commons, CC BY-SA 2.0 de",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Konrad Jacobs, via Oberwolfach Photo Collection (opc.mfo.de, {0}={1}), Wikimedia Commons, CC {2} {3} de",
+   "kind": "attr:title",
+   "ex": "Konrad Jacobs, via Oberwolfach Photo Collection (opc.mfo.de, photo_id=4520), Wikimedia Commons, CC BY-SA 2.0 de",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Kyoung Mu Lee",
+   "kind": "attr:alt",
+   "ex": "Kyoung Mu Lee",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Köhler benchmark",
    "kind": "html",
    "ex": "Köhler benchmark",
@@ -2299,6 +3696,14 @@
    "k": "Learning to deblur",
    "kind": "html",
    "ex": "Learning to deblur",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Leon B. Lucy",
+   "kind": "attr:alt",
+   "ex": "Leon B. Lucy",
    "where": [
     "history.html"
    ]
@@ -2360,6 +3765,30 @@
    ]
   },
   {
+   "k": "New metrics",
+   "kind": "html",
+   "ex": "New metrics",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "New metrics, new challenges",
+   "kind": "html",
+   "ex": "New metrics, new challenges",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Norbert Wiener",
+   "kind": "attr:alt",
+   "ex": "Norbert Wiener",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Normalized sparsity",
    "kind": "html",
    "ex": "Normalized sparsity",
@@ -2384,6 +3813,14 @@
    ]
   },
   {
+   "k": "PSNR rewards a careful, slightly smooth answer and needs a sharp frame to compare with. Newer metrics judge what a viewer sees, some with no reference at all, and the challenges of recent years moved to the kinds of blur the old test sets do not have. This benchmark scores every checkpoint with all of these metrics.",
+   "kind": "html",
+   "ex": "PSNR rewards a careful, slightly smooth answer and needs a sharp frame to compare with. Newer metrics judge what a viewer sees, some with no reference at all, and the challenges of recent years moved to the kinds of blur the old test sets do not have. This benchmark scores every checkpoint with all ",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Packed coarse-to-fine deblurring into one {0} with multi-scale inputs and outputs, reducing cost compared with stacked sub-networks.",
    "kind": "html",
    "ex": "Packed coarse-to-fine deblurring into one U-Net with multi-scale inputs and outputs, reducing cost compared with stacked sub-networks.",
@@ -2403,6 +3840,14 @@
    "k": "Paper ↗",
    "kind": "html",
    "ex": "Paper&nbsp;&nearr;",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Play again",
+   "kind": "attr:aria-label",
+   "ex": "Play again",
    "where": [
     "history.html"
    ]
@@ -2435,6 +3880,30 @@
    "k": "Put a patterned occluder in the lens aperture so one photograph yields both depth and an all-focus image by deconvolution.",
    "kind": "html",
    "ex": "Put a patterned occluder in the lens aperture so one photograph yields both depth and an all-focus image by deconvolution.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Radu Timofte",
+   "kind": "attr:alt",
+   "ex": "Radu Timofte",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Ramesh Raskar",
+   "kind": "attr:alt",
+   "ex": "Ramesh Raskar",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Rates picture quality with no reference, learned from human ratings of whole pictures and of their patches.",
+   "kind": "html",
+   "ex": "Rates picture quality with no reference, learned from human ratings of whole pictures and of their patches.",
    "where": [
     "history.html"
    ]
@@ -2579,6 +4048,22 @@
    ]
   },
   {
+   "k": "Rob Fergus",
+   "kind": "attr:alt",
+   "ex": "Rob Fergus",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Robertmahl (own work), Wikimedia Commons, CC {0} {1}",
+   "kind": "attr:title",
+   "ex": "Robertmahl (own work), Wikimedia Commons, CC BY-SA 3.0",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Rotational blur model",
    "kind": "html",
    "ex": "Rotational blur model",
@@ -2619,17 +4104,17 @@
    ]
   },
   {
-   "k": "Shared weights across scales in a recurrent coarse-to-fine network, with fewer parameters than earlier multi-scale CNNs.",
-   "kind": "html",
-   "ex": "Shared weights across scales in a recurrent coarse-to-fine network, with fewer parameters than earlier multi-scale CNNs.",
+   "k": "Seungjun Nah",
+   "kind": "attr:alt",
+   "ex": "Seungjun Nah",
    "where": [
     "history.html"
    ]
   },
   {
-   "k": "Showed a simple convolutional baseline without nonlinear activations reaches {0} dB on {1} at {2}% of the previous best model's compute.",
+   "k": "Shared weights across scales in a recurrent coarse-to-fine network, with fewer parameters than earlier multi-scale CNNs.",
    "kind": "html",
-   "ex": "Showed a simple convolutional baseline without nonlinear activations reaches 33.69 dB on GoPro at 8.4% of the previous best model&#x27;s compute.",
+   "ex": "Shared weights across scales in a recurrent coarse-to-fine network, with fewer parameters than earlier multi-scale CNNs.",
    "where": [
     "history.html"
    ]
@@ -2670,6 +4155,22 @@
    "k": "Split restoration into stages linked by supervised attention and cross-stage connections, one architecture for deblurring, deraining and denoising.",
    "kind": "html",
    "ex": "Split restoration into stages linked by supervised attention and cross-stage connections, one architecture for deblurring, deraining and denoising.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Stanley Osher",
+   "kind": "attr:alt",
+   "ex": "Stanley Osher",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Syed Waqas Zamir",
+   "kind": "attr:alt",
+   "ex": "Syed Waqas Zamir",
    "where": [
     "history.html"
    ]
@@ -2755,9 +4256,25 @@
    ]
   },
   {
+   "k": "Thomas G. Stockham Jr.",
+   "kind": "attr:alt",
+   "ex": "Thomas G. Stockham Jr.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "Tikhonov regularization",
    "kind": "html",
    "ex": "Tikhonov regularization",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Tony F. Chan",
+   "kind": "attr:alt",
+   "ex": "Tony F. Chan",
    "where": [
     "history.html"
    ]
@@ -2827,6 +4344,14 @@
    ]
   },
   {
+   "k": "Video deblurring on {0}, the first challenge of its kind.",
+   "kind": "html",
+   "ex": "Video deblurring on REDS, the first challenge of its kind.",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
    "k": "What a blind method must find: the path of the camera during the exposure, here the synthetic one used above. Fergus and colleagues estimated such a path from a single shaken photo.",
    "kind": "html",
    "ex": "What a blind method must find: the path of the camera during the exposure, here the synthetic one used above. Fergus and colleagues estimated such a path from a single shaken photo.",
@@ -2851,9 +4376,17 @@
    ]
   },
   {
-   "k": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a {0} test frame (CC BY {1}) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits from Wikimedia Commons under the licences shown.",
+   "k": "William T. Freeman",
+   "kind": "attr:alt",
+   "ex": "William T. Freeman",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a {0} test frame (CC BY {1}) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits: Wikimedia Commons under the licences shown, otherwise the homepage, paper or Scholar page linked under each photo.",
    "kind": "html",
-   "ex": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method&#x27;s released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits ",
+   "ex": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method&#x27;s released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits:",
    "where": [
     "history.html"
    ]
@@ -2878,6 +4411,14 @@
    "k": "{0} and {1}",
    "kind": "html",
    "ex": "DeepDeblur and GoPro",
+   "where": [
+    "history.html"
+   ]
+  },
+  {
+   "k": "{0} motion deblurring on {1} and {2}, whose blur is up to four times stronger than {3}'s.",
+   "kind": "html",
+   "ex": "High-FPS motion deblurring on MIORe and VAR-MIORe, whose blur is up to four times stronger than MIORe&#x27;s.",
    "where": [
     "history.html"
    ]
@@ -3072,17 +4613,6 @@
    ]
   },
   {
-   "k": "<t0/>Download",
-   "kind": "html",
-   "ex": "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Download",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "<t0/>Results as CSV",
    "kind": "html",
    "ex": "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2v8m0 0L5 7m3 3 3-3M3 13h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Results as CSV",
@@ -3226,17 +4756,6 @@
    ]
   },
   {
-   "k": "<t0>dbis</t0> gives the authors' outputs from plain PyTorch and a safetensors file, every method in the same layout with an encoder that loads on its own. <t1>dbisf</t1> is faster and lighter, and its mean PSNR is never more than {0} dB below the authors' code on any test set. What changed in each method: <t2>DBIS.md</t2>.",
-   "kind": "html",
-   "ex": "<b>dbis</b> gives the authors' outputs from plain PyTorch and a safetensors file, every method in the same layout with an encoder that loads on its own. <b>dbisf</b> is faster and lighter, and its mean PSNR is never more than 0.05&nbsp;dB below the authors' code on any test set. What changed in each",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "<t0>italic</t0> run still in progress",
    "kind": "html",
    "ex": "<i>italic</i> run still in progress",
@@ -3270,42 +4789,9 @@
    ]
   },
   {
-   "k": "<t0>{0} models</t0> of <t1>{1}</t1> released checkpoints: <t2>{2} dbis</t2> ({3} give the authors' outputs exactly, {4} within a small difference) and <t3>{5} dbisf</t3>, {6}× faster than the authors' code on median and up to {7}×, weights {8}× smaller on median. Every file keeps the terms of its source: {9} permissive, {10} GPL or AGPL, {11} non-commercial, {12} with no license stated.",
-   "kind": "html",
-   "ex": "<b>374 models</b> of <b>211</b> released checkpoints: <b>258 dbis</b> (182 give the authors' outputs exactly, 26 within a small difference) and <b>116 dbisf</b>, 2.0&times; faster than the authors' code on median and up to 35&times;, weights 4.1&times; smaller on median. Every file keeps the terms o",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "<t0>{0} variants × {1} test sets × {2} metrics</t0>, latency on one A100",
    "kind": "html",
    "ex": "<b>295 variants &times; 8 test sets &times; 10 metrics</b>, latency on one A100",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "<t0>🤗</t0>Browse the {0} models ↗",
-   "kind": "html",
-   "ex": "<span class=\"dl-hf\" aria-hidden=\"true\">&#129303;</span>Browse the 374 models &nearr;",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "<t0>🤗</t0>Hugging Face ↗",
-   "kind": "html",
-   "ex": "<span class=\"dl-hf\" aria-hidden=\"true\">&#129303;</span>Hugging Face &nearr;",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -3328,17 +4814,6 @@
    "k": "A better on {0} %",
    "kind": "dom",
    "ex": "A better on 83 %",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "A block is one unit of a network's design ({0}'s NAF block, {1}'s CSA block, {2}'s attention block, DSTNet+'s residual blocks, {3}'s alignment, sparse transformer and shift blocks); the narrow columns between blocks are the other layers (scale changes, first and last convolutions), and {4}'s RAFT, which it keeps fixed, is one cell.",
-   "kind": "html",
-   "ex": "A block is one unit of a network's design (NAFNet's NAF block, Concertormer's CSA block, Turtle's attention block, DSTNet+'s residual blocks, BSSTNet's alignment, sparse transformer and shift blocks); the narrow columns between blocks are the other layers (scale changes, first and last convolutions)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -3391,39 +4866,6 @@
    ]
   },
   {
-   "k": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
-   "kind": "attr:title",
-   "ex": "ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), {0} authors",
-   "kind": "attr:title",
-   "ex": "ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "AGPL",
-   "kind": "html",
-   "ex": "AGPL",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "ALGNetTLC",
    "kind": "dom",
    "ex": "ALGNetTLC",
@@ -3438,28 +4880,6 @@
    "k": "About this test set",
    "kind": "attr:aria-label",
    "ex": "About this test set",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice",
-   "kind": "attr:title",
-   "ex": "Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
-   "kind": "attr:title",
-   "ex": "Academic Public License (license.md of the repo): non-commercial use only, credit and same license required; commercial use not allowed",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -3559,28 +4979,6 @@
    "k": "Anatomy",
    "kind": "html",
    "ex": "Anatomy",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Anatomy of the networks",
-   "kind": "html",
-   "ex": "Anatomy of the networks",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Apache License {0} (LICENSE.txt of the repository)",
-   "kind": "attr:title",
-   "ex": "Apache License 2.0 (LICENSE.txt of the repository)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -3952,31 +5350,9 @@
    ]
   },
   {
-   "k": "CC {0} {1} (non-commercial, share-alike), as stated in the repository README",
-   "kind": "attr:title",
-   "ex": "CC BY-NC-SA 4.0 (non-commercial, share-alike), as stated in the repository README",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "CLIP-IQA+",
    "kind": "dom",
    "ex": "CLIP-IQA+",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "COLOUR",
-   "kind": "html",
-   "ex": "COLOUR",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -4205,17 +5581,6 @@
    ]
   },
   {
-   "k": "Colour",
-   "kind": "attr:aria-label",
-   "ex": "Colour",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Colourfulness",
    "kind": "dom",
    "ex": "Colourfulness",
@@ -4282,17 +5647,6 @@
    ]
   },
   {
-   "k": "Copy",
-   "kind": "html",
-   "ex": "Copy",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Copy BibTeX",
    "kind": "html",
    "ex": "Copy BibTeX",
@@ -4315,17 +5669,6 @@
    ]
   },
   {
-   "k": "Counted on our dbis code with PyTorch's FLOP counter on one {0}×{1} frame (FLOPs = {2} × multiply-adds), the frame padded as each network pads it: <t0/>. Video networks per frame: DSTNet+ and {3} on an {4}-frame clip ({5} on real {6} frames, since its sparse attention picks tokens by the blur), {7} on its second frame, with its history. The dbisf versions have the same blocks.",
-   "kind": "html",
-   "ex": "Counted on our dbis code with PyTorch's FLOP counter on one 1280&times;720 frame (FLOPs = 2 &times; multiply-adds), the frame padded as each network pads it: <code>python tools/anatomy.py</code>. Video networks per frame: DSTNet+ and BSSTNet on an 8-frame clip (BSSTNet on real GoPro frames, since it",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "DBIS.md",
    "kind": "dom",
    "ex": "DBIS.md",
@@ -4340,39 +5683,6 @@
    "k": "DISTS",
    "kind": "dom",
    "ex": "DISTS",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "DSTNetPlus-base",
-   "kind": "html",
-   "ex": "DSTNetPlus-base",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "DSTNetPlus-base-BSD2",
-   "kind": "html",
-   "ex": "DSTNetPlus-base-BSD2",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "DSTNetPlus-base-DVD",
-   "kind": "html",
-   "ex": "DSTNetPlus-base-DVD",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -4612,17 +5922,6 @@
    ]
   },
   {
-   "k": "Download {0}",
-   "kind": "attr:aria-label",
-   "ex": "Download dbis-AdaIR",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Download: our version or the authors' code",
    "kind": "dom:title",
    "ex": "Download: our version or the authors' code",
@@ -4670,17 +5969,6 @@
    "k": "ECCV {0}",
    "kind": "html",
    "ex": "ECCV 2020",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Each model is a folder on Hugging Face: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON card and the terms of its source. The Download button of a row below lists its files.",
-   "kind": "html",
-   "ex": "Each model is a folder on Hugging Face: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON card and the terms of its source. The Download button of a row below lists its files.",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -4755,17 +6043,6 @@
    ]
   },
   {
-   "k": "Every block, in the order the frame goes through them",
-   "kind": "html",
-   "ex": "Every block, in the order the frame goes through them",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Every method with released weights, image and video, runs through the same harness with the same inputs, and every released checkpoint is scored.",
    "kind": "html",
    "ex": "Every method with released weights, image and video, runs through the same harness with the same inputs, and every released checkpoint is scored.",
@@ -4802,17 +6079,6 @@
    "k": "Every released checkpoint on {0} test sets: the Pareto front, the leaderboard, the protocol and the metrics.",
    "kind": "html",
    "ex": "Every released checkpoint on 8 test sets: the Pareto front, the leaderboard, the protocol and the metrics.",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Every score (CSV)",
-   "kind": "html",
-   "ex": "Every score (CSV)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -4945,39 +6211,6 @@
    "k": "Filters",
    "kind": "attr:aria-label",
    "ex": "Filters",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Find a method or a training set",
-   "kind": "attr:placeholder",
-   "ex": "Find a method or a training set",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Find a model",
-   "kind": "attr:aria-label",
-   "ex": "Find a model",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Four methods in detail: load time and speed on one A100",
-   "kind": "html",
-   "ex": "Four methods in detail: load time and speed on one A100",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -5129,17 +6362,6 @@
    ]
   },
   {
-   "k": "GitHub ↗",
-   "kind": "html",
-   "ex": "GitHub &nearr;",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Global shift, px per frame",
    "kind": "dom",
    "ex": "Global shift, px per frame",
@@ -5242,17 +6464,6 @@
    "k": "How the frames of each set spread along one characteristic",
    "kind": "html",
    "ex": "How the frames of each set spread along one characteristic",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "How to use",
-   "kind": "html",
-   "ex": "How to use",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -5569,31 +6780,9 @@
    ]
   },
   {
-   "k": "Load",
-   "kind": "html",
-   "ex": "Load",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Load: a fresh process, from CUDA ready to the network with its weights on the GPU. Time: the benchmark's latency harness on one A100, {0}×{1}, batch {2}, the three versions of a method on the same node. {3}: fp16 with torch.compile and CUDA graphs. {4}: one window per output frame as in the leaderboard ({5} frames for the authors' code and dbis, {6} for dbisf), each version in its fastest mode that runs (the authors' code fp16 with torch.compile, dbis fp16 eager, dbisf fp16 with its heavy blocks compiled). {7}: a {8}-frame window for every output frame as in the leaderboard; the authors' code and dbis in float32 (the authors' CuPy kernel has no float16), dbisf in float16 with its propagation blocks compiled. {9}: one frame per step with the history carried, as the authors' tiled inference; each version in its fastest valid mode. PSNR: all {10} {11} test frames. Every number:",
    "kind": "dom",
    "ex": "Load: a fresh process, from CUDA ready to the network with its weights on the GPU. Time: the benchmark's latency harness on one A100, 1280×720, batch 1, the three versions of a method on the same node. NAFNet-64: fp16 with torch.compile and CUDA graphs. BSSTNet: one window per output frame as in the",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Load: a fresh process, from CUDA ready to the network with its weights on the GPU. Time: the benchmark's latency harness on one A100, {0}×{1}, batch {2}, the three versions of a method on the same node. {3}: fp16 with torch.compile and CUDA graphs. {4}: one window per output frame as in the leaderboard ({5} frames for the authors' code and dbis, {6} for dbisf), each version in its fastest mode that runs (the authors' code fp16 with torch.compile, dbis fp16 eager, dbisf fp16 with its heavy blocks compiled). {7}: a {8}-frame window for every output frame as in the leaderboard; the authors' code and dbis in float32 (the authors' CuPy kernel has no float16), dbisf in float16 with its propagation blocks compiled. {9}: one frame per step with the history carried, as the authors' tiled inference; each version in its fastest valid mode. PSNR: all {10} {11} test frames. Every number: <t0>results/dbis/{12}.json</t0>, <t1>results/dbis/{13}.json</t1>, <t2>results/dbis/{14}.json</t2>, <t3>results/dbis/{15}.json</t3>.",
-   "kind": "html",
-   "ex": "Load: a fresh process, from CUDA ready to the network with its weights on the GPU. Time: the benchmark's latency harness on one A100, 1280&times;720, batch 1, the three versions of a method on the same node. NAFNet-64: fp16 with torch.compile and CUDA graphs. BSSTNet: one window per output frame as ",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -5627,39 +6816,6 @@
    "k": "MISCFiltertiled",
    "kind": "dom",
    "ex": "MISCFiltertiled",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "MIT",
-   "kind": "html",
-   "ex": "MIT",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "MIT (stated in the README of the repository)",
-   "kind": "attr:title",
-   "ex": "MIT (stated in the README of the repository)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "MIT (stated in the README; no LICENSE file, no copyright line)",
-   "kind": "attr:title",
-   "ex": "MIT (stated in the README; no LICENSE file, no copyright line)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -5833,17 +6989,6 @@
    ]
   },
   {
-   "k": "Method",
-   "kind": "html",
-   "ex": "Method",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Method <t0/>",
    "kind": "html",
    "ex": "Method <select id=\"om-r\"></select>",
@@ -5935,17 +7080,6 @@
    "k": "Metrics shown",
    "kind": "attr:aria-label",
    "ex": "Metrics shown",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Model",
-   "kind": "html",
-   "ex": "Model",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -6105,31 +7239,9 @@
    ]
   },
   {
-   "k": "NETWORKS",
-   "kind": "html",
-   "ex": "NETWORKS",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Nah, Kim, Lee · CVPR {0}",
    "kind": "dom",
    "ex": "Nah, Kim, Lee · CVPR 2017",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Networks",
-   "kind": "attr:aria-label",
-   "ex": "Networks",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -6248,17 +7360,6 @@
    ]
   },
   {
-   "k": "One call for every one of the {0} models. The weight file comes from Hugging Face on first use, its sha256 is checked, and the network runs in plain PyTorch with the settings of the leaderboard (tiles, windows, precision).",
-   "kind": "html",
-   "ex": "One call for every one of the 374 models. The weight file comes from Hugging Face on first use, its sha256 is checked, and the network runs in plain PyTorch with the settings of the leaderboard (tiles, windows, precision).",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "One method across frames",
    "kind": "html",
    "ex": "One method across frames",
@@ -6306,17 +7407,6 @@
    "k": "Open the collage in full size",
    "kind": "dom:title",
    "ex": "Open the collage in full size",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Or by hand",
-   "kind": "html",
-   "ex": "Or by hand",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -6564,17 +7654,6 @@
    ]
   },
   {
-   "k": "Permissive terms",
-   "kind": "html",
-   "ex": "Permissive terms",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Pick two methods. Every test frame of the set is one observation: how much better method A scores than method B on it, and what that frame is like (how strong its blur is, how fast it moves, how dark or textured it is).",
    "kind": "html",
    "ex": "Pick two methods. Every test frame of the set is one observation: how much better method A scores than method B on it, and what that frame is like (how strong its blur is, how fast it moves, how dark or textured it is).",
@@ -6652,17 +7731,6 @@
    ]
   },
   {
-   "k": "RSBlur",
-   "kind": "html",
-   "ex": "RSBlur",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Rank within each fifth of the frames",
    "kind": "html",
    "ex": "Rank within each fifth of the frames",
@@ -6729,31 +7797,9 @@
    ]
   },
   {
-   "k": "RealBlur (subset not stated)",
-   "kind": "html",
-   "ex": "RealBlur (subset not stated)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "RealBlur after the official ECC alignment",
    "kind": "html",
    "ex": "RealBlur after the official ECC alignment",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Recommended",
-   "kind": "html",
-   "ex": "Recommended",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -6905,17 +7951,6 @@
    ]
   },
   {
-   "k": "Scale: the resolution a block works at, relative to the frame the network takes in. Tap a scale to light up its blocks below.",
-   "kind": "html",
-   "ex": "Scale: the resolution a block works at, relative to the frame the network takes in. Tap a scale to light up its blocks below.",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Scatter plot of score against latency, compute or model size with the Pareto front",
    "kind": "attr:aria-label",
    "ex": "Scatter plot of score against latency, compute or model size with the Pareto front",
@@ -6985,17 +8020,6 @@
    "k": "Set",
    "kind": "html",
    "ex": "Set",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Share of the parameters at each scale",
-   "kind": "html",
-   "ex": "Share of the parameters at each scale",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -7378,28 +8402,6 @@
    ]
   },
   {
-   "k": "Tap a block for its name, size and cost.",
-   "kind": "html",
-   "ex": "Tap a block for its name, size and cost.",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Terms",
-   "kind": "html",
-   "ex": "Terms",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Terms of use",
    "kind": "dom",
    "ex": "Terms of use",
@@ -7642,17 +8644,6 @@
    ]
   },
   {
-   "k": "Time per 720p frame",
-   "kind": "html",
-   "ex": "Time per 720p frame",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Today",
    "kind": "html",
    "ex": "Today",
@@ -7667,17 +8658,6 @@
    "k": "Train {0} sequences, {1} pairs; test {2} sequences, {3} pairs",
    "kind": "dom",
    "ex": "Train 22 sequences, 2,103 pairs; test 11 sequences, 1,111 pairs",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Trained on",
-   "kind": "html",
-   "ex": "Trained on",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -7939,17 +8919,6 @@
    ]
   },
   {
-   "k": "WIDTH",
-   "kind": "html",
-   "ex": "WIDTH",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "We do",
    "kind": "html",
    "ex": "We do",
@@ -7964,17 +8933,6 @@
    "k": "Weakest blur",
    "kind": "dom",
    "ex": "Weakest blur",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "Weights",
-   "kind": "html",
-   "ex": "Weights",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -8049,17 +9007,6 @@
    ]
   },
   {
-   "k": "Where each network keeps its parameters and where its compute goes, block by block, on one {0}×{1} frame. Pick the networks to compare; tap a block or a scale for its numbers.",
-   "kind": "html",
-   "ex": "Where each network keeps its parameters and where its compute goes, block by block, on one 1280&times;720 frame. Pick the networks to compare; tap a block or a scale for its numbers.",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Which frame characteristics go with the difference",
    "kind": "html",
    "ex": "Which frame characteristics go with the difference",
@@ -8082,31 +9029,9 @@
    ]
   },
   {
-   "k": "Width",
-   "kind": "attr:aria-label",
-   "ex": "Width",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "Window + alignment",
    "kind": "dom",
    "ex": "Window + alignment",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "With dbisf",
-   "kind": "html",
-   "ex": "With dbisf",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -8148,262 +9073,9 @@
    ]
   },
   {
-   "k": "all-in-one mix",
-   "kind": "html",
-   "ex": "all-in-one mix",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "also",
    "kind": "dom",
    "ex": "also",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>ALGNetTLC</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNetTLC/dbis-ALGNetTLC.safetensors\" download title=\"dbis-ALGNetTLC\">ALGNetTLC</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>DeepRFTPluswin</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTPluswin/dbis-DeepRFTPluswin.safetensors\" download title=\"dbis-DeepRFTPluswin\">DeepRFTPluswin</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>DeepRFTwin</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFTwin/dbis-DeepRFTwin.safetensors\" download title=\"dbis-DeepRFTwin\">DeepRFTwin</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>MISCFiltertiled</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MISCFiltertiled/dbis-MISCFiltertiled.safetensors\" download title=\"dbis-MISCFiltertiled\">MISCFiltertiled</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>NAFNet32plain</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet32plain/dbis-NAFNet32plain.safetensors\" download title=\"dbis-NAFNet32plain\">NAFNet32plain</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>SFNetTLC</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SFNetTLC/dbis-SFNetTLC.safetensors\" download title=\"dbis-SFNetTLC\">SFNetTLC</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>STDANetPPtiled</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-STDANetPPtiled/dbis-STDANetPPtiled.safetensors\" download title=\"dbis-STDANetPPtiled\">STDANetPPtiled</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>ShuffleFormerr1</t0> <t1>ShuffleFormertiled</t1>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormerr1/dbis-ShuffleFormer.safetensors\" download title=\"dbis-ShuffleFormerr1\">ShuffleFormerr1</a> <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ShuffleFormertiled/dbis-ShuffleFo",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>Stoformertiled</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-Stoformertiled/dbis-Stoformertiled.safetensors\" download title=\"dbis-Stoformertiled\">Stoformertiled</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>UFPNetTLC</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UFPNetTLC/dbis-UFPNetTLC.safetensors\" download title=\"dbis-UFPNetTLC\">UFPNetTLC</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-BTLC-RealBlurJ</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC-RealBlurJ/dbis-MLWNet-BTLC-RealBlurJ.safetensors\" download title=\"dbis-MLWNet-BTLC-RealBlurJ\">MLWNet-BTLC-RealBlurJ</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-BTLC-RealBlurR</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC-RealBlurR/dbis-MLWNet-BTLC-RealBlurR.safetensors\" download title=\"dbis-MLWNet-BTLC-RealBlurR\">MLWNet-BTLC-RealBlurR</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-BTLC</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MLWNet-BTLC/dbis-MLWNet-BTLC.safetensors\" download title=\"dbis-MLWNet-BTLC\">MLWNet-BTLC</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-Btiled-RealBlurJ</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-Btiled-RealBlurJ/dbis-GRL-Btiled-RealBlurJ.safetensors\" download title=\"dbis-GRL-Btiled-RealBlurJ\">GRL-Btiled-RealBlurJ</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-Btiled-RealBlurR</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-GRL-Btiled-RealBlurR/dbis-GRL-Btiled-RealBlurR.safetensors\" download title=\"dbis-GRL-Btiled-RealBlurR\">GRL-Btiled-RealBlurR</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-Btiled</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-AdaRevD-Btiled/dbis-AdaRevD-B.safetensors\" download title=\"dbis-AdaRevD-Btiled\">AdaRevD-Btiled</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-REDSjpeg</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet-REDSjpeg/dbis-NAFNet-REDSjpeg.safetensors\" download title=\"dbis-NAFNet-REDSjpeg\">NAFNet-REDSjpeg</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-Stiled</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-F-MIMO-Stiled/dbis-F-MIMO-Stiled.safetensors\" download title=\"dbis-F-MIMO-Stiled\">F-MIMO-Stiled</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-Swin</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFT-Swin/dbis-DeepRFT-Swin.safetensors\" download title=\"dbis-DeepRFT-Swin\">DeepRFT-Swin</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}-TLC</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbisf-Concertormer-TLC/dbisf-Concertormer.wpk\" download title=\"dbisf-Concertormer-TLC\">Concertormer-TLC</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}</t0>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-ALGNetTLC-RealBlur/dbis-ALGNetTLC-RealBlur.safetensors\" download title=\"dbis-ALGNetTLC-RealBlur\">ALGNetTLC-RealBlur</a>",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "also <t0>{0}</t0> <t1>NAFNet64plain</t1>",
-   "kind": "html",
-   "ex": "also <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet/dbis-NAFNet.safetensors\" download title=\"dbis-NAFNet\">NAFNet</a> <a class=\"dbc-x\" href=\"https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet64plain/dbis-NAFNet64plain.safetensors\" download title=\"dbis-",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -8426,17 +9098,6 @@
    "k": "as lossless FFV1 with a CRC on every frame: {0} GB instead of {1} GiB of the authors' archives (",
    "kind": "dom",
    "ex": "as lossless FFV1 with a CRC on every frame: 6.9 GB instead of 28 GiB of the authors' archives (",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "authors' code",
-   "kind": "html",
-   "ex": "authors' code",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -8794,17 +9455,6 @@
    ]
   },
   {
-   "k": "faster and lighter",
-   "kind": "html",
-   "ex": "faster and lighter",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "faster and lighter, never more than {0} dB below the authors' PSNR: {1}",
    "kind": "dom",
    "ex": "faster and lighter, never more than 0.05 dB below the authors' PSNR: NAFNet-64",
@@ -9107,259 +9757,6 @@
    ]
   },
   {
-   "k": "no license stated",
-   "kind": "html",
-   "ex": "no license stated",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "non-commercial",
-   "kind": "html",
-   "ex": "non-commercial",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
-   "kind": "attr:title",
-   "ex": "none stated (no LICENSE file in the repository): all rights reserved by the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (no LICENSE file in the repository): all rights reserved by the authors, research use only",
-   "kind": "attr:title",
-   "ex": "none stated (no LICENSE file in the repository): all rights reserved by the authors, research use only",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
-   "kind": "attr:title",
-   "ex": "none stated (no LICENSE file in the repository; all rights reserved by the authors)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (no license file in the repository; all rights reserved by the authors)",
-   "kind": "attr:title",
-   "ex": "none stated (no license file in the repository; all rights reserved by the authors)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (the repository has no LICENSE file and its README states no license)",
-   "kind": "attr:title",
-   "ex": "none stated (the repository has no LICENSE file and its README states no license)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (the repository has no LICENSE file)",
-   "kind": "attr:title",
-   "ex": "none stated (the repository has no LICENSE file)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated (the repository has no LICENSE file); all rights with the authors",
-   "kind": "attr:title",
-   "ex": "none stated (the repository has no LICENSE file); all rights with the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated by the repository (no LICENSE file): all rights reserved by the authors",
-   "kind": "attr:title",
-   "ex": "none stated by the repository (no LICENSE file): all rights reserved by the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated by the repository (no LICENSE file); all rights reserved by the authors",
-   "kind": "attr:title",
-   "ex": "none stated by the repository (no LICENSE file); all rights reserved by the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated by the repository (no LICENSE file); built on {0} and {1} (MIT)",
-   "kind": "attr:title",
-   "ex": "none stated by the repository (no LICENSE file); built on VDTR and NAFNet (MIT)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated by the repository (no LICENSE file; code based on {0}, MIT); all rights reserved by the authors",
-   "kind": "attr:title",
-   "ex": "none stated by the repository (no LICENSE file; code based on MPRNet, MIT); all rights reserved by the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the DCPT repository ({0} itself: {1}.0, JingyunLiang/{2})",
-   "kind": "attr:title",
-   "ex": "none stated in the DCPT repository (SwinIR itself: Apache-2.0, JingyunLiang/SwinIR)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (all rights reserved by the authors)",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (all rights reserved by the authors)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (all rights reserved by the authors); code builds on Uformer (MIT)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (all rights reserved by the authors); generator code derived from ESRGAN/BasicSR",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (all rights reserved by the authors); generator code derived from ESRGAN/BasicSR",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (all rights reserved by the authors); {0} parts under {1}'s non-commercial Academic Public License",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (all rights reserved by the authors); Restormer parts under Restormer's non-commercial Academic Public License",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (architecture MIT, {0})",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (architecture MIT, Restormer)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (no LICENSE file); CLIP part from {0} (MIT)",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (no LICENSE file); CLIP part from open_clip (MIT)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (no LICENSE file); all rights with the authors",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (no LICENSE file); all rights with the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the repository (no LICENSE file); {0} part {1}-{2}-Clause (CharlesShang/DCNv2), replaced by torchvision",
-   "kind": "attr:title",
-   "ex": "none stated in the repository (no LICENSE file); DCN_v2 part BSD-3-Clause (CharlesShang/DCNv2), replaced by torchvision",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "none stated in the {0} repository (network: {1}, non-commercial)",
-   "kind": "attr:title",
-   "ex": "none stated in the ID-Blau repository (network: Stripformer, non-commercial)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "of",
    "kind": "dom",
    "ex": "of",
@@ -9385,17 +9782,6 @@
    "k": "one frame",
    "kind": "dom",
    "ex": "one frame",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "our versions of the methods",
-   "kind": "html",
-   "ex": "our versions of the methods",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -9668,28 +10054,6 @@
    ]
   },
   {
-   "k": "terms",
-   "kind": "attr:data-l",
-   "ex": "terms",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "the authors' outputs",
-   "kind": "html",
-   "ex": "the authors' outputs",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "the same for the median method",
    "kind": "dom",
    "ex": "the same for the median method",
@@ -9814,17 +10178,6 @@
    "k": "total",
    "kind": "dom",
    "ex": "total",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "trained on",
-   "kind": "attr:data-l",
-   "ex": "trained on",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -10383,31 +10736,9 @@
    ]
   },
   {
-   "k": "{0} (exposure not stated)",
-   "kind": "html",
-   "ex": "BSD (exposure not stated)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "{0} (higher is better) scores the restored frame against its own blurry input, with no sharp reference: four convolutional features and a linear head fitted to a subjective study of deblurring results (BASED, VCIP {1}). It is computed on the stored lossless outputs.",
    "kind": "html",
    "ex": "BASED-4 (higher is better) scores the restored frame against its own blurry input, with no sharp reference: four convolutional features and a linear head fitted to a subjective study of deblurring results (BASED, VCIP 2023). It is computed on the stored lossless outputs.",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} (retrained by us)",
-   "kind": "html",
-   "ex": "REDS (retrained by us)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -10430,50 +10761,6 @@
    "k": "{0} (whole,small), trained on {1}: {2} dB",
    "kind": "dom:title",
    "ex": "RevD-S (whole,small), trained on GoPro: 29.50 dB",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} + RealBlur (inferred, not stated by the authors)",
-   "kind": "html",
-   "ex": "GoPro + RealBlur (inferred, not stated by the authors)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} + {1} + NFS",
-   "kind": "html",
-   "ex": "GoPro + DVD + NFS",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} 1ms/8ms",
-   "kind": "html",
-   "ex": "BSD 1ms/8ms",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} 3ms/24ms",
-   "kind": "html",
-   "ex": "BSD 3ms/24ms",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -10518,61 +10805,6 @@
    "k": "{0} M params · {1} TFLOPs per frame · {2} blocks",
    "kind": "dom",
    "ex": "67.8 M params · 2.04 TFLOPs per frame · 36 blocks",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} MB",
-   "kind": "html",
-   "ex": "59&nbsp;MB",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} MB · close to the authors",
-   "kind": "html",
-   "ex": "133&nbsp;MB &middot; close to the authors",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} MB · the authors' outputs",
-   "kind": "html",
-   "ex": "115&nbsp;MB &middot; the authors' outputs",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} MB · {1} {2} dB",
-   "kind": "html",
-   "ex": "148&nbsp;MB &middot; GoPro −0.008&nbsp;dB",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} PSNR",
-   "kind": "html",
-   "ex": "GoPro PSNR",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -10724,17 +10956,6 @@
    ]
   },
   {
-   "k": "{0} ms",
-   "kind": "html",
-   "ex": "34.9 ms",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "{0} of the {1} public training pairs of AIM {2} Track {3} (the only public part with sharp frames), evenly spaced over the sorted file list; image methods only",
    "kind": "html",
    "ex": "300 of the 7,860 public training pairs of AIM 2025 Track 1 (the only public part with sharp frames), evenly spaced over the sorted file list; image methods only",
@@ -10826,17 +11047,6 @@
    "k": "{0} variants × {1} test sets × {2} metrics",
    "kind": "dom",
    "ex": "295 variants × 8 test sets × 10 metrics",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0} with JPEG (NTIRE {1})",
-   "kind": "html",
-   "ex": "REDS with JPEG (NTIRE 2021)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -11747,31 +11957,9 @@
    ]
   },
   {
-   "k": "{0}, {1} weights",
-   "kind": "html",
-   "ex": "NAFNet-64, GoPro weights",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "{0}, {1}, DISTS",
    "kind": "dom:title",
    "ex": "MS-SSIM, LPIPS-VGG, DISTS",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}-BSD1",
-   "kind": "html",
-   "ex": "DSTNet-BSD1",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -11846,31 +12034,9 @@
    ]
   },
   {
-   "k": "{0}-DVD",
-   "kind": "html",
-   "ex": "DSTNet-DVD",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "{0}-MobileNet_bnfix",
    "kind": "dom:title",
    "ex": "dbis-DeblurGANv2-MobileNet_bnfix",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}-REDS-ours",
-   "kind": "html",
-   "ex": "ESTRNN-REDS-ours",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -11926,50 +12092,6 @@
    "k": "{0}-bit outputs, every frame scored",
    "kind": "html",
    "ex": "8-bit outputs, every frame scored",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
-   "kind": "attr:title",
-   "ex": "AGPL-3.0 (GNU Affero General Public License v3), as the repository's LICENSE states",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}.0 (GNU Affero General Public License v3.0)",
-   "kind": "attr:title",
-   "ex": "AGPL-3.0 (GNU Affero General Public License v3.0)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}.0 (LICENSE of the repository)",
-   "kind": "attr:title",
-   "ex": "Apache-2.0 (LICENSE of the repository)",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}.0 (repository LICENSE)",
-   "kind": "attr:title",
-   "ex": "Apache-2.0 (repository LICENSE)",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -12049,31 +12171,9 @@
    ]
   },
   {
-   "k": "{0}× faster · {1}× smaller",
-   "kind": "html",
-   "ex": "2.9&times; faster &middot; 8.0&times; smaller",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
    "k": "{0}× faster, weights {1}× smaller",
    "kind": "dom",
    "ex": "5.6× faster, weights 4.9× smaller",
-   "where": [
-    "index.html",
-    "benchmarks.html",
-    "visualizations.html",
-    "download.html"
-   ]
-  },
-  {
-   "k": "{0}× smaller",
-   "kind": "html",
-   "ex": "3.9&times; smaller",
    "where": [
     "index.html",
     "benchmarks.html",
@@ -12115,6 +12215,28 @@
    ]
   },
   {
+   "k": "A block is one unit of a network's design ({0}'s NAF block, {1}'s CSA block, {2}'s attention block, DSTNet+'s residual blocks, {3}'s alignment, sparse transformer and shift blocks); the narrow columns between blocks are the other layers (scale changes, first and last convolutions), and {4}'s RAFT, which it keeps fixed, is one cell.",
+   "kind": "html",
+   "ex": "A block is one unit of a network's design (NAFNet's NAF block, Concertormer's CSA block, Turtle's attention block, DSTNet+'s residual blocks, BSSTNet's alignment, sparse transformer and shift blocks); the narrow columns between blocks are the other layers (scale changes, first and last convolutions)",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
+   "k": "Anatomy of the networks",
+   "kind": "html",
+   "ex": "Anatomy of the networks",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
    "k": "Blurry input · {0} dB · error ×{1}",
    "kind": "dom",
    "ex": "Blurry input · 21.99 dB · error ×4",
@@ -12147,11 +12269,33 @@
    ]
   },
   {
+   "k": "COLOUR",
+   "kind": "html",
+   "ex": "COLOUR",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
    "k": "Clipped highlights: share of input pixels at {0} or more, %. Each row is one set: the shape is how its frames spread, the bar the middle half, the dot the median; the range runs from the 1st to the 99th percentile of all frames. Sets of single images have no motion.",
    "kind": "dom",
    "ex": "Clipped highlights: share of input pixels at 250 or more, %. Each row is one set: the shape is how its frames spread, the bar the middle half, the dot the median; the range runs from the 1st to the 99th percentile of all frames. Sets of single images have no motion.",
    "where": [
     "visualizations.html"
+   ]
+  },
+  {
+   "k": "Colour",
+   "kind": "attr:aria-label",
+   "ex": "Colour",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
    ]
   },
   {
@@ -12168,6 +12312,15 @@
    "ex": "Contrast: standard deviation of the luma. Each row is one set: the shape is how its frames spread, the bar the middle half, the dot the median; the range runs from the 1st to the 99th percentile of all frames. Sets of single images have no motion.",
    "where": [
     "visualizations.html"
+   ]
+  },
+  {
+   "k": "Counted on our dbis code with PyTorch's FLOP counter on one {0}×{1} frame (FLOPs = {2} × multiply-adds), the frame padded as each network pads it: <t0/>. Video networks per frame: DSTNet+ and {3} on an {4}-frame clip ({5} on real {6} frames, since its sparse attention picks tokens by the blur), {7} on its second frame, with its history. The dbisf versions have the same blocks.",
+   "kind": "html",
+   "ex": "Counted on our dbis code with PyTorch's FLOP counter on one 1280&times;720 frame (FLOPs = 2 &times; multiply-adds), the frame padded as each network pads it: <code>python tools/anatomy.py</code>. Video networks per frame: DSTNet+ and BSSTNet on an 8-frame clip (BSSTNet on real GoPro frames, since it",
+   "where": [
+    "visualizations.html",
+    "download.html"
    ]
   },
   {
@@ -12259,11 +12412,44 @@
    ]
   },
   {
+   "k": "Every block, in the order the frame goes through them",
+   "kind": "html",
+   "ex": "Every block, in the order the frame goes through them",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
    "k": "Motion: median optical flow between sharp frames, px per frame (video sets). Each row is one set: the shape is how its frames spread, the bar the middle half, the dot the median; the range runs from the 1st to the 99th percentile of all frames. Sets of single images have no motion.",
    "kind": "dom",
    "ex": "Motion: median optical flow between sharp frames, px per frame (video sets). Each row is one set: the shape is how its frames spread, the bar the middle half, the dot the median; the range runs from the 1st to the 99th percentile of all frames. Sets of single images have no motion.",
    "where": [
     "visualizations.html"
+   ]
+  },
+  {
+   "k": "NETWORKS",
+   "kind": "html",
+   "ex": "NETWORKS",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
+   "k": "Networks",
+   "kind": "attr:aria-label",
+   "ex": "Networks",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
    ]
   },
   {
@@ -12283,11 +12469,44 @@
    ]
   },
   {
+   "k": "Scale: the resolution a block works at, relative to the frame the network takes in. Tap a scale to light up its blocks below.",
+   "kind": "html",
+   "ex": "Scale: the resolution a block works at, relative to the frame the network takes in. Tap a scale to light up its blocks below.",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
+   "k": "Share of the parameters at each scale",
+   "kind": "html",
+   "ex": "Share of the parameters at each scale",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
    "k": "Sharp frame · zoom {0}×",
    "kind": "dom",
    "ex": "Sharp frame · zoom 8×",
    "where": [
     "visualizations.html"
+   ]
+  },
+  {
+   "k": "Tap a block for its name, size and cost.",
+   "kind": "html",
+   "ex": "Tap a block for its name, size and cost.",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
    ]
   },
   {
@@ -12304,6 +12523,39 @@
    "ex": "Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like.",
    "where": [
     "visualizations.html"
+   ]
+  },
+  {
+   "k": "WIDTH",
+   "kind": "html",
+   "ex": "WIDTH",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
+   "k": "Where each network keeps its parameters and where its compute goes, block by block, on one {0}×{1} frame. Pick the networks to compare; tap a block or a scale for its numbers.",
+   "kind": "html",
+   "ex": "Where each network keeps its parameters and where its compute goes, block by block, on one 1280&times;720 frame. Pick the networks to compare; tap a block or a scale for its numbers.",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
+   ]
+  },
+  {
+   "k": "Width",
+   "kind": "attr:aria-label",
+   "ex": "Width",
+   "where": [
+    "visualizations.html",
+    "download.html",
+    "index.html",
+    "benchmarks.html"
    ]
   },
   {

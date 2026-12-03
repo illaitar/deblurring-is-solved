@@ -126,6 +126,19 @@ def section():
     intro = D["intro"]
     hero = _demo(intro["demo"], D).replace('class="hs rv"', 'class="hs hs-hero"', 1)
     close = D["closing"]
+    nx = close.get("next")
+    nxt = ""
+    if nx:                      # 03.12 (user): what is measured next: new metrics and the challenges of recent years
+        def col(title, items, link=None):
+            li = "".join(
+                f'<li><p class="hn-h"><time datetime="{E(x["year"])}">{E(x["year"])}</time>'
+                + (f'<a href="{E(x["source"])}" target="_blank" rel="noopener" translate="no">{E(x["name"])}&nbsp;&nearr;</a>' if x.get("source")
+                   else f'<b translate="no">{E(x["name"])}</b>')
+                + f'<span translate="no">{E(x["venue"])}</span></p><p class="hn-t">{E(x["text"])}</p></li>' for x in items)
+            more = f'<p class="hn-more"><a href="benchmarks.html#metrics">{E(link)}&nbsp;&rarr;</a></p>' if link else ""
+            return f'<section class="hn-col"><h3>{E(title)}</h3><ol class="hn-l" role="list">{li}</ol>{more}</section>'
+        nxt = (f'<div class="h-next rv"><h2>{E(nx["title"])}</h2><p class="h-close-t">{E(nx["text"])}</p><div class="hn-cols">'
+               + col(nx["metrics_title"], nx["metrics"], nx.get("metrics_link")) + col(nx["challenges_title"], nx["challenges"]) + "</div></div>")
     return f"""
   <div class="h-now" id="h-now" aria-hidden="true"><div class="wrap"><span class="h-now-y" id="h-now-y" translate="no">{E(D["milestones"][0]["year"])}</span>
     <span class="h-now-e" id="h-now-e">{E(D["eras"][0]["title"])}</span><span class="h-now-p"><i id="h-now-p"></i></span></div></div>
@@ -145,6 +158,7 @@ def section():
       <figure class="h-chart"><svg id="h-chart" role="img" aria-label="{E(close["chart_alt"])}"></svg>
         <figcaption>{E(close["chart_caption"])}</figcaption></figure>
       <p class="h-close-t" id="h-solved" data-tpl="{E(close["solved"])}"></p>
+      {nxt}
       <p class="h-links"><a class="btn" href="benchmarks.html">{E(close["cta"])}</a></p>
       <p class="h-src">{E(close["sources"])}</p>
     </div>
@@ -285,6 +299,22 @@ html:has(#h-now) { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 3.9rem); }
 .h-chart .bp { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .h-chart .bl { font: 500 11px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
 .h-src { font-size: var(--t-xs); color: var(--ink-56); line-height: 1.5; }
+/* the end: new metrics and recent challenges, two short lists */
+.h-next { display: grid; gap: .9rem; margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--ink-8); }
+.h-next h2 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem); letter-spacing: -.025em; }
+.hn-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin-top: .3rem; }
+@media (max-width: 48rem) { .hn-cols { grid-template-columns: minmax(0, 1fr); } }
+.hn-col h3 { font: 500 var(--t-xs)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fast); margin-bottom: .7rem; }
+.hn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+.hn-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; font-size: var(--t-s); }
+.hn-h time { font: 500 var(--t-xs)/1 var(--mono); color: var(--ink-56); min-width: 2.6rem; }
+.hn-h b, .hn-h a { font: 600 1rem/1.25 var(--display); color: var(--ink); letter-spacing: -.01em; }
+.hn-h a { text-decoration-color: var(--ink-16); }
+.hn-h span { color: var(--ink-56); font-size: var(--t-xs); }
+.hn-t { margin-top: .15rem; padding-left: 3.2rem; font-size: var(--t-s); line-height: 1.5; color: var(--ink-72); text-wrap: pretty; }
+@media (max-width: 48rem) { .hn-t { padding-left: 0; } }
+.hn-more { margin-top: .8rem; font: 500 var(--t-s)/1.3 var(--sans); }
+.hn-more a { color: var(--ink-72); }
 .h-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 15; }
 
 @media (max-width: 48rem) {
