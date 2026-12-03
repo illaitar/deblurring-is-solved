@@ -477,7 +477,11 @@ MAIN = {"index.html": ("deblurring is solved: motion deblurring benchmark and mo
         "visualizations.html": ("Deblurring visualizations · deblurring is solved",
                                 "Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like."),
         "download.html": ("Download deblurring models · deblurring is solved",
-                          "Every deblurring model of the benchmark in plain PyTorch: pip install, one-line loading, raw weights on Hugging Face, faster dbisf versions.")}
+                          "Every deblurring model of the benchmark in plain PyTorch: pip install, one-line loading, raw weights on Hugging Face, faster dbisf versions."),
+        # 03.12: the History page (tools/history.py)
+        "history.html": ("History of image deblurring, 1942 to today · deblurring is solved",
+                         "From the Wiener filter and Richardson-Lucy to blind deconvolution and deep networks: the milestones of image and video deblurring.")}
+MAIN = {k: v for k, v in MAIN.items() if (DOCS / k).exists()}
 ASSETS = DOCS / "assets"
 ASSETS.mkdir(exist_ok=True)
 _used = set()
@@ -526,11 +530,12 @@ def one_h1(s, name):
     <h1>; one <h1> per page, so the hidden wordmark becomes a <div> (same class, same look; it is display:none)."""
     if name == "index.html":
         return s
-    i = s.find('<h1 class="wordmark">')
+    i = s.find('<h1 class="wordmark"')                 # 03.12: the tag carries translate="no" too
     if i < 0:
         return s
+    k = s.find(">", i)
     j = s.find("</h1>", i)
-    return s[:i] + '<div class="wordmark">' + s[i + len('<h1 class="wordmark">'):j] + "</div>" + s[j + len("</h1>"):]
+    return s[:i] + '<div' + s[i + 3:k + 1] + s[k + 1:j] + "</div>" + s[j + len("</h1>"):]
 
 
 def alts(s):

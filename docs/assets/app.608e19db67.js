@@ -29,21 +29,23 @@
     idx: ["Position in the sequence", "0 is the first frame."]
   };
   var cache = {};
+  /* 03.12: pages in another language sit one folder down (/ru/...); the data stay at the root */
+  function root(u) { return /^(https?:|data:|blob:|\/)/.test(u) ? u : (window.DBIS_ROOT || "") + u; }
   function getJSON(u) {
-    if (!cache[u]) cache[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
+    if (!cache[u]) cache[u] = fetch(root(u)).then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
     return cache[u];
   }
   // binary files; hosts that serve no binary type get the same bytes as base64 text next to them (<file>.b64.txt)
   function getBuf(u) {
     if (!cache[u]) {
       if (window.DBIS_B64 && !/^https?:/.test(u)) {
-        cache[u] = fetch(u + ".b64.txt").then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.text(); }).then(function (t) {
+        cache[u] = fetch(root(u) + ".b64.txt").then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.text(); }).then(function (t) {
           var bin = atob(t.trim()), n = bin.length, out = new Uint8Array(n);
           for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
           return out.buffer;
         });
       } else {
-        cache[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.arrayBuffer(); });
+        cache[u] = fetch(root(u)).then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.arrayBuffer(); });
       }
     }
     return cache[u];

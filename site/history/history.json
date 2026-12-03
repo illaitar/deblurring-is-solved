@@ -1,0 +1,1259 @@
+{
+ "title": "History of deblurring",
+ "ui": {
+  "paper": "Paper",
+  "code": "Code",
+  "bench": "In the benchmark",
+  "breakthrough": "Breakthrough",
+  "kinds": {
+   "theory": "Theory",
+   "method": "Method",
+   "dataset": "Dataset",
+   "event": "Event",
+   "capture": "Capture"
+  }
+ },
+ "intro": {
+  "kicker": "Eighty years in one scroll",
+  "text": "A camera that moves while the shutter is open smears every point of the scene along its path. Getting the sharp picture back has been a problem since the 1940s: first with a known blur and pure mathematics, then with a blur to be guessed from the photo itself, and since 2015 with networks trained on pairs of blurry and sharp frames.",
+  "hint": "Scroll: the pictures sharpen as you go",
+  "demo": {
+   "from": "input",
+   "to": "evssm",
+   "caption": "A crop of a GoPro test frame (GOPR0410_11_00, frame 000218, CC BY 4.0) as the camera recorded it, and as EVSSM (2025) restores it. PSNR of the crop against the sharp frame."
+  }
+ },
+ "eras": [
+  {
+   "id": "classical",
+   "years": "1942 – 1998",
+   "title": "Inverting a known blur",
+   "text": "A blur is a convolution: every point is spread by the same kernel. If the kernel is known, the picture can be computed back, and the whole difficulty is noise, which the inversion amplifies."
+  },
+  {
+   "id": "blind",
+   "years": "2006 – 2016",
+   "title": "Blind deconvolution",
+   "text": "For a shaken hand-held photo nobody knows the kernel. Estimate the camera's path from the photograph itself, then deconvolve with it: a decade of priors on what sharp images and real camera motion look like."
+  },
+  {
+   "id": "learned",
+   "years": "2015 – 2020",
+   "title": "Learning to deblur",
+   "text": "Pairs of blurry and sharp frames made by averaging high-speed video let networks learn the mapping directly, without a kernel. GoPro becomes the benchmark everyone reports."
+  },
+  {
+   "id": "modern",
+   "years": "2021 – 2025",
+   "title": "Bigger networks, real blur",
+   "text": "Multi-stage networks, transformers and simple strong baselines push the GoPro score up by several dB, while new test sets with real and rendered blur ask whether the gains carry over."
+  }
+ ],
+ "images": {
+  "input": {
+   "file": "input.webp",
+   "psnr": 23.2,
+   "label": "Blurry input",
+   "alt": "Blurry crop of a GoPro test frame: a white truck with a sign and a dark car"
+  },
+  "sharp": {
+   "file": "sharp.webp",
+   "psnr": 99,
+   "label": "Sharp frame",
+   "alt": "The same crop, sharp"
+  },
+  "synth_blur": {
+   "file": "synth_blur.webp",
+   "psnr": 21.17,
+   "label": "Synthetic blur",
+   "alt": "The sharp crop blurred along a known camera path, with a little noise"
+  },
+  "synth_inverse": {
+   "file": "synth_inverse.webp",
+   "psnr": 15.15,
+   "label": "Inverse filter",
+   "alt": "The inverse filter's result: sharp edges buried in amplified noise"
+  },
+  "synth_wiener": {
+   "file": "synth_wiener.webp",
+   "psnr": 26.38,
+   "label": "Wiener filter",
+   "alt": "The Wiener filter's result on the synthetic blur"
+  },
+  "synth_rl": {
+   "file": "synth_rl.webp",
+   "psnr": 28.58,
+   "label": "Richardson–Lucy",
+   "alt": "Richardson–Lucy's result on the synthetic blur after 40 iterations"
+  },
+  "kernel": {
+   "file": "k-path.webp",
+   "w": 132,
+   "h": 132,
+   "alt": "The camera path used for the synthetic blur, drawn as a bright curve"
+  },
+  "deepdeblur": {
+   "file": "deepdeblur.webp",
+   "psnr": 24.97,
+   "label": "DeepDeblur",
+   "alt": "DeepDeblur's output on the crop"
+  },
+  "deblurganv2": {
+   "file": "deblurganv2-inception.webp",
+   "psnr": 25.05,
+   "label": "DeblurGAN-v2",
+   "alt": "DeblurGAN-v2's output on the crop"
+  },
+  "dmphn": {
+   "file": "dmphn-1-2-4.webp",
+   "psnr": 27.0,
+   "label": "DMPHN",
+   "alt": "DMPHN's output on the crop"
+  },
+  "mtrnn": {
+   "file": "mt-rnn.webp",
+   "psnr": 28.23,
+   "label": "MT-RNN",
+   "alt": "MT-RNN's output on the crop"
+  },
+  "mprnet": {
+   "file": "mprnet.webp",
+   "psnr": 29.16,
+   "label": "MPRNet",
+   "alt": "MPRNet's output on the crop"
+  },
+  "mimo": {
+   "file": "mimo-unetplus.webp",
+   "psnr": 30.97,
+   "label": "MIMO-UNet+",
+   "alt": "MIMO-UNet+'s output on the crop"
+  },
+  "hinet": {
+   "file": "hinet.webp",
+   "psnr": 29.26,
+   "label": "HINet",
+   "alt": "HINet's output on the crop"
+  },
+  "restormer": {
+   "file": "restormer.webp",
+   "psnr": 28.29,
+   "label": "Restormer",
+   "alt": "Restormer's output on the crop"
+  },
+  "nafnet": {
+   "file": "nafnet-64.webp",
+   "psnr": 31.72,
+   "label": "NAFNet-64",
+   "alt": "NAFNet-64's output on the crop"
+  },
+  "stripformer": {
+   "file": "stripformer.webp",
+   "psnr": 29.43,
+   "label": "Stripformer",
+   "alt": "Stripformer's output on the crop"
+  },
+  "fftformer": {
+   "file": "fftformer.webp",
+   "psnr": 32.97,
+   "label": "FFTformer",
+   "alt": "FFTformer's output on the crop"
+  },
+  "ufpnet": {
+   "file": "ufpnet.webp",
+   "psnr": 32.6,
+   "label": "UFPNet",
+   "alt": "UFPNet's output on the crop"
+  },
+  "loformer": {
+   "file": "loformer-l.webp",
+   "psnr": 29.99,
+   "label": "LoFormer-L",
+   "alt": "LoFormer-L's output on the crop"
+  },
+  "evssm": {
+   "file": "evssm.webp",
+   "psnr": 32.99,
+   "label": "EVSSM",
+   "alt": "EVSSM's output on the crop"
+  }
+ },
+ "closing": {
+  "title": "Is deblurring solved?",
+  "text": "Since 2017 most papers have reported one number: PSNR on GoPro. Measured the same way here, the best GoPro-trained checkpoint of each year climbs steadily.",
+  "chart_alt": "Best GoPro PSNR by year of publication among the GoPro-trained checkpoints of this benchmark",
+  "chart_caption": "Every GoPro-trained checkpoint of the benchmark by its year (blue: image methods, green: video methods) and the best one so far (line). PSNR on the GoPro test set, measured by this site with one protocol.",
+  "solved": "The other test sets tell a different story. Across {n} GoPro-trained checkpoints, the ranking on GoPro and the ranking on BSD, real blur captured with a beam splitter, correlate at ρ = {rho}, and {below} of them return BSD frames worse than the blurry input.",
+  "cta": "See every method on all eight test sets",
+  "sources": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits from Wikimedia Commons under the licences shown."
+ },
+ "milestones": [
+  {
+   "id": "wiener-1949",
+   "year": 1949,
+   "era": "classical",
+   "kind": "theory",
+   "title": "Extrapolation, Interpolation, and Smoothing of Stationary Time Series: With Engineering Applications",
+   "short": "Wiener filter",
+   "authors": "Norbert Wiener",
+   "venue": "Technology Press of MIT and John Wiley & Sons, 1949",
+   "significance": "Published the optimal filter for a signal in noise, first circulated as a classified report in 1942. Wiener deconvolution of a blurred photo applies it in the frequency domain.",
+   "breakthrough": true,
+   "source": "https://mitpress.mit.edu/9780262730051/extrapolation-interpolation-and-smoothing-of-stationary-time-series/",
+   "extra_sources": [
+    "https://openlibrary.org/works/OL4307560W"
+   ],
+   "code_url": null,
+   "people": [
+    "wiener"
+   ],
+   "demo": {
+    "from": "synth_blur",
+    "to": "synth_wiener",
+    "kernel": true,
+    "caption": "The same synthetic blur, Wiener-filtered with the known path: the noise is kept down at the price of some sharpness."
+   },
+   "code": null
+  },
+  {
+   "id": "tikhonov-1963",
+   "year": 1963,
+   "era": "classical",
+   "kind": "theory",
+   "title": "On the solution of ill-posed problems and the method of regularization",
+   "short": "Tikhonov regularization",
+   "authors": "Andrey N. Tikhonov",
+   "venue": "Doklady Akademii Nauk SSSR 151(3), 1963",
+   "significance": "Introduced regularization for ill-posed problems, twenty years after his first result on their stability. Regularized least squares became the standard way to stabilize deconvolution.",
+   "breakthrough": true,
+   "source": "https://www.mathnet.ru/eng/dan28329",
+   "code_url": null,
+   "people": [
+    "tikhonov"
+   ],
+   "uncertain": "Title is Math-Net.Ru's English rendering of the Russian original (pp. 501-504, received 17 April 1963). The English translation in Soviet Mathematics Doklady 4 (1963) was not opened.",
+   "demo": {
+    "from": "synth_blur",
+    "to": "synth_inverse",
+    "kernel": true,
+    "caption": "Divide by the blur and nothing else, and the noise wins: the same crop, blurred along the path shown with a little noise, then inverted exactly. Regularization exists to stop this."
+   },
+   "code": null
+  },
+  {
+   "id": "richardson-1972",
+   "year": 1972,
+   "era": "classical",
+   "kind": "method",
+   "title": "Bayesian-Based Iterative Method of Image Restoration",
+   "short": "Richardson's iteration",
+   "authors": "William Hadley Richardson",
+   "venue": "JOSA 1972",
+   "significance": "Derived an iterative image restoration from Bayes's theorem, treating images and blur as probability distributions. One half of Richardson-Lucy deconvolution.",
+   "breakthrough": true,
+   "source": "https://doi.org/10.1364/JOSA.62.000055",
+   "extra_sources": [
+    "https://opg.optica.org/josa/abstract.cfm?uri=josa-62-1-55"
+   ],
+   "code_url": null,
+   "people": [
+    "richardson"
+   ],
+   "demo": {
+    "from": "synth_blur",
+    "to": "synth_rl",
+    "kernel": true,
+    "caption": "Richardson–Lucy on the same synthetic blur, 40 iterations, knowing the path."
+   },
+   "code": null
+  },
+  {
+   "id": "lucy-1974",
+   "year": 1974,
+   "era": "classical",
+   "kind": "method",
+   "title": "An iterative technique for the rectification of observed distributions",
+   "short": "Lucy's iteration",
+   "authors": "Leon B. Lucy",
+   "venue": "The Astronomical Journal 1974",
+   "significance": "Independently derived the same iterative restoration for astronomical data. The Richardson-Lucy algorithm was later used on aberrated Hubble images.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1086/111605",
+   "extra_sources": [
+    "https://www.eso.org/sci/publications/messenger/archive/no.173-sep18/messenger-no173-58-59.pdf"
+   ],
+   "code_url": null,
+   "people": [
+    "lucy"
+   ],
+   "code": null
+  },
+  {
+   "id": "stockham-1975",
+   "year": 1975,
+   "era": "classical",
+   "kind": "method",
+   "title": "Blind deconvolution through digital signal processing",
+   "short": "Blind deconvolution",
+   "authors": "Thomas G. Stockham Jr., Thomas M. Cannon and Robert B. Ingebretsen",
+   "venue": "Proceedings of the IEEE 1975",
+   "significance": "Named the problem blind deconvolution and solved it by homomorphic processing, restoring old acoustic recordings and blurred images.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1109/PROC.1975.9800",
+   "extra_sources": [
+    "https://ieeexplore.ieee.org/document/1451730"
+   ],
+   "code_url": null,
+   "people": [
+    "stockham"
+   ],
+   "code": null
+  },
+  {
+   "id": "cannon-1976",
+   "year": 1976,
+   "era": "classical",
+   "kind": "method",
+   "title": "Blind deconvolution of spatially invariant image blurs with phase",
+   "short": "Blur from the cepstrum",
+   "authors": "Thomas Michael Cannon",
+   "venue": "IEEE Trans. ASSP 1976",
+   "significance": "Identified uniform camera-motion and out-of-focus blur from the image power cepstrum and deblurred photographs blurred in the camera.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1109/TASSP.1976.1162770",
+   "extra_sources": [
+    "https://collections.lib.utah.edu/details?id=712683"
+   ],
+   "code_url": null,
+   "people": [],
+   "uncertain": "The paper prints the author as 'M. Cannon'. The full name comes from his 1974 University of Utah report on the same topic (creator 'Cannon, Thomas Michael'); the match is inferred from topic and affiliation.",
+   "code": null
+  },
+  {
+   "id": "ayers-dainty-1988",
+   "year": 1988,
+   "era": "classical",
+   "kind": "method",
+   "title": "Iterative blind deconvolution method and its applications",
+   "short": "Iterative blind deconvolution",
+   "authors": "G. R. Ayers and J. C. Dainty",
+   "venue": "Optics Letters 1988",
+   "significance": "Gave a simple iterative algorithm that recovers both of two convolved functions, an early iterative alternative to cepstral blind deconvolution.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1364/OL.13.000547",
+   "extra_sources": [
+    "https://opg.optica.org/ol/abstract.cfm?uri=ol-13-7-547"
+   ],
+   "code_url": null,
+   "people": [],
+   "uncertain": "Authors are printed with initials only (Imperial College, London); full given names not confirmed.",
+   "code": null
+  },
+  {
+   "id": "hubble-1990",
+   "year": 1990,
+   "era": "classical",
+   "kind": "event",
+   "title": "Hubble's Mirror Flaw",
+   "short": "Hubble's blurred mirror",
+   "authors": "",
+   "venue": "NASA / STScI, 1990-1993",
+   "significance": "Spherical aberration, announced in June 1990, blurred Hubble images. Richardson-Lucy and maximum-entropy restoration was used until corrective optics arrived in December 1993.",
+   "breakthrough": false,
+   "source": "https://science.nasa.gov/mission/hubble/observatory/design/optics/hubbles-mirror-flaw/",
+   "extra_sources": [
+    "https://www.stsci.edu/stsci/meetings/irw/proceedings/preface.html",
+    "https://commons.wikimedia.org/wiki/File:Hubble_Images_of_M100_Before_and_After_Mirror_Repair_-_GPN-2002-000064.jpg"
+   ],
+   "code_url": null,
+   "people": [
+    "lucy"
+   ],
+   "dates": {
+    "launch": "1990-04-24",
+    "flaw_announced": "1990-06-27",
+    "first_restoration_workshop": "1990-08 (STScI)",
+    "servicing_mission_1": "1993-12 (WFPC2 and COSTAR installed)"
+   },
+   "code": null
+  },
+  {
+   "id": "rof-1992",
+   "year": 1992,
+   "era": "classical",
+   "kind": "method",
+   "title": "Nonlinear total variation based noise removal algorithms",
+   "short": "Total variation",
+   "authors": "Leonid I. Rudin, Stanley Osher and Emad Fatemi",
+   "venue": "Physica D 1992",
+   "significance": "Introduced total-variation regularization for edge-preserving noise removal. TV later became a standard image prior in deconvolution and blind deblurring.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1016/0167-2789(92)90242-F",
+   "code_url": null,
+   "people": [
+    "osher"
+   ],
+   "code": null
+  },
+  {
+   "id": "chan-wong-1998",
+   "year": 1998,
+   "era": "classical",
+   "kind": "method",
+   "title": "Total variation blind deconvolution",
+   "short": "TV blind deconvolution",
+   "authors": "Tony F. Chan and Chiu-Kwong Wong",
+   "venue": "IEEE TIP 1998",
+   "significance": "Regularized both image and blur kernel with total variation and recovered them by alternating minimization, handling motion and out-of-focus blur.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1109/83.661187",
+   "extra_sources": [
+    "https://ieeexplore.ieee.org/document/661187"
+   ],
+   "code_url": null,
+   "people": [
+    "chan"
+   ],
+   "code": null
+  },
+  {
+   "id": "fergus-2006",
+   "year": 2006,
+   "era": "blind",
+   "kind": "method",
+   "title": "Removing camera shake from a single photograph",
+   "short": "Camera-shake removal",
+   "authors": "Rob Fergus et al.",
+   "venue": "SIGGRAPH 2006",
+   "significance": "Estimated a camera-shake kernel from one photograph using a spatial-domain image prior and removed real handheld blur.",
+   "breakthrough": true,
+   "source": "https://doi.org/10.1145/1141911.1141956",
+   "extra_sources": [
+    "https://cs.nyu.edu/~fergus/research/deblur.html"
+   ],
+   "code_url": "https://cs.nyu.edu/~fergus/research/deblur.html",
+   "people": [
+    "fergus",
+    "freeman"
+   ],
+   "demo": {
+    "still": "kernel",
+    "caption": "What a blind method must find: the path of the camera during the exposure, here the synthetic one used above. Fergus and colleagues estimated such a path from a single shaken photo."
+   },
+   "code": "https://cs.nyu.edu/~fergus/research/deblur.html"
+  },
+  {
+   "id": "raskar-2006",
+   "year": 2006,
+   "era": "blind",
+   "kind": "method",
+   "title": "Coded exposure photography: motion deblurring using fluttered shutter",
+   "short": "Flutter shutter",
+   "authors": "Ramesh Raskar, Amit Agrawal and Jack Tumblin",
+   "venue": "SIGGRAPH 2006",
+   "significance": "Opened and closed the shutter in a pseudo-random binary sequence, turning the box blur into a broadband filter so deconvolution becomes well-posed.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1145/1141911.1141957",
+   "code_url": null,
+   "people": [
+    "raskar"
+   ],
+   "code": null
+  },
+  {
+   "id": "levin-2007",
+   "year": 2007,
+   "era": "blind",
+   "kind": "method",
+   "title": "Image and depth from a conventional camera with a coded aperture",
+   "short": "Coded aperture",
+   "authors": "Anat Levin et al.",
+   "venue": "SIGGRAPH 2007",
+   "significance": "Put a patterned occluder in the lens aperture so one photograph yields both depth and an all-focus image by deconvolution.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1145/1276377.1276464",
+   "extra_sources": [
+    "https://groups.csail.mit.edu/graphics/CodedAperture/"
+   ],
+   "code_url": null,
+   "people": [
+    "levin",
+    "fergus",
+    "freeman"
+   ],
+   "code": null
+  },
+  {
+   "id": "shan-2008",
+   "year": 2008,
+   "era": "blind",
+   "kind": "method",
+   "title": "High-quality motion deblurring from a single image",
+   "short": "High-quality deblurring",
+   "authors": "Qi Shan, Jiaya Jia and Aseem Agarwala",
+   "venue": "SIGGRAPH 2008",
+   "significance": "Unified kernel estimation and restoration in one probabilistic model, adding a spatially random noise model and a local smoothness prior against ringing.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1145/1360612.1360672",
+   "code_url": "https://www.cse.cuhk.edu.hk/~leojia/projects/motion_deblurring/",
+   "code_note": "executables only",
+   "people": [
+    "jia"
+   ],
+   "code": "https://www.cse.cuhk.edu.hk/~leojia/projects/motion_deblurring/"
+  },
+  {
+   "id": "cho-lee-2009",
+   "year": 2009,
+   "era": "blind",
+   "kind": "method",
+   "title": "Fast motion deblurring",
+   "short": "Fast deblurring",
+   "authors": "Sunghyun Cho and Seungyong Lee",
+   "venue": "SIGGRAPH Asia 2009",
+   "significance": "Predicted strong edges with simple filters and estimated the kernel on image derivatives, deblurring a moderate-size image in a few seconds.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1145/1618452.1618491",
+   "code_url": null,
+   "people": [],
+   "code": null
+  },
+  {
+   "id": "levin-2009",
+   "year": 2009,
+   "era": "blind",
+   "kind": "theory",
+   "title": "Understanding and evaluating blind deconvolution algorithms",
+   "short": "Why naive MAP fails",
+   "authors": "Anat Levin et al.",
+   "venue": "CVPR 2009",
+   "significance": "Showed that naive joint MAP favors the no-blur solution while MAP over the kernel alone works, and released blur data with ground truth.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1109/CVPR.2009.5206815",
+   "extra_sources": [
+    "https://ieeexplore.ieee.org/document/5206815"
+   ],
+   "code_url": null,
+   "people": [
+    "levin",
+    "freeman"
+   ],
+   "code": null
+  },
+  {
+   "id": "whyte-2010",
+   "year": 2010,
+   "era": "blind",
+   "kind": "method",
+   "title": "Non-uniform deblurring for shaken images",
+   "short": "Rotational blur model",
+   "authors": "Oliver Whyte et al.",
+   "venue": "CVPR 2010",
+   "significance": "Modeled camera-shake blur by the camera's 3D rotation during exposure, producing spatially varying kernels with uniform blur as a special case.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1109/CVPR.2010.5540175",
+   "extra_sources": [
+    "https://www.di.ens.fr/willow/research/deblurring/"
+   ],
+   "code_url": "https://www.di.ens.fr/willow/research/deblurring/",
+   "people": [],
+   "code": "https://www.di.ens.fr/willow/research/deblurring/"
+  },
+  {
+   "id": "xu-jia-2010",
+   "year": 2010,
+   "era": "blind",
+   "kind": "method",
+   "title": "Two-Phase Kernel Estimation for Robust Motion Deblurring",
+   "short": "Two-phase kernel",
+   "authors": "Li Xu and Jiaya Jia",
+   "venue": "ECCV 2010",
+   "significance": "Found that strong edges can harm kernel estimation, added a measure of edge usefulness, and refined kernels by iterative support detection.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1007/978-3-642-15549-9_12",
+   "code_url": "https://www.cse.cuhk.edu.hk/~leojia/projects/robust_deblur/",
+   "code_note": "executables only",
+   "people": [
+    "jia"
+   ],
+   "code": "https://www.cse.cuhk.edu.hk/~leojia/projects/robust_deblur/"
+  },
+  {
+   "id": "krishnan-2011",
+   "year": 2011,
+   "era": "blind",
+   "kind": "method",
+   "title": "Blind deconvolution using a normalized sparsity measure",
+   "short": "Normalized sparsity",
+   "authors": "Dilip Krishnan, Terence Tay and Rob Fergus",
+   "venue": "CVPR 2011",
+   "significance": "Introduced an image regularizer that gives the lowest cost to the true sharp image, allowing a simple blind deconvolution without extra heuristics.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1109/CVPR.2011.5995521",
+   "code_url": "https://dilipkay.wordpress.com/blind-deconvolution/",
+   "people": [
+    "fergus"
+   ],
+   "code": "https://dilipkay.wordpress.com/blind-deconvolution/"
+  },
+  {
+   "id": "koehler-2012",
+   "year": 2012,
+   "era": "blind",
+   "kind": "dataset",
+   "title": "Recording and Playback of Camera Shake: Benchmarking Blind Deconvolution with a Real-World Database",
+   "short": "Köhler benchmark",
+   "authors": "Rolf Köhler et al.",
+   "venue": "ECCV 2012",
+   "significance": "Recorded real 6D camera-shake trajectories and replayed them on a robot, giving ground-truth sharp images for benchmarking blind deconvolution.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1007/978-3-642-33786-4_3",
+   "code_url": null,
+   "data_url": "https://webdav.tuebingen.mpg.de/pixel/benchmark4camerashake/",
+   "people": [],
+   "code": null
+  },
+  {
+   "id": "xu-2013",
+   "year": 2013,
+   "era": "blind",
+   "kind": "method",
+   "title": "Unnatural L0 Sparse Representation for Natural Image Deblurring",
+   "short": "L0 deblurring",
+   "authors": "Li Xu, Shicheng Zheng and Jiaya Jia",
+   "venue": "CVPR 2013",
+   "significance": "Replaced ad hoc edge-selection steps with an L0 sparse intermediate representation, covering uniform and non-uniform blur in one framework.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content_cvpr_2013/html/Xu_Unnatural_L0_Sparse_2013_CVPR_paper.html",
+   "code_url": "https://www.cse.cuhk.edu.hk/~leojia/projects/l0deblur/",
+   "code_note": "Matlab .p executable only",
+   "people": [
+    "jia"
+   ],
+   "code": "https://www.cse.cuhk.edu.hk/~leojia/projects/l0deblur/"
+  },
+  {
+   "id": "pan-2016",
+   "year": 2016,
+   "era": "blind",
+   "kind": "method",
+   "title": "Blind Image Deblurring Using Dark Channel Prior",
+   "short": "Dark channel prior",
+   "authors": "Jinshan Pan et al.",
+   "venue": "CVPR 2016",
+   "significance": "Observed that blur makes the dark channel less sparse and used dark-channel sparsity as a prior for kernel estimation.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content_cvpr_2016/html/Pan_Blind_Image_Deblurring_CVPR_2016_paper.html",
+   "code_url": "https://jspan.github.io/projects/dark-channel-deblur/index.html",
+   "people": [],
+   "code": "https://jspan.github.io/projects/dark-channel-deblur/index.html"
+  },
+  {
+   "id": "lai-2016",
+   "year": 2016,
+   "era": "blind",
+   "kind": "dataset",
+   "title": "A Comparative Study for Single Image Blind Deblurring",
+   "short": "Real-blur user study",
+   "authors": "Wei-Sheng Lai et al.",
+   "venue": "CVPR 2016",
+   "significance": "Collected real and synthetic blurred image sets and ran a large user study of blind deblurring methods on real photographs.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content_cvpr_2016/html/Lai_A_Comparative_Study_CVPR_2016_paper.html",
+   "code_url": null,
+   "data_url": "https://github.com/phoenix104104/cvpr16_deblur_study",
+   "people": [],
+   "code": null
+  },
+  {
+   "id": "sun-2015",
+   "year": 2015,
+   "era": "learned",
+   "kind": "method",
+   "title": "Learning a Convolutional Neural Network for Non-uniform Motion Blur Removal",
+   "short": "CNN blur estimation",
+   "authors": "Jian Sun et al.",
+   "venue": "CVPR 2015",
+   "significance": "Used a CNN to predict patch-level motion-kernel distributions, fused by an MRF into a dense non-uniform blur field before deconvolution.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/1503.00593",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content_cvpr_2015/html/Sun_Learning_a_Convolutional_2015_CVPR_paper.html"
+   ],
+   "code_url": null,
+   "people": [],
+   "code": null
+  },
+  {
+   "id": "su-2017",
+   "year": 2017,
+   "era": "learned",
+   "kind": "method",
+   "title": "Deep Video Deblurring for Hand-Held Cameras",
+   "short": "DVD",
+   "authors": "Shuochen Su et al.",
+   "venue": "CVPR 2017",
+   "significance": "Trained a CNN end to end to accumulate information across neighboring video frames, with a dataset of high-frame-rate videos used to synthesize blur.",
+   "breakthrough": true,
+   "source": "https://openaccess.thecvf.com/content_cvpr_2017/html/Su_Deep_Video_Deblurring_CVPR_2017_paper.html",
+   "extra_sources": [
+    "https://arxiv.org/abs/1611.08387"
+   ],
+   "code_url": "https://github.com/shuochsu/DeepVideoDeblurring",
+   "data_url": "https://www.cs.ubc.ca/labs/imager/tr/2017/DeepVideoDeblurring/",
+   "people": [],
+   "code": "https://github.com/shuochsu/DeepVideoDeblurring"
+  },
+  {
+   "id": "nah-2017",
+   "year": 2017,
+   "era": "learned",
+   "kind": "method",
+   "title": "Deep Multi-Scale Convolutional Neural Network for Dynamic Scene Deblurring",
+   "short": "DeepDeblur and GoPro",
+   "authors": "Seungjun Nah, Tae Hyun Kim and Kyoung Mu Lee",
+   "venue": "CVPR 2017",
+   "significance": "Removed dynamic-scene blur end to end with a multi-scale CNN, without kernel estimation, and introduced the GoPro dataset built by averaging high-speed frames.",
+   "breakthrough": true,
+   "source": "https://arxiv.org/abs/1612.02177",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content_cvpr_2017/html/Nah_Deep_Multi-Scale_Convolutional_CVPR_2017_paper.html"
+   ],
+   "code_url": "https://github.com/SeungjunNah/DeepDeblur_release",
+   "data_url": "https://seungjunnah.github.io/Datasets/gopro",
+   "people": [
+    "nah",
+    "kmlee"
+   ],
+   "demo": {
+    "from": "input",
+    "to": "deepdeblur",
+    "caption": "The real GoPro crop, restored by DeepDeblur's released weights. No kernel is estimated."
+   },
+   "bench": "DeepDeblur",
+   "code": "https://github.com/SeungjunNah/DeepDeblur_release"
+  },
+  {
+   "id": "deblurgan-2018",
+   "year": 2018,
+   "era": "learned",
+   "kind": "method",
+   "title": "DeblurGAN: Blind Motion Deblurring Using Conditional Adversarial Networks",
+   "short": "DeblurGAN",
+   "authors": "Orest Kupyn et al.",
+   "venue": "CVPR 2018",
+   "significance": "Trained a conditional GAN with a content loss for motion deblurring and added random-trajectory blur synthesis for data augmentation.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/1711.07064",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content_cvpr_2018/html/Kupyn_DeblurGAN_Blind_Motion_CVPR_2018_paper.html"
+   ],
+   "code_url": "https://github.com/KupynOrest/DeblurGAN",
+   "people": [],
+   "code": "https://github.com/KupynOrest/DeblurGAN"
+  },
+  {
+   "id": "srn-2018",
+   "year": 2018,
+   "era": "learned",
+   "kind": "method",
+   "title": "Scale-Recurrent Network for Deep Image Deblurring",
+   "short": "SRN",
+   "authors": "Xin Tao et al.",
+   "venue": "CVPR 2018",
+   "significance": "Shared weights across scales in a recurrent coarse-to-fine network, with fewer parameters than earlier multi-scale CNNs.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content_cvpr_2018/html/Tao_Scale-Recurrent_Network_for_CVPR_2018_paper.html",
+   "extra_sources": [
+    "https://arxiv.org/abs/1802.01770"
+   ],
+   "code_url": "https://github.com/jiangsutx/SRN-Deblur",
+   "people": [
+    "jia"
+   ],
+   "code": "https://github.com/jiangsutx/SRN-Deblur"
+  },
+  {
+   "id": "dmphn-2019",
+   "year": 2019,
+   "era": "learned",
+   "kind": "method",
+   "title": "Deep Stacked Hierarchical Multi-Patch Network for Image Deblurring",
+   "short": "DMPHN",
+   "authors": "Hongguang Zhang et al.",
+   "venue": "CVPR 2019",
+   "significance": "Replaced multi-scale processing with a fine-to-coarse multi-patch hierarchy, reporting about 40 times faster runtime than multi-scale networks on GoPro.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/1904.03468",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content_CVPR_2019/html/Zhang_Deep_Stacked_Hierarchical_Multi-Patch_Network_for_Image_Deblurring_CVPR_2019_paper.html"
+   ],
+   "code_url": "https://github.com/HongguangZhang/DMPHN-cvpr19-master",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "dmphn",
+    "caption": "DMPHN on the same crop."
+   },
+   "bench": "DMPHN-1-2-4",
+   "code": "https://github.com/HongguangZhang/DMPHN-cvpr19-master"
+  },
+  {
+   "id": "deblurganv2-2019",
+   "year": 2019,
+   "era": "learned",
+   "kind": "method",
+   "title": "DeblurGAN-v2: Deblurring (Orders-of-Magnitude) Faster and Better",
+   "short": "DeblurGAN-v2",
+   "authors": "Orest Kupyn et al.",
+   "venue": "ICCV 2019",
+   "significance": "Used a feature pyramid generator with swappable backbones and a relativistic double-scale discriminator, trading quality against speed.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/1908.03826",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content_ICCV_2019/html/Kupyn_DeblurGAN-v2_Deblurring_Orders-of-Magnitude_Faster_and_Better_ICCV_2019_paper.html"
+   ],
+   "code_url": "https://github.com/VITA-Group/DeblurGANv2",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "deblurganv2",
+    "caption": "DeblurGAN-v2 (Inception backbone) on the same crop."
+   },
+   "bench": "DeblurGANv2-Inception",
+   "code": "https://github.com/VITA-Group/DeblurGANv2"
+  },
+  {
+   "id": "reds-2019",
+   "year": 2019,
+   "era": "learned",
+   "kind": "dataset",
+   "title": "NTIRE 2019 Challenge on Video Deblurring and Super-Resolution: Dataset and Study",
+   "short": "REDS",
+   "authors": "Seungjun Nah et al.",
+   "venue": "CVPR Workshops 2019 (NTIRE)",
+   "significance": "Released the REDS video dataset and reported the first NTIRE video deblurring challenge, comparing challenge entries with earlier methods.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content_CVPRW_2019/html/NTIRE/Nah_NTIRE_2019_Challenge_on_Video_Deblurring_and_Super-Resolution_Dataset_and_CVPRW_2019_paper.html",
+   "code_url": null,
+   "data_url": "https://seungjunnah.github.io/Datasets/reds.html",
+   "people": [
+    "nah",
+    "timofte",
+    "kmlee"
+   ],
+   "code": null
+  },
+  {
+   "id": "estrnn-2020",
+   "year": 2020,
+   "era": "learned",
+   "kind": "method",
+   "title": "Efficient Spatio-Temporal Recurrent Neural Network for Video Deblurring",
+   "short": "ESTRNN and BSD",
+   "authors": "Zhihang Zhong et al.",
+   "venue": "ECCV 2020",
+   "significance": "Built a low-cost recurrent video deblurring network and introduced BSD, real blurry and sharp video pairs captured with a co-axis beam splitter.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1007/978-3-030-58539-6_12",
+   "extra_sources": [
+    "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123510188.pdf",
+    "https://doi.org/10.1007/s11263-022-01705-6"
+   ],
+   "code_url": "https://github.com/zzh-tech/ESTRNN",
+   "data_url": "https://github.com/zzh-tech/ESTRNN",
+   "people": [],
+   "bench": "ESTRNN-GoPro",
+   "code": "https://github.com/zzh-tech/ESTRNN"
+  },
+  {
+   "id": "realblur-2020",
+   "year": 2020,
+   "era": "learned",
+   "kind": "dataset",
+   "title": "Real-World Blur Dataset for Learning and Benchmarking Deblurring Algorithms",
+   "short": "RealBlur",
+   "authors": "Jaesung Rim et al.",
+   "venue": "ECCV 2020",
+   "significance": "Captured geometrically aligned pairs of real blurred and sharp images with a dedicated acquisition system, showing that training on real pairs improves real-world deblurring.",
+   "breakthrough": false,
+   "source": "https://doi.org/10.1007/978-3-030-58595-2_12",
+   "code_url": "https://github.com/rimchang/RealBlur",
+   "data_url": "https://github.com/rimchang/RealBlur",
+   "people": [],
+   "code": "https://github.com/rimchang/RealBlur"
+  },
+  {
+   "id": "mimo-unet-2021",
+   "year": 2021,
+   "era": "modern",
+   "kind": "method",
+   "title": "Rethinking Coarse-To-Fine Approach in Single Image Deblurring",
+   "short": "MIMO-UNet",
+   "authors": "Sung-Jin Cho et al.",
+   "venue": "ICCV 2021",
+   "significance": "Packed coarse-to-fine deblurring into one U-Net with multi-scale inputs and outputs, reducing cost compared with stacked sub-networks.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2108.05054",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content/ICCV2021/html/Cho_Rethinking_Coarse-To-Fine_Approach_in_Single_Image_Deblurring_ICCV_2021_paper.html"
+   ],
+   "code_url": "https://github.com/chosj95/MIMO-UNet",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "mimo",
+    "caption": "MIMO-UNet+ on the same crop."
+   },
+   "bench": "MIMO-UNetPlus",
+   "code": "https://github.com/chosj95/MIMO-UNet"
+  },
+  {
+   "id": "mprnet-2021",
+   "year": 2021,
+   "era": "modern",
+   "kind": "method",
+   "title": "Multi-Stage Progressive Image Restoration",
+   "short": "MPRNet",
+   "authors": "Syed Waqas Zamir et al.",
+   "venue": "CVPR 2021",
+   "significance": "Split restoration into stages linked by supervised attention and cross-stage connections, one architecture for deblurring, deraining and denoising.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2102.02808",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content/CVPR2021/html/Zamir_Multi-Stage_Progressive_Image_Restoration_CVPR_2021_paper.html"
+   ],
+   "code_url": "https://github.com/swz30/MPRNet",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "mprnet",
+    "caption": "MPRNet on the same crop."
+   },
+   "bench": "MPRNet",
+   "code": "https://github.com/swz30/MPRNet"
+  },
+  {
+   "id": "whang-2022",
+   "year": 2022,
+   "era": "modern",
+   "kind": "method",
+   "title": "Deblurring via Stochastic Refinement",
+   "short": "Diffusion deblurring",
+   "authors": "Jay Whang et al.",
+   "venue": "CVPR 2022",
+   "significance": "Refined a deterministic prediction with a conditional diffusion model, sampling several plausible sharp images and improving perceptual quality.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2112.02475",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content/CVPR2022/html/Whang_Deblurring_via_Stochastic_Refinement_CVPR_2022_paper.html"
+   ],
+   "code_url": null,
+   "people": [],
+   "uncertain": "Earliest diffusion-based blind deblurring paper found; do not label it 'the first'. SNIPS (Kawar, Vaksman, Elad, NeurIPS 2021, arXiv 2105.14951) applied score-based stochastic sampling to non-blind deblurring earlier. No official code found.",
+   "code": null
+  },
+  {
+   "id": "nafnet-2022",
+   "year": 2022,
+   "era": "modern",
+   "kind": "method",
+   "title": "Simple Baselines for Image Restoration",
+   "short": "NAFNet",
+   "authors": "Liangyu Chen et al.",
+   "venue": "ECCV 2022",
+   "significance": "Showed a simple convolutional baseline without nonlinear activations reaches 33.69 dB on GoPro at 8.4% of the previous best model's compute.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2204.04676",
+   "extra_sources": [
+    "https://doi.org/10.1007/978-3-031-20071-7_2"
+   ],
+   "code_url": "https://github.com/megvii-research/NAFNet",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "nafnet",
+    "caption": "NAFNet-64 on the same crop."
+   },
+   "bench": "NAFNet",
+   "code": "https://github.com/megvii-research/NAFNet"
+  },
+  {
+   "id": "restormer-2022",
+   "year": 2022,
+   "era": "modern",
+   "kind": "method",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "short": "Restormer",
+   "authors": "Syed Waqas Zamir et al.",
+   "venue": "CVPR 2022",
+   "significance": "Redesigned multi-head attention and feed-forward blocks so a Transformer runs on high-resolution images, applied to motion and defocus deblurring.",
+   "breakthrough": true,
+   "source": "https://arxiv.org/abs/2111.09881",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content/CVPR2022/html/Zamir_Restormer_Efficient_Transformer_for_High-Resolution_Image_Restoration_CVPR_2022_paper.html"
+   ],
+   "code_url": "https://github.com/swz30/Restormer",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "restormer",
+    "caption": "Restormer on the same crop. One crop is one sample: here it trails MIMO-UNet+, while over all GoPro frames it is ahead."
+   },
+   "bench": "Restormer",
+   "code": "https://github.com/swz30/Restormer"
+  },
+  {
+   "id": "vrt-2022",
+   "year": 2022,
+   "era": "modern",
+   "kind": "method",
+   "title": "VRT: A Video Restoration Transformer",
+   "short": "VRT",
+   "authors": "Jingyun Liang et al.",
+   "venue": "IEEE TIP 2024 (arXiv 2022)",
+   "significance": "Restored video frames in parallel with temporal mutual self-attention and parallel warping, one model for video deblurring and other video tasks.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2201.12288",
+   "extra_sources": [
+    "https://doi.org/10.1109/TIP.2024.3372454"
+   ],
+   "code_url": "https://github.com/JingyunLiang/VRT",
+   "people": [
+    "timofte"
+   ],
+   "bench": "VRT",
+   "code": "https://github.com/JingyunLiang/VRT"
+  },
+  {
+   "id": "fftformer-2023",
+   "year": 2023,
+   "era": "modern",
+   "kind": "method",
+   "title": "Efficient Frequency Domain-Based Transformers for High-Quality Image Deblurring",
+   "short": "FFTformer",
+   "authors": "Lingshun Kong et al.",
+   "venue": "CVPR 2023",
+   "significance": "Computed attention as element-wise products in the frequency domain and added a gated frequency-domain feed-forward network for deblurring.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content/CVPR2023/html/Kong_Efficient_Frequency_Domain-Based_Transformers_for_High-Quality_Image_Deblurring_CVPR_2023_paper.html",
+   "extra_sources": [
+    "https://arxiv.org/abs/2211.12250"
+   ],
+   "code_url": "https://github.com/kkkls/FFTformer",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "fftformer",
+    "caption": "FFTformer on the same crop."
+   },
+   "bench": "FFTformer",
+   "code": "https://github.com/kkkls/FFTformer"
+  },
+  {
+   "id": "bsstnet-2024",
+   "year": 2024,
+   "era": "modern",
+   "kind": "method",
+   "title": "Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring",
+   "short": "BSSTNet",
+   "authors": "Huicong Zhang, Haozhe Xie and Hongxun Yao",
+   "venue": "CVPR 2024",
+   "significance": "Used blur maps to make spatio-temporal attention sparse, allowing a longer temporal window and blur-guided bidirectional propagation.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2406.07551",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_Blur-aware_Spatio-temporal_Sparse_Transformer_for_Video_Deblurring_CVPR_2024_paper.html",
+    "https://vilab.hit.edu.cn/projects/bsstnet"
+   ],
+   "code_url": "https://github.com/huicongzhang/BSSTNet",
+   "people": [],
+   "bench": "bsstnet",
+   "code": "https://github.com/huicongzhang/BSSTNet"
+  },
+  {
+   "id": "gsblur-2024",
+   "year": 2024,
+   "era": "modern",
+   "kind": "dataset",
+   "title": "GS-Blur: A 3D Scene-Based Dataset for Realistic Image Deblurring",
+   "short": "GS-Blur",
+   "authors": "Dongwoo Lee, Joonkyu Park and Kyoung Mu Lee",
+   "venue": "NeurIPS 2024 (Datasets and Benchmarks)",
+   "significance": "Rendered blurry images by moving a virtual camera along random trajectories through 3D Gaussian Splatting reconstructions of real scenes.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2410.23658",
+   "code_url": "https://github.com/dongwoohhh/GS-Blur",
+   "data_url": "https://github.com/dongwoohhh/GS-Blur",
+   "people": [
+    "kmlee"
+   ],
+   "code": "https://github.com/dongwoohhh/GS-Blur"
+  },
+  {
+   "id": "evssm-2025",
+   "year": 2025,
+   "era": "modern",
+   "kind": "method",
+   "short": "EVSSM",
+   "title": "Efficient Visual State Space Model for Image Deblurring",
+   "authors": "Lingshun Kong et al.",
+   "venue": "CVPR 2025",
+   "significance": "Brought state space models to deblurring with a geometric transform before each scan, global context at linear cost.",
+   "breakthrough": false,
+   "source": "https://openaccess.thecvf.com/content/CVPR2025/html/Kong_Efficient_Visual_State_Space_Model_for_Image_Deblurring_CVPR_2025_paper.html",
+   "code_url": "https://github.com/kkkls/EVSSM",
+   "people": [],
+   "demo": {
+    "from": "input",
+    "to": "evssm",
+    "caption": "EVSSM on the same crop."
+   },
+   "bench": "EVSSM",
+   "code": "https://github.com/kkkls/EVSSM"
+  },
+  {
+   "id": "miore-2025",
+   "year": 2025,
+   "era": "modern",
+   "kind": "dataset",
+   "title": "MIORe & VAR-MIORe: Benchmarks to Push the Boundaries of Restoration",
+   "short": "MIORe",
+   "authors": "George Ciubotariu et al.",
+   "venue": "ICCV 2025",
+   "significance": "Recorded 1000 FPS video and averaged frames adaptively by optical flow to make motion blur; VAR-MIORe spans controlled motion magnitudes.",
+   "breakthrough": false,
+   "source": "https://arxiv.org/abs/2509.06803",
+   "extra_sources": [
+    "https://openaccess.thecvf.com/content/ICCV2025/html/Ciubotariu_MIORe__VAR-MIORe_Benchmarks_to_Push_the_Boundaries_of_Restoration_ICCV_2025_paper.html"
+   ],
+   "code_url": null,
+   "data_url": "https://github.com/george200150/MIORe",
+   "people": [
+    "timofte"
+   ],
+   "code": null
+  }
+ ],
+ "people": [
+  {
+   "id": "wiener",
+   "name": "Norbert Wiener",
+   "years": "1894–1964",
+   "affiliation": "Massachusetts Institute of Technology",
+   "role": "Mathematician whose wartime theory of optimal filtering of signals in noise gave the Wiener filter used in non-blind deconvolution.",
+   "portrait": null
+  },
+  {
+   "id": "tikhonov",
+   "name": "Andrey Nikolayevich Tikhonov",
+   "years": "1906–1993",
+   "affiliation": "Moscow State University; corresponding member of the USSR Academy of Sciences (1943)",
+   "role": "Mathematician who founded the regularization theory of ill-posed problems, the basis of regularized deconvolution.",
+   "portrait": null
+  },
+  {
+   "id": "richardson",
+   "name": "William Hadley Richardson",
+   "years": null,
+   "affiliation": "Visibility Laboratory, University of California, San Diego (1972)",
+   "role": "Published the Bayesian iterative restoration method that forms one half of Richardson-Lucy deconvolution.",
+   "portrait": null
+  },
+  {
+   "id": "lucy",
+   "name": "Leon B. Lucy",
+   "years": "1938–2018",
+   "affiliation": "Department of Astronomy, Columbia University (1974); ESO Space Telescope-European Coordinating Facility (1991-1998)",
+   "role": "Astrophysicist who independently derived the Richardson-Lucy iteration, later used to restore aberrated Hubble images.",
+   "portrait": null
+  },
+  {
+   "id": "stockham",
+   "name": "Thomas G. Stockham Jr.",
+   "years": "1933–2004",
+   "affiliation": "Computer Science Department, University of Utah",
+   "role": "Signal-processing pioneer who named and demonstrated blind deconvolution, restoring old acoustic recordings and blurred images.",
+   "portrait": null
+  },
+  {
+   "id": "osher",
+   "name": "Stanley Osher",
+   "years": "b. 1942",
+   "affiliation": "University of California, Los Angeles",
+   "role": "Mathematician, co-author of the Rudin-Osher-Fatemi total-variation model.",
+   "portrait": null
+  },
+  {
+   "id": "chan",
+   "name": "Tony F. Chan",
+   "years": "b. 1952",
+   "affiliation": "Department of Mathematics, University of California, Los Angeles (1998)",
+   "role": "Applied mathematician who, with Chiu-Kwong Wong, extended total-variation regularization to blind deconvolution.",
+   "portrait": null
+  },
+  {
+   "id": "fergus",
+   "name": "Rob Fergus",
+   "years": null,
+   "affiliation": "MIT CSAIL (2006); Courant Institute, New York University (2011)",
+   "role": "First author of the 2006 single-photograph camera-shake removal and senior author of the 2011 normalized-sparsity blind deconvolution.",
+   "portrait": null
+  },
+  {
+   "id": "freeman",
+   "name": "William T. Freeman",
+   "years": null,
+   "affiliation": "MIT CSAIL",
+   "role": "Co-author of the 2006 camera-shake, 2007 coded-aperture and 2009 blind-deconvolution analysis papers.",
+   "portrait": null
+  },
+  {
+   "id": "raskar",
+   "name": "Ramesh Raskar",
+   "years": null,
+   "affiliation": "Mitsubishi Electric Research Labs (MERL), Cambridge, MA (2006)",
+   "role": "Lead author of fluttered-shutter coded exposure, which makes motion blur invertible by design.",
+   "portrait": null
+  },
+  {
+   "id": "levin",
+   "name": "Anat Levin",
+   "years": null,
+   "affiliation": "MIT CSAIL (2007); MIT CSAIL and Weizmann Institute of Science (2009)",
+   "role": "First author of the coded-aperture camera and of the analysis showing why naive MAP blind deconvolution fails.",
+   "portrait": null
+  },
+  {
+   "id": "jia",
+   "name": "Jiaya Jia",
+   "years": null,
+   "affiliation": "The Chinese University of Hong Kong",
+   "role": "Co-author of a series of single-image blind deblurring methods (2008-2013) and of the scale-recurrent network SRN (2018).",
+   "portrait": null
+  },
+  {
+   "id": "nah",
+   "name": "Seungjun Nah",
+   "years": null,
+   "affiliation": "Department of ECE, ASRI, Seoul National University (2017-2019)",
+   "role": "First author of DeepDeblur with the GoPro dataset and of the REDS video dataset.",
+   "portrait": null
+  },
+  {
+   "id": "kmlee",
+   "name": "Kyoung Mu Lee",
+   "years": null,
+   "affiliation": "Department of ECE, ASRI, Seoul National University",
+   "role": "Senior author of DeepDeblur (GoPro), REDS and GS-Blur.",
+   "portrait": null
+  },
+  {
+   "id": "timofte",
+   "name": "Radu Timofte",
+   "years": null,
+   "affiliation": "Computer Vision Lab, ETH Zurich (2019); University of Würzburg (2025)",
+   "role": "Co-author of the REDS challenge dataset, the VRT video restoration transformer and the MIORe benchmarks.",
+   "portrait": null
+  }
+ ]
+}

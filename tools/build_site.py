@@ -830,6 +830,7 @@ if COLLAGE.is_dir():
 import pages as SITEPAGES  # noqa: E402  (01.12: home page + Benchmarks, Visualizations, Download, made from the one page)
 for _name, _html in SITEPAGES.split(page, {k: FACTS.get(k) for k in ("dbisf_speed_med", "dbisf_speed_max", "dbisf_size_med")}).items():
     (out / _name).write_text(_html, encoding="utf-8")
+SITEPAGES.HISTORY.copy_assets(out)      # 03.12: the History page's pictures -> docs/history/
 (out / ".nojekyll").write_text("", encoding="utf-8")
 for name in ("logo.svg", "logo-dark.svg", "favicon.svg", "wordmark.svg", "wordmark-dark.svg"):
     if (ROOT / "site" / name).exists():

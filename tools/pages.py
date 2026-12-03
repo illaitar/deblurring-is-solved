@@ -15,12 +15,21 @@ simply load the page). Links to the old one-page sections (#dbis, #methods, ...)
 import json
 import re
 
+import history as HISTORY    # 03.12: the History page (tools/history.py, data in site/history/)
+
 # section -> the page that holds it
 PAGES = {
     "top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html",
     "analysis": "benchmarks.html", "metrics": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pareto": "benchmarks.html", "pairs": "visualizations.html",
     "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html",
-    "dbis": "download.html", "start": "download.html",
+    "dbis": "download.html", "start": "download.html", "history": "history.html",
+}
+# 03.12: pages with a head but no door on the home page (the History page): key, title, line, links
+HEADS = {
+    "history.html": ("hist", "History",
+                     "Eighty years of turning a blurry photograph back into a sharp one, from Wiener's filter to the networks of this benchmark.",
+                     [("Inverting a known blur", "#era-classical"), ("Blind deconvolution", "#era-blind"),
+                      ("Learning to deblur", "#era-learned"), ("Is it solved?", "#h-close")]),
 }
 
 # the door on the home page and the head of the page it opens: key, title, line, links
@@ -257,8 +266,8 @@ main#top > * { min-width: 0; }
 /* the top bar on phones: the page links take a row of their own under the wordmark */
 @media (max-width: 40rem) {
   .bar .wrap { flex-wrap: wrap; height: auto; row-gap: .1rem; padding-block: .6rem .5rem; }
-  .bar nav { order: 3; width: 100%; gap: 1.4rem; }
-  .bar nav a { font-size: .95rem; padding-block: .3rem; }
+  .bar nav { order: 3; width: 100%; gap: .05rem 1.15rem; flex-wrap: wrap; overflow: visible; }   /* 03.12: four pages; long languages wrap */
+  .bar nav a { font-size: .9rem; padding-block: .3rem; }
 }
 /* the bar stays on screen in every browser (sticky fails in some phone browsers): fixed, the page starts below it;
    --bar-h is its measured height (two rows on phones), set by the script right after the bar */
@@ -312,13 +321,14 @@ html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.25, .1, .25, 1); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 """
-SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "metrics", "pairs", "method", "frames", "dbis", "start"]
+SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "metrics", "pairs", "method", "frames", "dbis", "start", "history"]
 SEL = {"hero": ".hero", "why": ".why", "doors": "#doors"}
 PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
     "benchmarks.html": (["sets", "protocol", "metrics"], BENCH_CSS),
     "visualizations.html": (["frames", "dbis", "data"], "#dbis > :not(#anatomy) { display: none; }"),
     "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
+    "history.html": (["history"], HISTORY.CSS),     # 03.12: its section is added to this page only
 }
 BARH = """
 <script>(function () { var b = document.querySelector("header.bar"); if (!b) return;
@@ -339,7 +349,7 @@ def _need(cond, what):
 
 def _links(page, here):
     out = []
-    for label, h in DOOR[page][3]:
+    for label, h in (DOOR.get(page) or HEADS[page])[3]:
         if h.startswith("http"):
             out.append(f'<li><a href="{h}" target="_blank" rel="noopener">{label}&nbsp;&nearr;</a></li>')
         else:
@@ -359,14 +369,16 @@ def split(page, facts=None):
     """The built one-page site -> {file name: full HTML document} for the home page and the three pages."""
     s = page
     for k, pg in PAGES.items():
-        _need(f'id="{k}"' in s, f'section id="{k}" (for {pg})')
+        if k != "history":
+            _need(f'id="{k}"' in s, f'section id="{k}" (for {pg})')
     # 1. header: the wordmark goes home, the links are the three pages
     nav = re.search(r'(<header class="bar">.*?)<nav aria-label="Sections">.*?</nav>', s, re.S)
     _need(nav, "section nav in the bar")
     s = (s[:nav.start()] + nav.group(1) + '<nav aria-label="Pages">\n      <a href="benchmarks.html">Benchmarks</a>\n'
-         '      <a href="visualizations.html">Visualizations</a>\n      <a href="download.html">Download</a>\n    </nav>' + s[nav.end():])
-    _need('<a class="mark" href="#top">' in s, "wordmark link")
-    s = s.replace('<a class="mark" href="#top">', '<a class="mark" href="index.html">', 1)
+         '      <a href="visualizations.html">Visualizations</a>\n      <a href="download.html">Download</a>\n'
+         + ('      <a href="history.html">History</a>\n' if HISTORY.load() else "") + '    </nav>' + s[nav.end():])
+    _need('<a class="mark" href="#top" translate="no">' in s, "wordmark link")
+    s = s.replace('<a class="mark" href="#top" translate="no">', '<a class="mark" href="index.html" translate="no">', 1)
     # 2. in-page links -> the page that holds the section
     s = re.sub(r'href="#([a-z0-9-]+)"', lambda m: f'href="{PAGES[m.group(1)]}#{m.group(1)}"' if m.group(1) in PAGES else m.group(0), s)
     s = re.sub(r'href: "#([a-z0-9-]+)"', lambda m: f'href: "{PAGES[m.group(1)]}#{m.group(1)}"' if m.group(1) in PAGES else m.group(0), s)
@@ -405,11 +417,15 @@ def split(page, facts=None):
         counts[key] = mo.group(1)
     out = {}
     for name, (show, extra) in PLAN.items():
+        if name == "history.html" and not HISTORY.load():
+            continue
         p = s.replace("</head>", _css(show, extra) + "\n</head>", 1)
+        if name == "history.html":       # 03.12: the History section and its script, on this page only
+            p = p.replace("</main>", HISTORY.section() + "</main>", 1).replace("</body>", HISTORY.JS + "</body>", 1)
         if name == "index.html":
             p = p.replace("</head>", REDIRECT % json.dumps(PAGES) + "</head>", 1)
         else:
-            k, t, d, _ = DOOR[name]
+            k, t, d, _ = DOOR.get(name) or HEADS[name]
             if name == "benchmarks.html":
                 d = BENCH_LEDE.format(**counts)
             p = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{t} · {m.group(1)}</title>", p, count=1)

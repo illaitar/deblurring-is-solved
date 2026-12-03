@@ -13,6 +13,23 @@
     if (t !== "light" && t !== "dark") t = "light";   /* 02.12: light unless the button chose dark */
     document.documentElement.setAttribute("data-theme", t);
   })();
+  /* 03.12: the language. English pages sit at the root, the others in /<lang>/ (tools/i18n.py sets DBIS_LANG and
+     DBIS_ROOT there). An English page sends a visitor on to the language they chose with the switcher, or, before any
+     choice, to their browser's first language when the site has it; robots are never sent on, and a language page
+     never sends anyone away */
+  (function () {
+    var L = window.DBIS_LANGS_BUILT || ["en"], cur = window.DBIS_LANG || "en";   /* the languages built (tools/i18n.py) */
+    if (cur !== "en" || L.length < 2) return;
+    var want = null;
+    try { want = localStorage.getItem("dbis-lang"); } catch (e) { want = null; }
+    if (!want) {
+      if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent) || navigator.webdriver) return;
+      want = String((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase().split("-")[0];
+    }
+    var f = location.pathname.split("/").pop() || "index.html";
+    if (want !== "en" && L.indexOf(want) > 0 && /^(index|benchmarks|visualizations|download|history)\.html$/.test(f))
+      location.replace("/" + want + "/" + f + location.search + location.hash);
+  })();
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Motion deblurring methods with released weights, run with one protocol on GoPro, REDS, BSD and DVD and scored frame by frame.">
@@ -107,7 +124,24 @@ code { font-family: var(--mono); font-size: .86em; }
    keeps the text whole for screen readers, search and copy. */
 svg.dletter { display: inline-block; }    /* size, baseline and spacing come with the SVG (glyph advance, ascent, descent) */
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.theme { margin-left: auto; flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+/* 03.12: language switcher left of the theme button: the current code, a menu of the languages in their own names */
+.lang { margin-left: auto; position: relative; flex: none; }
+.lang-b { display: inline-flex; align-items: center; gap: .35rem; height: 2.25rem; padding: 0 .7rem 0 .6rem; border-radius: 999px;
+  border: 1px solid var(--ink-16); background: var(--paper); color: var(--ink); cursor: pointer; font: 500 .8rem/1 var(--mono);
+  letter-spacing: .02em; text-transform: uppercase; }
+.lang-b:hover, .lang-b[aria-expanded="true"] { border-color: var(--ink-56); }
+.lang-b svg { width: 1.05rem; height: 1.05rem; display: block; }
+.lang-m { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 30; margin: 0; padding: .35rem; list-style: none;
+  min-width: 11.5rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--ink-16);
+  box-shadow: 0 12px 32px rgba(var(--ink-rgb), .12), 0 2px 6px rgba(var(--ink-rgb), .06); }
+.lang-m a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .5rem .7rem; border-radius: 9px;
+  color: var(--ink); text-decoration: none; font: 400 .95rem/1.2 var(--sans); }
+.lang-m a span { font: 500 .72rem/1 var(--mono); color: var(--ink-40); text-transform: uppercase; }
+.lang-m a:hover, .lang-m a:focus-visible { background: var(--paper-2); outline: none; }
+.lang-m a[aria-current="true"] { font-weight: 600; }
+.lang-m a[aria-current="true"] span { color: var(--fast); }
+.lang[hidden] + .theme { margin-left: auto; }   /* one language built: the theme button keeps the right edge */
+.theme { margin-left: .5rem; flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
   border: 1px solid var(--ink-16); background: var(--paper); color: var(--ink); cursor: pointer; padding: 0; }
 .theme:hover { border-color: var(--ink-56); }
 .theme svg { width: 1.15rem; height: 1.15rem; display: block; }
@@ -729,7 +763,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="sr">d</span>{{logo_bar}}eblurring is solved</a>
+    <a class="mark" href="#top" translate="no"><span class="sr">d</span>{{logo_bar}}eblurring is solved</a>
     <nav aria-label="Sections">
       <a href="#data">Data</a>
       <a href="#methods">Methods</a>
@@ -738,6 +772,13 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
       <a href="#dbis" class="navtag" aria-label="dbis: our versions of the methods">{{tag_dbis}}</a>
       <a href="#start">Get started</a>
     </nav>
+    <div class="lang" id="lang">
+      <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-controls="lang-m" title="Language">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.6 10h14.8M10 2.4c2.2 2.1 3.2 4.7 3.2 7.6s-1 5.5-3.2 7.6c-2.2-2.1-3.2-4.7-3.2-7.6s1-5.5 3.2-7.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span id="lang-c" translate="no">en</span>
+      </button>
+      <ul class="lang-m" id="lang-m" hidden></ul>
+    </div>
     <button type="button" class="theme" id="theme" aria-label="Switch to the dark theme" title="Light or dark theme">
       <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -749,7 +790,7 @@ pre.code { margin: 0; padding: .8rem 1rem; background: var(--paper-2); border-ra
   <section class="wrap hero" aria-label="Benchmark">
     <div class="hero-main">
     <p class="eyebrow">Motion deblurring framework</p>
-    <h1 class="wordmark"><span class="sr">d</span>{{logo_hero}}<span class="smear">eblurring</span> is solved</h1>
+    <h1 class="wordmark" translate="no"><span class="sr">d</span>{{logo_hero}}<span class="smear">eblurring</span> is solved</h1>
     <p class="authors">{{authors_html}}{{stars_html}}</p>
     <p class="lede">Motion deblurring is spread over dozens of datasets, codebases and ways to score results. This framework puts it in one place, so the question above can be answered.</p>
     </div>
@@ -1851,12 +1892,12 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       meas.append(tile);
     });
     meas.append(h("p", { class: "dc-src" }, "Measured the same way on every set; the strip places " + LBL[ST.ds] + " (dark dot) among the other test sets."));
-    var side = h("div", { class: "dc-side" }), g = c.collage;
+    var side = h("div", { class: "dc-side" }), g = c.collage, gsrc = g ? (window.DBIS_ROOT || "") + g.src : "";   /* 03.12: language pages are one folder down */
     if (g) {
-      var img = h("img", { src: g.src, width: g.w, height: g.h, decoding: "async",
+      var img = h("img", { src: gsrc, width: g.w, height: g.h, decoding: "async",
         alt: "Eight blurry test frames of " + (c.name || LBL[ST.ds]) + ", from the strongest to the weakest blur" });
       side.append(h("figure", { class: "dc-shot" },
-        h("a", { href: g.src, target: "_blank", rel: "noopener", title: "Open the collage in full size" }, img),
+        h("a", { href: gsrc, target: "_blank", rel: "noopener", title: "Open the collage in full size" }, img),
         h("figcaption", {}, "Eight blurry test inputs, from the strongest blur (top left, " + fx(g.lo, 1) + " dB against the sharp frame) to the weakest (bottom right, " +
           fx(g.hi, 1) + " dB). The same rule for every set: evenly spaced quantiles of the input PSNR, one frame per " + g.unit + ".")));
     }
@@ -2135,6 +2176,43 @@ python -m dbis.run dbisf-NAFNet-64 blurry.png sharp.png</pre></div>
       };
       /* 02.12: light by default, the system theme is no longer followed */
     }
+  })();
+  /* 03.12: language menu. Each language is the same page in its folder (English at the root); the choice is kept, so
+     the English pages send this visitor on to it next time (head script) */
+  (function () {
+    var b = document.getElementById("lang-b"), m = document.getElementById("lang-m"), c = document.getElementById("lang-c");
+    if (!b || !m) return;
+    var NAMES = { en: "English", ru: "Русский", zh: "中文", es: "Español", pt: "Português", fr: "Français", de: "Deutsch", ja: "日本語", ko: "한국어" };
+    var cur = window.DBIS_LANG || "en", have = window.DBIS_LANGS_BUILT || ["en"];
+    if (have.length < 2) { document.getElementById("lang").hidden = true; return; }
+    c.textContent = cur;
+    var file = location.pathname.split("/").pop() || "index.html";
+    have.forEach(function (l) {
+      var a = document.createElement("a");
+      a.href = (l === "en" ? "/" : "/" + l + "/") + file + location.hash;
+      a.setAttribute("hreflang", l); a.setAttribute("lang", l); a.setAttribute("translate", "no");
+      if (l === cur) a.setAttribute("aria-current", "true");
+      a.append(NAMES[l] || l);
+      var code = document.createElement("span"); code.textContent = l; a.append(code);
+      a.addEventListener("click", function (e) {
+        try { localStorage.setItem("dbis-lang", l); } catch (x) { /* private mode: the link still works */ }
+        if (l === cur) { e.preventDefault(); close(); return; }
+        a.href = (l === "en" ? "/" : "/" + l + "/") + file + location.hash;   /* the section the reader is at now */
+      });
+      var li = document.createElement("li"); li.append(a); m.append(li);
+    });
+    function open() { m.hidden = false; b.setAttribute("aria-expanded", "true"); var a = m.querySelector('[aria-current="true"]') || m.querySelector("a"); if (a) a.focus(); }
+    function close() { m.hidden = true; b.setAttribute("aria-expanded", "false"); }
+    b.addEventListener("click", function () { if (m.hidden) open(); else close(); });
+    document.addEventListener("click", function (e) { if (!m.hidden && !e.target.closest("#lang")) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (m.hidden) return;
+      if (e.key === "Escape") { close(); b.focus(); }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        var as = Array.prototype.slice.call(m.querySelectorAll("a")), i = as.indexOf(document.activeElement);
+        as[(i + (e.key === "ArrowDown" ? 1 : as.length - 1)) % as.length].focus(); e.preventDefault();
+      }
+    });
   })();
 </script>
 <script>

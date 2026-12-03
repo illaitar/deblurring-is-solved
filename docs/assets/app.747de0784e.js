@@ -1,0 +1,188 @@
+
+  /* History page: reveal, the line, the year bar, the scrubbed pictures, sparks for breakthroughs, the closing chart */
+  (function () {
+    var H = document.getElementById("history");
+    if (!H) return;
+    H.classList.add("js");
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var rv = H.querySelectorAll(".rv");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+      rv.forEach(function (el) { io.observe(el); });
+    } else rv.forEach(function (el) { el.classList.add("in"); });
+
+    var tl = document.getElementById("tl"), fill = document.getElementById("tl-fill");
+    var ms = Array.prototype.slice.call(H.querySelectorAll(".h-ms"));
+    var eras = Array.prototype.slice.call(H.querySelectorAll(".h-era"));
+    var nowBar = document.getElementById("h-now");
+    var yEl = document.getElementById("h-now-y"), eEl = document.getElementById("h-now-e"), pEl = document.getElementById("h-now-p");
+    var scrubs = Array.prototype.slice.call(H.querySelectorAll(".hs:not(.hs-still)"));
+    var shown = null, yShown = +(yEl && yEl.textContent) || 0, yAnim = 0;
+
+    function yearTo(y) {
+      if (!yEl || y === yShown) return;
+      var a = yShown, b = y, t0 = performance.now();
+      yShown = y;
+      cancelAnimationFrame(yAnim);
+      if (reduce || Math.abs(b - a) > 60) { yEl.textContent = b; return; }
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3);
+        yEl.textContent = Math.round(a + (b - a) * e);
+        if (k < 1) yAnim = requestAnimationFrame(step);
+      })(t0);
+    }
+
+    /* sparks: one fixed canvas, particles kept in page coordinates so a scroll during a burst keeps them on the dot */
+    var cv = document.getElementById("h-fx"), cx = cv && cv.getContext && cv.getContext("2d"), parts = [], rings = [], fxOn = false;
+    var DPR = 1;
+    function size() { if (!cv) return; DPR = Math.min(2, window.devicePixelRatio || 1); cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; }
+    size();
+    window.addEventListener("resize", size);
+    function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#eb6834"; }
+    function burst(el) {
+      if (!cx) return;
+      var r = el.getBoundingClientRect(), x = r.left + r.width / 2 + scrollX, y = r.top + r.height / 2 + scrollY;
+      rings.push({ x: x, y: y, t: 0 });
+      if (!reduce) {
+        var cols = [css("--ours"), css("--ours"), css("--ink"), css("--ds-miore"), css("--ds-gopro"), css("--ds-reds_val")];
+        for (var i = 0; i < 46; i++) {
+          var a = Math.PI * 2 * i / 46 + Math.random() * .3, s = 1.6 + Math.random() * 3.4;
+          parts.push({ x: x, y: y, px: x, py: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - .8, life: 55 + Math.random() * 35, t: 0,
+            c: cols[i % cols.length], w: 1.1 + Math.random() * 1.4 });
+        }
+      }
+      if (!fxOn) { fxOn = true; requestAnimationFrame(draw); }
+    }
+    function draw() {
+      cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      cx.clearRect(0, 0, innerWidth, innerHeight);
+      var ox = scrollX, oy = scrollY;
+      rings = rings.filter(function (g) {
+        g.t += 1;
+        var k = g.t / 48;
+        if (k >= 1) return false;
+        cx.beginPath(); cx.arc(g.x - ox, g.y - oy, 8 + 46 * Math.pow(k, .6), 0, Math.PI * 2);
+        cx.strokeStyle = css("--ours"); cx.globalAlpha = (1 - k) * .55; cx.lineWidth = 2 * (1 - k) + .5; cx.stroke();
+        return true;
+      });
+      parts = parts.filter(function (p) {
+        p.t += 1;
+        if (p.t > p.life) return false;
+        p.px = p.x; p.py = p.y;
+        p.vx *= .965; p.vy = p.vy * .965 + .07;
+        p.x += p.vx; p.y += p.vy;
+        var k = 1 - p.t / p.life;
+        cx.globalAlpha = Math.max(0, k);
+        cx.strokeStyle = p.c; cx.lineWidth = p.w; cx.lineCap = "round";
+        cx.beginPath(); cx.moveTo(p.px - ox, p.py - oy); cx.lineTo(p.x - ox, p.y - oy); cx.stroke();
+        return true;
+      });
+      cx.globalAlpha = 1;
+      if (parts.length || rings.length) requestAnimationFrame(draw); else { fxOn = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+
+    var fired = new WeakSet(), ticking = false;
+    function frame() {
+      ticking = false;
+      var vh = innerHeight, mid = vh * 0.55;
+      if (tl && fill) {
+        var r = tl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
+        fill.style.transform = "scaleY(" + f.toFixed(4) + ")";
+        if (pEl) pEl.style.transform = "scaleX(" + f.toFixed(4) + ")";
+        if (nowBar) nowBar.classList.toggle("show", r.top < vh * 0.35 && r.bottom > vh * 0.45);
+      }
+      var cur = null;
+      for (var i = 0; i < ms.length; i++) {
+        var d = ms[i].querySelector(".h-dot").getBoundingClientRect();
+        var on = d.top < mid;
+        ms[i].classList.toggle("on", on);
+        if (on) cur = ms[i];
+        if (on && ms[i].classList.contains("bt") && !fired.has(ms[i]) && d.top > vh * 0.25) { fired.add(ms[i]); burst(ms[i].querySelector(".h-dot")); }
+      }
+      if (cur && cur !== shown) {
+        shown = cur;
+        yearTo(+cur.getAttribute("data-year"));
+        var era = null;
+        for (var j = 0; j < eras.length; j++) if (eras[j].compareDocumentPosition(cur) & Node.DOCUMENT_POSITION_FOLLOWING) era = eras[j];
+        if (era && eEl) { var h2 = era.querySelector("h2"); if (h2) eEl.textContent = h2.textContent; }
+      }
+      scrubs.forEach(function (s) {
+        var box = s.querySelector(".hs-box"), b = box.getBoundingClientRect();
+        if (b.bottom < -50 || b.top > vh + 50) return;
+        var c = b.top + b.height / 2, p = Math.max(0, Math.min(1, (vh * 0.86 - c) / (vh * 0.38)));
+        if (s.classList.contains("hs-hero")) p = Math.max(0, Math.min(1, (vh * 0.62 - c) / (vh * 0.5) + (scrollY > 4 ? 0.05 : 0)));
+        if (s._hold) p = 1;
+        box.style.setProperty("--p", p.toFixed(3));
+        var a = +s.getAttribute("data-from"), z = +s.getAttribute("data-to");
+        var v = s.querySelector(".hs-v"), n = s.querySelector(".hs-n");
+        if (v) v.textContent = (a + (z - a) * p).toFixed(1);
+        if (n) { var want = p > 0.5 ? s.querySelector(".hs-l2").textContent : s.querySelector(".hs-l1").textContent; if (n.textContent !== want) n.textContent = want; }
+      });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    scrubs.forEach(function (s) {
+      var box = s.querySelector(".hs-box");
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { s._hold = true; req(); } });
+      box.addEventListener("pointerleave", function () { s._hold = false; req(); });
+    });
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    frame();
+
+    /* the closing chart: the best GoPro PSNR among GoPro-trained checkpoints published up to each year, from DBIS.rows */
+    function chart() {
+      var svg = document.getElementById("h-chart");
+      if (!svg || !window.DBIS) return;
+      var pts = [];
+      DBIS.rows.forEach(function (r) {
+        var c = r.gopro_trained && r.s.gopro;
+        if (c && c.ok && c.psnr != null && r.year) pts.push({ y: r.year, v: c.psnr, n: r.name, task: r.task });
+      });
+      if (!pts.length) return;
+      var W = svg.clientWidth || 600, Hh = svg.clientHeight || 256, L = 40, R = 16, T = 14, B = 26;
+      var y0 = Math.min.apply(null, pts.map(function (p) { return p.y; })), y1 = Math.max.apply(null, pts.map(function (p) { return p.y; }));
+      var vs = pts.map(function (p) { return p.v; }).sort(function (a, b) { return a - b; });
+      var v0 = Math.floor(vs[Math.floor(vs.length * .04)]), v1 = Math.ceil(vs[vs.length - 1] + .2);
+      var X = function (y) { return L + (y - y0 + .5) / (y1 - y0 + 1) * (W - L - R); };
+      var Y = function (v) { return T + (1 - (Math.max(v, v0) - v0) / (v1 - v0)) * (Hh - T - B); };
+      var NS = "http://www.w3.org/2000/svg", el = function (t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+      svg.setAttribute("viewBox", "0 0 " + W + " " + Hh);
+      svg.replaceChildren();
+      for (var v = Math.ceil(v0); v <= v1; v += 2) { svg.append(el("line", { class: "grid", x1: L, x2: W - R, y1: Y(v), y2: Y(v) })); svg.append(el("text", { class: "ax", x: L - 8, y: Y(v) + 3.5, "text-anchor": "end" }, v)); }
+      for (var y = y0; y <= y1; y++) if ((y - y0) % (W < 520 ? 2 : 1) === 0) svg.append(el("text", { class: "ax", x: X(y), y: Hh - 6, "text-anchor": "middle" }, y));
+      pts.forEach(function (p, i) { svg.append(el("circle", { class: "pt" + (p.task === "video" ? " v" : ""), cx: (X(p.y) + ((i * 37) % 17 - 8) * (W - L - R) / (y1 - y0 + 1) / 40).toFixed(1), cy: Y(p.v).toFixed(1), r: 2.6 })); });
+      var best = [], top = -1, d = "";
+      for (var yy = y0; yy <= y1; yy++) {
+        var b = null;
+        pts.forEach(function (p) { if (p.y <= yy && (!b || p.v > b.v)) b = p; });
+        if (b && b.v > top) { top = b.v; best.push({ y: yy, v: b.v, n: b.n }); } else if (b) best.push({ y: yy, v: top, n: null });
+      }
+      best.forEach(function (p, i) { d += (i ? " L" : "M") + X(p.y).toFixed(1) + " " + Y(p.v).toFixed(1); });
+      var path = el("path", { class: "best", d: d });
+      svg.append(path);
+      best.forEach(function (p) { if (p.n) { svg.append(el("circle", { class: "bp", cx: X(p.y), cy: Y(p.v), r: 4 })); svg.append(el("text", { class: "bl", x: X(p.y) + 7, y: Y(p.v) - 7 }, p.n)); } });
+      if (!reduce && path.getTotalLength) {
+        var len = path.getTotalLength();
+        path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+        var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { path.style.transition = "stroke-dashoffset 2.2s cubic-bezier(.3,.6,.2,1)"; path.style.strokeDashoffset = 0; io2.disconnect(); } }, { threshold: .4 });
+        io2.observe(svg);
+      }
+      /* the question of the title, from the same rows: does the GoPro rank say anything about real blur (BSD)? */
+      var sv = document.getElementById("h-solved");
+      if (sv) {
+        var pr = [];
+        DBIS.rows.forEach(function (r) { var g = r.gopro_trained && r.s.gopro, b2 = r.gopro_trained && r.s.bsd2; if (g && b2 && g.ok && b2.ok && g.psnr != null && b2.psnr != null) pr.push([g.psnr, b2.psnr]); });
+        var rank = function (a) { var o = a.map(function (v, i) { return [v, i]; }).sort(function (p, q) { return p[0] - q[0]; }), r = []; o.forEach(function (p, i) { r[p[1]] = i; }); return r; };
+        var ra = rank(pr.map(function (p) { return p[0]; })), rb = rank(pr.map(function (p) { return p[1]; })), n = pr.length, s2 = 0;
+        for (var q = 0; q < n; q++) s2 += Math.pow(ra[q] - rb[q], 2);
+        var PL = window.__DBIS_PAYLOAD; if (!PL) { try { PL = JSON.parse(document.getElementById("payload").textContent); } catch (x) { PL = {}; } }
+        var rho = 1 - 6 * s2 / (n * (n * n - 1)), inp = (PL.input || {}).bsd2;
+        var below = inp == null ? null : pr.filter(function (p) { return p[1] < inp; }).length;
+        sv.textContent = sv.getAttribute("data-tpl").replace("{rho}", (rho < 0 ? "−" : "") + Math.abs(rho).toFixed(2)).replace("{n}", n).replace("{below}", below == null ? "?" : below);
+      }
+    }
+    chart();
+    if ("ResizeObserver" in window) { var lastW = 0; new ResizeObserver(function () { var w = document.getElementById("h-chart").clientWidth; if (Math.abs(w - lastW) > 8) { lastW = w; chart(); } }).observe(document.getElementById("h-chart")); }
+  })();

@@ -817,12 +817,12 @@
       meas.append(tile);
     });
     meas.append(h("p", { class: "dc-src" }, "Measured the same way on every set; the strip places " + LBL[ST.ds] + " (dark dot) among the other test sets."));
-    var side = h("div", { class: "dc-side" }), g = c.collage;
+    var side = h("div", { class: "dc-side" }), g = c.collage, gsrc = g ? (window.DBIS_ROOT || "") + g.src : "";   /* 03.12: language pages are one folder down */
     if (g) {
-      var img = h("img", { src: g.src, width: g.w, height: g.h, decoding: "async",
+      var img = h("img", { src: gsrc, width: g.w, height: g.h, decoding: "async",
         alt: "Eight blurry test frames of " + (c.name || LBL[ST.ds]) + ", from the strongest to the weakest blur" });
       side.append(h("figure", { class: "dc-shot" },
-        h("a", { href: g.src, target: "_blank", rel: "noopener", title: "Open the collage in full size" }, img),
+        h("a", { href: gsrc, target: "_blank", rel: "noopener", title: "Open the collage in full size" }, img),
         h("figcaption", {}, "Eight blurry test inputs, from the strongest blur (top left, " + fx(g.lo, 1) + " dB against the sharp frame) to the weakest (bottom right, " +
           fx(g.hi, 1) + " dB). The same rule for every set: evenly spaced quantiles of the input PSNR, one frame per " + g.unit + ".")));
     }

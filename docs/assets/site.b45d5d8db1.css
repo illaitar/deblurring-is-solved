@@ -41,8 +41,8 @@ main#top > * { min-width: 0; }
 /* the top bar on phones: the page links take a row of their own under the wordmark */
 @media (max-width: 40rem) {
   .bar .wrap { flex-wrap: wrap; height: auto; row-gap: .1rem; padding-block: .6rem .5rem; }
-  .bar nav { order: 3; width: 100%; gap: 1.4rem; }
-  .bar nav a { font-size: .95rem; padding-block: .3rem; }
+  .bar nav { order: 3; width: 100%; gap: .05rem 1.15rem; flex-wrap: wrap; overflow: visible; }   /* 03.12: four pages; long languages wrap */
+  .bar nav a { font-size: .9rem; padding-block: .3rem; }
 }
 /* the bar stays on screen in every browser (sticky fails in some phone browsers): fixed, the page starts below it;
    --bar-h is its measured height (two rows on phones), set by the script right after the bar */
@@ -108,3 +108,4 @@ main > #method { display: none; }
 main > #frames { display: none; }
 main > #dbis { display: none; }
 main > #start { display: none; }
+main > #history { display: none; }
