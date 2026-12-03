@@ -82,7 +82,7 @@ MSCRIPT = """
      dealt round-robin into three rows that drift in turn left and right; the front lights up in turn as above */
   (function () {
     var box = document.getElementById("mcloud"), rows = document.getElementById("mc-rows"), cap = document.getElementById("mc-cap");
-    if (!box || !rows || !window.DBIS) return;
+    if (!box || !rows || !window.DBIS || !box.getClientRects().length) return;   /* 03.12: phones on the home page only */
     var best = {};
     DBIS.rows.forEach(function (r) {
       var c = r.gopro_trained && r.s.gopro;
@@ -342,6 +342,35 @@ REDIRECT = """<script>
 """
 
 
+def _span(s, i):
+    """(start, end) of the element whose start tag begins at i, nested tags of the same name counted."""
+    tag = re.match(r"<([a-zA-Z0-9]+)", s[i:]).group(1)
+    depth, pos = 0, i
+    pat = re.compile(r"<(/?)" + tag + r"\b[^>]*>")
+    for m in pat.finditer(s, i):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return i, m.end()
+    raise SystemExit(f"pages.py: <{tag}> at {i} is never closed")
+
+
+def _prune(p, name, show):
+    """03.12 (speed): the download catalog (#dbis, ~350 KB of HTML) only on the pages that show it; Visualizations
+    keeps its Anatomy part. Hidden sections cost nothing to see but everything to download and parse."""
+    i = p.find('<section class="wrap sec" id="dbis"')
+    if i < 0 or ("dbis" in show and name == "download.html"):
+        return p
+    a, b = _span(p, i)
+    head_end = p.index(">", a) + 1
+    keep = ""
+    if "dbis" in show:                                       # Visualizations: the anatomy of the networks only
+        j = p.find('id="anatomy"', a, b)
+        if j >= 0:
+            k = p.rfind("<", a, j)
+            keep = p[slice(*_span(p, k))]
+    return p[:head_end] + keep + "</section>" + p[b:]
+
+
 def _need(cond, what):
     if not cond:
         raise SystemExit(f"pages.py: the built page has no {what}; site/template.html changed, update tools/pages.py")
@@ -419,7 +448,7 @@ def split(page, facts=None):
     for name, (show, extra) in PLAN.items():
         if name == "history.html" and not HISTORY.load():
             continue
-        p = s.replace("</head>", _css(show, extra) + "\n</head>", 1)
+        p = _prune(s.replace("</head>", _css(show, extra) + "\n</head>", 1), name, show)
         if name == "history.html":       # 03.12: the History section and its script, on this page only
             p = p.replace("</main>", HISTORY.section() + "</main>", 1).replace("</body>", HISTORY.JS + "</body>", 1)
         if name == "index.html":

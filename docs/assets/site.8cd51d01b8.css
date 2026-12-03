@@ -152,16 +152,12 @@ a.tile:hover { border-color: var(--ink-40); }
 .cloud { position: relative; min-width: 0; height: 24rem; }
 .cloud-in { position: absolute; inset: 0 0 2.6rem 0; }
 .cloud-in > span { position: absolute; white-space: nowrap; font: 500 var(--fs)/1.05 var(--display); letter-spacing: -.01em; color: var(--c);
-  opacity: .5; cursor: pointer;
-  transition: opacity .8s cubic-bezier(.45, 0, .55, 1), scale .8s cubic-bezier(.45, 0, .55, 1), text-shadow .8s cubic-bezier(.45, 0, .55, 1); }
+  opacity: .5; cursor: pointer; will-change: opacity, scale;   /* 03.12 (speed): own layers, so the fades run on the compositor */
+  transition: opacity .8s cubic-bezier(.45, 0, .55, 1), scale .8s cubic-bezier(.45, 0, .55, 1); }   /* the glow switches without a transition */
 /* every name drifts on its own small path: three slow back-and-forth motions (left-right, up-down, nearer-farther) with
    periods of their own, so the path is a smooth curve that never repeats exactly; the layout keeps room for the whole path */
-.cloud-in > span > span { display: inline-block; will-change: transform;
-  animation: cl-x var(--tx) ease-in-out var(--dx) infinite alternate, cl-y var(--ty) ease-in-out var(--dy) infinite alternate,
-    cl-z var(--tz) ease-in-out var(--dz) infinite alternate; }
-@keyframes cl-x { from { translate: calc(-1 * var(--ax)) 0; } to { translate: var(--ax) 0; } }
-@keyframes cl-y { from { transform: translateY(calc(-1 * var(--ay))); } to { transform: translateY(var(--ay)); } }
-@keyframes cl-z { from { scale: calc(1 - var(--az)); } to { scale: calc(1 + var(--az)); } }
+.cloud-in > span > span { display: inline-block; will-change: transform; }   /* 03.12 (speed): the drift is started by the script
+   (Web Animations with plain numbers run on the compositor; keyframes with var() were recomputed every frame) */
 .cloud.off .cloud-in > span > span { animation-play-state: paused; }
 .cloud-in > span.front { font-weight: 600; opacity: .78; }
 /* the highlight: the lit name loses its contrast slowly, then the next one gains it */

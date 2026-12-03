@@ -64,7 +64,22 @@
   var pwA = document.getElementById("pw-a"), pwB = document.getElementById("pw-b"), pwM = document.getElementById("pw-m"),
     pwX = document.getElementById("pw-x");
   var IMGIDX = null;
-  getJSON("img/index.json").then(function (j) { IMGIDX = j; renderViewer(); drawPairs(); }).catch(function () { IMGIDX = {}; renderViewer(); });
+  /* 03.12 (speed): only a page that shows one of these sections loads frame data, and the viewer's pictures (MBs) only
+     once the viewer is near the screen; on the other pages nothing of this file fetches or draws */
+  function onPage(id) { var e = document.getElementById(id); return !!(e && e.getClientRects().length); }
+  function startFrames() {
+    getJSON("img/index.json").then(function (j) { IMGIDX = j; renderViewer(); drawPairs(); }).catch(function () { IMGIDX = {}; renderViewer(); });
+  }
+  (function () {
+    var fr = document.getElementById("frames");
+    if (!onPage("frames") && !onPage("pairs")) return;
+    if (onPage("frames") && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); startFrames(); }
+      }, { rootMargin: "700px 0px" });
+      io.observe(fr);
+    } else startFrames();
+  })();
 
   function setOptions(sel, items, value) {
     sel.replaceChildren.apply(sel, items.map(function (it) { return h("option", { value: it[0] }, it[1]); }));
@@ -102,7 +117,7 @@
   document.getElementById("pw-swap").addEventListener("click", function () { var t = PW.a; PW.a = PW.b; PW.b = t; pwA.value = PW.a; pwB.value = PW.b; drawPairs(); });
 
   var drawSeq = 0;
-  function drawPairs() {
+  function drawPairs() { if (!onPage("pairs")) return;   /* 03.12: a hidden section draws nothing */
     var ds = B.ds(), my = ++drawSeq;
     document.getElementById("pw-title").textContent = "Two methods, frame by frame on " + LBL[ds];
     getJSON("data/frames_" + ds + ".json").then(function (F) {
@@ -306,7 +321,7 @@
   fvR.addEventListener("change", function () { FV.right = fvR.value; drawStage(); });
 
   function framesOf(ds) { return IMGIDX && IMGIDX[ds] ? IMGIDX[ds].frames : []; }
-  function renderViewer() {
+  function renderViewer() { if (!onPage("frames")) return;   /* 03.12: a hidden section draws nothing */
     var ds = B.ds();
     document.getElementById("fv-title").textContent = "Side by side on " + LBL[ds];
     var fr = framesOf(ds), subs = ["all"];
@@ -558,7 +573,7 @@
   function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : NaN; }
 
   var oneSeq = 0;
-  function drawOne() {
+  function drawOne() { if (!onPage("method")) return;   /* 03.12: a hidden section draws nothing */
     var ds = B.ds(), my = ++oneSeq;
     document.getElementById("om-title").textContent = "One method across the frames of " + LBL[ds];
     getJSON("data/frames_" + ds + ".json").then(function (F) {

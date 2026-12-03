@@ -161,9 +161,9 @@ CSS = r"""
 .h-kick { font: 500 var(--t-xs)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-56); margin-bottom: .8rem; }
 .h-lead { font: 400 clamp(1.15rem, 1rem + .6vw, 1.45rem)/1.5 var(--sans); color: var(--ink); max-width: 34rem; text-wrap: pretty; }
 .h-hint { margin-top: 1.4rem; font: 500 var(--t-s)/1.3 var(--sans); color: var(--ink-56); display: flex; align-items: center; gap: .5rem; }
-.h-hint::before { content: ""; width: 1px; height: 2.2rem; background: linear-gradient(var(--ink-56), transparent); animation: h-drip 2.4s var(--ease) infinite; }
-@keyframes h-drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; }
-  51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.h-hint::before { content: ""; width: 1px; height: 2.2rem; background: linear-gradient(var(--ink-56), transparent); transform-origin: top;
+  animation: h-drip 2.4s var(--ease) 4; }   /* 03.12 (speed): transform and opacity only (runs off the main thread), four times */
+@keyframes h-drip { 0% { transform: scaleY(0); opacity: 1; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 @media (max-width: 60rem) { .h-intro { grid-template-columns: minmax(0, 1fr); padding-bottom: 2rem; } }
 
 /* the scrubbed picture: the input below, the output above it, cross-faded with its blur fading out (--p 0..1) */

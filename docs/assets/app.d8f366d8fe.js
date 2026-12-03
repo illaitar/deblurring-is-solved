@@ -147,7 +147,7 @@
      (complete scores only), on one PSNR scale; groups as the cards below */
   (function () {
     var box = document.getElementById("dsum");
-    if (!box) return;
+    if (!box || !box.getClientRects().length) return;   /* 03.12: only where the Datasets section shows */
     var GROUPS = [["Averaged from high-speed video", ["gopro", "reds_val", "dvd", "miore"]],
                   ["Captured with a beam splitter", ["bsd2", "realblur_j", "realblur_r"]], ["Rendered from 3D scenes", ["gsblur"]]];
     var stat = {};
@@ -483,7 +483,7 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   });
-  function renderTable() {
+  function renderTable() { if (!document.getElementById("sets").getClientRects().length) return;   /* 03.12: not on this page */
     markHead();
     document.getElementById("lb-title").textContent = "Leaderboard on " + LBL[ST.ds];
     var rs = visible();
@@ -619,7 +619,7 @@
   }
   seg("pf-x", function (v) { ST.px = v; drawPareto(); });
   seg("pf-m", function (v) { ST.pm = v; drawPareto(); });
-  function drawPareto() {
+  function drawPareto() { if (!document.getElementById("sets").getClientRects().length) return;   /* 03.12: not on this page */
     var box = document.getElementById("pf"), W = Math.max(300, box.clientWidth), H = W < 520 ? 360 : 480;
     var m = { l: 50, r: 18, t: 30, b: 36 }, mt = ST.pm, up = METRIC[mt].up;
     document.getElementById("pf-title").textContent = "Pareto front on " + LBL[ST.ds];
@@ -785,7 +785,7 @@
     vals.forEach(function (x) { if (x[0] === ST.ds) svg.append(s("circle", { cx: X(x[1]), cy: 7, r: 4, class: "strip-me" })); });
     return svg;
   }
-  function renderCard() {
+  function renderCard() { if (!document.getElementById("sets").getClientRects().length) return;   /* 03.12: not on this page */
     var box = document.getElementById("dcard"), c = DSC[ST.ds] || {}, kids = [];
     var main = h("div", { class: "dc-main" });
     main.append(h("p", { class: "dc-head" }, h("b", {}, c.name || LBL[ST.ds]), [c.authors_short, c.venue && c.year ? c.venue + " " + c.year : c.year].filter(Boolean).join(" · ")));
@@ -907,7 +907,7 @@
     }
     var DD = D.dsDist || { chars: [], sets: {} }, CH = DD.chars, SS = SETS.filter(function (d) { return DD.sets[d]; });
     var radar = document.getElementById("ds-radar"), vio = document.getElementById("ds-violin");
-    if (!CH.length || !SS.length) return;
+    if (!CH.length || !SS.length || !radar || !radar.getClientRects().length) return;   /* 03.12: hidden here */
     /* profiles: per characteristic the median of each set, scaled from the lowest set (centre) to the highest (edge);
        blur and detail are turned round so that further out always means harder */
     if (radar) {

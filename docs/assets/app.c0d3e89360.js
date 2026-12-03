@@ -3,7 +3,7 @@
      dealt round-robin into three rows that drift in turn left and right; the front lights up in turn as above */
   (function () {
     var box = document.getElementById("mcloud"), rows = document.getElementById("mc-rows"), cap = document.getElementById("mc-cap");
-    if (!box || !rows || !window.DBIS) return;
+    if (!box || !rows || !window.DBIS || !box.getClientRects().length) return;   /* 03.12: phones on the home page only */
     var best = {};
     DBIS.rows.forEach(function (r) {
       var c = r.gopro_trained && r.s.gopro;

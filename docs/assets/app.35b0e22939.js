@@ -3,7 +3,7 @@
      the methods on the GoPro Pareto front (latency against PSNR) light up in turn and a click opens the method's row */
   (function () {
     var box = document.getElementById("cloud"), inn = document.getElementById("cloud-in"), cap = document.getElementById("cloud-cap");
-    if (!box || !inn || !window.DBIS) return;
+    if (!box || !inn || !window.DBIS || !box.getClientRects().length) return;   /* 03.12: the home page only */
     var best = {};
     DBIS.rows.forEach(function (r) {
       var c = r.gopro_trained && r.s.gopro;
@@ -19,7 +19,7 @@
     front.forEach(function (i) { inFront[i.name] = 1; });
     var rnd = function (i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
     var ms = function (v) { return v == null ? "?" : v < 100 ? v.toFixed(1) + " ms" : v < 1000 ? Math.round(v) + " ms" : (v / 1000).toFixed(1) + " s"; };
-    var spans = [], lastW = 0, lastH = 0;
+    var spans = [], lastW = 0, lastH = 0, anims = [];
     /* the cloud fills its box at any aspect ratio: every name is measured once at its base size; the type scale is the
        largest at which every name of the front and nearly all others fit without touching (centres on a 4 px grid,
        nearest the middle first in rectangular rings, so the corners fill too; an occupancy grid keeps the gaps); then the
@@ -31,6 +31,8 @@
       box.classList.remove("hl");
       inn.replaceChildren();
       spans = [];
+      anims.forEach(function (a) { a.cancel(); });
+      anims = [];
       var n = items.length, rank = {};
       items.forEach(function (it, i) { rank[it.name] = i; });
       /* the front goes in first, so it takes the middle and never falls out */
@@ -49,10 +51,12 @@
         /* its own small trajectory: left-right, up-down and nearer-farther, each a slow back-and-forth with a period of its own */
         var ax = (4 + 2.5 * rnd(i + 3)) * amp, ay = (2.5 + 1.5 * rnd(i + 5)) * amp, az = reduce ? 0 : .04 + .03 * rnd(i + 11);
         var tx = 3.4 + 2 * rnd(i + 13), ty = 2.8 + 2 * rnd(i + 17), tz = 4.2 + 3 * rnd(i + 19);
-        [["--ax", ax.toFixed(1) + "px"], ["--ay", ay.toFixed(1) + "px"], ["--az", az.toFixed(3)],
-         ["--tx", tx.toFixed(2) + "s"], ["--ty", ty.toFixed(2) + "s"], ["--tz", tz.toFixed(2) + "s"],
-         ["--dx", (-tx * rnd(i + 23)).toFixed(2) + "s"], ["--dy", (-ty * rnd(i + 29)).toFixed(2) + "s"], ["--dz", (-tz * rnd(i + 31)).toFixed(2) + "s"]]
-          .forEach(function (p) { inner.style.setProperty(p[0], p[1]); });
+        if (inner.animate) {
+          var opt = function (d, at) { return { duration: d * 1000, delay: -d * at * 1000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }; };
+          anims.push(inner.animate([{ translate: (-ax).toFixed(1) + "px 0" }, { translate: ax.toFixed(1) + "px 0" }], opt(tx, rnd(i + 23))));
+          anims.push(inner.animate([{ transform: "translateY(" + (-ay).toFixed(1) + "px)" }, { transform: "translateY(" + ay.toFixed(1) + "px)" }], opt(ty, rnd(i + 29))));
+          if (az) anims.push(inner.animate([{ scale: (1 - az).toFixed(3) }, { scale: (1 + az).toFixed(3) }], opt(tz, rnd(i + 31))));
+        }
         if (inFront[it.name]) el.className = "front";
         el.style.visibility = "hidden";
         inn.append(el);
@@ -153,7 +157,11 @@
       if (!hover && shown.length && !document.hidden) { light(shown[idx % shown.length]); idx++; }
     }
     /* the drift is a CSS animation (smooth on the compositor); it pauses while the cloud is off screen */
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { box.classList.toggle("off", !es[0].isIntersecting); }).observe(box);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      var off = !es[0].isIntersecting;
+      box.classList.toggle("off", off);
+      anims.forEach(function (a) { if (off) a.pause(); else a.play(); });
+    }).observe(box);
     layout();
     tick();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); idx = Math.max(0, idx - 1); tick(); });
