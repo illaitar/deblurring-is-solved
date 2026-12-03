@@ -86,7 +86,8 @@
     var fired = new WeakSet(), ticking = false;
     function frame() {
       ticking = false;
-      var vh = innerHeight, mid = vh * 0.55;
+      /* the dots light up where the dark segment ends (its bottom: the 55 % line, the line's top before it, its end after) */
+      var vh = innerHeight, mid = fill ? fill.getBoundingClientRect().bottom : vh * 0.55;
       if (tl && fill) {
         var r = tl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
         if (pEl) pEl.style.transform = "scaleX(" + f.toFixed(4) + ")";
