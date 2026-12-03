@@ -29,7 +29,7 @@
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
 <p align="center"><a href="https://github.com/illaitar/deblurring-is-solved/stargazers"><img src="https://img.shields.io/github/stars/illaitar/deblurring-is-solved?style=flat&amp;label=stars" alt="GitHub stars"></a></p>
 
-<p align="center"><b>20,768 of 20,840 measurements done (100 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 295 variants, 8 test sets, 10 metrics, as of 2026-12-02</p>
+<p align="center"><b>20,768 of 20,840 measurements done (100 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 295 variants, 8 test sets, 10 metrics, as of 2026-12-03</p>
 <!-- progress:end -->
 
 <p align="center">
@@ -103,7 +103,7 @@ The interactive leaderboard, with all 8 test sets, filters, 10 metrics and the P
 
 <!-- generated:start (tools/build_site.py writes this block; edit the script, not the text) -->
 > [!NOTE]
-> Numbers as of 2026-12-02: 292 of 295 variants scored on all their sets (eight for image methods, four for video methods), 3 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://deblurring.io/).
+> Numbers as of 2026-12-03: 292 of 295 variants scored on all their sets (eight for image methods, four for video methods), 3 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://deblurring.io/).
 
 ### GoPro
 

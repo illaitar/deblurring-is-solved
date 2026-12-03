@@ -1,7 +1,7 @@
 
 (function () {
   "use strict";
-  var D = (window.__DBIS_PAYLOAD || JSON.parse(document.getElementById("payload").textContent));
+  var D = window.__DBIS_PAYLOAD || JSON.parse(document.getElementById("payload").textContent);  /* 03.12: assets/payload.*.js */
   var SETS = D.sets, LBL = D.setLabel, IN = D.input, ROWS = D.rows;
   var NS = "http://www.w3.org/2000/svg";
   var METRIC = {
