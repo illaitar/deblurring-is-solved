@@ -108,25 +108,51 @@
         for (var j = 0; j < eras.length; j++) if (eras[j].compareDocumentPosition(cur) & Node.DOCUMENT_POSITION_FOLLOWING) era = eras[j];
         if (era && eEl) { var h2 = era.querySelector("h2"); if (h2) eEl.textContent = h2.textContent; }
       }
-      scrubs.forEach(function (s) {
-        var box = s.querySelector(".hs-box"), b = box.getBoundingClientRect();
-        if (b.bottom < -50 || b.top > vh + 50) return;
-        var c = b.top + b.height / 2, p = Math.max(0, Math.min(1, (vh * 0.86 - c) / (vh * 0.38)));
-        if (s.classList.contains("hs-hero")) p = Math.max(0, Math.min(1, (vh * 0.62 - c) / (vh * 0.5) + (scrollY > 4 ? 0.05 : 0)));
-        if (s._hold) p = 1;
-        box.style.setProperty("--p", p.toFixed(3));
-        var a = +s.getAttribute("data-from"), z = +s.getAttribute("data-to");
-        var v = s.querySelector(".hs-v"), n = s.querySelector(".hs-n");
-        if (v) v.textContent = (a + (z - a) * p).toFixed(1);
-        if (n) { var want = p > 0.5 ? s.querySelector(".hs-l2").textContent : s.querySelector(".hs-l1").textContent; if (n.textContent !== want) n.textContent = want; }
-      });
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    /* 03.12 (user: not tied to the scroll): a picture well in view plays by itself, a short look at the blurry input,
+       then the wipe to the method's output with its PSNR counting up; out of view it resets, so coming back plays it
+       again, and a click (or the round button) replays it. Reduced motion: a short cross-fade instead of the wipe */
+    function setP(s, p) {
+      s._box.style.setProperty("--p", p.toFixed(4));
+      if (s._v) s._v.textContent = (s._a + (s._z - s._a) * p).toFixed(1);
+      if (s._n) { var want = p > 0.5 ? s._l2 : s._l1; if (want && s._n.textContent !== want) s._n.textContent = want; }
+    }
+    function stop(s) { cancelAnimationFrame(s._raf); clearTimeout(s._t); }
+    function play(s, delay) {
+      stop(s);
+      setP(s, 0);
+      s.classList.remove("done");
+      var dur = reduce ? 650 : 1900;
+      s._t = setTimeout(function () {
+        var t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, Math.max(0, (t - t0) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          setP(s, e);
+          if (k < 1) s._raf = requestAnimationFrame(step); else s.classList.add("done");
+        })(t0);
+      }, delay);
+    }
     scrubs.forEach(function (s) {
-      var box = s.querySelector(".hs-box");
-      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { s._hold = true; req(); } });
-      box.addEventListener("pointerleave", function () { s._hold = false; req(); });
+      s._box = s.querySelector(".hs-box");
+      s._a = +s.getAttribute("data-from"); s._z = +s.getAttribute("data-to");
+      s._v = s.querySelector(".hs-v"); s._n = s.querySelector(".hs-n");
+      s._l1 = (s.querySelector(".hs-l1") || {}).textContent; s._l2 = (s.querySelector(".hs-l2") || {}).textContent;
+      setP(s, 0);
+      s._box.addEventListener("click", function () { play(s, 120); });
+      var re = s.querySelector(".hs-re");
+      if (re) re.addEventListener("click", function (e) { e.stopPropagation(); play(s, 120); });
     });
+    if ("IntersectionObserver" in window) {
+      var io3 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var s = e.target.closest(".hs");
+          if (e.intersectionRatio >= 0.55 && !s._seen) { s._seen = true; play(s, s.classList.contains("hs-hero") ? 700 : 450); }
+          else if (e.intersectionRatio === 0 && s._seen) { s._seen = false; stop(s); setP(s, 0); s.classList.remove("done"); }
+        });
+      }, { threshold: [0, 0.55] });
+      scrubs.forEach(function (s) { io3.observe(s._box); });
+    } else scrubs.forEach(function (s) { setP(s, 1); s.classList.add("done"); });
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
     frame();

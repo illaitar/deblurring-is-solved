@@ -11,7 +11,8 @@
    "dataset": "Dataset",
    "event": "Event",
    "capture": "Capture"
-  }
+  },
+  "replay": "Play again"
  },
  "intro": {
   "kicker": "Eighty years in one scroll",
@@ -184,7 +185,7 @@
   "chart_caption": "Every GoPro-trained checkpoint of the benchmark by its year (blue: image methods, green: video methods) and the best one so far (line). PSNR on the GoPro test set, measured by this site with one protocol.",
   "solved": "The other test sets tell a different story. Across {n} GoPro-trained checkpoints, the ranking on GoPro and the ranking on BSD, real blur captured with a beam splitter, correlate at ρ = {rho}, and {below} of them return BSD frames worse than the blurry input.",
   "cta": "See every method on all eight test sets",
-  "sources": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits from Wikimedia Commons under the licences shown."
+  "sources": "Years, titles and venues from the papers linked on each card. Pictures: one crop of a GoPro test frame (CC BY 4.0) restored by each method's released weights through the dbis package, PSNR of the crop; the classical methods on the same crop blurred with a known synthetic camera path. Portraits: Wikimedia Commons under the licences shown, otherwise the homepage, paper or Scholar page linked under each photo."
  },
  "milestones": [
   {
@@ -644,7 +645,9 @@
    "breakthrough": false,
    "source": "https://openaccess.thecvf.com/content_cvpr_2016/html/Pan_Blind_Image_Deblurring_CVPR_2016_paper.html",
    "code_url": "https://jspan.github.io/projects/dark-channel-deblur/index.html",
-   "people": [],
+   "people": [
+    "pan"
+   ],
    "code": "https://jspan.github.io/projects/dark-channel-deblur/index.html"
   },
   {
@@ -700,7 +703,9 @@
    ],
    "code_url": "https://github.com/shuochsu/DeepVideoDeblurring",
    "data_url": "https://www.cs.ubc.ca/labs/imager/tr/2017/DeepVideoDeblurring/",
-   "people": [],
+   "people": [
+    "su"
+   ],
    "code": "https://github.com/shuochsu/DeepVideoDeblurring"
   },
   {
@@ -923,7 +928,9 @@
     "https://openaccess.thecvf.com/content/CVPR2021/html/Zamir_Multi-Stage_Progressive_Image_Restoration_CVPR_2021_paper.html"
    ],
    "code_url": "https://github.com/swz30/MPRNet",
-   "people": [],
+   "people": [
+    "zamir"
+   ],
    "demo": {
     "from": "input",
     "to": "mprnet",
@@ -993,7 +1000,9 @@
     "https://openaccess.thecvf.com/content/CVPR2022/html/Zamir_Restormer_Efficient_Transformer_for_High-Resolution_Image_Restoration_CVPR_2022_paper.html"
    ],
    "code_url": "https://github.com/swz30/Restormer",
-   "people": [],
+   "people": [
+    "zamir"
+   ],
    "demo": {
     "from": "input",
     "to": "restormer",
@@ -1040,7 +1049,9 @@
     "https://arxiv.org/abs/2211.12250"
    ],
    "code_url": "https://github.com/kkkls/FFTformer",
-   "people": [],
+   "people": [
+    "pan"
+   ],
    "demo": {
     "from": "input",
     "to": "fftformer",
@@ -1102,7 +1113,9 @@
    "breakthrough": false,
    "source": "https://openaccess.thecvf.com/content/CVPR2025/html/Kong_Efficient_Visual_State_Space_Model_for_Image_Deblurring_CVPR_2025_paper.html",
    "code_url": "https://github.com/kkkls/EVSSM",
-   "people": [],
+   "people": [
+    "pan"
+   ],
    "demo": {
     "from": "input",
     "to": "evssm",
@@ -1141,7 +1154,12 @@
    "years": "1894–1964",
    "affiliation": "Massachusetts Institute of Technology",
    "role": "Mathematician whose wartime theory of optimal filtering of signals in noise gave the Wiener filter used in non-blind deconvolution.",
-   "portrait": null
+   "portrait": {
+    "file": "p-wiener.webp",
+    "credit": "Konrad Jacobs, via Oberwolfach Photo Collection (opc.mfo.de, photo_id=4520), Wikimedia Commons",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Norbert_wiener.jpg"
+   }
   },
   {
    "id": "tikhonov",
@@ -1149,7 +1167,12 @@
    "years": "1906–1993",
    "affiliation": "Moscow State University; corresponding member of the USSR Academy of Sciences (1943)",
    "role": "Mathematician who founded the regularization theory of ill-posed problems, the basis of regularized deconvolution.",
-   "portrait": null
+   "portrait": {
+    "file": "p-tikhonov.webp",
+    "credit": "Konrad Jacobs, Erlangen; Mathematisches Forschungsinstitut Oberwolfach (MFO), opc.mfo.de photoID=4215, Wikimedia Commons",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Tychonoff.jpg"
+   }
   },
   {
    "id": "richardson",
@@ -1165,7 +1188,12 @@
    "years": "1938–2018",
    "affiliation": "Department of Astronomy, Columbia University (1974); ESO Space Telescope-European Coordinating Facility (1991-1998)",
    "role": "Astrophysicist who independently derived the Richardson-Lucy iteration, later used to restore aberrated Hubble images.",
-   "portrait": null
+   "portrait": {
+    "file": "p-lucy.webp",
+    "credit": "ESO, The Messenger 173 (Sep 2018), pp. 58-59, obituary 'Leon B. Lucy, 1938-2018' by D. Baade, J. Danziger, R. Hook, J. Walsh",
+    "license": "© doi.eso.org",
+    "source": "https://doi.eso.org/10.18727/0722-6691/5104"
+   }
   },
   {
    "id": "stockham",
@@ -1173,7 +1201,12 @@
    "years": "1933–2004",
    "affiliation": "Computer Science Department, University of Utah",
    "role": "Signal-processing pioneer who named and demonstrated blind deconvolution, restoring old acoustic recordings and blurred images.",
-   "portrait": null
+   "portrait": {
+    "file": "p-stockham.webp",
+    "credit": "Robertmahl (own work), Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_stockham.jpg"
+   }
   },
   {
    "id": "osher",
@@ -1181,7 +1214,12 @@
    "years": "b. 1942",
    "affiliation": "University of California, Los Angeles",
    "role": "Mathematician, co-author of the Rudin-Osher-Fatemi total-variation model.",
-   "portrait": null
+   "portrait": {
+    "file": "p-osher.webp",
+    "credit": "George M. Bergman, Wikimedia Commons (also opc.mfo.de photo_id=3157)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stanley_Osher,_1968_Sep_(re-scanned,_headshot).jpg"
+   }
   },
   {
    "id": "chan",
@@ -1189,7 +1227,12 @@
    "years": "b. 1952",
    "affiliation": "Department of Mathematics, University of California, Los Angeles (1998)",
    "role": "Applied mathematician who, with Chiu-Kwong Wong, extended total-variation regularization to blind deconvolution.",
-   "portrait": null
+   "portrait": {
+    "file": "p-chan.webp",
+    "credit": "Konrad Jacobs, via Oberwolfach Photo Collection (opc.mfo.de, photo_id=642), Wikimedia Commons",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Tony_Chan.jpg"
+   }
   },
   {
    "id": "fergus",
@@ -1197,7 +1240,12 @@
    "years": null,
    "affiliation": "MIT CSAIL (2006); Courant Institute, New York University (2011)",
    "role": "First author of the 2006 single-photograph camera-shake removal and senior author of the 2011 normalized-sparsity blind deconvolution.",
-   "portrait": null
+   "portrait": {
+    "file": "p-fergus.webp",
+    "credit": "Rob Fergus, cs.nyu.edu",
+    "license": "© cs.nyu.edu",
+    "source": "https://cs.nyu.edu/~fergus/pmwiki/pmwiki.php"
+   }
   },
   {
    "id": "freeman",
@@ -1205,7 +1253,12 @@
    "years": null,
    "affiliation": "MIT CSAIL",
    "role": "Co-author of the 2006 camera-shake, 2007 coded-aperture and 2009 blind-deconvolution analysis papers.",
-   "portrait": null
+   "portrait": {
+    "file": "p-freeman.webp",
+    "credit": "MIT EECS, eecs.mit.edu",
+    "license": "© eecs.mit.edu",
+    "source": "https://www.eecs.mit.edu/people/william-freeman/"
+   }
   },
   {
    "id": "raskar",
@@ -1213,7 +1266,12 @@
    "years": null,
    "affiliation": "Mitsubishi Electric Research Labs (MERL), Cambridge, MA (2006)",
    "role": "Lead author of fluttered-shutter coded exposure, which makes motion blur invertible by design.",
-   "portrait": null
+   "portrait": {
+    "file": "p-raskar.webp",
+    "credit": "Joi Ito from Cambridge, MA, USA (Flickr photo 11539797465), uploaded to Commons by Mrjohncummings",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramesh_Raskar_(11539797465).jpg"
+   }
   },
   {
    "id": "levin",
@@ -1221,7 +1279,12 @@
    "years": null,
    "affiliation": "MIT CSAIL (2007); MIT CSAIL and Weizmann Institute of Science (2009)",
    "role": "First author of the coded-aperture camera and of the analysis showing why naive MAP blind deconvolution fails.",
-   "portrait": null
+   "portrait": {
+    "file": "p-levin.webp",
+    "credit": "Blavatnik Awards for Young Scientists, blavatnikawards.org",
+    "license": "© blavatnikawards.org",
+    "source": "https://blavatnikawards.org/honorees/profile/anat-levin/"
+   }
   },
   {
    "id": "jia",
@@ -1229,7 +1292,12 @@
    "years": null,
    "affiliation": "The Chinese University of Hong Kong",
    "role": "Co-author of a series of single-image blind deblurring methods (2008-2013) and of the scale-recurrent network SRN (2018).",
-   "portrait": null
+   "portrait": {
+    "file": "p-jia.webp",
+    "credit": "Jiaya Jia, jiaya.me",
+    "license": "© jiaya.me",
+    "source": "https://jiaya.me/home"
+   }
   },
   {
    "id": "nah",
@@ -1237,7 +1305,12 @@
    "years": null,
    "affiliation": "Department of ECE, ASRI, Seoul National University (2017-2019)",
    "role": "First author of DeepDeblur with the GoPro dataset and of the REDS video dataset.",
-   "portrait": null
+   "portrait": {
+    "file": "p-nah.webp",
+    "credit": "Seungjun Nah, seungjunnah.github.io",
+    "license": "© seungjunnah.github.io",
+    "source": "https://seungjunnah.github.io/"
+   }
   },
   {
    "id": "kmlee",
@@ -1245,7 +1318,12 @@
    "years": null,
    "affiliation": "Department of ECE, ASRI, Seoul National University",
    "role": "Senior author of DeepDeblur (GoPro), REDS and GS-Blur.",
-   "portrait": null
+   "portrait": {
+    "file": "p-kmlee.webp",
+    "credit": "SNU Computer Vision Lab, cv.snu.ac.kr",
+    "license": "© cv.snu.ac.kr",
+    "source": "https://cv.snu.ac.kr/index.php/~kmlee/"
+   }
   },
   {
    "id": "timofte",
@@ -1253,6 +1331,39 @@
    "years": null,
    "affiliation": "Computer Vision Lab, ETH Zurich (2019); University of Würzburg (2025)",
    "role": "Co-author of the REDS challenge dataset, the VRT video restoration transformer and the MIORe benchmarks.",
+   "portrait": {
+    "file": "p-timofte.webp",
+    "credit": "University of Würzburg, Chair for Computer Vision (informatik.uni-wuerzburg.de)",
+    "license": "© informatik.uni-wuerzburg.de",
+    "source": "https://www.informatik.uni-wuerzburg.de/computervision/"
+   }
+  },
+  {
+   "id": "pan",
+   "name": "Jinshan Pan",
+   "role": "First author of the dark channel prior (2016) and senior author of FFTformer (2023) and EVSSM (2025).",
+   "portrait": {
+    "file": "p-pan.webp",
+    "credit": "Jinshan Pan, jspan.github.io",
+    "license": "© jspan.github.io",
+    "source": "https://jspan.github.io/"
+   }
+  },
+  {
+   "id": "zamir",
+   "name": "Syed Waqas Zamir",
+   "role": "First author of MPRNet (2021) and Restormer (2022).",
+   "portrait": {
+    "file": "p-zamir.webp",
+    "credit": "Syed Waqas Zamir, waqaszamir.com",
+    "license": "© waqaszamir.com",
+    "source": "https://www.waqaszamir.com/"
+   }
+  },
+  {
+   "id": "su",
+   "name": "Shuochen Su",
+   "role": "First author of the DVD video deblurring network and dataset (2017).",
    "portrait": null
   }
  ]

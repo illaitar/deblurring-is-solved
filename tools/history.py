@@ -77,7 +77,11 @@ def _demo(d, D):
             f'<div class="hs-box">'
             f'<img class="hs-a" src="history/{E(a["file"])}" alt="{E(a["alt"])}" width="640" height="400" loading="lazy" decoding="async">'
             f'<img class="hs-b" src="history/{E(b["file"])}" alt="{E(b["alt"])}" width="640" height="400" loading="lazy" decoding="async">'
-            f'<span class="hs-edge" aria-hidden="true"></span>{kern}<span class="hs-l"><b class="hs-n">{E(a["label"])}</b> <span class="hs-v">{a["psnr"]:.1f}</span> dB</span>'
+            f'<span class="hs-edge" aria-hidden="true"></span>{kern}'
+            f'<button type="button" class="hs-re" aria-label="{E(D["ui"].get("replay", "Play again"))}" title="{E(D["ui"].get("replay", "Play again"))}">'
+            f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 7.2A6.2 6.2 0 1 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<path d="M16.2 3.6v3.9h-3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+            f'<span class="hs-l"><b class="hs-n">{E(a["label"])}</b> <span class="hs-v">{a["psnr"]:.1f}</span> dB</span>'
             f'<span class="hs-l2" hidden>{E(b["label"])}</span><span class="hs-l1" hidden>{E(a["label"])}</span>'
             f'</div><figcaption>{E(d["caption"])}</figcaption></figure>')
 
@@ -174,6 +178,13 @@ CSS = r"""
 .hs-edge { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 124% - 12%); width: 2px; margin-left: -1px; pointer-events: none;
   background: linear-gradient(transparent, var(--ours) 18%, var(--ours) 82%, transparent); opacity: calc(1 - abs(var(--p) * 2 - 1)); }
 @supports not (opacity: abs(1)) { .hs-edge { opacity: .8; } }
+.hs-box { cursor: pointer; }
+.hs-re { position: absolute; left: .55rem; top: .55rem; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(13, 14, 17, .62); color: #fff; backdrop-filter: blur(6px); cursor: pointer;
+  opacity: 0; transform: scale(.85); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.hs-re svg { width: 1.05rem; height: 1.05rem; display: block; }
+.hs.done .hs-re, .hs-re:focus-visible { opacity: 1; transform: none; }
+.hs-re:hover { background: rgba(13, 14, 17, .8); }
 .hs-l { position: absolute; left: .6rem; bottom: .6rem; padding: .28rem .6rem; border-radius: 999px; background: rgba(13, 14, 17, .72);
   color: #fff; font: 500 .78rem/1.2 var(--mono); letter-spacing: .01em; backdrop-filter: blur(6px); }
 .hs-l b { font-weight: 600; font-family: var(--sans); }
@@ -288,6 +299,8 @@ html:has(#h-now) { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 3.9rem); }
   .h-now-p { max-width: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hs-box > img.hs-b { -webkit-mask-image: none; mask-image: none; opacity: var(--p); }
+  .hs-edge { display: none; }
   .hist.js .rv:not(.in) { transform: none; }
   .hist.js .rv { transition: opacity .6s linear, filter .7s linear; }
   .h-hint::before { animation: none; }
@@ -406,25 +419,51 @@ JS = r"""
         for (var j = 0; j < eras.length; j++) if (eras[j].compareDocumentPosition(cur) & Node.DOCUMENT_POSITION_FOLLOWING) era = eras[j];
         if (era && eEl) { var h2 = era.querySelector("h2"); if (h2) eEl.textContent = h2.textContent; }
       }
-      scrubs.forEach(function (s) {
-        var box = s.querySelector(".hs-box"), b = box.getBoundingClientRect();
-        if (b.bottom < -50 || b.top > vh + 50) return;
-        var c = b.top + b.height / 2, p = Math.max(0, Math.min(1, (vh * 0.86 - c) / (vh * 0.38)));
-        if (s.classList.contains("hs-hero")) p = Math.max(0, Math.min(1, (vh * 0.62 - c) / (vh * 0.5) + (scrollY > 4 ? 0.05 : 0)));
-        if (s._hold) p = 1;
-        box.style.setProperty("--p", p.toFixed(3));
-        var a = +s.getAttribute("data-from"), z = +s.getAttribute("data-to");
-        var v = s.querySelector(".hs-v"), n = s.querySelector(".hs-n");
-        if (v) v.textContent = (a + (z - a) * p).toFixed(1);
-        if (n) { var want = p > 0.5 ? s.querySelector(".hs-l2").textContent : s.querySelector(".hs-l1").textContent; if (n.textContent !== want) n.textContent = want; }
-      });
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    /* 03.12 (user: not tied to the scroll): a picture well in view plays by itself, a short look at the blurry input,
+       then the wipe to the method's output with its PSNR counting up; out of view it resets, so coming back plays it
+       again, and a click (or the round button) replays it. Reduced motion: a short cross-fade instead of the wipe */
+    function setP(s, p) {
+      s._box.style.setProperty("--p", p.toFixed(4));
+      if (s._v) s._v.textContent = (s._a + (s._z - s._a) * p).toFixed(1);
+      if (s._n) { var want = p > 0.5 ? s._l2 : s._l1; if (want && s._n.textContent !== want) s._n.textContent = want; }
+    }
+    function stop(s) { cancelAnimationFrame(s._raf); clearTimeout(s._t); }
+    function play(s, delay) {
+      stop(s);
+      setP(s, 0);
+      s.classList.remove("done");
+      var dur = reduce ? 650 : 1900;
+      s._t = setTimeout(function () {
+        var t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, Math.max(0, (t - t0) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          setP(s, e);
+          if (k < 1) s._raf = requestAnimationFrame(step); else s.classList.add("done");
+        })(t0);
+      }, delay);
+    }
     scrubs.forEach(function (s) {
-      var box = s.querySelector(".hs-box");
-      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { s._hold = true; req(); } });
-      box.addEventListener("pointerleave", function () { s._hold = false; req(); });
+      s._box = s.querySelector(".hs-box");
+      s._a = +s.getAttribute("data-from"); s._z = +s.getAttribute("data-to");
+      s._v = s.querySelector(".hs-v"); s._n = s.querySelector(".hs-n");
+      s._l1 = (s.querySelector(".hs-l1") || {}).textContent; s._l2 = (s.querySelector(".hs-l2") || {}).textContent;
+      setP(s, 0);
+      s._box.addEventListener("click", function () { play(s, 120); });
+      var re = s.querySelector(".hs-re");
+      if (re) re.addEventListener("click", function (e) { e.stopPropagation(); play(s, 120); });
     });
+    if ("IntersectionObserver" in window) {
+      var io3 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var s = e.target.closest(".hs");
+          if (e.intersectionRatio >= 0.55 && !s._seen) { s._seen = true; play(s, s.classList.contains("hs-hero") ? 700 : 450); }
+          else if (e.intersectionRatio === 0 && s._seen) { s._seen = false; stop(s); setP(s, 0); s.classList.remove("done"); }
+        });
+      }, { threshold: [0, 0.55] });
+      scrubs.forEach(function (s) { io3.observe(s._box); });
+    } else scrubs.forEach(function (s) { setP(s, 1); s.classList.add("done"); });
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
     frame();
