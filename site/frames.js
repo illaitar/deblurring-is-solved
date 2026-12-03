@@ -320,7 +320,7 @@
     strip.replaceChildren.apply(strip, shown.map(function (p) {
       var e = p[0], i = p[1];
       var card = h("button", { type: "button", class: "fv-card", "aria-pressed": i === FV.n ? "true" : "false" },
-        e.thumb ? h("img", { src: e.thumb, alt: "", loading: "lazy" }) : null,
+        e.thumb ? h("img", { src: e.thumb, alt: "Blurry input frame " + e.seq + " " + e.stem, loading: "lazy" }) : null,
         h("span", { class: "fv-why" }, e.why.join(", ")), h("span", { class: "fv-id" }, e.seq + " · " + e.stem),
         h("span", { class: "fv-id" }, "input " + (e.psnr && e.psnr.input != null ? e.psnr.input.toFixed(2) + " dB" : "")));
       card.addEventListener("click", function () { loadFrame(i); });

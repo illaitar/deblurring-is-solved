@@ -7,10 +7,15 @@ Reads the data of the built site (docs/benchmarks.html, the "payload" JSON) and 
   docs/leaderboard.md, docs/llms.txt, docs/sitemap.xml
 and adds invisible head tags (Open Graph, canonical, JSON-LD) to the four pages of the site. Nothing visible on those
 pages changes and they do not link to the new ones; search engines find them through sitemap.xml.
+03.12 (Bing site scan): descriptions are kept to 155 characters, the test-set collages get alt text, and the four
+pages move their shared payload (~0.94 MB), large scripts and the main style sheet into docs/assets/<kind>.<sha1>.js|css
+(loaded synchronously at the same place, so nothing runs in a different order): each page drops from 1.6 MB to
+about 0.4 MB and the browser fetches the shared parts once for the whole site. Run it last, after build_site.py.
 
     python tools/seo_pages.py        # after tools/build_site.py
 """
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -26,8 +31,30 @@ AUTHORS = ["Nikita Alutis", "Egor Chistov"]
 TODAY = datetime.date.today().isoformat()
 INDEXNOW_KEY = "51e2b443db6c4f2dfaab99b670e7103c"  # 03.12: public by design (IndexNow: Bing, Yandex, Seznam, Naver); served as docs/<key>.txt
 
-D = json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',
-                         (DOCS / "benchmarks.html").read_text(encoding="utf-8"), re.S).group(1))
+def _read_payload():
+    """The payload of the built site: inline in benchmarks.html (fresh build) or in assets/payload.*.js (a page that
+    this script already processed)."""
+    s = (DOCS / "benchmarks.html").read_text(encoding="utf-8")
+    m = re.search(r'<script id="payload" type="application/json">(.*?)</script>', s, re.S)
+    if m:
+        return json.loads(m.group(1))
+    m = re.search(r'<script src="assets/(payload\.[0-9a-f]+\.js)"></script>', s)
+    js = (DOCS / "assets" / m.group(1)).read_text(encoding="utf-8")
+    return json.loads(js[len("window.__DBIS_PAYLOAD="):].rstrip().rstrip(";"))
+
+
+def clamp(t, n=155):
+    """A meta description of at most n characters (Bing flags > 160): whole sentences when they fit, else whole words."""
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    k = cut.rfind(". ")
+    if k >= 80:
+        return cut[:k + 1]
+    return cut[:cut.rfind(" ", 0, n - 1)].rstrip(",;:") + "\u2026"
+
+
+D = _read_payload()
 SETS, LBL, ROWS = D["sets"], D["setLabel"], D["rows"]
 PAPERS = json.loads((ROOT / "tools" / "seo_papers.json").read_text(encoding="utf-8")) if (ROOT / "tools" / "seo_papers.json").exists() else {}
 E = html.escape
@@ -133,6 +160,7 @@ footer a { color: inherit; }
 
 
 def page(path, title, desc, body, crumbs, jsonld=None):
+    desc = clamp(desc)
     """One static page: head with title, description, canonical, Open Graph and JSON-LD, a plain header, the body."""
     url = SITE + path
     depth = path.count("/")
@@ -205,8 +233,8 @@ def method_page(u, rs):
         lines.append(f"Our fast version <code>{E(m['name'])}</code> runs in {ms(m['ms'])}.")
     title = f"{u}: deblurring results on 8 test sets, speed and weights"
     names = ", ".join(sorted({r['name'] for r in rs}))
-    desc = (f"{u} ({venue}, {task} deblurring) on GoPro, REDS, BSD, DVD, RealBlur-J, RealBlur-R, GS-Blur and MIORe: "
-            f"PSNR, SSIM, LPIPS, latency on one A100, and plain-PyTorch weights.")
+    desc = (f"{u} ({venue}, {task} deblurring) on 8 test sets: "
+            f"PSNR, SSIM, LPIPS, A100 latency and PyTorch weights.")
     if GOPRO in best:
         desc = f"{u}: {f(ok(best[GOPRO][1], GOPRO)['psnr'], 2)} dB PSNR on GoPro ({best[GOPRO][0]} of {NMETH[GOPRO]} methods). " + desc
     paper = (f'<a href="{E(p["url"])}">{E(p["title"] or "Paper")}</a>' if p.get("url") else E(p.get("title") or "")) if p else ""
@@ -442,16 +470,66 @@ llms = [f"# deblurring is solved", "",
 
 # ------------------------------------------------------------------------------------------------- head tags of the site
 MAIN = {"index.html": ("deblurring is solved: motion deblurring benchmark and models",
-                       "A benchmark and a plain-PyTorch package for motion deblurring: every released method on 8 test sets with one protocol, faster versions of the networks, and all weights."),
+                       "Motion deblurring benchmark and plain-PyTorch model zoo: every released method on 8 test sets, one protocol, faster versions, all weights."),
         "benchmarks.html": ("Motion deblurring benchmark and leaderboard · deblurring is solved",
-                            f"Leaderboard of {NBASE} motion deblurring methods on GoPro, REDS, BSD, DVD, RealBlur-J, RealBlur-R, GS-Blur and MIORe: PSNR, SSIM, LPIPS and 7 more metrics, latency on one A100, Pareto front."),
+                            f"Leaderboard of {NBASE} motion deblurring methods on 8 test sets (GoPro, REDS, BSD, DVD, RealBlur, GS-Blur, MIORe): 10 metrics, A100 latency, Pareto front."),
         "visualizations.html": ("Deblurring visualizations · deblurring is solved",
                                 "Two deblurring methods side by side on the frames of 8 test sets, how the networks are built, and what the test sets are like."),
         "download.html": ("Download deblurring models · deblurring is solved",
                           "Every deblurring model of the benchmark in plain PyTorch: pip install, one-line loading, raw weights on Hugging Face, faster dbisf versions.")}
+ASSETS = DOCS / "assets"
+ASSETS.mkdir(exist_ok=True)
+_used = set()
+
+
+def _asset(content, kind, ext):
+    name = f"{kind}.{hashlib.sha1(content.encode('utf-8')).hexdigest()[:10]}.{ext}"
+    (ASSETS / name).write_bytes(content.encode("utf-8"))
+    _used.add(name)
+    return name
+
+
+def externalize(s):
+    """Shared payload, large inline scripts and the main style sheet -> docs/assets (same place, same order)."""
+    m = re.search(r'<script id="payload" type="application/json">(.*?)</script>', s, re.S)
+    if m:
+        name = _asset("window.__DBIS_PAYLOAD=" + m.group(1) + ";\n", "payload", "js")
+        s = s.replace(m.group(0), f'<script src="assets/{name}"></script>', 1)
+    for name in re.findall(r'<script src="assets/([^"]+)"></script>', s):
+        _used.add(name)                        # a page processed before keeps its files
+    for name in re.findall(r'<link rel="stylesheet" href="assets/([^"]+)">', s):
+        _used.add(name)
+
+    def js(m):
+        attrs, body = m.group(1), m.group(2)
+        if attrs.strip() or len(body) < 2048:
+            return m.group(0)
+        body = body.replace('h("img", { src: e.thumb, alt: "", loading: "lazy" })',   # frame thumbnails of a page built
+                            'h("img", { src: e.thumb, alt: "Blurry input frame " + e.seq + " " + e.stem, loading: "lazy" })')  # before 03.12
+        if "__DBIS_PAYLOAD" not in body:
+            body = body.replace('JSON.parse(document.getElementById("payload").textContent)',
+                                '(window.__DBIS_PAYLOAD || JSON.parse(document.getElementById("payload").textContent))')
+        return f'<script src="assets/{_asset(body, "app", "js")}"></script>'
+
+    def css(m):
+        if len(m.group(1)) < 4096:
+            return m.group(0)
+        return f'<link rel="stylesheet" href="assets/{_asset(m.group(1), "site", "css")}">'
+
+    s = re.sub(r'<script([^>]*)>(.*?)</script>', js, s, flags=re.S)
+    return re.sub(r'<style>(.*?)</style>', css, s, flags=re.S)
+
+
+def alts(s):
+    """Test-set collages built with an empty alt get one (Bing counts alt="" as missing)."""
+    return re.sub(r'<img src="collage/([a-z0-9_]+)\.jpg" alt=""',
+                  lambda m: f'<img src="collage/{m.group(1)}.jpg" alt="Blurry test frames of {E(LBL.get(m.group(1), m.group(1)))}"', s)
+
+
 for name, (t, dsc) in MAIN.items():
+    dsc = clamp(dsc)
     p = DOCS / name
-    s = p.read_text(encoding="utf-8")
+    s = alts(externalize(p.read_text(encoding="utf-8")))
     s = re.sub(r"\n?<!-- seo -->.*?<!-- /seo -->", "", s, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(dsc)}">', s, count=1)
     s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(t)}</title>", s, count=1, flags=re.S)  # 03.12: search title = og:title
@@ -472,6 +550,10 @@ for name, (t, dsc) in MAIN.items():
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><!-- /seo -->\n')
     s = s.replace("</head>", tags + "</head>", 1)
     p.write_text(s, encoding="utf-8")
+
+for f in ASSETS.iterdir():                     # files of an older build that no page uses any more
+    if f.name not in _used:
+        f.unlink()
 
 # 02.12: the site's own domain (GitHub Pages reads docs/CNAME) and a robots.txt at its root
 DOMAIN = SITE.split("//", 1)[1].strip("/")

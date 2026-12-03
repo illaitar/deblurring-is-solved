@@ -37,7 +37,7 @@ DOOR = {
 }
 FIG = {
     "benchmarks.html": '<svg class="door-pareto" id="door-pareto" aria-hidden="true" focusable="false"></svg>',
-    "visualizations.html": '<img src="collage/gopro.jpg" alt="" loading="lazy" decoding="async">',
+    "visualizations.html": '<img src="collage/gopro.jpg" alt="Blurry test frames of GoPro" loading="lazy" decoding="async">',
     "download.html": ('<pre class="code"><code><span class="c"># every model the same way</span>\nimport dbis\n'
                       'net = dbis.load("dbisf-Turtle")\nout = net.restore(frames)</code></pre>'),
 }

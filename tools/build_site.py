@@ -712,7 +712,7 @@ for _g, _gd, _sets in DATA_GROUPS:
         _, nm, n, size, blur, lic, url = _DC[ds]
         c = cards.get(ds, {})
         col = c.get("collage")
-        img = (f'<img src="{col["src"]}" alt="" loading="lazy">' if col else '<span class="ph">being scored</span>')
+        img = (f'<img src="{col["src"]}" alt="Blurry test frames of {_esc(nm)}" loading="lazy">' if col else '<span class="ph">being scored</span>')
         kind = "video" if ds in VIDEO_SETS else "single images"
         _compact.append(
             f'<button type="button" class="dcc" data-set="{ds}" aria-haspopup="dialog"><span class="dcc-img">{img}</span>'
