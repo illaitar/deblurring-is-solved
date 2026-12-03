@@ -24,6 +24,7 @@ HF = "https://huggingface.co/Illaitar/dbis"
 PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"'
 AUTHORS = ["Nikita Alutis", "Egor Chistov"]
 TODAY = datetime.date.today().isoformat()
+INDEXNOW_KEY = "51e2b443db6c4f2dfaab99b670e7103c"  # 03.12: public by design (IndexNow: Bing, Yandex, Seznam, Naver); served as docs/<key>.txt
 
 D = json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',
                          (DOCS / "benchmarks.html").read_text(encoding="utf-8"), re.S).group(1))
@@ -453,9 +454,12 @@ for name, (t, dsc) in MAIN.items():
     s = p.read_text(encoding="utf-8")
     s = re.sub(r"\n?<!-- seo -->.*?<!-- /seo -->", "", s, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(dsc)}">', s, count=1)
+    s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(t)}</title>", s, count=1, flags=re.S)  # 03.12: search title = og:title
     ld = {"@context": "https://schema.org", "@type": "Dataset" if name == "benchmarks.html" else "WebSite",
           "name": t, "description": dsc, "url": SITE + ("" if name == "index.html" else name), "dateModified": TODAY,
           "creator": [{"@type": "Person", "name": a} for a in AUTHORS]}
+    if name == "index.html":
+        ld["sameAs"] = [CODE, HF]
     if name == "benchmarks.html":
         ld.update({"isAccessibleForFree": True, "keywords": ["motion deblurring", "image deblurring", "video deblurring", "benchmark", "leaderboard"],
                    "variableMeasured": ["PSNR", "SSIM", "LPIPS", "MS-SSIM", "LPIPS-VGG", "DISTS", "PaQ-2-PiQ", "MUSIQ", "CLIP-IQA+", "BASED-4", "latency"],
@@ -472,6 +476,7 @@ for name, (t, dsc) in MAIN.items():
 # 02.12: the site's own domain (GitHub Pages reads docs/CNAME) and a robots.txt at its root
 DOMAIN = SITE.split("//", 1)[1].strip("/")
 (DOCS / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
+(DOCS / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")  # IndexNow ownership file
 BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot",
         "Google-Extended", "Applebot-Extended", "CCBot", "cohere-ai", "Meta-ExternalAgent", "Amazonbot", "DuckAssistBot", "YandexBot"]
 (DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS)

@@ -1,4 +1,4 @@
-# deblurring is solved: motion deblurring leaderboards (2026-12-02)
+# deblurring is solved: motion deblurring leaderboards (2026-12-03)
 
 Every released checkpoint of a motion deblurring method, one protocol, one A100. Full tables: https://deblurring.io/leaderboard/index.html
 
