@@ -161,6 +161,7 @@ footer a { color: inherit; }
 
 def page(path, title, desc, body, crumbs, jsonld=None):
     desc = clamp(desc)
+    assert len(title) <= 70, (path, len(title), title)  # Bing flags longer titles
     """One static page: head with title, description, canonical, Open Graph and JSON-LD, a plain header, the body."""
     url = SITE + path
     depth = path.count("/")
@@ -319,7 +320,7 @@ for u in sorted(UNITS, key=str.lower):
                  f'<td>{"video" if r0.get("task") == "video" else "image"}</td>'
                  f'<td class="n">{f(ok(g[1], GOPRO)["psnr"], 2) if g else "–"}</td><td class="n">{g[0] if g else "–"}</td>'
                  f'<td class="n">{len(UNITS[u])}</td></tr>')
-page("methods/index.html", "Motion deblurring methods: every released checkpoint, scored on 8 test sets",
+page("methods/index.html", "Motion deblurring methods: every released checkpoint on 8 test sets",
      f"{NBASE} image and video deblurring methods with released weights, each with its scores on GoPro, REDS, BSD, DVD, "
      f"RealBlur-J, RealBlur-R, GS-Blur and MIORe, its speed on one A100 and plain-PyTorch weights.",
      f"<h1>Deblurring methods</h1><p class=\"lead\">{NBASE} methods with released code and weights, {len(ROWS)} checkpoints and variants, "
@@ -433,7 +434,7 @@ for d in SETS:
          {"@type": "Dataset", "name": LBL[d], "description": c.get("description") or LBL[d], "url": c.get("url") or SITE,
           "isAccessibleForFree": True})
 li = "".join(f'<li><a href="{SSLUG[d]}.html">{E(LBL[d])}</a>: {E((D["datasets"].get(d) or {}).get("blur_source") or "")}</li>' for d in SETS)
-page("datasets/index.html", "Motion deblurring test sets: GoPro, REDS, BSD, DVD, RealBlur, GS-Blur, MIORe",
+page("datasets/index.html", "Motion deblurring test sets: GoPro, REDS, BSD, DVD, RealBlur, MIORe",
      "The eight motion deblurring test sets of deblurring is solved: synthetic blur averaged from high-speed video, real blur "
      "from beam-splitter cameras and blur rendered from 3D scenes.",
      f'<h1>Deblurring test sets</h1><ul class="facts">{li}</ul>', [("deblurring is solved", "index.html"), ("Test sets", None)])
@@ -520,6 +521,18 @@ def externalize(s):
     return re.sub(r'<style>(.*?)</style>', css, s, flags=re.S)
 
 
+def one_h1(s, name):
+    """The three inner pages keep the home page's hero (hidden there) with its wordmark <h1> next to their own page
+    <h1>; one <h1> per page, so the hidden wordmark becomes a <div> (same class, same look; it is display:none)."""
+    if name == "index.html":
+        return s
+    i = s.find('<h1 class="wordmark">')
+    if i < 0:
+        return s
+    j = s.find("</h1>", i)
+    return s[:i] + '<div class="wordmark">' + s[i + len('<h1 class="wordmark">'):j] + "</div>" + s[j + len("</h1>"):]
+
+
 def alts(s):
     """Test-set collages built with an empty alt get one (Bing counts alt="" as missing)."""
     return re.sub(r'<img src="collage/([a-z0-9_]+)\.jpg" alt=""',
@@ -529,7 +542,7 @@ def alts(s):
 for name, (t, dsc) in MAIN.items():
     dsc = clamp(dsc)
     p = DOCS / name
-    s = alts(externalize(p.read_text(encoding="utf-8")))
+    s = one_h1(alts(externalize(p.read_text(encoding="utf-8"))), name)
     s = re.sub(r"\n?<!-- seo -->.*?<!-- /seo -->", "", s, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(dsc)}">', s, count=1)
     s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(t)}</title>", s, count=1, flags=re.S)  # 03.12: search title = og:title
