@@ -26,6 +26,10 @@ DOCS = ROOT / "docs"
 SITE = "https://deblurring.io/"
 CODE = "https://github.com/illaitar/deblurring-is-solved"
 HF = "https://huggingface.co/Illaitar/dbis"
+# 04.12: Search Console asks every Dataset for "license". Our scores live in the repository under its MIT LICENSE; a test
+# set gets the Creative Commons URL only when its own terms are CC BY 4.0 (no URL is invented for sets that state none)
+DATA_LICENSE = CODE + "/blob/main/LICENSE"
+CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
 PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"'
 AUTHORS = ["Nikita Alutis", "Egor Chistov"]
 TODAY = datetime.date.today().isoformat()
@@ -367,7 +371,7 @@ for d in SETS:
          f'<p><a href="../datasets/{SSLUG[d]}.html">About the {E(LBL[d])} test set</a></p>',
          [("deblurring is solved", "index.html"), ("Leaderboards", "leaderboard/index.html"), (LBL[d], None)],
          {"@type": "Dataset", "name": f"{LBL[d]} deblurring leaderboard", "description": f"Scores of {len(rs)} deblurring model variants on {LBL[d]}",
-          "url": SITE + f"leaderboard/{SSLUG[d]}.html", "dateModified": TODAY, "isAccessibleForFree": True,
+          "url": SITE + f"leaderboard/{SSLUG[d]}.html", "dateModified": TODAY, "isAccessibleForFree": True, "license": DATA_LICENSE,
           "creator": [{"@type": "Person", "name": a} for a in AUTHORS],
           "variableMeasured": ["PSNR", "SSIM", "LPIPS", "latency per 720p frame", "parameters"],
           "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "leaderboard.csv"}})
@@ -432,7 +436,7 @@ for d in SETS:
          + f"<h2>Top 15 on {E(LBL[d])}</h2>{tab}<p><a href=\"../leaderboard/{SSLUG[d]}.html\">Full table</a></p>{bib}",
          [("deblurring is solved", "index.html"), ("Test sets", "datasets/index.html"), (LBL[d], None)],
          {"@type": "Dataset", "name": LBL[d], "description": c.get("description") or LBL[d], "url": c.get("url") or SITE,
-          "isAccessibleForFree": True})
+          "isAccessibleForFree": True, **({"license": CC_BY_4} if (c.get("licence") or "").startswith("CC BY 4.0") else {})})
 li = "".join(f'<li><a href="{SSLUG[d]}.html">{E(LBL[d])}</a>: {E((D["datasets"].get(d) or {}).get("blur_source") or "")}</li>' for d in SETS)
 page("datasets/index.html", "Motion deblurring test sets: GoPro, REDS, BSD, DVD, RealBlur, MIORe",
      "The eight motion deblurring test sets of deblurring is solved: synthetic blur averaged from high-speed video, real blur "
@@ -557,7 +561,7 @@ for name, (t, dsc) in MAIN.items():
     if name == "index.html":
         ld["sameAs"] = [CODE, HF]
     if name == "benchmarks.html":
-        ld.update({"isAccessibleForFree": True, "keywords": ["motion deblurring", "image deblurring", "video deblurring", "benchmark", "leaderboard"],
+        ld.update({"isAccessibleForFree": True, "license": DATA_LICENSE, "keywords": ["motion deblurring", "image deblurring", "video deblurring", "benchmark", "leaderboard"],
                    "variableMeasured": ["PSNR", "SSIM", "LPIPS", "MS-SSIM", "LPIPS-VGG", "DISTS", "PaQ-2-PiQ", "MUSIQ", "CLIP-IQA+", "BASED-4", "latency"],
                    "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "leaderboard.csv"}})
     tags = (f'\n<!-- seo --><link rel="canonical" href="{SITE}{"" if name == "index.html" else name}">'
