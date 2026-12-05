@@ -12,8 +12,9 @@ class MoCEIREncoder(nn.Module):
     mult = 16
 
     def __init__(self, inp_channels=3, dim=48, levels=4, heads=(1, 2, 4, 8), num_blocks=(4, 6, 6, 8),
-                 ffn_expansion_factor=2, LayerNorm_type="WithBias", **_):
+                 ffn_expansion_factor=2, LayerNorm_type="WithBias", mult=16, **_):
         super().__init__()
+        self.mult = mult         # replicate padding multiple (UniMotionDeblur: 8, as its benchmark pads)
         dims = [dim * 2 ** i for i in range(levels)]
         self.patch_embed = OverlapPatchEmbed(inp_channels, dim, bias=False)
         self.enc = nn.ModuleList([nn.ModuleList([

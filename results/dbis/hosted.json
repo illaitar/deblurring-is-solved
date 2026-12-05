@@ -47,6 +47,10 @@
   "bytes": 63484888,
   "file": "dbis-BioIR.safetensors"
  },
+ "dbis-BioIR-UniMotionDeblur": {
+  "bytes": 63411256,
+  "file": "dbis-BioIR-UniMotionDeblur.safetensors"
+ },
  "dbis-CATF-BSD1": {
   "bytes": 90186748,
   "file": "dbis-CATF-BSD1.safetensors"
@@ -187,6 +191,14 @@
   "bytes": 15638268,
   "file": "dbis-DSTNetPlus-base-DVD.safetensors"
  },
+ "dbis-DeMoE-AIOBlur": {
+  "bytes": 80470468,
+  "file": "dbis-DeMoE-AIOBlur.safetensors"
+ },
+ "dbis-DeMoE-synthGM-AIOBlur": {
+  "bytes": 80470476,
+  "file": "dbis-DeMoE-synthGM-AIOBlur.safetensors"
+ },
  "dbis-DeblurDiNAT-L": {
   "bytes": 64630472,
   "file": "dbis-DeblurDiNAT-L.safetensors"
@@ -226,6 +238,10 @@
  "dbis-DeepRFT-Swin": {
   "bytes": 20326312,
   "file": "dbis-DeepRFT-Swin.safetensors"
+ },
+ "dbis-DeepRFT-UniMotionDeblur": {
+  "bytes": 38228528,
+  "file": "dbis-DeepRFT-UniMotionDeblur.safetensors"
  },
  "dbis-DeepRFTPlus": {
   "bytes": 91934576,
@@ -302,6 +318,10 @@
  "dbis-EVSSM-RealBlurR": {
   "bytes": 68627992,
   "file": "dbis-EVSSM-RealBlurR.safetensors"
+ },
+ "dbis-EVSSM-UniMotionDeblur": {
+  "bytes": 68628000,
+  "file": "dbis-EVSSM-UniMotionDeblur.safetensors"
  },
  "dbis-F-MIMO": {
   "bytes": 32735584,
@@ -543,6 +563,14 @@
   "bytes": 196245252,
   "file": "dbis-LoFormer-L-RealBlurR.safetensors"
  },
+ "dbis-LoFormer-L-UniMotionDeblur": {
+  "bytes": 196245180,
+  "file": "dbis-LoFormer-L-UniMotionDeblur.safetensors"
+ },
+ "dbis-LoFormer-Ltiled-UniMotionDeblur": {
+  "bytes": 196245180,
+  "file": "dbis-LoFormer-Ltiled-UniMotionDeblur.safetensors"
+ },
  "dbis-M3SNet-32": {
   "bytes": 66780948,
   "file": "dbis-M3SNet-32.safetensors"
@@ -578,6 +606,10 @@
  "dbis-MIMO-UNet": {
   "bytes": 27254700,
   "file": "dbis-MIMO-UNet.safetensors"
+ },
+ "dbis-MIMO-UNet-UniMotionDeblur": {
+  "bytes": 27208200,
+  "file": "dbis-MIMO-UNet-UniMotionDeblur.safetensors"
  },
  "dbis-MIMO-UNetPlus": {
   "bytes": 64488268,
@@ -751,6 +783,10 @@
   "bytes": 46055480,
   "file": "dbis-MoCE-IR-S.safetensors"
  },
+ "dbis-MoCE-IR-UniMotionDeblur": {
+  "bytes": 101560096,
+  "file": "dbis-MoCE-IR-UniMotionDeblur.safetensors"
+ },
  "dbis-Motion-ETR": {
   "bytes": 26982944,
   "file": "dbis-Motion-ETR.safetensors"
@@ -766,6 +802,10 @@
  "dbis-NAFNet-REDSjpeg": {
   "bytes": 271196556,
   "file": "dbis-NAFNet-REDSjpeg.safetensors"
+ },
+ "dbis-NAFNet-UniMotionDeblur": {
+  "bytes": 271196732,
+  "file": "dbis-NAFNet-UniMotionDeblur.safetensors"
  },
  "dbis-NAFNet32": {
   "bytes": 68289228,
@@ -783,6 +823,14 @@
   "bytes": 271196564,
   "file": "dbis-NAFNet64plain-REDSjpeg.safetensors"
  },
+ "dbis-NAFNet64plain-UniMotionDeblur": {
+  "bytes": 271196732,
+  "file": "dbis-NAFNet64plain-UniMotionDeblur.safetensors"
+ },
+ "dbis-NAFNetPlusORNet": {
+  "bytes": 342693192,
+  "file": "dbis-NAFNetPlusORNet.safetensors"
+ },
  "dbis-PSS-NSC": {
   "bytes": 15499204,
   "file": "dbis-PSS-NSC.safetensors"
@@ -798,6 +846,10 @@
  "dbis-ProRes": {
   "bytes": 1484974564,
   "file": "dbis-ProRes.safetensors"
+ },
+ "dbis-PromptIR-UniMotionDeblur": {
+  "bytes": 141564908,
+  "file": "dbis-PromptIR-UniMotionDeblur.safetensors"
  },
  "dbis-R2R": {
   "bytes": 118217764,
@@ -830,6 +882,10 @@
  "dbis-RealTimeVDBLR-REDS": {
   "bytes": 4157908,
   "file": "dbis-RealTimeVDBLR-REDS.safetensors"
+ },
+ "dbis-RealVDeblur-OmniBlur": {
+  "bytes": 6542483380,
+  "file": "dbis-RealVDeblur-OmniBlur.safetensors"
  },
  "dbis-RestoreVAR": {
   "bytes": 1624505064,
@@ -894,6 +950,10 @@
  "dbis-STDANetPPtiled-DVD": {
   "bytes": 46367436,
   "file": "dbis-STDANetPPtiled-DVD.safetensors"
+ },
+ "dbis-SelfHVD-HVD": {
+  "bytes": 39085396,
+  "file": "dbis-SelfHVD-HVD.safetensors"
  },
  "dbis-Shift-NetPlus": {
   "bytes": 52247580,
@@ -978,6 +1038,22 @@
  "dbis-UFPNetTLC-RealBlurR": {
   "bytes": 321482972,
   "file": "dbis-UFPNetTLC-RealBlurR.safetensors"
+ },
+ "dbis-UniDeblur-B-k123-UniMotionDeblur": {
+  "bytes": 55169600,
+  "file": "dbis-UniDeblur-B-k123-UniMotionDeblur.safetensors"
+ },
+ "dbis-UniDeblur-B-k3-UniMotionDeblur": {
+  "bytes": 54293888,
+  "file": "dbis-UniDeblur-B-k3-UniMotionDeblur.safetensors"
+ },
+ "dbis-UniDeblur-L-k123-UniMotionDeblur": {
+  "bytes": 75065584,
+  "file": "dbis-UniDeblur-L-k123-UniMotionDeblur.safetensors"
+ },
+ "dbis-UniDeblur-L-k3-UniMotionDeblur": {
+  "bytes": 73443696,
+  "file": "dbis-UniDeblur-L-k3-UniMotionDeblur.safetensors"
  },
  "dbis-VDTR": {
   "bytes": 92602740,

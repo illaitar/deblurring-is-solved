@@ -18,21 +18,25 @@ class MIMOUNet(Restorer, MIMOUNetEncoder):
     and returns the full-resolution output (outputs[2] of the authors). Defaults of restore: whole frame, fp16 autocast
     (the precision the benchmark chose for all leaderboard rows of this family).
     fast=True (dbisf): the same weights through blocks/fast.py (weights prepared once per precision in channels_last,
-    the AFF 1x1 convs at the scale of each input, no coarse outputs); inference only."""
+    the AFF 1x1 convs at the scale of each input, no coarse outputs); inference only.
+    bias=False, mult=8, precision="fp32": dbis-MIMO-UNet-UniMotionDeblur, the DeepRFTv3 fork's MIMOUNet (num_res 8,
+    every conv without bias) as its benchmark adapter runs it (replicate pad to 8, float32)."""
     kind = "image"
     train_checkpoint = ("EBlock", "DBlock")
 
-    def __init__(self, num_res=8, centered=False, base_channel=32, fast=False):
-        super().__init__(num_res, centered, base_channel)
-        c = base_channel
+    def __init__(self, num_res=8, centered=False, base_channel=32, fast=False, bias=True, mult=4, precision="fp16"):
+        super().__init__(num_res, centered, base_channel, bias, mult)
+        c, b = base_channel, bias
         self.fast = fast
-        self.Decoder = nn.ModuleList([DBlock(4 * c, num_res), DBlock(2 * c, num_res), DBlock(c, num_res)])
-        self.Convs = nn.ModuleList([BasicConv(4 * c, 2 * c, 1, 1), BasicConv(2 * c, c, 1, 1)])
-        self.ConvsOut = nn.ModuleList([BasicConv(4 * c, 3, 3, 1, relu=False), BasicConv(2 * c, 3, 3, 1, relu=False)])
-        self.AFFs = nn.ModuleList([AFF(7 * c, c), AFF(7 * c, 2 * c)])
+        self.precision = precision
+        self.Decoder = nn.ModuleList([DBlock(4 * c, num_res, b), DBlock(2 * c, num_res, b), DBlock(c, num_res, b)])
+        self.Convs = nn.ModuleList([BasicConv(4 * c, 2 * c, 1, 1, b), BasicConv(2 * c, c, 1, 1, b)])
+        self.ConvsOut = nn.ModuleList([BasicConv(4 * c, 3, 3, 1, b, relu=False),
+                                       BasicConv(2 * c, 3, 3, 1, b, relu=False)])
+        self.AFFs = nn.ModuleList([AFF(7 * c, c, b), AFF(7 * c, 2 * c, b)])
 
     def _defaults(self):
-        return dict(super()._defaults(), precision="fp16")
+        return dict(super()._defaults(), precision=self.precision)
 
     def multi(self, x):
         """x padded, in the network's range -> the authors' three outputs [1/4, 1/2, 1/1]."""
@@ -86,7 +90,17 @@ class MIMOUNet(Restorer, MIMOUNetEncoder):
         return [y + 0.5 for y in ys] if self.centered else ys
 
 
+_FORK = {".main.conv1.": ".main.0.main.0.", ".main.conv2.": ".main.1.main.0."}   # DeepRFTv3 fork: ResBlock convs
+
+
 def fold(sd):
-    """The authors' state dict (key "model" of MIMO-UNet*.pkl / RealBlur.pkl, "model_state" of ID-Blau's .pth) -> ours:
-    the same tensors ("module." prefixes dropped), float32."""
-    return {(k[7:] if k.startswith("module.") else k): v.float().contiguous() for k, v in sd.items()}
+    """The authors' state dict (key "model" of MIMO-UNet*.pkl / RealBlur.pkl, "model_state" of ID-Blau's .pth,
+    "params_ema" of the DeepRFTv3 fork's UniMotionDeblur checkpoint) -> ours: the same tensors ("module." prefixes
+    dropped; the fork's ResBlock convs main.conv1 / main.conv2 renamed main.0.main.0 / main.1.main.0), float32."""
+    out = {}
+    for k, v in sd.items():
+        k = k[7:] if k.startswith("module.") else k
+        for a, b in _FORK.items():
+            k = k.replace(a, b)
+        out[k] = v.float().contiguous()
+    return out

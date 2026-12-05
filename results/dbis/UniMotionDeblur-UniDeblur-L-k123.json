@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-UniDeblur-L-k123-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-UniDeblur-L-k123",
+   "method": "UniDeblur (DeepRFTv3)",
+   "venue": "arXiv 2610.12941 (2026)",
+   "paper": "DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur",
+   "row": "UniDeblur-L-k123@UniMotionDeblur",
+   "file": "dbis-UniDeblur-L-k123-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "181096dbd177384a0394fb23db40f2712d05ccc883eb2b03add4f36747f76cf5",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-UniDeblur-L-k123-UniMotionDeblur/dbis-UniDeblur-L-k123-UniMotionDeblur.safetensors",
+   "bytes": 75065584,
+   "authors_gopro_psnr": 31.0188,
+   "license": "weights: Apache-2.0 (Hugging Face model card of XintianMao1997/UniMotionDeblur); code: the DeepRFTv3 repository states no license (no LICENSE file, nothing in the README; a BasicSR fork, BasicSR is Apache-2.0)",
+   "port": "unideblur",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.0823,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.2874603271484375e-05,
+    "psnr_authors": 30.597824310006274,
+    "psnr_dbis": 30.597805393436193,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8 (1280x720: no padding), output restored[-1]"
+   },
+   "gopro_psnr": 31.0188,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 150806718
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "UniDeblur (DeepRFTv3), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur weights",
+  "row_key": "UniDeblur-L-k123@UniMotionDeblur",
+  "source": "UniMotionDeblur-UniDeblur-L-k123",
+  "checkpoint": "uniDeblur-L-k123/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-UniDeblur-L-k123-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-UniDeblur-L-k123-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 150806718,
+   "dbis": 75065584,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.0188,
+   "dbis": 31.0188,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-SelfHVD-HVD": {
+   "kind": "dbis",
+   "source": "SelfHVD-HVD",
+   "method": "SelfHVD",
+   "venue": "CVPR 2026",
+   "paper": "Self-Supervised Real-World Handheld Video Deblurring (arXiv 2508.08605); generator: BasicVSR++ (CVPR 2022)",
+   "code": "https://github.com/cshonglei/SelfHVD",
+   "trained_on": "HVD",
+   "row": "SelfHVD@HVD",
+   "file": "dbis-SelfHVD-HVD.safetensors",
+   "store": "float32",
+   "sha256": "630dd0542e75e6550a99df05ce2dbfb978f4c9108787f064c05a6be01bfec1c7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-SelfHVD-HVD/dbis-SelfHVD-HVD.safetensors",
+   "bytes": 39085396,
+   "authors_gopro_psnr": 26.0499,
+   "license": "Apache-2.0, Copyright (c) MMEditing Authors (LICENSE of the repository, an mmediting 0.14 fork)",
+   "port": "basicvsrpp",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 25.0287,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 27.465631138511135,
+    "psnr_dbis": 27.465631138511135,
+    "frames": 8,
+    "preset": "whole sequence as one clip (window None), replicate pad to 4, fp32 (BL_PRECISION=fp32; meta.json precision fp32)"
+   },
+   "gopro_psnr": 26.0499,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": 889.849,
+   "authors_latency_ms": 989.52,
+   "authors_bytes": 39183647
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "SelfHVD, HVD weights",
+  "row_key": "SelfHVD@HVD",
+  "source": "SelfHVD-HVD",
+  "checkpoint": "pretrain.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-SelfHVD-HVD"
+  },
+  "all_models": [
+   "dbis-SelfHVD-HVD"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 989.52,
+   "dbis": 889.849,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 39183647,
+   "dbis": 39085396,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 26.0499,
+   "dbis": 26.0499,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

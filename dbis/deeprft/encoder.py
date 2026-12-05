@@ -14,7 +14,7 @@ from .blocks.resfft import Stage
 class DeepRFTEncoder(nn.Module):
     """forward(x [B, 3, H, W], H and W multiples of 4) -> [res1 (32 ch, 1/1), res2 (64, 1/2), z (128, 1/4)]."""
 
-    def __init__(self, num_res=8, base=32, fast=False, **_):
+    def __init__(self, num_res=8, base=32, fast=False, mult=4, **_):
         super().__init__()
         c = base
         S = FastStage if fast else Stage
@@ -28,7 +28,7 @@ class DeepRFTEncoder(nn.Module):
         self.feature_info = [{"num_chs": c, "reduction": 1, "module": "Encoder.0"},
                              {"num_chs": 2 * c, "reduction": 2, "module": "Encoder.1"},
                              {"num_chs": 4 * c, "reduction": 4, "module": "Encoder.2"}]
-        self.mult = 4
+        self.mult = mult         # replicate padding multiple of the whole-frame path (UniMotionDeblur: 8)
 
     def encode(self, x):
         x_2 = F.interpolate(x, scale_factor=0.5)

@@ -833,9 +833,12 @@ if COLLAGE.is_dir():
         _im = Image.open(COLLAGE / "gopro.jpg").convert("RGB")
         _im.resize((round(_im.width * 320 / _im.height), 320), Image.LANCZOS).save(out / "collage" / "gopro_door.webp", "WEBP", quality=80, method=6)
 import pages as SITEPAGES  # noqa: E402  (01.12: home page + Benchmarks, Visualizations, Download, made from the one page)
-for _name, _html in SITEPAGES.split(page, {k: FACTS.get(k) for k in ("dbisf_speed_med", "dbisf_speed_max", "dbisf_size_med")}).items():
+_facts = {k: FACTS.get(k) for k in ("dbisf_speed_med", "dbisf_speed_max", "dbisf_size_med")}
+_facts["input_psnr"] = INPUT_PSNR       # 05.12: the Try it page's table (tools/demo.py)
+for _name, _html in SITEPAGES.split(page, _facts).items():
     (out / _name).write_text(_html, encoding="utf-8")
 SITEPAGES.HISTORY.copy_assets(out)      # 03.12: the History page's pictures -> docs/history/
+SITEPAGES.DEMO.copy_assets(out)         # 05.12: the Try it page's sample photos -> docs/demo/
 (out / ".nojekyll").write_text("", encoding="utf-8")
 for name in ("logo.svg", "logo-dark.svg", "favicon.svg", "wordmark.svg", "wordmark-dark.svg"):
     if (ROOT / "site" / name).exists():

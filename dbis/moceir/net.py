@@ -14,15 +14,17 @@ class MoCEIR(Restorer, MoCEIREncoder):
     size (top-1, noisy gate). Defaults: MoCE-IR (dim 48); MoCE-IR-S is dim=32. forward(x): [B, 3, H, W] in [0, 1],
     replicate-padded to 16 and cropped back, no clamp. seed: the gate noise is drawn from a generator seeded with it
     at every forward call (0, as the benchmark seeds each frame); seed=None uses the global generator, noisy=False
-    drops the noise. restore() defaults: whole frame, batch 1, float32 (the benchmark preset)."""
+    drops the noise. restore() defaults: whole frame, batch 1, float32 (the benchmark preset).
+    heads=(1, 1, 1, 1), mult=8: dbis-MoCE-IR-UniMotionDeblur, the DeepRFTv3 fork's MoCEIR defaults (one attention head
+    per level; its with_complexity=True changes only the training loss) as its benchmark adapter pads (8)."""
     kind = "image"
     train_checkpoint = ("EncoderBlock", "DecoderBlock")
 
     def __init__(self, inp_channels=3, out_channels=3, dim=48, levels=4, heads=(1, 2, 4, 8), num_blocks=(4, 6, 6, 8),
                  num_dec_blocks=(2, 4, 4), ffn_expansion_factor=2, num_refinement_blocks=4, LayerNorm_type="WithBias",
                  bias=False, rank=2, num_experts=4, depth_type="constant", stage_depth=(1, 1, 1), rank_type="spread",
-                 topk=1, complexity_scale="max", seed=0, noisy=True):
-        super().__init__(inp_channels, dim, levels, heads, num_blocks, ffn_expansion_factor, LayerNorm_type)
+                 topk=1, complexity_scale="max", seed=0, noisy=True, mult=16):
+        super().__init__(inp_channels, dim, levels, heads, num_blocks, ffn_expansion_factor, LayerNorm_type, mult=mult)
         self.seed, self.noisy = seed, noisy
         dims = [dim * 2 ** i for i in range(levels)]
         self.freq_embed = FrequencyEmbedding(dims[-1])

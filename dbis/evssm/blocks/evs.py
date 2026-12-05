@@ -1,5 +1,9 @@
 """The EVS block of EVSSM (models/EVSSM.py of the authors): LayerNorm, SS2D (one-direction visual state space scan
-inside 384/192/96 windows), EDFFN (gated FFN with a learned filter on the FFT of 8x8 patches). Names as the authors'."""
+inside 384/192/96 windows), EDFFN (gated FFN with a learned filter on the FFT of 8x8 patches). Names as the authors'.
+
+windows="block" (the authors' release): the whole SS2D residual runs on overlapping windows of the block input,
+averaged (EVS._boxes). windows="scan" (the UniMotionDeblur release, basicsr/archs/EVSSM_arch.py of the DeepRFTv3 fork):
+SS2D's projections and 3x3 conv run on the whole map, only the selective scan runs in windows (blocks/windows.py)."""
 import math
 
 import torch
@@ -7,6 +11,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .scan import selective_scan
+from .windows import partition, reverse
 
 
 class WithBias_LayerNorm(nn.Module):
@@ -57,11 +62,15 @@ class EDFFN(nn.Module):
 
 
 class SS2D(nn.Module):
-    def __init__(self, d_model, d_state=8, d_conv=3, expand=2.0, bias=False, conv_bias=True):
+    """patch (the UniMotionDeblur release): the selective scan runs in patch x patch windows of maps larger than
+    patch (blocks/windows.py; a side shorter than patch keeps its length); None: over the whole input."""
+
+    def __init__(self, d_model, d_state=8, d_conv=3, expand=2.0, bias=False, conv_bias=True, patch=None):
         super().__init__()
         self.d_state = d_state
         self.d_inner = int(expand * d_model)
         self.dt_rank = math.ceil(d_model / 16)
+        self.patch = patch
         r = self.dt_rank + 2 * d_state
         self.in_proj = nn.Linear(d_model, self.d_inner * 2, bias=bias)
         self.conv2d = nn.Conv2d(self.d_inner, self.d_inner, d_conv, padding=(d_conv - 1) // 2, groups=self.d_inner,
@@ -94,20 +103,29 @@ class SS2D(nn.Module):
         B, H, W, _ = x.shape
         x, z = self.in_proj(x).chunk(2, dim=-1)
         x = self.act(self.conv2d(x.permute(0, 3, 1, 2).contiguous()))
-        y = self.forward_core(x).transpose(1, 2).contiguous().view(B, H, W, -1)
+        win = self.patch is not None and (H > self.patch or W > self.patch)
+        if win:
+            p, q = min(H, self.patch), min(W, self.patch)
+            x, counts = partition(x, p, q)
+        b, _, h, w = x.shape
+        y = self.forward_core(x).transpose(1, 2).contiguous().view(b, h, w, -1)
+        if win:
+            y = reverse(y.permute(0, 3, 1, 2), counts, p, q, H, W).permute(0, 2, 3, 1)
         y = self.out_norm(y) * F.gelu(z)
         return self.out_proj(y).permute(0, 3, 1, 2)
 
 
 class EVS(nn.Module):
-    """x -> (transpose if idx even, flip H and W if idx odd; the authors never undo it) -> SS2D residual in windows of
-    `patch` (overlapping, averaged; the authors' grids) -> EDFFN residual. Batch 1 only, as the authors' code."""
+    """x -> (transpose if idx even, flip H and W if idx odd; the authors never undo it) -> SS2D residual -> EDFFN
+    residual. windows "block": the SS2D residual in overlapping windows of `patch`, averaged (the authors' grids; batch
+    1 only, as the authors' code); "scan": SS2D on the whole map, its scan in windows of `patch` (UniMotionDeblur)."""
 
-    def __init__(self, dim, ffn_expansion_factor=3, bias=False, idx=0, patch=128):
+    def __init__(self, dim, ffn_expansion_factor=3, bias=False, idx=0, patch=128, windows="block"):
         super().__init__()
         self.idx = idx
+        self.windows = windows
         self.norm1 = LayerNorm(dim)
-        self.attn = SS2D(d_model=dim)
+        self.attn = SS2D(d_model=dim, patch=patch if windows == "scan" else None)
         self.norm2 = LayerNorm(dim)
         self.ffn = EDFFN(dim, ffn_expansion_factor, bias)
         self.kernel_size = (patch, patch)
@@ -135,6 +153,9 @@ class EVS(nn.Module):
             x = torch.flip(x, dims=(-2, -1)).contiguous()
         else:
             x = torch.transpose(x, -2, -1).contiguous()
+        if self.windows == "scan":
+            x = x + self.attn(self.norm1(x))
+            return x + self.ffn(self.norm2(x))
         b, c, h, w = x.shape
         assert b == 1, "EVSSM runs one frame at a time (the authors' window code)"
         k1, k2, boxes = self._boxes(h, w)

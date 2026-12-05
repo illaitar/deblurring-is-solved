@@ -18,13 +18,17 @@ def _cat(a, b):
 class PromptIR(Restorer, PromptIREncoder):
     """PromptIR (Restormer U-Net with prompt blocks in the decoder), the configuration of DCPT's promptir_arch.py.
     forward(x [B, 3, H, W] in [0, 1]) -> [B, 3, H, W], any H, W (replicate-padded to 8 and cropped back, as the
-    benchmark adapter does), no clamp. Defaults of restore: whole frame, batch 1, fp16 autocast (the leaderboard run)."""
+    benchmark adapter does), no clamp. Defaults of restore: whole frame, batch 1, fp16 autocast (the leaderboard run).
+    precision="fp32": dbis-PromptIR-UniMotionDeblur (the DeepRFTv3 fork's promptir_arch.py is DCPT's file byte for
+    byte; its benchmark runs float32)."""
     kind = "image"
     train_checkpoint = ("TransformerBlock",)
 
     def __init__(self, inp_channels=3, out_channels=3, dim=48, num_blocks=(4, 6, 6, 8), num_refinement_blocks=4,
-                 heads=(1, 2, 4, 8), ffn_expansion_factor=2.66, bias=False, LayerNorm_type="WithBias", decoder=True):
+                 heads=(1, 2, 4, 8), ffn_expansion_factor=2.66, bias=False, LayerNorm_type="WithBias", decoder=True,
+                 precision="fp16"):
         super().__init__(inp_channels, dim, num_blocks, heads, ffn_expansion_factor, bias, LayerNorm_type)
+        self.precision = precision
         a = (ffn_expansion_factor, bias, LayerNorm_type)
         self.decoder = decoder
         if decoder:
@@ -49,7 +53,7 @@ class PromptIR(Restorer, PromptIREncoder):
         self.output = nn.Conv2d(dim * 2, out_channels, kernel_size=3, padding=1, bias=bias)
 
     def _defaults(self):
-        return {"tile": None, "tile_overlap": 32, "window": None, "batch": 1, "precision": "fp16"}
+        return {"tile": None, "tile_overlap": 32, "window": None, "batch": 1, "precision": self.precision}
 
     def forward(self, inp):
         h, w = inp.shape[-2:]

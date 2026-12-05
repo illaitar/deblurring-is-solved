@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-PromptIR-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-PromptIR",
+   "method": "PromptIR (UniMotionDeblur unified training)",
+   "venue": "NeurIPS 2023 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "PromptIR: Prompting for All-in-One Blind Image Restoration; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "PromptIR@UniMotionDeblur",
+   "file": "dbis-PromptIR-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "7df752beefc87173daef24c6d3ebf0e9c5bacc43f40f27d306f9e58c78071477",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-PromptIR-UniMotionDeblur/dbis-PromptIR-UniMotionDeblur.safetensors",
+   "bytes": 141564908,
+   "authors_gopro_psnr": 31.9244,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: PromptIR, MIT, Copyright (c) 2023 Vaishnav Potlapalli",
+   "port": "promptir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.8768,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.17639678069458,
+    "psnr_dbis": 33.17639678069458,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8"
+   },
+   "gopro_psnr": 31.9244,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 283418894
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "PromptIR (UniMotionDeblur unified training), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) weights",
+  "row_key": "PromptIR@UniMotionDeblur",
+  "source": "UniMotionDeblur-PromptIR",
+  "checkpoint": "ckpts/PromptIR/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-PromptIR-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-PromptIR-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 283418894,
+   "dbis": 141564908,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.9244,
+   "dbis": 31.9244,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

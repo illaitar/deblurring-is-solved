@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-NAFNetPlusORNet": {
+   "kind": "dbis",
+   "source": "NAFNetPlusORNet",
+   "method": "NAFNet+ORNet",
+   "venue": "CVPR 2026",
+   "paper": "Beyond the Ground Truth: Enhanced Supervision for Image Restoration",
+   "code": "https://github.com/dhryougit/Beyond-the-Ground-Truth",
+   "trained_on": "GoPro",
+   "row": "NAFNet+ORNet",
+   "file": "dbis-NAFNetPlusORNet.safetensors",
+   "store": "float32",
+   "sha256": "a6dbf4f13b20a0950ccb170af7d31298a1e6e8b567d00ae1ce656bcdd011f99d",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNetPlusORNet/dbis-NAFNetPlusORNet.safetensors",
+   "bytes": 342693192,
+   "authors_gopro_psnr": 31.1919,
+   "license": "none stated: the repository has no LICENSE file and its README gives no terms (code and ORNet weights carry no stated terms of use)",
+   "port": "ornet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.7833,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "close",
+   "check": {
+    "max_abs_diff": 0.0028778910636901855,
+    "psnr_authors": 31.602149380102016,
+    "psnr_dbis": 31.602147546105744,
+    "frames": 3,
+    "preset": "whole frame; NAFNet-64 GoPro (plain, global attention) -> clamp -> 8-bit rounding floor(255y+0.5)/255 -> ORNet cond 0.3 (zero pad to 16 inside); fp32 (BL_PRECISION=fp32)"
+   },
+   "gopro_psnr": 31.1919,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 343395422
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "NAFNet+ORNet, GoPro weights",
+  "row_key": "NAFNet+ORNet",
+  "source": "NAFNetPlusORNet",
+  "checkpoint": "ORNet.pkl",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-NAFNetPlusORNet"
+  },
+  "all_models": [
+   "dbis-NAFNetPlusORNet"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 343395422,
+   "dbis": 342693192,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 31.1919,
+   "dbis": 31.1919,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "close"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

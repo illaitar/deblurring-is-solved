@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-DeMoE-AIOBlur": {
+   "kind": "dbis",
+   "source": "DeMoE-AIOBlur",
+   "method": "DeMoE",
+   "venue": "arXiv 2025 (2508.06228)",
+   "paper": "Towards Unified Image Deblurring using a Mixture-of-Experts Decoder",
+   "code": "https://github.com/cidautai/DeMoE",
+   "trained_on": "AIOBlur",
+   "row": "DeMoE@AIOBlur",
+   "file": "dbis-DeMoE-AIOBlur.safetensors",
+   "store": "float32",
+   "sha256": "a07991258dde332175e9a3fecbc0c779a9f1ed80466375e9b9226f430595e2a7",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeMoE-AIOBlur/dbis-DeMoE-AIOBlur.safetensors",
+   "bytes": 80470468,
+   "authors_gopro_psnr": 30.06,
+   "license": "CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0 International), Copyright (c) 2025 Fundacion CIDAUT; non-commercial use only (repository LICENSE; the Hugging Face model card states cc-by-nc-sa-4.0 too)",
+   "port": "demoe",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.4059,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.0728836059570312e-06,
+    "psnr_authors": 30.741392423930723,
+    "psnr_dbis": 30.741393534217142,
+    "frames": 3,
+    "preset": "whole frame, zero pad to 16 (as inference.py / the adapter), task 'auto' (router, top-1 expert), fp32 (BL_PRECISION=fp32)"
+   },
+   "gopro_psnr": 30.06,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 80848778
+  },
+  "dbis-DeMoE-synthGM-AIOBlur": {
+   "kind": "dbis",
+   "source": "DeMoE-AIOBlur",
+   "method": "DeMoE",
+   "venue": "arXiv 2025 (2508.06228)",
+   "paper": "Towards Unified Image Deblurring using a Mixture-of-Experts Decoder",
+   "code": "https://github.com/cidautai/DeMoE",
+   "trained_on": "AIOBlur",
+   "row": "DeMoE-synthGM@AIOBlur",
+   "file": "dbis-DeMoE-synthGM-AIOBlur.safetensors",
+   "store": "float32",
+   "sha256": "ef229c2fee70039867851801ee24b98751665abd042a7878cc1c0427ce10262b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeMoE-synthGM-AIOBlur/dbis-DeMoE-synthGM-AIOBlur.safetensors",
+   "bytes": 80470476,
+   "authors_gopro_psnr": 30.06,
+   "license": "CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0 International), Copyright (c) 2025 Fundacion CIDAUT; non-commercial use only (repository LICENSE; the Hugging Face model card states cc-by-nc-sa-4.0 too)",
+   "port": "demoe",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.4059,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.0728836059570312e-06,
+    "psnr_authors": 30.741392423930723,
+    "psnr_dbis": 30.741393534217142,
+    "frames": 3,
+    "preset": "whole frame, zero pad to 16, task 'synth_global_motion' (GoPro expert forced, -t synth_global_motion), fp32"
+   },
+   "gopro_psnr": 30.06,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 80848778
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "DeMoE, AIOBlur weights",
+  "row_key": "DeMoE@AIOBlur",
+  "source": "DeMoE-AIOBlur",
+  "checkpoint": "DeMoE.pt",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeMoE-AIOBlur"
+  },
+  "all_models": [
+   "dbis-DeMoE-AIOBlur",
+   "dbis-DeMoE-synthGM-AIOBlur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 80848778,
+   "dbis": 80470468,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.06,
+   "dbis": 30.06,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

@@ -18,9 +18,12 @@ class BasicConv(nn.Module):
 
 
 class ResBlock(nn.Module):
-    def __init__(self, cin, cout):
+    """bias=False: the bias-free convs of the DeepRFTv3 fork (UniMotionDeblur checkpoint)."""
+
+    def __init__(self, cin, cout, bias=True):
         super().__init__()
-        self.main = nn.Sequential(BasicConv(cin, cout, 3, 1, relu=True), BasicConv(cout, cout, 3, 1, relu=False))
+        self.main = nn.Sequential(BasicConv(cin, cout, 3, 1, bias, relu=True),
+                                  BasicConv(cout, cout, 3, 1, bias, relu=False))
 
     def forward(self, x):
         return self.main(x) + x

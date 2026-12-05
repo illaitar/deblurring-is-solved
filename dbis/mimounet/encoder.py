@@ -1,6 +1,8 @@
 """The encoder of MIMO-UNet: the input pyramid (1, 1/2, 1/4, nearest), SCM1/SCM2, the stem and the two strided convs
 (feat_extract 0-2), FAM1/FAM2 and the three EBlocks. The full network (net.py) subclasses it, so the modules keep the
-authors' names (feat_extract holds all six convs of the authors' list, the decoder uses 3-5)."""
+authors' names (feat_extract holds all six convs of the authors' list, the decoder uses 3-5).
+bias=False: the bias-free convs of the DeepRFTv3 fork (UniMotionDeblur checkpoint); mult: the replicate padding
+multiple (4; 8 for the UniMotionDeblur model, as its benchmark adapter pads)."""
 import torch.nn as nn
 import torch.nn.functional as F
 
@@ -10,20 +12,21 @@ from .blocks.stages import FAM, SCM, EBlock
 
 class MIMOUNetEncoder(nn.Module):
     """forward(x [B, 3, H, W] in [0, 1]) -> [res1 (32 ch, 1/1), res2 (64, 1/2), z (128, 1/4)] for the input padded
-    (replicate) to a multiple of 4, as the network pads it."""
+    (replicate) to a multiple of mult (4 by default), as the network pads it."""
     mult = 4
 
-    def __init__(self, num_res=8, centered=False, base_channel=32, **_):
+    def __init__(self, num_res=8, centered=False, base_channel=32, bias=True, mult=4, **_):
         super().__init__()
-        c = base_channel
+        c, b = base_channel, bias
         self.centered = centered
-        self.Encoder = nn.ModuleList([EBlock(c, num_res), EBlock(2 * c, num_res), EBlock(4 * c, num_res)])
+        self.mult = mult
+        self.Encoder = nn.ModuleList([EBlock(c, num_res, b), EBlock(2 * c, num_res, b), EBlock(4 * c, num_res, b)])
         self.feat_extract = nn.ModuleList([
-            BasicConv(3, c, 3, 1), BasicConv(c, 2 * c, 3, 2), BasicConv(2 * c, 4 * c, 3, 2),
-            BasicConv(4 * c, 2 * c, 4, 2, transpose=True), BasicConv(2 * c, c, 4, 2, transpose=True),
-            BasicConv(c, 3, 3, 1, relu=False)])
-        self.FAM1, self.SCM1 = FAM(4 * c), SCM(4 * c)
-        self.FAM2, self.SCM2 = FAM(2 * c), SCM(2 * c)
+            BasicConv(3, c, 3, 1, b), BasicConv(c, 2 * c, 3, 2, b), BasicConv(2 * c, 4 * c, 3, 2, b),
+            BasicConv(4 * c, 2 * c, 4, 2, b, transpose=True), BasicConv(2 * c, c, 4, 2, b, transpose=True),
+            BasicConv(c, 3, 3, 1, b, relu=False)])
+        self.FAM1, self.SCM1 = FAM(4 * c, b), SCM(4 * c, b)
+        self.FAM2, self.SCM2 = FAM(2 * c, b), SCM(2 * c, b)
         self.feature_info = [{"num_chs": c, "reduction": 1, "module": "Encoder.0"},
                              {"num_chs": 2 * c, "reduction": 2, "module": "Encoder.1"},
                              {"num_chs": 4 * c, "reduction": 4, "module": "Encoder.2"}]

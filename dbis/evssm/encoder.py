@@ -7,27 +7,32 @@ from .blocks.evs import EVS, orient
 from .blocks.resize import Downsample
 
 
-def level(dim, n, patch):
+def level(dim, n, patch, windows="block"):
     seq = nn.Sequential()
     for i in range(n):
-        seq.add_module(f"block{i}", EVS(dim, 3, False, idx=i, patch=patch))
+        seq.add_module(f"block{i}", EVS(dim, 3, False, idx=i, patch=patch, windows=windows))
     return seq
 
 
 class EVSSMEncoder(nn.Module):
     """forward(x [1, 3, H, W] in [0, 1]) -> [1/1 (dim ch), 1/2 (2 dim), 1/4 (4 dim)] for the input replicate-padded to
-    a multiple of 8, turned back to the input's orientation (inside, the blocks leave maps transposed or flipped)."""
+    a multiple of 8, turned back to the input's orientation (inside, the blocks leave maps transposed or flipped).
+    patch: the window of level 1 (levels 2 and 3: patch / 2, patch / 4); windows: "block" (the authors' release,
+    patch 384) or "scan" (the UniMotionDeblur release, patch 256), see blocks/evs.py."""
 
-    def __init__(self, dim=48, num_blocks=(6, 6, 12), **_):
+    def __init__(self, dim=48, num_blocks=(6, 6, 12), patch=384, windows="block", **_):
         super().__init__()
+        if windows not in ("block", "scan"):
+            raise ValueError(f"windows: 'block' or 'scan', not {windows!r}")
         self.num_blocks = tuple(num_blocks)
+        self.patch, self.windows = patch, windows
         self.patch_embed = nn.Module()
         self.patch_embed.proj = nn.Conv2d(3, dim, 3, 1, 1, bias=False)
-        self.encoder_level1 = level(dim, num_blocks[0], 384)
+        self.encoder_level1 = level(dim, num_blocks[0], patch, windows)
         self.down1_2 = Downsample(dim)
-        self.encoder_level2 = level(dim * 2, num_blocks[1], 192)
+        self.encoder_level2 = level(dim * 2, num_blocks[1], patch // 2, windows)
         self.down2_3 = Downsample(dim * 2)
-        self.encoder_level3 = level(dim * 4, num_blocks[2], 96)
+        self.encoder_level3 = level(dim * 4, num_blocks[2], patch // 4, windows)
         self.feature_info = [{"num_chs": dim * 2 ** s, "reduction": 2 ** s, "module": f"encoder_level{s + 1}"}
                              for s in range(3)]
         self.mult = 8

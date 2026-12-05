@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-MoCE-IR-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-MoCE-IR",
+   "method": "MoCE-IR (UniMotionDeblur unified training)",
+   "venue": "CVPR 2025 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "MoCE-IR@UniMotionDeblur",
+   "file": "dbis-MoCE-IR-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "849af2c0290c3c166cdf0151eda37a0b72ff7b1cfccb14e45398dae44ded4429",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MoCE-IR-UniMotionDeblur/dbis-MoCE-IR-UniMotionDeblur.safetensors",
+   "bytes": 101560096,
+   "authors_gopro_psnr": 32.3512,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: MoCE-IR, CC BY-NC-SA 4.0 (non-commercial, share-alike; the fork copies moce_ir.py)",
+   "port": "moceir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.1655,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 33.61840391452895,
+    "psnr_dbis": 33.61840391452895,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8; gate noise seeded 0 per frame"
+   },
+   "gopro_psnr": 32.3512,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 203808590
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "MoCE-IR (UniMotionDeblur unified training), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) weights",
+  "row_key": "MoCE-IR@UniMotionDeblur",
+  "source": "UniMotionDeblur-MoCE-IR",
+  "checkpoint": "ckpts/MoCEIR/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MoCE-IR-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-MoCE-IR-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 203808590,
+   "dbis": 101560096,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.3512,
+   "dbis": 32.3512,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

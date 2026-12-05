@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-BioIR-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-BioIR",
+   "method": "BioIR (UniMotionDeblur unified training)",
+   "venue": "NeurIPS 2025 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "Bio-inspired image restoration; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "BioIR@UniMotionDeblur",
+   "file": "dbis-BioIR-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "6d18588a717691ab808642215a43d7c2ead6e11d03cd26e39d0f799a1366219b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-BioIR-UniMotionDeblur/dbis-BioIR-UniMotionDeblur.safetensors",
+   "bytes": 63411256,
+   "authors_gopro_psnr": 33.1081,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: BioIR, MIT, Copyright (c) 2025 Yuning Cui",
+   "port": "bioir",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.6639,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 34.22761841302267,
+    "psnr_dbis": 34.22761841302267,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8"
+   },
+   "gopro_psnr": 33.1081,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 127319854
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "BioIR (UniMotionDeblur unified training), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) weights",
+  "row_key": "BioIR@UniMotionDeblur",
+  "source": "UniMotionDeblur-BioIR",
+  "checkpoint": "ckpts/BioIR/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-BioIR-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-BioIR-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 127319854,
+   "dbis": 63411256,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.1081,
+   "dbis": 33.1081,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

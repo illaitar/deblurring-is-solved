@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-EVSSM-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-EVSSM",
+   "method": "EVSSM",
+   "venue": "CVPR 2025",
+   "paper": "Efficient Visual State Space Model for Image Deblurring (UniMotionDeblur weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring, arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur",
+   "row": "EVSSM@UniMotionDeblur",
+   "file": "dbis-EVSSM-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "551846106626538bdfb059b64f6ea0d26bc107f0cdc0116f4db01644eb685352",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-EVSSM-UniMotionDeblur/dbis-EVSSM-UniMotionDeblur.safetensors",
+   "bytes": 68628000,
+   "authors_gopro_psnr": 33.2449,
+   "license": "Apache-2.0",
+   "port": "evssm",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 31.5621,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 8.463859558105469e-06,
+    "psnr_authors": 34.10512153449129,
+    "psnr_dbis": 34.10511283958373,
+    "frames": 3,
+    "preset": "whole frame, fp32, replicate pad to 8 (eval/adapters/nb_umd.py, BL_PRECISION=fp32), batch 1"
+   },
+   "gopro_psnr": 33.2449,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 2662.939,
+   "authors_bytes": 137773006
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "EVSSM, GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur weights",
+  "row_key": "EVSSM@UniMotionDeblur",
+  "source": "UniMotionDeblur-EVSSM",
+  "checkpoint": "ckpts/EVSSM/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-EVSSM-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-EVSSM-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 2662.939,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 137773006,
+   "dbis": 68628000,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 33.2449,
+   "dbis": 33.2449,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

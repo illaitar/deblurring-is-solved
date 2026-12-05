@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-LoFormer-L-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-LoFormer-L",
+   "method": "LoFormer",
+   "venue": "ACM MM 2024",
+   "paper": "LoFormer: Local Frequency Transformer for Image Deblurring (UniMotionDeblur weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring, arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur",
+   "row": "LoFormer-L@UniMotionDeblur",
+   "file": "dbis-LoFormer-L-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "efffd9237fb6b180ac3f5bcd46773b16fb467fe7eb7289d9db32678ef000fd48",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-LoFormer-L-UniMotionDeblur/dbis-LoFormer-L-UniMotionDeblur.safetensors",
+   "bytes": 196245180,
+   "authors_gopro_psnr": 29.5535,
+   "license": "Apache-2.0",
+   "port": "loformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.7321,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 30.6907699558015,
+    "psnr_dbis": 30.6907699558015,
+    "frames": 3,
+    "preset": "whole frame, fp32, replicate pad to 8 (eval/adapters/nb_umd.py key LoFormer-L, BL_PRECISION=fp32), batch 1"
+   },
+   "gopro_psnr": 29.5535,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 839.96,
+   "authors_bytes": 393062918
+  },
+  "dbis-LoFormer-Ltiled-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-LoFormer-L",
+   "method": "LoFormer",
+   "venue": "ACM MM 2024",
+   "paper": "LoFormer: Local Frequency Transformer for Image Deblurring (UniMotionDeblur weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring, arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur",
+   "row": "LoFormer-L_tiled@UniMotionDeblur",
+   "file": "dbis-LoFormer-Ltiled-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "e7ff5125a94ebfa13ea53706becdded47f7c4ce91169aa107334282ec7767f90",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-LoFormer-Ltiled-UniMotionDeblur/dbis-LoFormer-Ltiled-UniMotionDeblur.safetensors",
+   "bytes": 196245180,
+   "authors_gopro_psnr": 32.0187,
+   "license": "Apache-2.0",
+   "port": "loformer",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.5306,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 0.0,
+    "psnr_authors": 32.72704595622344,
+    "psnr_dbis": 32.72704595622344,
+    "frames": 3,
+    "preset": "in-model grid: 384x384 windows overlapping by 32 (train_size 384), run as one batch, the authors' ramp blend; fp32, replicate pad to 8 (nb_umd.py key LoFormer-L_tiled, BL_PRECISION=fp32), batch 1"
+   },
+   "gopro_psnr": 32.0187,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 839.96,
+   "authors_bytes": 393062918
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "LoFormer, GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur weights",
+  "row_key": "LoFormer-L@UniMotionDeblur",
+  "source": "UniMotionDeblur-LoFormer-L",
+  "checkpoint": "ckpts/LoFormer/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-LoFormer-L-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-LoFormer-L-UniMotionDeblur",
+   "dbis-LoFormer-Ltiled-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 839.96,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 393062918,
+   "dbis": 196245180,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 29.5535,
+   "dbis": 29.5535,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

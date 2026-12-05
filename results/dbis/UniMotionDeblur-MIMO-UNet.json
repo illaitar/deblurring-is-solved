@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-MIMO-UNet-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-MIMO-UNet",
+   "method": "MIMO-UNet (UniMotionDeblur unified training)",
+   "venue": "ICCV 2021 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "Rethinking Coarse-to-Fine Approach in Single Image Deblurring; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "MIMO-UNet@UniMotionDeblur",
+   "file": "dbis-MIMO-UNet-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "8d1d63a41d25cdeff424dabc213fdfc6e92c46841986df1fbb82a3c97e0036ab",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-MIMO-UNet-UniMotionDeblur/dbis-MIMO-UNet-UniMotionDeblur.safetensors",
+   "bytes": 27208200,
+   "authors_gopro_psnr": 30.4596,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: MIMO-UNet, none stated (no LICENSE file in chosj95/MIMO-UNet)",
+   "port": "mimounet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 28.2544,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 2.980232238769531e-07,
+    "psnr_authors": 31.214305026531108,
+    "psnr_dbis": 31.214304312511093,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8"
+   },
+   "gopro_psnr": 30.4596,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 54501666
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "MIMO-UNet (UniMotionDeblur unified training), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) weights",
+  "row_key": "MIMO-UNet@UniMotionDeblur",
+  "source": "UniMotionDeblur-MIMO-UNet",
+  "checkpoint": "ckpts/MIMOUNet/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-MIMO-UNet-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-MIMO-UNet-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 54501666,
+   "dbis": 27208200,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.4596,
+   "dbis": 30.4596,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

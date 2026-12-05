@@ -1,0 +1,116 @@
+{
+ "models": {
+  "dbis-NAFNet64plain-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-NAFNet64",
+   "method": "NAFNet-64 (UniMotionDeblur unified training)",
+   "venue": "ECCV 2022 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "Simple Baselines for Image Restoration; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "NAFNet64_plain@UniMotionDeblur",
+   "file": "dbis-NAFNet64plain-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "4580fc14ad8830082d675f13e565abad75d2f2883dd61bb2ddb57489256c217b",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet64plain-UniMotionDeblur/dbis-NAFNet64plain-UniMotionDeblur.safetensors",
+   "bytes": 271196732,
+   "authors_gopro_psnr": 32.3628,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: NAFNet, MIT, Copyright (c) 2022 megvii-model",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.9661,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 33.42398712620795,
+    "psnr_dbis": 33.42398987562711,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 16 (nb_umd: NAFNet keys pad 16), no TLC"
+   },
+   "gopro_psnr": 32.3628,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 35.68,
+   "authors_bytes": 543566686
+  },
+  "dbis-NAFNet-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-NAFNet64",
+   "method": "NAFNet-64 (UniMotionDeblur unified training)",
+   "venue": "ECCV 2022 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "Simple Baselines for Image Restoration; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "NAFNet@UniMotionDeblur",
+   "file": "dbis-NAFNet-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "fe56ca6a6cc8f2bb8b86e59992c77b3e06925d4a88e3902ddf57fa0b2e6b58f0",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-NAFNet-UniMotionDeblur/dbis-NAFNet-UniMotionDeblur.safetensors",
+   "bytes": 271196732,
+   "authors_gopro_psnr": 32.8018,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: NAFNet, MIT, Copyright (c) 2022 megvii-model",
+   "port": "nafnet",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 30.9661,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 6.556510925292969e-07,
+    "psnr_authors": 33.53880034744808,
+    "psnr_dbis": 33.53880150883867,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 16 (nb_umd: NAFNet keys pad 16), TLC (train_size 256, window 1.5x)"
+   },
+   "gopro_psnr": 32.8018,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": 35.68,
+   "authors_bytes": 543566686
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "NAFNet-64 (UniMotionDeblur unified training), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) weights",
+  "row_key": "NAFNet64_plain@UniMotionDeblur",
+  "source": "UniMotionDeblur-NAFNet64",
+  "checkpoint": "ckpts/NAFNet64/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-NAFNet64plain-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-NAFNet64plain-UniMotionDeblur",
+   "dbis-NAFNet-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": 35.68,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 543566686,
+   "dbis": 271196732,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 32.3628,
+   "dbis": 32.3628,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

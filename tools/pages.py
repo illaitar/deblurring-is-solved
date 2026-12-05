@@ -15,6 +15,7 @@ simply load the page). Links to the old one-page sections (#dbis, #methods, ...)
 import json
 import re
 
+import demo as DEMO          # 05.12: the Try it page (tools/demo.py, data in site/demo/)
 import history as HISTORY    # 03.12: the History page (tools/history.py, data in site/history/)
 
 # section -> the page that holds it
@@ -22,7 +23,7 @@ PAGES = {
     "top": "index.html", "data": "visualizations.html", "methods": "benchmarks.html", "protocol": "benchmarks.html",
     "analysis": "benchmarks.html", "metrics": "benchmarks.html", "sets": "benchmarks.html", "leaderboard": "benchmarks.html", "pareto": "benchmarks.html", "pairs": "visualizations.html",
     "method": "visualizations.html", "frames": "visualizations.html", "anatomy": "visualizations.html",
-    "dbis": "download.html", "start": "download.html", "history": "history.html",
+    "dbis": "download.html", "start": "download.html", "history": "history.html", "demo": "demo.html",
 }
 # 03.12: pages with a head but no door on the home page (the History page): key, title, line, links
 HEADS = {
@@ -30,7 +31,13 @@ HEADS = {
                      "Eighty years of turning a blurry photograph back into a sharp one, from Wiener's filter to the networks of this benchmark.",
                      [("Inverting a known blur", "#era-classical"), ("Blind deconvolution", "#era-blind"),
                       ("Learning to deblur", "#era-learned"), ("Is it solved?", "#h-close")]),
+    # 05.12: the Try it page (tools/demo.py)
+    "demo.html": ("demo", "Try it",
+                  "Deblur your own photo with NAFNet-64. The network runs on your graphics card inside the browser, and the photo never leaves your computer.",
+                  [("Deblur a photo", "#demo-app"), ("Which model", "#demo-models"), ("How it works", "#demo-how")]),
 }
+# pages that exist only when their data does (site/history/history.json, site/demo/models.json)
+OPTIONAL = {"history.html": HISTORY.load, "demo.html": DEMO.load}
 
 # the door on the home page and the head of the page it opens: key, title, line, links
 DOOR = {
@@ -266,8 +273,9 @@ main#top > * { min-width: 0; }
   .mc-row { overflow-x: auto; scrollbar-width: none; }
   .mc-row::-webkit-scrollbar { display: none; }
 }
-/* the top bar on phones: the page links take a row of their own under the wordmark */
-@media (max-width: 40rem) {
+/* the top bar on phones and tablets: the page links take a row of their own under the wordmark
+   (05.12: up to 64rem, since five pages no longer fit beside the wordmark there and the last one scrolled out of sight) */
+@media (max-width: 64rem) {
   .bar .wrap { flex-wrap: wrap; height: auto; row-gap: .1rem; padding-block: .6rem .5rem; }
   .bar nav { order: 3; width: 100%; gap: .05rem 1.15rem; flex-wrap: wrap; overflow: visible; }   /* 03.12: four pages; long languages wrap */
   .bar nav a { font-size: .9rem; padding-block: .3rem; }
@@ -277,7 +285,7 @@ main#top > * { min-width: 0; }
 .bar { position: fixed; top: 0; left: 0; right: 0; padding-top: env(safe-area-inset-top, 0px); }
 body { padding-top: var(--bar-h, 3.5rem); }
 html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
-@media (max-width: 40rem) { body { padding-top: var(--bar-h, 5.8rem); } html { scroll-padding-top: calc(var(--bar-h, 5.8rem) + 1rem); } }
+@media (max-width: 64rem) { body { padding-top: var(--bar-h, 5.8rem); } html { scroll-padding-top: calc(var(--bar-h, 5.8rem) + 1rem); } }
 /* doors: one pattern for all three. A picture of what is inside, the title with an arrow (the whole door is the link),
    one line, then the same row of three links into the page */
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: 1.5rem 1rem; }
@@ -324,7 +332,7 @@ html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.25, .1, .25, 1); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 """
-SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "metrics", "pairs", "method", "frames", "dbis", "start", "history"]
+SECTIONS = ["hero", "why", "doors", "data", "methods", "protocol", "sets", "metrics", "pairs", "method", "frames", "dbis", "start", "history", "demo"]
 SEL = {"hero": ".hero", "why": ".why", "doors": "#doors"}
 PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
@@ -332,6 +340,7 @@ PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "visualizations.html": (["frames", "dbis", "data"], "#dbis > :not(#anatomy) { display: none; }"),
     "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
     "history.html": (["history"], HISTORY.CSS),     # 03.12: its section is added to this page only
+    "demo.html": (["demo"], DEMO.CSS),              # 05.12: likewise
 }
 BARH = """
 <script>(function () { var b = document.querySelector("header.bar"); if (!b) return;
@@ -420,14 +429,15 @@ def split(page, facts=None):
     """The built one-page site -> {file name: full HTML document} for the home page and the three pages."""
     s = page
     for k, pg in PAGES.items():
-        if k != "history":
+        if pg not in OPTIONAL:
             _need(f'id="{k}"' in s, f'section id="{k}" (for {pg})')
     # 1. header: the wordmark goes home, the links are the three pages
     nav = re.search(r'(<header class="bar">.*?)<nav aria-label="Sections">.*?</nav>', s, re.S)
     _need(nav, "section nav in the bar")
     s = (s[:nav.start()] + nav.group(1) + '<nav aria-label="Pages">\n      <a href="benchmarks.html">Benchmarks</a>\n'
          '      <a href="visualizations.html">Visualizations</a>\n      <a href="download.html">Download</a>\n'
-         + ('      <a href="history.html">History</a>\n' if HISTORY.load() else "") + '    </nav>' + s[nav.end():])
+         + ('      <a href="history.html">History</a>\n' if HISTORY.load() else "")
+         + ('      <a href="demo.html">Try it</a>\n' if DEMO.load() else "") + '    </nav>' + s[nav.end():])
     _need('<a class="mark" href="#top" translate="no">' in s, "wordmark link")
     s = s.replace('<a class="mark" href="#top" translate="no">', '<a class="mark" href="index.html" translate="no">', 1)
     # 2. in-page links -> the page that holds the section
@@ -468,11 +478,13 @@ def split(page, facts=None):
         counts[key] = mo.group(1)
     out = {}
     for name, (show, extra) in PLAN.items():
-        if name == "history.html" and not HISTORY.load():
+        if name in OPTIONAL and not OPTIONAL[name]():
             continue
         p = _prune(s.replace("</head>", _css(show, extra, name) + "\n</head>", 1), name, show)
         if name == "history.html":       # 03.12: the History section and its script, on this page only
             p = p.replace("</main>", HISTORY.section() + "</main>", 1).replace("</body>", HISTORY.JS + "</body>", 1)
+        if name == "demo.html":          # 05.12: the Try it section and its script, on this page only
+            p = p.replace("</main>", DEMO.section(facts) + "</main>", 1).replace("</body>", DEMO.JS + "</body>", 1)
         if name == "index.html":
             p = p.replace("</head>", REDIRECT % json.dumps(PAGES) + "</head>", 1)
         else:

@@ -1,7 +1,7 @@
 """The LoFormer block (authors' TransformerBlock_2b of LoFormer_arch.py, configuration cs = "channel_mlp"):
 two TransformerBlocks, each = whole-map DCT -> LayerNorm -> local channel attention in 8 x 8 windows of the DCT map,
 gated by an MLP over the 64 positions of the window -> residual in the DCT domain -> inverse DCT -> LayerNorm ->
-gated depthwise FFN (Restormer's GDFN)."""
+gated depthwise FFN (Restormer's GDFN). ln_eps: the LayerNorm epsilon (authors 1e-5, UniMotionDeblur fork 1e-6)."""
 
 import torch
 import torch.nn as nn
@@ -66,13 +66,13 @@ class FeedForward(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    def __init__(self, dim, num_heads, ffn_expansion_factor, bias, window_size=8):
+    def __init__(self, dim, num_heads, ffn_expansion_factor, bias, window_size=8, ln_eps=1e-5):
         super().__init__()
         self.dct = DCT2x()
         self.idct = IDCT2x()
-        self.norm1 = LayerNorm(dim)
+        self.norm1 = LayerNorm(dim, ln_eps)
         self.attn = nn.Sequential(Attention(dim, num_heads, bias, window_size))
-        self.norm2 = LayerNorm(dim)
+        self.norm2 = LayerNorm(dim, ln_eps)
         self.ffn = nn.Sequential(FeedForward(dim, ffn_expansion_factor, bias))
 
     def forward(self, x):
@@ -85,12 +85,10 @@ class TransformerBlock(nn.Module):
 class LoBlock(nn.Module):
     """The authors' TransformerBlock_2b: two TransformerBlocks (trans1, trans2)."""
 
-    def __init__(self, dim, num_heads, ffn_expansion_factor=2.66, bias=True, window_size=8):
+    def __init__(self, dim, num_heads, ffn_expansion_factor=2.66, bias=True, window_size=8, ln_eps=1e-5):
         super().__init__()
-        self.trans1 = TransformerBlock(dim, num_heads, ffn_expansion_factor, bias, window_size)
-        self.trans2 = TransformerBlock(dim, num_heads, ffn_expansion_factor, bias, window_size)
+        self.trans1 = TransformerBlock(dim, num_heads, ffn_expansion_factor, bias, window_size, ln_eps)
+        self.trans2 = TransformerBlock(dim, num_heads, ffn_expansion_factor, bias, window_size, ln_eps)
 
     def forward(self, x):
         return self.trans2(self.trans1(x))
-
-

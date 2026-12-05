@@ -21,8 +21,9 @@ class BioIREncoder(nn.Module):
     replicate-padded to a multiple of 16 as the benchmark pads it."""
     mult = 16
 
-    def __init__(self, dim=48, num_blocks=(6, 6, 14), ffn_expansion_factor=3, bias=False, **_):
+    def __init__(self, dim=48, num_blocks=(6, 6, 14), ffn_expansion_factor=3, bias=False, mult=16, **_):
         super().__init__()
+        self.mult = mult         # replicate padding multiple (UniMotionDeblur: 8, as its benchmark adapter pads)
         f = ffn_expansion_factor
         self.patch_embed = OverlapPatchEmbed(3, dim)
         self.encoder_level1 = nn.Sequential(*[AttBlock(dim, f, bias) for _ in range(num_blocks[0])])

@@ -65,9 +65,13 @@ dbis/baryir/
 dbis/basicvsrpp/
     https://github.com/ckkelvinchan/BasicVSR_PlusPlus
     Apache-2.0, Copyright (c) MMEditing Authors
+    https://github.com/cshonglei/SelfHVD
+    Apache-2.0, Copyright (c) MMEditing Authors (LICENSE of the repository, an mmediting 0.14 fork)
 dbis/bioir/
     https://github.com/c-yn/BioIR
     MIT, Copyright (c) 2025 Yuning Cui
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: BioIR, MIT, Copyright (c) 2025 Yuning Cui
 dbis/catf/
     https://github.com/ZHANGYW1/CATF
     none stated by the repository (no LICENSE file); built on VDTR and NAFNet (MIT) [NO LICENSE STATED: all rights with the authors]
@@ -109,6 +113,11 @@ dbis/deepdeblur/
 dbis/deeprft/
     https://github.com/INVOKERer/DeepRFT
     ACADEMIC PUBLIC LICENSE (non-commercial only, same-license redistribution), DeepRFT authors [NON-COMMERCIAL]
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: DeepRFT, ACADEMIC PUBLIC LICENSE of INVOKERer/DeepRFT (non-commercial)
+dbis/demoe/
+    https://github.com/cidautai/DeMoE
+    CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0 International), Copyright (c) 2025 Fundacion CIDAUT; non-commercial use only (repository LICENSE; the Hugging Face model card states cc-by-nc-sa-4.0 too) [NON-COMMERCIAL]
 dbis/dfpir/
     https://github.com/TxpHome/DFPIR
     none stated in the repository (all rights reserved by the authors); Restormer parts under Restormer's non-commercial Academic Public License [NO LICENSE STATED: all rights with the authors]
@@ -139,6 +148,8 @@ dbis/estrnn/
 dbis/evssm/
     https://github.com/kkkls/EVSSM
     MIT, Copyright (c) 2023 kkkls
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0
 dbis/fftformer/
     https://github.com/kkkls/FFTformer
     MIT, Copyright (c) 2023 kkkls
@@ -186,6 +197,8 @@ dbis/lakdnet/
 dbis/loformer/
     https://github.com/INVOKERer/LoFormer
     Academic Public License (LICENSE.md of the repository): non-commercial use only, same license, keep the notice [NON-COMMERCIAL]
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0
 dbis/m3snet/
     https://github.com/Tombs98/M3SNet
     ACADEMIC PUBLIC LICENSE (LICENSE.md of the repo): non-commercial use, modification and distribution only, license and copyright notice required, same license; no commercial use [NON-COMMERCIAL]
@@ -203,6 +216,8 @@ dbis/mimounet/
     none stated (no LICENSE file in the repository): all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
     https://github.com/plusgood-steven/ID-Blau
     none stated (no LICENSE file in the repository): all rights reserved by the authors [NO LICENSE STATED: all rights with the authors]
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: MIMO-UNet, none stated (no LICENSE file in chosj95/MIMO-UNet)
 dbis/mirage/
     https://github.com/Amazingren/MIRAGE
     MIT, Copyright (c) 2026 BinRen
@@ -220,6 +235,8 @@ dbis/mmprnn/
 dbis/moceir/
     https://github.com/eduardzamfir/MoCE-IR
     CC BY-NC-SA 4.0 (non-commercial, share-alike), as stated in the repository README [NON-COMMERCIAL]
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: MoCE-IR, CC BY-NC-SA 4.0 (non-commercial, share-alike; the fork copies moce_ir.py)
 dbis/motionetr/
     https://github.com/yjzhang96/Motion-ETR
     none stated in the repository (no LICENSE file); DCN_v2 part BSD-3-Clause (CharlesShang/DCNv2), replaced by torchvision [NO LICENSE STATED: all rights with the authors]
@@ -241,9 +258,14 @@ dbis/mtrnn/
 dbis/mvssm/
     https://github.com/Frank-Zhou-01/MVSSM
     MIT (stated in the README; no LICENSE file, no copyright line)
+dbis/ornet/
+    https://github.com/dhryougit/Beyond-the-Ground-Truth
+    none stated: the repository has no LICENSE file and its README gives no terms (code and ORNet weights carry no stated terms of use) [NO LICENSE STATED: all rights with the authors]
 dbis/promptir/
     https://github.com/MILab-PKU/dcpt
     none stated (the DCPT repository has no LICENSE); PromptIR architecture: MIT, Copyright (c) 2023 Vaishnav Potlapalli [NO LICENSE STATED: all rights with the authors]
+    https://github.com/INVOKERer/DeepRFTv3
+    Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: PromptIR, MIT, Copyright (c) 2023 Vaishnav Potlapalli
 dbis/prores/
     https://github.com/leonmakise/ProRes
     MIT, Copyright (c) 2023 Jiaqi Ma (vitdet_utils.py from detectron2, Apache-2.0)
@@ -259,6 +281,9 @@ dbis/r2r/
 dbis/ram/
     https://github.com/Dragonisss/RAM
     Pi-Lab License 1.0, Copyright 2024 Pi-Lab (non-commercial use only) [NON-COMMERCIAL]
+dbis/realvdeblur/
+    https://github.com/OpenImagingLab/RealVDeblur
+    none stated: the repository has no LICENSE file and its README gives no terms (code and checkpoint carry no stated terms of use); the Wan2.1 base weights in extra are Apache-2.0 [NO LICENSE STATED: all rights with the authors]
 dbis/restorevar/
     https://github.com/sudraj2002/RestoreVAR
     none stated in the repository (all rights reserved by the authors); based on VAR, MIT, Copyright (c) 2024 FoundationVision [NO LICENSE STATED: all rights with the authors]
@@ -324,6 +349,9 @@ dbis/tur/
 dbis/ufpnet/
     https://github.com/Fangzhenxuan/UFPDeblur
     none stated in the repository (no LICENSE file); built on NAFNet (MIT, Copyright (c) 2022 megvii-model) and FKP [NO LICENSE STATED: all rights with the authors]
+dbis/unideblur/
+    https://github.com/INVOKERer/DeepRFTv3
+    weights: Apache-2.0 (Hugging Face model card of XintianMao1997/UniMotionDeblur); code: the DeepRFTv3 repository states no license (no LICENSE file, nothing in the README; a BasicSR fork, BasicSR is Apache-2.0)
 dbis/vdtr/
     https://github.com/ljzycmd/VDTR
     MIT, Copyright (c) 2024 Mingdeng

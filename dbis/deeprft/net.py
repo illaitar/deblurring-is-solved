@@ -21,13 +21,15 @@ class DeepRFT(Restorer, DeepRFTEncoder):
     forward(x [B, 3, H, W] in [0, 1]) -> the final full-scale output (inference=True of the authors).
     fast=True (dbisf): float16 convs, orthonormal float32 FFTs with the spectral 1x1 convs as matmuls, AFF's 1x1 conv
     at the scale of each input, no side outputs (blocks/fast.py); weights from fold_fast(), and fast_setup() (float16
-    weights) before timing or compiling (restore(compile=...) calls it)."""
+    weights) before timing or compiling (restore(compile=...) calls it).
+    mult: the replicate padding multiple of the whole frame (4; 8 for dbis-DeepRFT-UniMotionDeblur, as its benchmark
+    adapter pads). The DeepRFTv3 fork's checkpoint (plain bias-free convs) is the same network: fold() renames it."""
     kind = "image"
     train_checkpoint = ("ResFFTBlock",)
     fast_fp16 = True             # dbisf: False runs the fast graph in float32 (to check its algebra against dbis)
 
-    def __init__(self, num_res=8, win=None, base=32, fast=False):
-        super().__init__(num_res, base, fast)
+    def __init__(self, num_res=8, win=None, base=32, fast=False, mult=4):
+        super().__init__(num_res, base, fast, mult)
         c = base
         self.win, self.fast = win, fast
         S = FastStage if fast else Stage
@@ -119,9 +121,36 @@ class DeepRFT(Restorer, DeepRFTEncoder):
         super()._compile(mode)
 
 
+_PLAIN = (("main.conv1.weight", "main.0.main.0.W"), ("main.conv2.weight", "main.1.main.0.W"),
+          ("main_fft.complex_weight1_linear.weight", "main_fft.0.main.0.W"),
+          ("main_fft.complex_weight2_linear.weight", "main_fft.1.main.0.W"))
+
+
+def fold_plain(sd):
+    """The DeepRFTv3 fork's DeepRFT (UniMotionDeblur checkpoint, key "params_ema"): plain bias-free convs, no DO-Conv,
+    so only names change: conv_bench main.conv1 / main.conv2 and fft_branch complex_weight{1,2}_linear become our
+    main.{0,1}.main.0.W / main_fft.{0,1}.main.0.W, every other main.0.weight becomes main.0.W except the transposed
+    convs (feat_extract 3 and 4), which keep weight."""
+    out = {}
+    for k, v in sd.items():
+        k = k.removeprefix("module.")
+        for a, b in _PLAIN:
+            if k.endswith(a):
+                k = k[:-len(a)] + b
+                break
+        else:
+            if k.endswith("main.0.weight") and not k.startswith(("feat_extract.3.", "feat_extract.4.")):
+                k = k[:-len("weight")] + "W"
+        out[k] = v.float().contiguous()
+    return out
+
+
 def fold(sd):
     """The authors' checkpoint (key "state_dict", training-time DO-Conv W, D, D_diag) -> our state dict: the authors'
-    utils.load_checkpoint_compress_doconv, W' = einsum('ims,ois->oim', D + D_diag, W) reshaped to [o, i, k, k]."""
+    utils.load_checkpoint_compress_doconv, W' = einsum('ims,ois->oim', D + D_diag, W) reshaped to [o, i, k, k].
+    A checkpoint without DO-Conv tensors (the DeepRFTv3 fork's, UniMotionDeblur) goes through fold_plain()."""
+    if not any(k.endswith(".W") for k in sd):
+        return fold_plain(sd)
     out = {}
     for k, v in sd.items():
         if k.endswith("W") and k[:-1] + "D" in sd:

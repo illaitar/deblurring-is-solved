@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-DeepRFT-UniMotionDeblur": {
+   "kind": "dbis",
+   "source": "UniMotionDeblur-DeepRFT",
+   "method": "DeepRFT (UniMotionDeblur unified training)",
+   "venue": "arXiv 2111.11745 (architecture); arXiv 2026 (UniMotionDeblur weights)",
+   "paper": "Deep Residual Fourier Transformation for Single Image Deblurring; weights: DeepRFTv3: Deep Residual Fourier Convolution for Unified Image Deblurring (arXiv 2610.12941)",
+   "code": "https://github.com/INVOKERer/DeepRFTv3",
+   "trained_on": "GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set)",
+   "row": "DeepRFT@UniMotionDeblur",
+   "file": "dbis-DeepRFT-UniMotionDeblur.safetensors",
+   "store": "float32",
+   "sha256": "47a0fb52e3a6d450792ac9aa15b2cb4c53dcb1a6efdcfa226e7f353f57d8a22a",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-DeepRFT-UniMotionDeblur/dbis-DeepRFT-UniMotionDeblur.safetensors",
+   "bytes": 38228528,
+   "authors_gopro_psnr": 30.4958,
+   "license": "Apache-2.0 (weights: model card of huggingface.co/XintianMao1997/UniMotionDeblur); the DeepRFTv3 code repository states no license; architecture: DeepRFT, ACADEMIC PUBLIC LICENSE of INVOKERer/DeepRFT (non-commercial)",
+   "port": "deeprft",
+   "verified": true,
+   "verify": {
+    "kind": "image",
+    "crop_psnr": 29.6806,
+    "crop_psnr_input": 21.4279
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 1.2516975402832031e-06,
+    "psnr_authors": 31.797770341724704,
+    "psnr_dbis": 31.797769316599325,
+    "frames": 3,
+    "preset": "whole frame, batch 1, fp32, replicate pad to 8"
+   },
+   "gopro_psnr": 30.4958,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 76613858
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "DeepRFT (UniMotionDeblur unified training), GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) weights",
+  "row_key": "DeepRFT@UniMotionDeblur",
+  "source": "UniMotionDeblur-DeepRFT",
+  "checkpoint": "ckpts/DeepRFT/uniMotionDeblur.pth",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-DeepRFT-UniMotionDeblur"
+  },
+  "all_models": [
+   "dbis-DeepRFT-UniMotionDeblur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 76613858,
+   "dbis": 38228528,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 30.4958,
+   "dbis": 30.4958,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

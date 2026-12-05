@@ -14,28 +14,33 @@ class EVSSM(Restorer, EVSSMEncoder):
     forward(x [1, 3, H, W] in [0, 1]) -> [1, 3, H, W], not clamped; replicate-padded to a multiple of 8 and cropped
     back, as the benchmark adapter does. Defaults of restore: whole frame, batch 1, fp16 autocast (the benchmark's
     preset; the selective scan and the FFT filter run in float32 as in the authors' code).
+    patch, windows: the scan windows. The authors' release: patch 384, windows "block" (overlapping windows of the
+    block input at 384 / 192 / 96, averaged). The UniMotionDeblur release (dbis-EVSSM-UniMotionDeblur): patch 256,
+    windows "scan" (the selective scan alone in 256 / 128 / 64 windows, the DeepRFTv3 fork), precision "fp32".
     fast=True (dbisf): the same weights, the forward of blocks/fast.py (channels-last maps, the scan as one Triton
     kernel with the dt projection fused in, EDFFN's FFT filter as a 64x64 matrix per channel); fast_setup() (called
-    by restore, or by hand before a bare forward) derives the filter matrices from the weights."""
+    by restore, or by hand before a bare forward) derives the filter matrices from the weights. windows "block" only."""
     kind = "image"
     train_checkpoint = ("EVS",)
 
-    def __init__(self, dim=48, num_blocks=(6, 6, 12), precision="fp16", fast=False):
-        super().__init__(dim, num_blocks)
+    def __init__(self, dim=48, num_blocks=(6, 6, 12), precision="fp16", fast=False, patch=384, windows="block"):
+        super().__init__(dim, num_blocks, patch, windows)
+        if fast and windows != "block":
+            raise ValueError("fast (dbisf) implements the authors' block windows only (windows='block')")
         self.precision = precision
         self.fast = fast
-        self.decoder_level3 = level(dim * 4, num_blocks[2], 96)
+        self.decoder_level3 = level(dim * 4, num_blocks[2], patch // 4, windows)
         self.up3_2 = Upsample(dim * 4)
-        self.decoder_level2 = level(dim * 2, num_blocks[1], 192)
+        self.decoder_level2 = level(dim * 2, num_blocks[1], patch // 2, windows)
         self.up2_1 = Upsample(dim * 2)
-        self.decoder_level1 = level(dim, num_blocks[0], 384)
+        self.decoder_level1 = level(dim, num_blocks[0], patch, windows)
         self.output = nn.Conv2d(dim, 3, 3, 1, 1, bias=False)
 
     def _defaults(self):
         return {"tile": None, "tile_overlap": 32, "window": None, "batch": 1, "precision": self.precision}
 
     def _check(self, o):
-        if o["batch"] != 1:
+        if o["batch"] != 1 and self.windows == "block":
             raise ValueError("EVSSM restores one frame per call (batch 1), as the authors' window code")
 
     @torch.no_grad()
@@ -84,6 +89,7 @@ class EVSSM(Restorer, EVSSMEncoder):
 
 
 def fold(sd):
-    """The authors' state dict (key "params" of net_g_GoPro.pth, net_g_realblur_j.pth, net_g_realblur_r.pth) -> the
-    state dict of EVSSM: the same names, float32."""
+    """The authors' state dict (key "params" of net_g_GoPro.pth, net_g_realblur_j.pth, net_g_realblur_r.pth; key
+    "params_ema" of the UniMotionDeblur ckpts/EVSSM/uniMotionDeblur.pth) -> the state dict of EVSSM: the same names,
+    float32."""
     return {(k[7:] if k.startswith("module.") else k): v.float().contiguous() for k, v in sd.items()}

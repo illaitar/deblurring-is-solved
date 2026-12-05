@@ -484,7 +484,10 @@ MAIN = {"index.html": ("deblurring is solved: motion deblurring benchmark and mo
                           "Every deblurring model of the benchmark in plain PyTorch: pip install, one-line loading, raw weights on Hugging Face, faster dbisf versions."),
         # 03.12: the History page (tools/history.py)
         "history.html": ("History of image deblurring, 1942 to today · deblurring is solved",
-                         "From the Wiener filter and Richardson-Lucy to blind deconvolution and deep networks: the milestones of image and video deblurring.")}
+                         "From the Wiener filter and Richardson-Lucy to blind deconvolution and deep networks: the milestones of image and video deblurring."),
+        # 05.12: the Try it page (tools/demo.py)
+        "demo.html": ("Deblur a photo in your browser with NAFNet · deblurring is solved",
+                      "Free motion deblurring demo: NAFNet-64 restores a blurry photo on your own graphics card with WebGPU. Nothing is uploaded. Compare checkpoints trained on GoPro and on six datasets.")}
 MAIN = {k: v for k, v in MAIN.items() if (DOCS / k).exists()}
 ASSETS = DOCS / "assets"
 ASSETS.mkdir(exist_ok=True)

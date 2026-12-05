@@ -33,6 +33,16 @@ Degradation Classification", ICLR 2025, https://github.com/MILab-PKU/dcpt @ edd4
 key params_ema). The DCPT repository states NO license; its weights carry no stated terms of use.
 DCPT is run with pad="replicate" (the benchmark replicate-pads its NAFNetBaseline to 16).
 
+dbis-NAFNet64plain-UniMotionDeblur / dbis-NAFNet-UniMotionDeblur: NAFNet-64 trained on the unified UniMotionDeblur set
+(GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R) by Mao et al., "DeepRFTv3: Deep Residual Fourier
+Convolution for Unified Image Deblurring" (arXiv 2610.12941).
+Weights: https://huggingface.co/XintianMao1997/UniMotionDeblur
+(revision b45deabc5c3494cf7ee33b0d2abc71a819831797, ckpts/NAFNet64/uniMotionDeblur.pth, key params_ema; decoders named
+decoder{i}, as DCPT's), Apache-2.0 as the model card states. Code: https://github.com/INVOKERer/DeepRFTv3 (commit
+65cbda27500ebcb5349dd61e84a13be91cff0a49, basicsr/archs/nafnet_arch.py, no license stated in that repository).
+NAFNet64plain = the fork's NAFNetBaseline (tlc=None), NAFNet = its registered NAFNet (TLC, train_size 256: tlc="exact"),
+both replicate-padded to 16 as the benchmark (pad="replicate").
+
 Layout (the same for every method of dbis):
   net.py        the full network: NAFNet (restore()), fold() (the authors' checkpoint -> the state dict of NAFNet)
   encoder.py    NAFNetEncoder: intro, the four encoder stages and the middle blocks (features at 1, 1/2, 1/4, 1/8,

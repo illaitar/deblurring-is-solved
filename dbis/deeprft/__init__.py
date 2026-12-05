@@ -14,6 +14,15 @@ the spectral 1x1 convs as matmuls on the interleaved real view, AFF's 1x1 conv s
 fold(): the training checkpoints store DO-Conv parameters (W, D, D_diag); they are folded into one kernel exactly as the
 authors' utils.load_checkpoint_compress_doconv does.
 
+dbis-DeepRFT-UniMotionDeblur: DeepRFT (num_res 8) trained on the unified UniMotionDeblur set (GoPro, HIDE, REDS,
+RSBlur, LOLBlur, RealBlur-J, RealBlur-R) by the same first author: Mao et al., "DeepRFTv3: Deep Residual Fourier
+Convolution for Unified Image Deblurring" (arXiv 2610.12941).
+Weights: https://huggingface.co/XintianMao1997/UniMotionDeblur
+(revision b45deabc5c3494cf7ee33b0d2abc71a819831797, ckpts/DeepRFT/uniMotionDeblur.pth, key params_ema), Apache-2.0 as
+the model card states. Code: https://github.com/INVOKERer/DeepRFTv3 (commit 65cbda27500ebcb5349dd61e84a13be91cff0a49,
+basicsr/archs/DeepRFT_arch.py, no license stated in that repository). The fork trains plain bias-free convs (no
+DO-Conv); fold() renames them (fold_plain). Its benchmark adapter pads to 8 (mult=8), float32.
+
 Layout:
   net.py        DeepRFT (restore()), fold()
   encoder.py    DeepRFTEncoder: SCMs, feat_extract, encoder stages, FAMs (features at 1, 1/2, 1/4)

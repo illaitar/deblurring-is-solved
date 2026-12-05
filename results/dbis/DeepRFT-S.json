@@ -26,7 +26,7 @@
      "report_status": "exact",
      "psnr_dbis_report": 33.20084584129631,
      "psnr_authors_report": 33.20084518641681,
-     "psnr_now": 32.50107,
+     "psnr_now": 32.50108,
      "frames_used": "all",
      "per_frame": [
       32.7452,
@@ -174,7 +174,7 @@
    "report_status": "done"
   }
  },
- "date": "2026-12-02",
+ "date": "2026-12-05",
  "site": {
   "title": "DeepRFT, GoPro weights",
   "row_key": "DeepRFT-S",

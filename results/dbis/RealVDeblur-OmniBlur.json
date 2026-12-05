@@ -1,0 +1,78 @@
+{
+ "models": {
+  "dbis-RealVDeblur-OmniBlur": {
+   "kind": "dbis",
+   "source": "RealVDeblur-OmniBlur",
+   "method": "RealVDeblur",
+   "venue": "arXiv 2026 (2607.20628)",
+   "paper": "RealVDeblur: One-Step Diffusion for Generalizable Real-World Video Deblurring",
+   "code": "https://github.com/OpenImagingLab/RealVDeblur",
+   "trained_on": "OmniBlur",
+   "row": "RealVDeblur@OmniBlur",
+   "file": "dbis-RealVDeblur-OmniBlur.safetensors",
+   "store": "float32",
+   "sha256": "e9ae42a7b7e244b68b6bee1bde9647c7dc495a54d3db768215db839557265058",
+   "url": "https://huggingface.co/Illaitar/dbis/resolve/main/dbis-RealVDeblur-OmniBlur/dbis-RealVDeblur-OmniBlur.safetensors",
+   "bytes": 6542483380,
+   "authors_gopro_psnr": 28.8772,
+   "license": "none stated: the repository has no LICENSE file and its README gives no terms (code and checkpoint carry no stated terms of use); the Wan2.1 base weights in extra are Apache-2.0",
+   "port": "realvdeblur",
+   "verified": true,
+   "verify": {
+    "kind": "video",
+    "crop_psnr": 26.4688,
+    "crop_psnr_input": 24.5158
+   },
+   "status": "exact",
+   "check": {
+    "max_abs_diff": 5.960464477539063e-08,
+    "psnr_authors": 29.430333984690336,
+    "psnr_dbis": 29.430333984690336,
+    "frames": 8,
+    "preset": "whole sequence in one call (window None), Temporal Window Mask 21 (global attention up to 21 frames), 1 step (DMD), seed 0 (CPU noise), bfloat16 pipeline (args dtype; the benchmark run's meta.json precision bfloat16, no autocast), replicate pad to 16 (no-op at 1280x720), output = the authors' 8-bit PIL values / 255"
+   },
+   "gopro_psnr": 28.8772,
+   "gopro_psnr_from": "the leaderboard row (the authors' code), equal outputs by the port's check",
+   "latency_ms": null,
+   "authors_latency_ms": null,
+   "authors_bytes": 6363125488
+  }
+ },
+ "date": "2026-12-05",
+ "site": {
+  "title": "RealVDeblur, OmniBlur weights",
+  "row_key": "RealVDeblur@OmniBlur",
+  "source": "RealVDeblur-OmniBlur",
+  "checkpoint": "realvdeblur_dmd.safetensors",
+  "pip": "torch numpy safetensors zstandard",
+  "models": {
+   "dbis": "dbis-RealVDeblur-OmniBlur"
+  },
+  "all_models": [
+   "dbis-RealVDeblur-OmniBlur"
+  ],
+  "ext": {
+   "dbis": ".safetensors"
+  },
+  "latency_ms": {
+   "authors": null,
+   "dbis": null,
+   "dbisf": null
+  },
+  "weights_bytes": {
+   "authors": 6363125488,
+   "dbis": 6542483380,
+   "dbisf": null
+  },
+  "load_s": null,
+  "gopro_psnr": {
+   "authors": 28.8772,
+   "dbis": 28.8772,
+   "dbisf": null
+  },
+  "status": {
+   "dbis": "exact"
+  },
+  "note": "One A100, 1280\u00d7720, batch 1; PSNR on all 1,111 GoPro test frames (dbis: the leaderboard row, which dbis reproduces; dbisf: the row plus the measured difference). From the port's report.json and report_dbisf.json."
+ }
+}

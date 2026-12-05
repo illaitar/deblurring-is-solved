@@ -18,21 +18,22 @@ class OverlapPatchEmbed(nn.Module):
 
 class LoFormerEncoder(nn.Module):
     """forward(x [B, 3, H, W] in [0, 1]) -> [1/1 (dim), 1/2 (2 dim), 1/4 (4 dim), 1/8 (8 dim, after the middle
-    blocks)] for the input padded as the network pads it (replicate to a multiple of 8, as the benchmark adapter)."""
+    blocks)] for the input padded as the network pads it (replicate to a multiple of 8, as the benchmark adapter).
+    ln_eps: the LayerNorm epsilon (the authors' release 1e-5, the UniMotionDeblur release 1e-6)."""
 
     def __init__(self, dim=48, enc_blk_nums=(1, 2, 6), middle_blk_num=9, heads_enc=(1, 2, 4), heads_mid=8,
-                 window_size=8, ffn_expansion_factor=2.66, bias=True, **_):
+                 window_size=8, ffn_expansion_factor=2.66, bias=True, ln_eps=1e-5, **_):
         super().__init__()
         self.patch_embed = OverlapPatchEmbed(3, dim, False)       # the authors leave its bias off
         self.encoders, self.downs = nn.ModuleList(), nn.ModuleList()
         chan, info = dim, []
         for j, n in enumerate(enc_blk_nums):
-            self.encoders.append(nn.Sequential(*[LoBlock(chan, heads_enc[j], ffn_expansion_factor, bias, window_size)
-                                                 for _ in range(n)]))
+            self.encoders.append(nn.Sequential(*[LoBlock(chan, heads_enc[j], ffn_expansion_factor, bias, window_size,
+                                                         ln_eps) for _ in range(n)]))
             self.downs.append(Downsample(chan))
             info.append({"num_chs": chan, "reduction": 2 ** j, "module": f"encoders.{j}"})
             chan *= 2
-        self.middle_blks = nn.Sequential(*[LoBlock(chan, heads_mid, ffn_expansion_factor, bias, window_size)
+        self.middle_blks = nn.Sequential(*[LoBlock(chan, heads_mid, ffn_expansion_factor, bias, window_size, ln_eps)
                                            for _ in range(middle_blk_num)])
         info.append({"num_chs": chan, "reduction": 2 ** len(enc_blk_nums), "module": "middle_blks"})
         self.feature_info = info
