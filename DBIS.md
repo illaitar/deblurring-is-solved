@@ -60,19 +60,19 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-AdaRevD-B`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-AdaRevD-B) | AdaRevD (CVPR 2024) | GoPro | 610 MB | 33.4447 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-AdaRevD-Btiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-AdaRevD-Btiled) | AdaRevD (CVPR 2024) | GoPro | 610 MB | 34.5014 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-RevD-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RevD-S) | AdaRevD (CVPR 2024) | GoPro | 433 MB | 33.3449 | – | exact | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-AdaRevD-B`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-AdaRevD-B) | AdaRevD (CVPR 2024) | GoPro | 148 MB | 33.4369 (−0.008) | 167.4 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-AdaRevD-Btiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-AdaRevD-Btiled) | AdaRevD (CVPR 2024) | GoPro | 148 MB | 34.4935 (−0.008) | 414.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-RevD-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-RevD-S) | AdaRevD (CVPR 2024) | GoPro | 105 MB | 33.3428 (−0.002) | 133.2 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-AdaRevD-B`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-AdaRevD-B) | AdaRevD (CVPR 2024) | GoPro | 148 MB | 33.4369 (−0.008) | 167.4 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-AdaRevD-Btiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-AdaRevD-Btiled) | AdaRevD (CVPR 2024) | GoPro | 148 MB | 34.4935 (−0.008) | 414.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-RevD-S`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-RevD-S) | AdaRevD (CVPR 2024) | GoPro | 105 MB | 33.3428 (−0.002) | 133.2 ms | done | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-ALGNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ALGNet) | ALGNet (ACM MM 2024) | GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) | 133 MB | 32.8873 | 5.30 s | close | Apache-2.0 |
 | [`dbis-ALGNet-RealBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ALGNet-RealBlur) | ALGNet (ACM MM 2024) | RealBlur (J or R not stated by the authors) | 133 MB | 25.2296 | 5.30 s | close | Apache-2.0 |
 | [`dbis-ALGNetTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ALGNetTLC) | ALGNet (ACM MM 2024) | GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) | 133 MB | 33.4942 | 5.31 s | close | Apache-2.0 |
 | [`dbis-ALGNetTLC-RealBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ALGNetTLC-RealBlur) | ALGNet (ACM MM 2024) | RealBlur (J or R not stated by the authors) | 133 MB | 25.6684 | 5.30 s | close | Apache-2.0 |
-| [`dbisf-ALGNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ALGNet) | ALGNet (ACM MM 2024) | GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) | 35 MB | 32.8874 (+0.000) | 86.0 ms | done | Apache-2.0 |
-| [`dbisf-ALGNetTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ALGNetTLC) | ALGNet (ACM MM 2024) | GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) | 35 MB | 33.4933 (−0.001) | 90.1 ms | done | Apache-2.0 |
+| [`dbisf-ALGNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ALGNet) | ALGNet (ACM MM 2024) | GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) | 35 MB | 32.8874 (+0.000) | 86.0 ms | done | Apache-2.0 |
+| [`dbisf-ALGNetTLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ALGNetTLC) | ALGNet (ACM MM 2024) | GoPro (authors' GoPro file; the benchmark notes say its training data are not GoPro-only, see fix2311/default_rows.md) | 35 MB | 33.4933 (−0.001) | 90.1 ms | done | Apache-2.0 |
 | [`dbis-BaryIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-BaryIR) | BaryIR (TPAMI 2026) | mix | 214 MB | 29.4847 | – | exact | MIT |
 | [`dbis-BasicVSRPlusPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-BasicVSRPlusPlus) | BasicVSR++ (CVPR 2022) | GoPro | 39 MB | 34.0376 | 889.8 ms | exact | Apache-2.0 |
 | [`dbis-BasicVSRPlusPlus-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-BasicVSRPlusPlus-DVD) | BasicVSR++ (CVPR 2022) | DVD | 39 MB | 31.3408 | 889.8 ms | exact | Apache-2.0 |
-| [`dbisf-BasicVSRPlusPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-BasicVSRPlusPlus) | BasicVSR++ (CVPR 2022) | GoPro | 9 MB | 34.0288 (−0.009) | 247.5 ms | done | Apache-2.0 |
+| [`dbisf-BasicVSRPlusPlus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-BasicVSRPlusPlus) | BasicVSR++ (CVPR 2022) | GoPro | 9 MB | 34.0288 (−0.009) | 247.5 ms | done | Apache-2.0 |
 | [`dbis-BioIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-BioIR) | BioIR (NeurIPS 2025) | mix | 63 MB | 29.6069 | – | exact | MIT |
 | [`dbis-BioIR-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-BioIR-UniMotionDeblur) | BioIR (UniMotionDeblur unified training) (NeurIPS 2025 (architecture); arXiv 2026 (UniMotionDeblur weights)) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) | 63 MB | 33.1081 | – | exact | Apache-2.0 |
 | [`dbis-CATF-BSD1`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CATF-BSD1) | CATF (Sensors 2026) | BSD 1ms-8ms | 90 MB | 25.7737 | – | exact | **no license stated** |
@@ -80,20 +80,20 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-CATF-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CATF-DVD) | CATF (Sensors 2026) | DVD | 90 MB | 31.3929 | – | exact | **no license stated** |
 | [`dbis-CDVD-TSP`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CDVD-TSP) | CDVD-TSP (CVPR 2020) | GoPro | 65 MB | 31.6083 | – | close | MIT |
 | [`dbis-CDVD-TSP-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CDVD-TSP-DVD) | CDVD-TSP (CVPR 2020) | DVD | 65 MB | 29.7349 | – | close | MIT |
-| [`dbisf-CDVD-TSP`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-CDVD-TSP) | CDVD-TSP (CVPR 2020) | GoPro | 18 MB | 31.5990 (−0.009) | 47.4 ms | done | MIT |
+| [`dbisf-CDVD-TSP`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-CDVD-TSP) | CDVD-TSP (CVPR 2020) | GoPro | 18 MB | 31.5990 (−0.009) | 47.4 ms | done | MIT |
 | [`dbis-CDVD-TSPNL`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CDVD-TSPNL) | CDVD-TSPNL (TPAMI 2023) | GoPro | 22 MB | 32.9332 | – | close | MIT |
 | [`dbis-CDVD-TSPNL-BSD1`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CDVD-TSPNL-BSD1) | CDVD-TSPNL (TPAMI 2023) | BSD 1ms8ms | 22 MB | 26.0391 | – | close | MIT |
 | [`dbis-CDVD-TSPNL-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-CDVD-TSPNL-DVD) | CDVD-TSPNL (TPAMI 2023) | DVD | 22 MB | 30.9662 | – | close | MIT |
-| [`dbisf-CDVD-TSPNL`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-CDVD-TSPNL) | CDVD-TSPNL (TPAMI 2023) | GoPro | 6 MB | 32.9310 (−0.002) | 620.7 ms | done | MIT |
+| [`dbisf-CDVD-TSPNL`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-CDVD-TSPNL) | CDVD-TSPNL (TPAMI 2023) | GoPro | 6 MB | 32.9310 (−0.002) | 620.7 ms | done | MIT |
 | [`dbis-ChaIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ChaIR) | ChaIR (Knowledge-Based Systems 2023) | GoPro | 60 MB | 33.2527 | 54.9 ms | exact | MIT |
-| [`dbisf-ChaIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ChaIR) | ChaIR (Knowledge-Based Systems 2023) | GoPro | 16 MB | 33.2475 (−0.005) | 47.4 ms | done | MIT |
-| [`dbisf-Concertormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Concertormer) | Concertormer (ICCV 2025) | GoPro | 59 MB | 34.0725 (+0.002) | 334.8 ms | done | MIT |
-| [`dbisf-Concertormer-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Concertormer-TLC) | Concertormer (ICCV 2025) | GoPro | 59 MB | 34.4150 (+0.001) | 363.9 ms | done | MIT |
-| [`dbisf-Concertormer-lite`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Concertormer-lite) | Concertormer-lite (ICCV 2025) | GoPro | 34 MB | 33.8562 (−0.000) | 180.1 ms | done | MIT |
-| [`dbisf-Concertormer-lite-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Concertormer-lite-TLC) | Concertormer-lite (ICCV 2025) | GoPro | 34 MB | 34.1788 (−0.000) | 195.2 ms | done | MIT |
+| [`dbisf-ChaIR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ChaIR) | ChaIR (Knowledge-Based Systems 2023) | GoPro | 16 MB | 33.2475 (−0.005) | 47.4 ms | done | MIT |
+| [`dbisf-Concertormer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Concertormer) | Concertormer (ICCV 2025) | GoPro | 59 MB | 34.0725 (+0.002) | 334.8 ms | done | MIT |
+| [`dbisf-Concertormer-TLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Concertormer-TLC) | Concertormer (ICCV 2025) | GoPro | 59 MB | 34.4150 (+0.001) | 363.9 ms | done | MIT |
+| [`dbisf-Concertormer-lite`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Concertormer-lite) | Concertormer-lite (ICCV 2025) | GoPro | 34 MB | 33.8562 (−0.000) | 180.1 ms | done | MIT |
+| [`dbisf-Concertormer-lite-TLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Concertormer-lite-TLC) | Concertormer-lite (ICCV 2025) | GoPro | 34 MB | 34.1788 (−0.000) | 195.2 ms | done | MIT |
 | [`dbis-ConvIR-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ConvIR-L) | ConvIR-L (IEEE TPAMI 2024) | GoPro | 59 MB | 33.2165 | 45.3 ms | exact | MIT |
 | [`dbis-ConvIR-L-RSBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ConvIR-L-RSBlur) | ConvIR-L (IEEE TPAMI 2024) | RSBlur | 59 MB | 27.8099 | 45.3 ms | exact | MIT |
-| [`dbisf-ConvIR-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ConvIR-L) | ConvIR-L (IEEE TPAMI 2024) | GoPro | 17 MB | 33.2164 (−0.000) | 39.1 ms | done | MIT |
+| [`dbisf-ConvIR-L`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ConvIR-L) | ConvIR-L (IEEE TPAMI 2024) | GoPro | 17 MB | 33.2164 (−0.000) | 39.1 ms | done | MIT |
 | [`dbis-DA-CLIP`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DA-CLIP) | DA-CLIP (IR-SDE ConditionalUNet, universal 10-degradation model) (ICLR 2024) | mix | 927 MB | 26.6835 | – | exact | MIT |
 | [`dbis-DA-RCOT`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DA-RCOT) | DA-RCOT (IEEE TPAMI 2025) | mix | 209 MB | 29.0759 | – | exact | MIT |
 | [`dbis-DATPRL-IR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DATPRL-IR) | DATPRL-IR (ICLR 2026) | mix | 170 MB | 29.7124 | – | exact | MIT |
@@ -102,18 +102,18 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-DCPT-NAFNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DCPT-NAFNet) | DCPT (NAFNet backbone) (ICLR 2025) | 5-task all-in-one mix (incl. GoPro) | 271 MB | 29.2198 | – | exact | **no license stated** |
 | [`dbis-DCPT-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DCPT-Restormer) | DCPT (Restormer) (ICLR 2025) | mix (all-in-one, 5 degradations) | 104 MB | 28.9474 | 154.1 ms | exact | **no license stated** |
 | [`dbis-DeblurDiNAT-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeblurDiNAT-L) | DeblurDiNAT (arXiv 2024) | GoPro | 65 MB | 33.6259 | – | exact | MIT |
-| [`dbisf-DeblurDiNAT-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeblurDiNAT-L) | DeblurDiNAT (arXiv 2024) | GoPro | 17 MB | 33.6200 (−0.006) | 143.1 ms | done | MIT |
+| [`dbisf-DeblurDiNAT-L`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeblurDiNAT-L) | DeblurDiNAT (arXiv 2024) | GoPro | 17 MB | 33.6200 (−0.006) | 143.1 ms | done | MIT |
 | [`dbis-DeblurGANv2-Inception`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeblurGANv2-Inception) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 144 MB | 29.2134 | 7.9 ms | exact | BSD-3-Clause |
 | [`dbis-DeblurGANv2-MobileNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeblurGANv2-MobileNet) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 9 MB | 23.6314 | 2.1 ms | exact | BSD-3-Clause |
 | [`dbis-DeblurGANv2-MobileNet_bnfix`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeblurGANv2-MobileNet_bnfix) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 9 MB | – | 2.4 ms | exact | BSD-3-Clause |
-| [`dbisf-DeblurGANv2-Inception`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeblurGANv2-Inception) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 37 MB | 29.2191 (+0.006) | 6.6 ms | done | BSD-3-Clause |
-| [`dbisf-DeblurGANv2-MobileNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeblurGANv2-MobileNet) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 4 MB | 23.6470 (+0.016) | 1.8 ms | done | BSD-3-Clause |
-| [`dbisf-DeblurGANv2-MobileNet_bnfix`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeblurGANv2-MobileNet_bnfix) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 4 MB | 26.8499 (+0.000) | 2.1 ms | done | BSD-3-Clause |
+| [`dbisf-DeblurGANv2-Inception`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeblurGANv2-Inception) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 37 MB | 29.2191 (+0.006) | 6.6 ms | done | BSD-3-Clause |
+| [`dbisf-DeblurGANv2-MobileNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeblurGANv2-MobileNet) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 4 MB | 23.6470 (+0.016) | 1.8 ms | done | BSD-3-Clause |
+| [`dbisf-DeblurGANv2-MobileNet_bnfix`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeblurGANv2-MobileNet_bnfix) | DeblurGAN-v2 (ICCV 2019) | GoPro+DVD+NFS (mix) | 4 MB | 26.8499 (+0.000) | 2.1 ms | done | BSD-3-Clause |
 | [`dbis-DeepDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepDeblur) | DeepDeblur (CVPR 2017) | GoPro | 47 MB | 27.8325 | 54.1 ms | exact | MIT |
 | [`dbis-DeepDeblur-GoProREDS`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepDeblur-GoProREDS) | DeepDeblur (CVPR 2017) | GoPro+REDS (REDS, GoPro-pretrained) | 47 MB | 25.9790 | – | exact | MIT |
 | [`dbis-DeepDeblur-REDS`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepDeblur-REDS) | DeepDeblur (CVPR 2017) | REDS | 47 MB | 25.9503 | – | exact | MIT |
-| [`dbisf-DeepDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepDeblur) | DeepDeblur (CVPR 2017) | GoPro | 13 MB | 27.8342 (+0.002) | 51.4 ms | done | MIT |
-| [`dbisf-DeepDeblur-GoProREDS`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepDeblur-GoProREDS) | DeepDeblur (CVPR 2017) | GoPro+REDS (REDS, GoPro-pretrained) | 13 MB | 25.9794 (+0.000) | 51.6 ms | done | MIT |
+| [`dbisf-DeepDeblur`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepDeblur) | DeepDeblur (CVPR 2017) | GoPro | 13 MB | 27.8342 (+0.002) | 51.4 ms | done | MIT |
+| [`dbisf-DeepDeblur-GoProREDS`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepDeblur-GoProREDS) | DeepDeblur (CVPR 2017) | GoPro+REDS (REDS, GoPro-pretrained) | 13 MB | 25.9794 (+0.000) | 51.6 ms | done | MIT |
 | [`dbis-DeepRFT`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFT) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 38 MB | 31.9135 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-DeepRFT-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFT-S) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 20 MB | 31.3617 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-DeepRFT-Swin`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFT-Swin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 20 MB | 32.3021 | – | exact | **non-commercial**: Academic Public License, non-commercial |
@@ -126,62 +126,62 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-DeepRFTPluswin-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFTPluswin-RealBlurJ) | DeepRFT (arXiv 2111.11745v1, 2021) | RealBlur-J | 92 MB | 25.0459 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-DeepRFTPluswin-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFTPluswin-RealBlurR) | DeepRFT (arXiv 2111.11745v1, 2021) | RealBlur-R | 92 MB | 26.4751 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-DeepRFTwin`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFTwin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 38 MB | 32.8169 | – | exact | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFT`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFT) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 10 MB | 31.9141 (+0.001) | 65.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFT-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFT-S) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 5 MB | 31.3569 (−0.005) | 34.5 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFT-Swin`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFT-Swin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 5 MB | 32.2989 (−0.003) | 39.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFTPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFTPlus) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 24 MB | 32.4459 (−0.002) | 160.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFTPlus-GoProRealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFTPlus-GoProRealBlurJ) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro+RealBlur-J | 24 MB | 30.1190 (−0.003) | 159.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFTPluswin`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFTPluswin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 24 MB | 33.2249 (−0.001) | 185.1 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFTPluswin-GoProRealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFTPluswin-GoProRealBlurJ) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro+RealBlur-J | 24 MB | 31.4718 (−0.004) | 185.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-DeepRFTwin`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DeepRFTwin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 10 MB | 32.8159 (−0.001) | 76.2 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFT`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFT) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 10 MB | 31.9141 (+0.001) | 65.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFT-S`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFT-S) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 5 MB | 31.3569 (−0.005) | 34.5 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFT-Swin`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFT-Swin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 5 MB | 32.2989 (−0.003) | 39.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFTPlus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFTPlus) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 24 MB | 32.4459 (−0.002) | 160.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFTPlus-GoProRealBlurJ`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFTPlus-GoProRealBlurJ) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro+RealBlur-J | 24 MB | 30.1190 (−0.003) | 159.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFTPluswin`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFTPluswin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 24 MB | 33.2249 (−0.001) | 185.1 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFTPluswin-GoProRealBlurJ`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFTPluswin-GoProRealBlurJ) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro+RealBlur-J | 24 MB | 31.4718 (−0.004) | 185.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-DeepRFTwin`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DeepRFTwin) | DeepRFT (arXiv 2111.11745v1, 2021) | GoPro | 10 MB | 32.8159 (−0.001) | 76.2 ms | done | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-DeepRFT-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeepRFT-UniMotionDeblur) | DeepRFT (UniMotionDeblur unified training) (arXiv 2111.11745 (architecture); arXiv 2026 (UniMotionDeblur weights)) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) | 38 MB | 30.4958 | – | exact | Apache-2.0 |
 | [`dbis-DeMoE-AIOBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeMoE-AIOBlur) | DeMoE (arXiv 2025 (2508.06228)) | AIOBlur | 80 MB | 30.0600 | – | exact | **non-commercial**: CC BY-NC-SA 4.0, non-commercial |
 | [`dbis-DeMoE-synthGM-AIOBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DeMoE-synthGM-AIOBlur) | DeMoE (arXiv 2025 (2508.06228)) | AIOBlur | 80 MB | 30.0600 | – | exact | **non-commercial**: CC BY-NC-SA 4.0, non-commercial |
 | [`dbis-DFPIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DFPIR) | DFPIR (CVPR 2025) | mix | 124 MB | 28.7958 | – | exact | **no license stated** |
 | [`dbis-DGUNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DGUNet) | DGUNet (CVPR 2022) | GoPro | 69 MB | 32.7076 | – | exact | **no license stated** |
-| [`dbisf-DGUNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DGUNet) | DGUNet (CVPR 2022) | GoPro | 17 MB | 32.7051 (−0.002) | 187.1 ms | done | **no license stated** |
+| [`dbisf-DGUNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DGUNet) | DGUNet (CVPR 2022) | GoPro | 17 MB | 32.7051 (−0.002) | 187.1 ms | done | **no license stated** |
 | [`dbis-DGUNet-plus`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DGUNet-plus) | DGUNet+ (CVPR 2022) | GoPro | 278 MB | 33.1731 | – | exact | **no license stated** |
-| [`dbisf-DGUNet-plus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DGUNet-plus) | DGUNet+ (CVPR 2022) | GoPro | 71 MB | 33.1711 (−0.002) | 242.4 ms | done | **no license stated** |
+| [`dbisf-DGUNet-plus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DGUNet-plus) | DGUNet+ (CVPR 2022) | GoPro | 71 MB | 33.1711 (−0.002) | 242.4 ms | done | **no license stated** |
 | [`dbis-DiffIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DiffIR) | DiffIR (ICCV 2023) | GoPro | 108 MB | 33.3093 | – | exact | Apache-2.0 |
-| [`dbisf-DiffIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DiffIR) | DiffIR (ICCV 2023) | GoPro | 27 MB | 33.3039 (−0.005) | 79.9 ms | done | Apache-2.0 |
+| [`dbisf-DiffIR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DiffIR) | DiffIR (ICCV 2023) | GoPro | 27 MB | 33.3039 (−0.005) | 79.9 ms | done | Apache-2.0 |
 | [`dbis-DiffUIR-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DiffUIR-L) | DiffUIR (CVPR 2024) | mix | 145 MB | 27.6895 | – | exact | MIT |
 | [`dbis-DMPHN-1-2-4`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DMPHN-1-2-4) | DMPHN (CVPR 2019) | GoPro | 22 MB | 30.2058 | 16.9 ms | exact | **no license stated** |
-| [`dbisf-DMPHN-1-2-4`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DMPHN-1-2-4) | DMPHN (CVPR 2019) | GoPro | 6 MB | 30.2030 (−0.003) | 13.4 ms | done | **no license stated** |
+| [`dbisf-DMPHN-1-2-4`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DMPHN-1-2-4) | DMPHN (CVPR 2019) | GoPro | 6 MB | 30.2030 (−0.003) | 13.4 ms | done | **no license stated** |
 | [`dbis-DSTNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNet) | DSTNet (CVPR 2023) | GoPro | 30 MB | – | – | exact | MIT |
 | [`dbis-DSTNet-BSD1`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNet-BSD1) | DSTNet (CVPR 2023) | BSD 1ms8ms | 30 MB | – | – | exact | MIT |
 | [`dbis-DSTNet-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNet-DVD) | DSTNet (CVPR 2023) | DVD | 30 MB | – | – | exact | MIT |
-| [`dbisf-DSTNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DSTNet) | DSTNet (CVPR 2023) | GoPro | 7 MB | – | – | partial | MIT |
+| [`dbisf-DSTNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DSTNet) | DSTNet (CVPR 2023) | GoPro | 7 MB | – | – | partial | MIT |
 | [`dbis-DSTNetPlus-base`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNetPlus-base) | DSTNet+ base (TPAMI 2025) | GoPro | 16 MB | – | – | exact | Apache-2.0 |
 | [`dbis-DSTNetPlus-base-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNetPlus-base-BSD2) | DSTNet+ base (TPAMI 2025) | BSD 2ms16ms | 16 MB | – | – | exact | Apache-2.0 |
 | [`dbis-DSTNetPlus-base-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNetPlus-base-DVD) | DSTNet+ base (TPAMI 2025) | DVD | 16 MB | – | – | exact | Apache-2.0 |
-| [`dbisf-DSTNetPlus-base`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-DSTNetPlus-base) | DSTNet+ base (TPAMI 2025) | GoPro | 4 MB | – | – | partial | Apache-2.0 |
+| [`dbisf-DSTNetPlus-base`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-DSTNetPlus-base) | DSTNet+ base (TPAMI 2025) | GoPro | 4 MB | – | – | partial | Apache-2.0 |
 | [`dbis-DSTNetPlus-L-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNetPlus-L-BSD2) | DSTNet+ L (TPAMI 2025) | BSD 2ms16ms | 56 MB | – | – | exact | Apache-2.0 |
 | [`dbis-DSTNetPlus-L-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DSTNetPlus-L-DVD) | DSTNet+ L (TPAMI 2025) | DVD | 56 MB | – | – | exact | Apache-2.0 |
 | [`dbis-EAMamba`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-EAMamba) | EAMamba (ICCV 2025) | GoPro | 101 MB | 33.5754 | – | exact | **no license stated** |
-| [`dbisf-EAMamba`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-EAMamba) | EAMamba (ICCV 2025) | GoPro | 29 MB | 33.5735 (−0.002) | 166.9 ms | done | **no license stated** |
+| [`dbisf-EAMamba`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-EAMamba) | EAMamba (ICCV 2025) | GoPro | 29 MB | 33.5735 (−0.002) | 166.9 ms | done | **no license stated** |
 | [`dbis-EDVR-REDS`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-EDVR-REDS) | EDVR-L (deblur) (CVPR Workshops 2019) | REDS | 94 MB | 26.7964 | – | exact | Apache-2.0 |
 | [`dbis-ESTRNN-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ESTRNN-BSD2) | ESTRNN (IJCV 2023) | BSD 2ms16ms | 10 MB | 25.8016 | 8.5 ms | exact | MIT |
 | [`dbis-ESTRNN-GoPro`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ESTRNN-GoPro) | ESTRNN (ECCV 2020) | GoPro | 10 MB | 30.8977 | 8.5 ms | exact | MIT |
 | [`dbis-ESTRNN-REDS-ours`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ESTRNN-REDS-ours) | ESTRNN (ECCV 2020) | REDS | 10 MB | – | 8.5 ms | exact | MIT |
-| [`dbisf-ESTRNN-GoPro`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ESTRNN-GoPro) | ESTRNN (ECCV 2020) | GoPro | 2 MB | 30.8845 (−0.013) | 6.0 ms | done | MIT |
+| [`dbisf-ESTRNN-GoPro`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ESTRNN-GoPro) | ESTRNN (ECCV 2020) | GoPro | 2 MB | 30.8845 (−0.013) | 6.0 ms | done | MIT |
 | [`dbis-EVSSM`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-EVSSM) | EVSSM (CVPR 2025) | GoPro | 69 MB | 34.5099 | – | close | MIT |
 | [`dbis-EVSSM-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-EVSSM-RealBlurJ) | EVSSM (CVPR 2025) | RealBlur-J | 69 MB | 24.1844 | – | close | MIT |
 | [`dbis-EVSSM-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-EVSSM-RealBlurR) | EVSSM (CVPR 2025) | RealBlur-R | 69 MB | 24.3062 | – | close | MIT |
 | [`dbis-EVSSM-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-EVSSM-UniMotionDeblur) | EVSSM (CVPR 2025) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur | 69 MB | 33.2449 | – | exact | Apache-2.0 |
-| [`dbisf-EVSSM`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-EVSSM) | EVSSM (CVPR 2025) | GoPro | 29 MB | 34.5095 (−0.000) | 302.2 ms | done | MIT |
+| [`dbisf-EVSSM`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-EVSSM) | EVSSM (CVPR 2025) | GoPro | 29 MB | 34.5095 (−0.000) | 302.2 ms | done | MIT |
 | [`dbis-FNAFNet-32`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FNAFNet-32) | F-NAFNet (AAAI 2023) | GoPro | 71 MB | 33.1235 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-FNAFNet-64`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FNAFNet-64) | F-NAFNet (AAAI 2023) | GoPro | 272 MB | 33.8526 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-FFTformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FFTformer) | FFTformer (CVPR 2023) | GoPro | 66 MB | 34.1559 | – | exact | MIT |
 | [`dbis-FFTformer-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FFTformer-RealBlurJ) | FFTformer (CVPR 2023) | RealBlur-J | 66 MB | 24.0838 | – | exact | MIT |
 | [`dbis-FFTformer-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FFTformer-RealBlurR) | FFTformer (CVPR 2023) | RealBlur-R | 66 MB | 24.2192 | – | exact | MIT |
-| [`dbisf-FFTformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-FFTformer) | FFTformer (CVPR 2023) | GoPro | 28 MB | 34.1554 (−0.001) | 194.3 ms | done | MIT |
+| [`dbisf-FFTformer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-FFTformer) | FFTformer (CVPR 2023) | GoPro | 28 MB | 34.1554 (−0.001) | 194.3 ms | done | MIT |
 | [`dbis-IDBlau-FFTformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-FFTformer) | FFTformer + ID-Blau (CVPR 2024) | GoPro | 66 MB | 34.2936 | – | exact | **no license stated** |
 | [`dbis-IDBlau-FFTformer-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-FFTformer-RealBlurJ) | FFTformer + ID-Blau (CVPR 2024) | RealBlur-J | 66 MB | 22.9137 | – | exact | **no license stated** |
 | [`dbis-IDBlau-FFTformer-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-FFTformer-RealBlurR) | FFTformer + ID-Blau (CVPR 2024) | RealBlur-R | 66 MB | 21.7172 | – | exact | **no license stated** |
-| [`dbisf-IDBlau-FFTformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IDBlau-FFTformer) | FFTformer + ID-Blau (CVPR 2024) | GoPro | 28 MB | 34.2935 (−0.000) | 196.9 ms | done | **no license stated** |
+| [`dbisf-IDBlau-FFTformer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IDBlau-FFTformer) | FFTformer + ID-Blau (CVPR 2024) | GoPro | 28 MB | 34.2935 (−0.000) | 196.9 ms | done | **no license stated** |
 | [`dbis-FGST`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FGST) | FGST (ICML 2022) | GoPro | 39 MB | 33.0336 | 1.94 s | exact | Apache-2.0 |
 | [`dbis-FGST-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FGST-DVD) | FGST (ICML 2022) | DVD | 39 MB | 31.0616 | 1.94 s | exact | Apache-2.0 |
-| [`dbisf-FGST`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-FGST) | FGST (ICML 2022) | GoPro | 17 MB | 33.0337 (+0.000) | 216.2 ms | done | Apache-2.0 |
+| [`dbisf-FGST`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-FGST) | FGST (ICML 2022) | GoPro | 17 MB | 33.0337 (+0.000) | 216.2 ms | done | Apache-2.0 |
 | [`dbis-F-MIMO`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-F-MIMO) | FMIMO-UNet (AAAI 2023) | GoPro | 33 MB | 31.7755 | 137.1 ms | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-F-MIMO-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-F-MIMO-RealBlurJ) | FMIMO-UNet (AAAI 2023) | RealBlurJ | 33 MB | 23.8743 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-F-MIMO-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-F-MIMO-RealBlurR) | FMIMO-UNet (AAAI 2023) | RealBlurR | 33 MB | 23.3437 | – | exact | **non-commercial**: Academic Public License, non-commercial |
@@ -196,84 +196,84 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-F-MIMOtiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-F-MIMOtiled) | FMIMO-UNet (AAAI 2023) | GoPro | 33 MB | 33.0809 | 206.3 ms | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-F-MIMOtiled-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-F-MIMOtiled-RealBlurJ) | FMIMO-UNet (AAAI 2023) | RealBlurJ | 33 MB | 24.4536 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-F-MIMOtiled-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-F-MIMOtiled-RealBlurR) | FMIMO-UNet (AAAI 2023) | RealBlurR | 33 MB | 23.6340 | – | exact | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-F-MIMO`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-F-MIMO) | FMIMO-UNet (AAAI 2023) | GoPro | 8 MB | 31.7724 (−0.003) | 62.8 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-F-MIMO-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-F-MIMO-S) | FMIMO-UNet (AAAI 2023) | GoPro | 5 MB | 31.1951 (−0.003) | 32.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-F-MIMO-Stiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-F-MIMO-Stiled) | FMIMO-UNet (AAAI 2023) | GoPro | 5 MB | 32.4961 (−0.007) | 49.8 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-F-MIMOPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-F-MIMOPlus) | FMIMO-UNet (AAAI 2023) | GoPro | 20 MB | 32.3784 (+0.000) | 151.3 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-F-MIMOPlustiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-F-MIMOPlustiled) | FMIMO-UNet (AAAI 2023) | GoPro | 20 MB | 33.5267 (+0.001) | 226.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-F-MIMOtiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-F-MIMOtiled) | FMIMO-UNet (AAAI 2023) | GoPro | 8 MB | 33.0783 (−0.003) | 93.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-F-MIMO`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-F-MIMO) | FMIMO-UNet (AAAI 2023) | GoPro | 8 MB | 31.7724 (−0.003) | 62.8 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-F-MIMO-S`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-F-MIMO-S) | FMIMO-UNet (AAAI 2023) | GoPro | 5 MB | 31.1951 (−0.003) | 32.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-F-MIMO-Stiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-F-MIMO-Stiled) | FMIMO-UNet (AAAI 2023) | GoPro | 5 MB | 32.4961 (−0.007) | 49.8 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-F-MIMOPlus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-F-MIMOPlus) | FMIMO-UNet (AAAI 2023) | GoPro | 20 MB | 32.3784 (+0.000) | 151.3 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-F-MIMOPlustiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-F-MIMOPlustiled) | FMIMO-UNet (AAAI 2023) | GoPro | 20 MB | 33.5267 (+0.001) | 226.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-F-MIMOtiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-F-MIMOtiled) | FMIMO-UNet (AAAI 2023) | GoPro | 8 MB | 33.0783 (−0.003) | 93.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-FSNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-FSNet) | FSNet (TPAMI 2024) | GoPro | 53 MB | 33.2609 | 247.7 ms | exact | MIT |
-| [`dbisf-FSNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-FSNet) | FSNet (TPAMI 2024) | GoPro | 13 MB | 33.2629 (+0.002) | 66.1 ms | done | MIT |
+| [`dbisf-FSNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-FSNet) | FSNet (TPAMI 2024) | GoPro | 13 MB | 33.2629 (+0.002) | 66.1 ms | done | MIT |
 | [`dbis-Ghost-DeblurGAN`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Ghost-DeblurGAN) | Ghost-DeblurGAN (IROS 2022) | GoPro | 6 MB | 27.5582 | – | exact | MIT |
-| [`dbisf-Ghost-DeblurGAN`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Ghost-DeblurGAN) | Ghost-DeblurGAN (IROS 2022) | GoPro | 2 MB | 27.5558 (−0.002) | 2.5 ms | done | MIT |
+| [`dbisf-Ghost-DeblurGAN`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Ghost-DeblurGAN) | Ghost-DeblurGAN (IROS 2022) | GoPro | 2 MB | 27.5558 (−0.002) | 2.5 ms | done | MIT |
 | [`dbis-GRL-B`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-GRL-B) | GRL (CVPR 2023) | GoPro | 79 MB | 33.6588 | – | exact | MIT |
 | [`dbis-GRL-B-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-GRL-B-RealBlurJ) | GRL (CVPR 2023) | RealBlur-J | 79 MB | 25.1276 | – | exact | MIT |
 | [`dbis-GRL-B-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-GRL-B-RealBlurR) | GRL (CVPR 2023) | RealBlur-R | 79 MB | 23.7689 | – | exact | MIT |
 | [`dbis-GRL-Btiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-GRL-Btiled) | GRL (CVPR 2023) | GoPro | 79 MB | 33.9263 | – | exact | MIT |
 | [`dbis-GRL-Btiled-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-GRL-Btiled-RealBlurJ) | GRL (CVPR 2023) | RealBlur-J | 79 MB | 25.1064 | – | exact | MIT |
 | [`dbis-GRL-Btiled-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-GRL-Btiled-RealBlurR) | GRL (CVPR 2023) | RealBlur-R | 79 MB | 24.4102 | – | exact | MIT |
-| [`dbisf-GRL-B`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-GRL-B) | GRL (CVPR 2023) | GoPro | 24 MB | 33.6576 (−0.001) | 1.30 s | done | MIT |
-| [`dbisf-GRL-Btiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-GRL-Btiled) | GRL (CVPR 2023) | GoPro | 24 MB | 33.9250 (−0.001) | 1.83 s | done | MIT |
+| [`dbisf-GRL-B`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-GRL-B) | GRL (CVPR 2023) | GoPro | 24 MB | 33.6576 (−0.001) | 1.30 s | done | MIT |
+| [`dbisf-GRL-Btiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-GRL-Btiled) | GRL (CVPR 2023) | GoPro | 24 MB | 33.9250 (−0.001) | 1.83 s | done | MIT |
 | [`dbis-HI-Diff`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-HI-Diff) | HI-Diff (NeurIPS 2023) | GoPro | 114 MB | 33.3243 | – | exact | Apache-2.0 |
 | [`dbis-HI-Diff-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-HI-Diff-RealBlurJ) | HI-Diff (NeurIPS 2023) | RealBlur-J | 97 MB | 24.1088 | – | exact | Apache-2.0 |
 | [`dbis-HI-Diff-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-HI-Diff-RealBlurR) | HI-Diff (NeurIPS 2023) | RealBlur-R | 97 MB | 24.6498 | – | exact | Apache-2.0 |
-| [`dbisf-HI-Diff`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-HI-Diff) | HI-Diff (NeurIPS 2023) | GoPro | 28 MB | 33.3210 (−0.003) | 95.2 ms | done | Apache-2.0 |
+| [`dbisf-HI-Diff`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-HI-Diff) | HI-Diff (NeurIPS 2023) | GoPro | 28 MB | 33.3210 (−0.003) | 95.2 ms | done | Apache-2.0 |
 | [`dbis-HINet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-HINet) | HINet (CVPR Workshops 2021) | GoPro | 355 MB | 32.9013 | – | exact | MIT |
 | [`dbis-HINet-REDSjpeg`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-HINet-REDSjpeg) | HINet (CVPR Workshops 2021) | REDS | 355 MB | 26.7577 | – | exact | MIT |
-| [`dbisf-HINet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-HINet) | HINet (CVPR Workshops 2021) | GoPro | 79 MB | 32.8931 (−0.008) | 27.4 ms | done | MIT |
+| [`dbisf-HINet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-HINet) | HINet (CVPR Workshops 2021) | GoPro | 79 MB | 32.8931 (−0.008) | 27.4 ms | done | MIT |
 | [`dbis-HOGformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-HOGformer) | HOGformer (arXiv 2025) | mix | 67 MB | 28.6162 | – | exact | MIT |
 | [`dbis-IDBlau-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-Restormer) | ID-Blau (Restormer) (CVPR 2024) | GoPro | 105 MB | 33.5110 | 154.1 ms | exact | **no license stated** |
 | [`dbis-IDBlau-Restormer-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-Restormer-RealBlurJ) | ID-Blau (Restormer) (CVPR 2024) | RealBlur-J | 105 MB | 24.7043 | 154.1 ms | exact | **no license stated** |
 | [`dbis-IDBlau-Restormer-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-Restormer-RealBlurR) | ID-Blau (Restormer) (CVPR 2024) | RealBlur-R | 105 MB | 25.1253 | 154.1 ms | exact | **no license stated** |
-| [`dbisf-IDBlau-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IDBlau-Restormer) | ID-Blau (Restormer) (CVPR 2024) | GoPro | 26 MB | 33.5040 (−0.007) | 103.3 ms | done | **no license stated** |
+| [`dbisf-IDBlau-Restormer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IDBlau-Restormer) | ID-Blau (Restormer) (CVPR 2024) | GoPro | 26 MB | 33.5040 (−0.007) | 103.3 ms | done | **no license stated** |
 | [`dbis-InstructIR-7D`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-InstructIR-7D) | InstructIR (ECCV 2024) | mix | 63 MB | 29.6043 | – | exact | MIT |
 | [`dbis-IR-SDE`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IR-SDE) | IR-SDE (ICML 2023) | GoPro | 549 MB | 27.9819 | – | exact | MIT |
-| [`dbisf-IR-SDE`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IR-SDE) | IR-SDE (ICML 2023) | GoPro | 232 MB | 27.9622 (−0.020) | 6.35 s | done | MIT |
+| [`dbisf-IR-SDE`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IR-SDE) | IR-SDE (ICML 2023) | GoPro | 232 MB | 27.9622 (−0.020) | 6.35 s | done | MIT |
 | [`dbis-IRNeXt`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IRNeXt) | IRNeXt (ICML 2023) | GoPro | 53 MB | 33.0861 | – | exact | MIT |
 | [`dbis-IRNeXt-N16`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IRNeXt-N16) | IRNeXt (ICML 2023) | GoPro | 59 MB | 33.1203 | – | exact | MIT |
-| [`dbisf-IRNeXt`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IRNeXt) | IRNeXt (ICML 2023) | GoPro | 12 MB | 33.0845 (−0.002) | 32.7 ms | done | MIT |
-| [`dbisf-IRNeXt-N16`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IRNeXt-N16) | IRNeXt (ICML 2023) | GoPro | 13 MB | 33.1145 (−0.006) | 36.1 ms | done | MIT |
+| [`dbisf-IRNeXt`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IRNeXt) | IRNeXt (ICML 2023) | GoPro | 12 MB | 33.0845 (−0.002) | 32.7 ms | done | MIT |
+| [`dbisf-IRNeXt-N16`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IRNeXt-N16) | IRNeXt (ICML 2023) | GoPro | 13 MB | 33.1145 (−0.006) | 36.1 ms | done | MIT |
 | [`dbis-LaKDNet-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LaKDNet-L) | LaKDNet (arXiv 2023 (2302.02234)) | GoPro | 150 MB | 33.7222 | – | exact | AGPL-3.0 |
 | [`dbis-LaKDNet-L-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LaKDNet-L-RealBlurJ) | LaKDNet (arXiv 2023 (2302.02234)) | RealBlur-J | 150 MB | 24.7348 | – | exact | AGPL-3.0 |
 | [`dbis-LaKDNet-L-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LaKDNet-L-RealBlurR) | LaKDNet (arXiv 2023 (2302.02234)) | RealBlur-R | 150 MB | 25.6346 | – | exact | AGPL-3.0 |
 | [`dbis-LaKDNet-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LaKDNet-S) | LaKDNet (arXiv 2023 (2302.02234)) | GoPro | 69 MB | 33.3524 | – | exact | AGPL-3.0 |
 | [`dbis-LaKDNet-S-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LaKDNet-S-RealBlurJ) | LaKDNet (arXiv 2023 (2302.02234)) | RealBlur-J | 69 MB | 25.1944 | – | exact | AGPL-3.0 |
 | [`dbis-LaKDNet-S-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LaKDNet-S-RealBlurR) | LaKDNet (arXiv 2023 (2302.02234)) | RealBlur-R | 69 MB | 26.0221 | – | exact | AGPL-3.0 |
-| [`dbisf-LaKDNet-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-LaKDNet-L) | LaKDNet (arXiv 2023 (2302.02234)) | GoPro | 44 MB | 33.7186 (−0.004) | 194.0 ms | done | AGPL-3.0 |
-| [`dbisf-LaKDNet-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-LaKDNet-S) | LaKDNet (arXiv 2023 (2302.02234)) | GoPro | 20 MB | 33.3463 (−0.006) | 127.5 ms | done | AGPL-3.0 |
+| [`dbisf-LaKDNet-L`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-LaKDNet-L) | LaKDNet (arXiv 2023 (2302.02234)) | GoPro | 44 MB | 33.7186 (−0.004) | 194.0 ms | done | AGPL-3.0 |
+| [`dbisf-LaKDNet-S`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-LaKDNet-S) | LaKDNet (arXiv 2023 (2302.02234)) | GoPro | 20 MB | 33.3463 (−0.006) | 127.5 ms | done | AGPL-3.0 |
 | [`dbis-LoFormer-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LoFormer-L) | LoFormer (ACM MM 2024) | GoPro | 196 MB | 33.3514 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-LoFormer-L-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LoFormer-L-RealBlurJ) | LoFormer (ACM MM 2024) | RealBlur-J | 196 MB | 24.5680 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-LoFormer-L-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LoFormer-L-RealBlurR) | LoFormer (ACM MM 2024) | RealBlur-R | 196 MB | 24.9694 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-LoFormer-L-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LoFormer-L-UniMotionDeblur) | LoFormer (ACM MM 2024) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur | 196 MB | 29.5535 | – | exact | Apache-2.0 |
 | [`dbis-LoFormer-Ltiled-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-LoFormer-Ltiled-UniMotionDeblur) | LoFormer (ACM MM 2024) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur | 196 MB | 32.0187 | – | exact | Apache-2.0 |
-| [`dbisf-LoFormer-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-LoFormer-L) | LoFormer (ACM MM 2024) | GoPro | 45 MB | 33.3284 (−0.023) | 181.2 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-LoFormer-L`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-LoFormer-L) | LoFormer (ACM MM 2024) | GoPro | 45 MB | 33.3284 (−0.023) | 181.2 ms | done | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-M3SNet-32`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-M3SNet-32) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 67 MB | 32.3243 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-M3SNet-32-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-M3SNet-32-TLC) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 67 MB | – | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-M3SNet-64`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-M3SNet-64) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 265 MB | 33.0904 | – | exact | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-M3SNet-64-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-M3SNet-64-TLC) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 265 MB | – | – | exact | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-M3SNet-32`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-M3SNet-32) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 29 MB | 32.3241 (−0.000) | 14.5 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-M3SNet-32-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-M3SNet-32-TLC) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 29 MB | 32.9024 (+0.005) | 15.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-M3SNet-64`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-M3SNet-64) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 114 MB | 33.0901 (−0.000) | 31.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-M3SNet-64-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-M3SNet-64-TLC) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 114 MB | 33.7267 (+0.002) | 33.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-M3SNet-32`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-M3SNet-32) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 29 MB | 32.3241 (−0.000) | 14.5 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-M3SNet-32-TLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-M3SNet-32-TLC) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 29 MB | 32.9024 (+0.005) | 15.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-M3SNet-64`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-M3SNet-64) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 114 MB | 33.0901 (−0.000) | 31.7 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-M3SNet-64-TLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-M3SNet-64-TLC) | M3SNet (arXiv 2305.05146, 2023) | GoPro | 114 MB | 33.7267 (+0.002) | 33.9 ms | done | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-MaIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MaIR) | MaIR (CVPR 2025) | GoPro | 105 MB | 33.6856 | 19.87 s | close | **no license stated** |
-| [`dbisf-MaIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MaIR) | MaIR (CVPR 2025) | GoPro | 31 MB | 33.6867 (+0.001) | 622.7 ms | done | **no license stated** |
+| [`dbisf-MaIR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MaIR) | MaIR (CVPR 2025) | GoPro | 31 MB | 33.6867 (+0.001) | 622.7 ms | done | **no license stated** |
 | [`dbis-MAXIM-3S`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MAXIM-3S) | MAXIM (CVPR 2022) | GoPro | 89 MB | 32.9002 | 148.7 ms | exact | Apache-2.0 |
 | [`dbis-MAXIM-3S-REDSjpeg`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MAXIM-3S-REDSjpeg) | MAXIM (CVPR 2022) | REDS (JPEG-compressed blur, NTIRE 2021 track 2) | 89 MB | 25.6329 | 148.7 ms | exact | Apache-2.0 |
 | [`dbis-MAXIM-3S-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MAXIM-3S-RealBlurJ) | MAXIM (CVPR 2022) | RealBlur-J | 89 MB | 24.5367 | 148.7 ms | exact | Apache-2.0 |
 | [`dbis-MAXIM-3S-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MAXIM-3S-RealBlurR) | MAXIM (CVPR 2022) | RealBlur-R | 89 MB | 23.0543 | 148.7 ms | exact | Apache-2.0 |
-| [`dbisf-MAXIM-3S`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MAXIM-3S) | MAXIM (CVPR 2022) | GoPro | 26 MB | 32.8950 (−0.005) | 108.7 ms | done | Apache-2.0 |
+| [`dbisf-MAXIM-3S`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MAXIM-3S) | MAXIM (CVPR 2022) | GoPro | 26 MB | 32.8950 (−0.005) | 108.7 ms | done | Apache-2.0 |
 | [`dbis-MemDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MemDeblur) | MemDeblur (CVPR 2022) | GoPro | 28 MB | 31.7837 | 6.03 s | exact | MIT |
-| [`dbisf-MemDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MemDeblur) | MemDeblur (CVPR 2022) | GoPro | 6 MB | 31.7765 (−0.007) | 174.7 ms | done | MIT |
+| [`dbisf-MemDeblur`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MemDeblur) | MemDeblur (CVPR 2022) | GoPro | 6 MB | 31.7765 (−0.007) | 174.7 ms | done | MIT |
 | [`dbis-MIMO-UNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MIMO-UNet) | MIMO-UNet (ICCV 2021) | GoPro | 27 MB | 31.7249 | 20.8 ms | exact | **no license stated** |
-| [`dbisf-MIMO-UNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MIMO-UNet) | MIMO-UNet (ICCV 2021) | GoPro | 6 MB | 31.7188 (−0.006) | 17.0 ms | done | **no license stated** |
+| [`dbisf-MIMO-UNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MIMO-UNet) | MIMO-UNet (ICCV 2021) | GoPro | 6 MB | 31.7188 (−0.006) | 17.0 ms | done | **no license stated** |
 | [`dbis-MIMO-UNet-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MIMO-UNet-UniMotionDeblur) | MIMO-UNet (UniMotionDeblur unified training) (ICCV 2021 (architecture); arXiv 2026 (UniMotionDeblur weights)) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) | 27 MB | 30.4596 | – | exact | Apache-2.0 |
 | [`dbis-MIMO-UNetPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MIMO-UNetPlus) | MIMO-UNet+ (ICCV 2021) | GoPro | 64 MB | 32.4428 | 46.5 ms | exact | **no license stated** |
 | [`dbis-MIMO-UNetPlus-RealBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MIMO-UNetPlus-RealBlur) | MIMO-UNet+ (ICCV 2021) | RealBlur (J or R not stated by the authors) | 64 MB | 31.4619 | – | exact | **no license stated** |
-| [`dbisf-MIMO-UNetPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MIMO-UNetPlus) | MIMO-UNet+ (ICCV 2021) | GoPro | 15 MB | 32.4380 (−0.005) | 38.8 ms | done | **no license stated** |
+| [`dbisf-MIMO-UNetPlus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MIMO-UNetPlus) | MIMO-UNet+ (ICCV 2021) | GoPro | 15 MB | 32.4380 (−0.005) | 38.8 ms | done | **no license stated** |
 | [`dbis-IDBlau-MIMO-UNetPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-MIMO-UNetPlus) | MIMO-UNet+ + ID-Blau (CVPR 2024) | GoPro | 64 MB | 32.9309 | 46.6 ms | exact | **no license stated** |
 | [`dbis-IDBlau-MIMO-UNetPlus-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-MIMO-UNetPlus-RealBlurJ) | MIMO-UNet+ + ID-Blau (CVPR 2024) | RealBlur-J | 64 MB | 24.1617 | – | exact | **no license stated** |
 | [`dbis-IDBlau-MIMO-UNetPlus-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-MIMO-UNetPlus-RealBlurR) | MIMO-UNet+ + ID-Blau (CVPR 2024) | RealBlur-R | 64 MB | 32.4198 | – | exact | **no license stated** |
-| [`dbisf-IDBlau-MIMO-UNetPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IDBlau-MIMO-UNetPlus) | MIMO-UNet+ + ID-Blau (CVPR 2024) | GoPro | 15 MB | 32.9209 (−0.010) | 38.8 ms | done | **no license stated** |
+| [`dbisf-IDBlau-MIMO-UNetPlus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IDBlau-MIMO-UNetPlus) | MIMO-UNet+ + ID-Blau (CVPR 2024) | GoPro | 15 MB | 32.9209 (−0.010) | 38.8 ms | done | **no license stated** |
 | [`dbis-MIRAGE-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MIRAGE-S) | MIRAGE (ICLR 2026) | mix | 39 MB | 28.1977 | – | exact | MIT |
 | [`dbis-MIRAGE-T`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MIRAGE-T) | MIRAGE (ICLR 2026) | mix | 25 MB | 27.8718 | – | exact | MIT |
 | [`dbis-MISCFilter`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MISCFilter) | MISCFilter (CVPR 2024) | GoPro | 59 MB | 32.0218 | 291.8 ms | close | MIT |
@@ -282,55 +282,55 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-MISCFiltertiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MISCFiltertiled) | MISCFilter (CVPR 2024) | GoPro | 59 MB | 33.3445 | 291.8 ms | close | MIT |
 | [`dbis-MISCFiltertiled-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MISCFiltertiled-RealBlurJ) | MISCFilter (CVPR 2024) | RealBlur-J | 59 MB | 25.5928 | 291.8 ms | close | MIT |
 | [`dbis-MISCFiltertiled-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MISCFiltertiled-RealBlurR) | MISCFilter (CVPR 2024) | RealBlur-R | 59 MB | 25.1464 | 291.8 ms | close | MIT |
-| [`dbisf-MISCFilter`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MISCFilter) | MISCFilter (CVPR 2024) | GoPro | 17 MB | 32.0170 (−0.005) | 136.6 ms | done | MIT |
-| [`dbisf-MISCFiltertiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MISCFiltertiled) | MISCFilter (CVPR 2024) | GoPro | 17 MB | 33.3392 (−0.005) | 88.8 ms | done | MIT |
+| [`dbisf-MISCFilter`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MISCFilter) | MISCFilter (CVPR 2024) | GoPro | 17 MB | 32.0170 (−0.005) | 136.6 ms | done | MIT |
+| [`dbisf-MISCFiltertiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MISCFiltertiled) | MISCFilter (CVPR 2024) | GoPro | 17 MB | 33.3392 (−0.005) | 88.8 ms | done | MIT |
 | [`dbis-MLWNet-B`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MLWNet-B) | MLWNet (CVPR 2024) | GoPro | 380 MB | 33.3744 | – | exact | MIT |
 | [`dbis-MLWNet-B-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MLWNet-B-RealBlurJ) | MLWNet (CVPR 2024) | RealBlur-J | 380 MB | 24.4884 | – | exact | MIT |
 | [`dbis-MLWNet-B-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MLWNet-B-RealBlurR) | MLWNet (CVPR 2024) | RealBlur-R | 380 MB | 23.8238 | – | exact | MIT |
 | [`dbis-MLWNet-BTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MLWNet-BTLC) | MLWNet (CVPR 2024) | GoPro | 380 MB | 33.8258 | – | exact | MIT |
 | [`dbis-MLWNet-BTLC-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MLWNet-BTLC-RealBlurJ) | MLWNet (CVPR 2024) | RealBlur-J | 380 MB | 24.6047 | – | exact | MIT |
 | [`dbis-MLWNet-BTLC-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MLWNet-BTLC-RealBlurR) | MLWNet (CVPR 2024) | RealBlur-R | 380 MB | 24.1093 | – | exact | MIT |
-| [`dbisf-MLWNet-B`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MLWNet-B) | MLWNet (CVPR 2024) | GoPro | 163 MB | 33.3744 (−0.000) | 49.0 ms | done | MIT |
-| [`dbisf-MLWNet-BTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MLWNet-BTLC) | MLWNet (CVPR 2024) | GoPro | 163 MB | 33.8258 (+0.000) | 59.3 ms | done | MIT |
+| [`dbisf-MLWNet-B`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MLWNet-B) | MLWNet (CVPR 2024) | GoPro | 163 MB | 33.3744 (−0.000) | 49.0 ms | done | MIT |
+| [`dbisf-MLWNet-BTLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MLWNet-BTLC) | MLWNet (CVPR 2024) | GoPro | 163 MB | 33.8258 (+0.000) | 59.3 ms | done | MIT |
 | [`dbis-MMP-RNN-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MMP-RNN-BSD2) | MMP-RNN (ECCV 2022) | BSD2 | 16 MB | 25.8731 | 20.0 ms | exact | MIT |
 | [`dbis-MMP-RNN-GoPro`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MMP-RNN-GoPro) | MMP-RNN (ECCV 2022) | GoPro | 16 MB | 29.9521 | 20.0 ms | exact | MIT |
 | [`dbis-MMP-RNN-REDSours`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MMP-RNN-REDSours) | MMP-RNN (ECCV 2022) | REDS | 16 MB | 26.7664 | 20.0 ms | exact | MIT |
-| [`dbisf-MMP-RNN-GoPro`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MMP-RNN-GoPro) | MMP-RNN (ECCV 2022) | GoPro | 4 MB | 29.9566 (+0.004) | 13.2 ms | done | MIT |
+| [`dbisf-MMP-RNN-GoPro`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MMP-RNN-GoPro) | MMP-RNN (ECCV 2022) | GoPro | 4 MB | 29.9566 (+0.004) | 13.2 ms | done | MIT |
 | [`dbis-MoCE-IR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MoCE-IR) | MoCE-IR (CVPR 2025) | mix (all-in-one 5D: denoise, dehaze, derain, GoPro deblur, low light) | 102 MB | 30.0401 | – | exact | **non-commercial**: CC BY-NC-SA 4.0, non-commercial |
 | [`dbis-MoCE-IR-S`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MoCE-IR-S) | MoCE-IR (CVPR 2025) | mix (all-in-one 5D: denoise, dehaze, derain, GoPro deblur, low light) | 46 MB | 28.8961 | – | exact | **non-commercial**: CC BY-NC-SA 4.0, non-commercial |
 | [`dbis-MoCE-IR-UniMotionDeblur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MoCE-IR-UniMotionDeblur) | MoCE-IR (UniMotionDeblur unified training) (CVPR 2025 (architecture); arXiv 2026 (UniMotionDeblur weights)) | GoPro, HIDE, REDS, RSBlur, LOLBlur, RealBlur-J, RealBlur-R (unified UniMotionDeblur training set) | 102 MB | 32.3512 | – | exact | Apache-2.0 |
 | [`dbis-Motion-ETR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Motion-ETR) | Motion-ETR (TPAMI 2021) | GoPro | 27 MB | 31.0736 | 76.1 ms | exact | **no license stated** |
-| [`dbisf-Motion-ETR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Motion-ETR) | Motion-ETR (TPAMI 2021) | GoPro | 6 MB | 31.0522 (−0.021) | 18.9 ms | done | **no license stated** |
+| [`dbisf-Motion-ETR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Motion-ETR) | Motion-ETR (TPAMI 2021) | GoPro | 6 MB | 31.0522 (−0.021) | 18.9 ms | done | **no license stated** |
 | [`dbis-MPRNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MPRNet) | MPRNet (CVPR 2021) | GoPro | 81 MB | 32.6580 | – | exact | **non-commercial**: Academic Public License, non-commercial |
-| [`dbisf-MPRNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MPRNet) | MPRNet (CVPR 2021) | GoPro | 21 MB | 32.6565 (−0.002) | 143.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
+| [`dbisf-MPRNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MPRNet) | MPRNet (CVPR 2021) | GoPro | 21 MB | 32.6565 (−0.002) | 143.0 ms | done | **non-commercial**: Academic Public License, non-commercial |
 | [`dbis-MSDI-Net`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSDI-Net) | MSDI-Net (ECCV 2022) | GoPro | 988 MB | 32.5892 | 162.9 ms | exact | **no license stated** |
 | [`dbis-MSDI-Nettiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSDI-Nettiled) | MSDI-Net (ECCV 2022) | GoPro | 988 MB | 33.2752 | 179.7 ms | exact | **no license stated** |
-| [`dbisf-MSDI-Net`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MSDI-Net) | MSDI-Net (ECCV 2022) | GoPro | 201 MB | 32.5857 (−0.003) | 60.7 ms | done | **no license stated** |
-| [`dbisf-MSDI-Nettiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MSDI-Nettiled) | MSDI-Net (ECCV 2022) | GoPro | 201 MB | 33.2666 (−0.009) | 69.8 ms | done | **no license stated** |
+| [`dbisf-MSDI-Net`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MSDI-Net) | MSDI-Net (ECCV 2022) | GoPro | 201 MB | 32.5857 (−0.003) | 60.7 ms | done | **no license stated** |
+| [`dbisf-MSDI-Nettiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MSDI-Nettiled) | MSDI-Net (ECCV 2022) | GoPro | 201 MB | 33.2666 (−0.009) | 69.8 ms | done | **no license stated** |
 | [`dbis-MSFS-Net`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSFS-Net) | MSFS-Net (IEEE TCSVT 2023) | GoPro | 86 MB | 32.7166 | 46.8 ms | close | Apache-2.0 |
 | [`dbis-MSFS-Net-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSFS-Net-RealBlurJ) | MSFS-Net (IEEE TCSVT 2023) | RealBlur-J | 86 MB | 24.7701 | 46.8 ms | close | Apache-2.0 |
 | [`dbis-MSFS-Net-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSFS-Net-RealBlurR) | MSFS-Net (IEEE TCSVT 2023) | RealBlur-R | 86 MB | 24.6002 | 46.8 ms | close | Apache-2.0 |
 | [`dbis-MSFS-NetTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSFS-NetTLC) | MSFS-Net (IEEE TCSVT 2023) | GoPro | 86 MB | 33.4439 | 69.0 ms | close | Apache-2.0 |
 | [`dbis-MSFS-NetTLC-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSFS-NetTLC-RealBlurJ) | MSFS-Net (IEEE TCSVT 2023) | RealBlur-J | 86 MB | 25.0801 | 46.8 ms | close | Apache-2.0 |
 | [`dbis-MSFS-NetTLC-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSFS-NetTLC-RealBlurR) | MSFS-Net (IEEE TCSVT 2023) | RealBlur-R | 86 MB | 25.0214 | 46.8 ms | close | Apache-2.0 |
-| [`dbisf-MSFS-Net`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MSFS-Net) | MSFS-Net (IEEE TCSVT 2023) | GoPro | 25 MB | 32.7147 (−0.002) | 38.1 ms | done | Apache-2.0 |
-| [`dbisf-MSFS-NetTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MSFS-NetTLC) | MSFS-Net (IEEE TCSVT 2023) | GoPro | 25 MB | 33.4410 (−0.003) | 44.6 ms | done | Apache-2.0 |
+| [`dbisf-MSFS-Net`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MSFS-Net) | MSFS-Net (IEEE TCSVT 2023) | GoPro | 25 MB | 32.7147 (−0.002) | 38.1 ms | done | Apache-2.0 |
+| [`dbisf-MSFS-NetTLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MSFS-NetTLC) | MSFS-Net (IEEE TCSVT 2023) | GoPro | 25 MB | 33.4410 (−0.003) | 44.6 ms | done | Apache-2.0 |
 | [`dbis-MSSNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSSNet) | MSSNet (ECCV Workshops 2022) | GoPro | 62 MB | 33.0098 | 59.9 ms | exact | **no license stated** |
 | [`dbis-MSSNet-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSSNet-RealBlurJ) | MSSNet (ECCV Workshops 2022) | RealBlur-J | 62 MB | 31.9447 | – | exact | **no license stated** |
 | [`dbis-MSSNet-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSSNet-RealBlurR) | MSSNet (ECCV Workshops 2022) | RealBlur-R | 62 MB | 31.9577 | – | exact | **no license stated** |
 | [`dbis-MSSNet-small`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MSSNet-small) | MSSNet (ECCV Workshops 2022) | GoPro | 27 MB | 32.0227 | 24.5 ms | exact | **no license stated** |
-| [`dbisf-MSSNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MSSNet) | MSSNet (ECCV Workshops 2022) | GoPro | 14 MB | 32.9898 (−0.020) | 43.6 ms | done | **no license stated** |
-| [`dbisf-MSSNet-small`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MSSNet-small) | MSSNet (ECCV Workshops 2022) | GoPro | 7 MB | 32.0218 (−0.001) | 18.7 ms | done | **no license stated** |
+| [`dbisf-MSSNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MSSNet) | MSSNet (ECCV Workshops 2022) | GoPro | 14 MB | 32.9898 (−0.020) | 43.6 ms | done | **no license stated** |
+| [`dbisf-MSSNet-small`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MSSNet-small) | MSSNet (ECCV Workshops 2022) | GoPro | 7 MB | 32.0218 (−0.001) | 18.7 ms | done | **no license stated** |
 | [`dbis-MT-RNN`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MT-RNN) | MT-RNN (ECCV 2020) | GoPro | 11 MB | 31.1253 | 98.2 ms | exact | **no license stated** |
-| [`dbisf-MT-RNN`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MT-RNN) | MT-RNN (ECCV 2020) | GoPro | 4 MB | 31.1263 (+0.001) | 40.9 ms | done | **no license stated** |
+| [`dbisf-MT-RNN`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MT-RNN) | MT-RNN (ECCV 2020) | GoPro | 4 MB | 31.1263 (+0.001) | 40.9 ms | done | **no license stated** |
 | [`dbis-MVSSM`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MVSSM) | MVSSM (CVPR 2026 Findings) | GoPro | 51 MB | 34.2687 | 24.75 s | exact | MIT |
 | [`dbis-MVSSM-BSD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MVSSM-BSD) | MVSSM (CVPR 2026 Findings) | BSD | 51 MB | 25.4859 | – | exact | MIT |
 | [`dbis-MVSSM-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MVSSM-DVD) | MVSSM (CVPR 2026 Findings) | DVD | 51 MB | 29.8804 | – | exact | MIT |
-| [`dbisf-MVSSM`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MVSSM) | MVSSM (CVPR 2026 Findings) | GoPro | 12 MB | 34.2573 (−0.011) | 502.1 ms | done | MIT |
+| [`dbisf-MVSSM`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MVSSM) | MVSSM (CVPR 2026 Findings) | GoPro | 12 MB | 34.2573 (−0.011) | 502.1 ms | done | MIT |
 | [`dbis-MVSSM-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MVSSM-L) | MVSSM-L (CVPR 2026 Findings) | GoPro | 121 MB | 35.2734 | – | exact | MIT |
 | [`dbis-MVSSM-L-BSD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MVSSM-L-BSD) | MVSSM-L (CVPR 2026 Findings) | BSD | 121 MB | 25.5042 | – | exact | MIT |
 | [`dbis-MVSSM-L-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-MVSSM-L-DVD) | MVSSM-L (CVPR 2026 Findings) | DVD | 121 MB | 29.2157 | – | exact | MIT |
-| [`dbisf-MVSSM-L`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-MVSSM-L) | MVSSM-L (CVPR 2026 Findings) | GoPro | 27 MB | 35.2621 (−0.011) | 812.3 ms | done | MIT |
+| [`dbisf-MVSSM-L`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-MVSSM-L) | MVSSM-L (CVPR 2026 Findings) | GoPro | 27 MB | 35.2621 (−0.011) | 812.3 ms | done | MIT |
 | [`dbis-NAFNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-NAFNet) | NAFNet (ECCV 2022) | GoPro | 271 MB | 33.7100 | – | exact | MIT |
 | [`dbis-NAFNet-REDSjpeg`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-NAFNet-REDSjpeg) | NAFNet (ECCV 2022) | REDS (jpeg blur) | 271 MB | 26.7602 | – | exact | MIT |
 | [`dbis-NAFNet32`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-NAFNet32) | NAFNet (ECCV 2022) | GoPro | 68 MB | 32.8705 | – | exact | MIT |
@@ -344,75 +344,75 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-DCPT-PromptIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DCPT-PromptIR) | PromptIR + DCPT pre-training (ICLR 2025 (DCPT); NeurIPS 2023 (PromptIR)) | mix | 142 MB | 28.8436 | – | exact | **no license stated** |
 | [`dbis-ProRes`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ProRes) | ProRes (arXiv 2306.13653 (2023)) | mix | 1485 MB | 27.0070 | – | exact | MIT |
 | [`dbis-PSS-NSC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-PSS-NSC) | PSS-NSC (CVPR 2019) | GoPro | 15 MB | 30.9914 | 76.5 ms | exact | **no license stated** |
-| [`dbisf-PSS-NSC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-PSS-NSC) | PSS-NSC (CVPR 2019) | GoPro | 3 MB | 30.9939 (+0.003) | 54.8 ms | done | **no license stated** |
+| [`dbisf-PSS-NSC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-PSS-NSC) | PSS-NSC (CVPR 2019) | GoPro | 3 MB | 30.9939 (+0.003) | 54.8 ms | done | **no license stated** |
 | [`dbis-PVDNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-PVDNet) | PVDNet (ACM TOG 2021) | GoPro | 42 MB | 28.8135 | 62.5 ms | close | AGPL-3.0 |
 | [`dbis-PVDNet-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-PVDNet-DVD) | PVDNet (ACM TOG 2021) | DVD | 42 MB | 29.1009 | 62.5 ms | close | AGPL-3.0 |
-| [`dbisf-PVDNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-PVDNet) | PVDNet (ACM TOG 2021) | GoPro | 11 MB | 28.8172 (+0.004) | 18.9 ms | done | AGPL-3.0 |
+| [`dbisf-PVDNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-PVDNet) | PVDNet (ACM TOG 2021) | GoPro | 11 MB | 28.8172 (+0.004) | 18.9 ms | done | AGPL-3.0 |
 | [`dbis-R2R`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-R2R) | R2R (CVPR 2026) | mix (5D all-in-one: denoise, derain, dehaze, deblur GoPro, lowlight) | 118 MB | 30.0108 | – | exact | **no license stated** |
 | [`dbis-R2R-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-R2R-TLC) | R2R (CVPR 2026) | mix (5D all-in-one: denoise, derain, dehaze, deblur GoPro, lowlight) | 118 MB | – | – | exact | **no license stated** |
 | [`dbis-RAMPlusPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RAMPlusPlus) | RAM++ (arXiv 2509.12039 (2025)) | mix | 2600 MB | 28.3425 | – | exact | **non-commercial**: Pi-Lab License 1.0, non-commercial; Apache-2.0 |
 | [`dbis-RealVDeblur-OmniBlur`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RealVDeblur-OmniBlur) | RealVDeblur (arXiv 2026 (2607.20628)) | OmniBlur | 6542 MB | 28.8772 | – | exact | **no license stated** (no license stated; Apache-2.0) |
 | [`dbis-RestoreVAR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RestoreVAR) | RestoreVAR (ICLR 2026) | mix | 1625 MB | 23.6382 | – | exact | **no license stated** |
 | [`dbis-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Restormer) | Restormer (CVPR 2022) | GoPro | 105 MB | 32.9176 | 154.1 ms | exact | MIT |
-| [`dbisf-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Restormer) | Restormer (CVPR 2022) | GoPro | 26 MB | 32.9175 (−0.000) | 103.4 ms | done | MIT |
+| [`dbisf-Restormer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Restormer) | Restormer (CVPR 2022) | GoPro | 26 MB | 32.9175 (−0.000) | 103.4 ms | done | MIT |
 | [`dbis-RNN-MBP`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RNN-MBP) | RNN-MBP (AAAI 2022) | GoPro | 65 MB | 33.3564 | 3.54 s | exact | **no license stated** |
-| [`dbisf-RNN-MBP`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-RNN-MBP) | RNN-MBP (AAAI 2022) | GoPro | 15 MB | 33.3300 (−0.026) | 311.2 ms | done | **no license stated** |
+| [`dbisf-RNN-MBP`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-RNN-MBP) | RNN-MBP (AAAI 2022) | GoPro | 15 MB | 33.3300 (−0.026) | 311.2 ms | done | **no license stated** |
 | [`dbis-RT-Focuser`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RT-Focuser) | RT-Focuser (arXiv 2025) | GoPro | 24 MB | 28.3033 | 13.8 ms | exact | MIT |
-| [`dbisf-RT-Focuser`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-RT-Focuser) | RT-Focuser (arXiv 2025) | GoPro | 6 MB | 28.3163 (+0.013) | 8.7 ms | done | MIT |
+| [`dbisf-RT-Focuser`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-RT-Focuser) | RT-Focuser (arXiv 2025) | GoPro | 6 MB | 28.3163 (+0.013) | 8.7 ms | done | MIT |
 | [`dbis-RealTimeVDBLR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RealTimeVDBLR) | RT-VDBLR (Pacific Graphics 2022) | GoPro | 4 MB | 28.0389 | 83.9 ms | exact | AGPL-3.0 |
 | [`dbis-RealTimeVDBLR-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RealTimeVDBLR-DVD) | RT-VDBLR (Pacific Graphics 2022) | DVD | 4 MB | 28.4136 | 83.9 ms | exact | AGPL-3.0 |
 | [`dbis-RealTimeVDBLR-REDS`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-RealTimeVDBLR-REDS) | RT-VDBLR (Pacific Graphics 2022) | REDS | 4 MB | 26.0534 | 83.9 ms | exact | AGPL-3.0 |
-| [`dbisf-RealTimeVDBLR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-RealTimeVDBLR) | RT-VDBLR (Pacific Graphics 2022) | GoPro | 1 MB | 28.0342 (−0.005) | 6.2 ms | done | AGPL-3.0 |
+| [`dbisf-RealTimeVDBLR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-RealTimeVDBLR) | RT-VDBLR (Pacific Graphics 2022) | GoPro | 1 MB | 28.0342 (−0.005) | 6.2 ms | done | AGPL-3.0 |
 | [`dbis-rvrt`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-rvrt) | RVRT (NeurIPS 2022) | GoPro | 57 MB | 34.9174 | 3.87 s | exact | **non-commercial**: CC BY-NC 4.0, non-commercial |
 | [`dbis-rvrt-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-rvrt-DVD) | RVRT (NeurIPS 2022) | DVD | 57 MB | 31.9407 | 3.87 s | exact | **non-commercial**: CC BY-NC 4.0, non-commercial |
-| [`dbisf-rvrt`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-rvrt) | RVRT (NeurIPS 2022) | GoPro | 16 MB | 34.9159 (−0.002) | 423.1 ms | done | **non-commercial**: CC BY-NC 4.0, non-commercial |
+| [`dbisf-rvrt`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-rvrt) | RVRT (NeurIPS 2022) | GoPro | 16 MB | 34.9159 (−0.002) | 423.1 ms | done | **non-commercial**: CC BY-NC 4.0, non-commercial |
 | [`dbis-SelfHVD-HVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-SelfHVD-HVD) | SelfHVD (CVPR 2026) | HVD | 39 MB | 26.0499 | 889.8 ms | exact | Apache-2.0 |
 | [`dbis-SFNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-SFNet) | SFNet (ICLR 2023) | GoPro | 53 MB | 32.7705 | – | exact | MIT |
 | [`dbis-SFNetTLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-SFNetTLC) | SFNet (ICLR 2023) | GoPro | 53 MB | 33.2252 | – | exact | MIT |
-| [`dbisf-SFNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-SFNet) | SFNet (ICLR 2023) | GoPro | 14 MB | 32.7891 (+0.019) | 42.7 ms | done | MIT |
+| [`dbisf-SFNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-SFNet) | SFNet (ICLR 2023) | GoPro | 14 MB | 32.7891 (+0.019) | 42.7 ms | done | MIT |
 | [`dbis-Shift-NetPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Shift-NetPlus) | Shift-Net+ (CVPR 2023) | GoPro | 52 MB | – | – | exact | **no license stated** |
 | [`dbis-Shift-NetPlus-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Shift-NetPlus-DVD) | Shift-Net+ (CVPR 2023) | DVD | 52 MB | – | – | exact | **no license stated** |
-| [`dbisf-Shift-NetPlus`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Shift-NetPlus) | Shift-Net+ (CVPR 2023) | GoPro | 13 MB | 35.6356 (−0.010) | 1.18 s | done | **no license stated** |
+| [`dbisf-Shift-NetPlus`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Shift-NetPlus) | Shift-Net+ (CVPR 2023) | GoPro | 13 MB | 35.6356 (−0.010) | 1.18 s | done | **no license stated** |
 | [`dbis-ShuffleFormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ShuffleFormer) | ShuffleFormer (ICML 2023) | GoPro | 203 MB | 32.9025 | 551.6 ms | exact | **no license stated** |
 | [`dbis-ShuffleFormerr1`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ShuffleFormerr1) | ShuffleFormer (ICML 2023) | GoPro | 203 MB | 32.8646 | 123.4 ms | exact | **no license stated** |
 | [`dbis-ShuffleFormertiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-ShuffleFormertiled) | ShuffleFormer (ICML 2023) | GoPro | 203 MB | 33.3825 | 1.10 s | exact | **no license stated** |
-| [`dbisf-ShuffleFormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ShuffleFormer) | ShuffleFormer (ICML 2023) | GoPro | 40 MB | 32.8952 (−0.007) | 65.4 ms | done | **no license stated** |
-| [`dbisf-ShuffleFormerr1`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ShuffleFormerr1) | ShuffleFormer (ICML 2023) | GoPro | 40 MB | 32.8570 (−0.008) | 43.3 ms | done | **no license stated** |
-| [`dbisf-ShuffleFormertiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-ShuffleFormertiled) | ShuffleFormer (ICML 2023) | GoPro | 40 MB | 33.3727 (−0.010) | 99.2 ms | done | **no license stated** |
+| [`dbisf-ShuffleFormer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ShuffleFormer) | ShuffleFormer (ICML 2023) | GoPro | 40 MB | 32.8952 (−0.007) | 65.4 ms | done | **no license stated** |
+| [`dbisf-ShuffleFormerr1`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ShuffleFormerr1) | ShuffleFormer (ICML 2023) | GoPro | 40 MB | 32.8570 (−0.008) | 43.3 ms | done | **no license stated** |
+| [`dbisf-ShuffleFormertiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-ShuffleFormertiled) | ShuffleFormer (ICML 2023) | GoPro | 40 MB | 33.3727 (−0.010) | 99.2 ms | done | **no license stated** |
 | [`dbis-SIUN`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-SIUN) | SIUN (IEEE Access 2020) | GoPro | 25 MB | 30.2669 | 24.8 ms | exact | **no license stated** |
-| [`dbisf-SIUN`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-SIUN) | SIUN (IEEE Access 2020) | GoPro | 6 MB | 30.2575 (−0.009) | 20.3 ms | done | **no license stated** |
+| [`dbisf-SIUN`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-SIUN) | SIUN (IEEE Access 2020) | GoPro | 6 MB | 30.2575 (−0.009) | 20.3 ms | done | **no license stated** |
 | [`dbis-SLAIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-SLAIR) | SLAIR (None) | mix | 3119 MB | – | – | close | MIT |
 | [`dbis-StarIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-StarIR) | StarIR (not stated in the repo) | GoPro | 75 MB | 33.7192 | 342.5 ms | exact | MIT |
 | [`dbis-StarIR-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-StarIR-TLC) | StarIR (not stated in the repo) | GoPro | 75 MB | – | – | exact | MIT |
-| [`dbisf-StarIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-StarIR) | StarIR (not stated in the repo) | GoPro | 32 MB | 33.7191 (−0.000) | 175.6 ms | done | MIT |
-| [`dbisf-StarIR-TLC`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-StarIR-TLC) | StarIR (not stated in the repo) | GoPro | 32 MB | 34.2687 (−0.000) | 220.9 ms | done | MIT |
+| [`dbisf-StarIR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-StarIR) | StarIR (not stated in the repo) | GoPro | 32 MB | 33.7191 (−0.000) | 175.6 ms | done | MIT |
+| [`dbisf-StarIR-TLC`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-StarIR-TLC) | StarIR (not stated in the repo) | GoPro | 32 MB | 34.2687 (−0.000) | 220.9 ms | done | MIT |
 | [`dbis-STDAN`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDAN) | STDAN (ECCV 2022) | GoPro | 55 MB | 32.5114 | 436.6 ms | close | MIT |
 | [`dbis-STDAN-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDAN-BSD2) | STDAN (ECCV 2022) | BSD 2ms-16ms | 55 MB | 25.9330 | – | close | MIT |
 | [`dbis-STDAN-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDAN-DVD) | STDAN (ECCV 2022) | DVD | 55 MB | 29.9222 | – | close | MIT |
-| [`dbisf-STDAN`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-STDAN) | STDAN (ECCV 2022) | GoPro | 16 MB | 32.5150 (+0.004) | 44.7 ms | done | MIT |
+| [`dbisf-STDAN`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-STDAN) | STDAN (ECCV 2022) | GoPro | 16 MB | 32.5150 (+0.004) | 44.7 ms | done | MIT |
 | [`dbis-STDANetPP`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDANetPP) | STDANet++ (TCSVT 2025) | GoPro | 46 MB | 28.3592 | – | close | MIT |
 | [`dbis-STDANetPP-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDANetPP-BSD2) | STDANet++ (TCSVT 2025) | BSD 2ms-16ms | 46 MB | 25.5009 | – | close | MIT |
 | [`dbis-STDANetPP-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDANetPP-DVD) | STDANet++ (TCSVT 2025) | DVD | 46 MB | 29.3196 | – | close | MIT |
 | [`dbis-STDANetPPtiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDANetPPtiled) | STDANet++ (TCSVT 2025) | GoPro | 46 MB | 35.2865 | – | close | MIT |
 | [`dbis-STDANetPPtiled-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDANetPPtiled-BSD2) | STDANet++ (TCSVT 2025) | BSD 2ms-16ms | 46 MB | 25.4642 | – | close | MIT |
 | [`dbis-STDANetPPtiled-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-STDANetPPtiled-DVD) | STDANet++ (TCSVT 2025) | DVD | 46 MB | 31.5411 | – | close | MIT |
-| [`dbisf-STDANetPP`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-STDANetPP) | STDANet++ (TCSVT 2025) | GoPro | 13 MB | 28.3984 (+0.039) | 5.78 s | done | MIT |
-| [`dbisf-STDANetPPtiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-STDANetPPtiled) | STDANet++ (TCSVT 2025) | GoPro | 13 MB | 35.2839 (−0.003) | 7.13 s | done | MIT |
+| [`dbisf-STDANetPP`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-STDANetPP) | STDANet++ (TCSVT 2025) | GoPro | 13 MB | 28.3984 (+0.039) | 5.78 s | done | MIT |
+| [`dbisf-STDANetPPtiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-STDANetPPtiled) | STDANet++ (TCSVT 2025) | GoPro | 13 MB | 35.2839 (−0.003) | 7.13 s | done | MIT |
 | [`dbis-Stoformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Stoformer) | Stoformer (NeurIPS 2022) | GoPro | 203 MB | 33.1910 | – | exact | **no license stated** |
 | [`dbis-Stoformertiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Stoformertiled) | Stoformer (NeurIPS 2022) | GoPro | 203 MB | 33.2303 | – | exact | **no license stated** |
-| [`dbisf-Stoformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Stoformer) | Stoformer (NeurIPS 2022) | GoPro | 46 MB | 33.1859 (−0.005) | 153.4 ms | done | **no license stated** |
-| [`dbisf-Stoformertiled`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Stoformertiled) | Stoformer (NeurIPS 2022) | GoPro | 46 MB | 33.2240 (−0.006) | 180.2 ms | done | **no license stated** |
+| [`dbisf-Stoformer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Stoformer) | Stoformer (NeurIPS 2022) | GoPro | 46 MB | 33.1859 (−0.005) | 153.4 ms | done | **no license stated** |
+| [`dbisf-Stoformertiled`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Stoformertiled) | Stoformer (NeurIPS 2022) | GoPro | 46 MB | 33.2240 (−0.006) | 180.2 ms | done | **no license stated** |
 | [`dbis-Stripformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Stripformer) | Stripformer (ECCV 2022) | GoPro | 79 MB | 33.0833 | 75.6 ms | exact | **non-commercial**: MIT-style, non-commercial |
 | [`dbis-Stripformer-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Stripformer-RealBlurJ) | Stripformer (ECCV 2022) | RealBlur-J | 79 MB | 24.6349 | 75.6 ms | exact | **non-commercial**: MIT-style, non-commercial |
 | [`dbis-Stripformer-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-Stripformer-RealBlurR) | Stripformer (ECCV 2022) | RealBlur-R | 79 MB | 24.6472 | 75.6 ms | exact | **non-commercial**: MIT-style, non-commercial |
-| [`dbisf-Stripformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-Stripformer) | Stripformer (ECCV 2022) | GoPro | 19 MB | 33.0794 (−0.004) | 55.2 ms | done | **non-commercial**: MIT-style, non-commercial |
+| [`dbisf-Stripformer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-Stripformer) | Stripformer (ECCV 2022) | GoPro | 19 MB | 33.0794 (−0.004) | 55.2 ms | done | **non-commercial**: MIT-style, non-commercial |
 | [`dbis-IDBlau-Stripformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-Stripformer) | Stripformer + ID-Blau (CVPR 2024) | GoPro | 79 MB | 33.6576 | – | exact | **no license stated** |
 | [`dbis-IDBlau-Stripformer-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-Stripformer-RealBlurJ) | Stripformer + ID-Blau (CVPR 2024) | RealBlur-J | 79 MB | 24.5953 | 75.6 ms | exact | **no license stated** |
 | [`dbis-IDBlau-Stripformer-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-IDBlau-Stripformer-RealBlurR) | Stripformer + ID-Blau (CVPR 2024) | RealBlur-R | 79 MB | 24.9299 | 75.6 ms | exact | **no license stated** |
-| [`dbisf-IDBlau-Stripformer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-IDBlau-Stripformer) | Stripformer + ID-Blau (CVPR 2024) | GoPro | 23 MB | 33.6568 (−0.001) | 55.2 ms | done | **no license stated** |
+| [`dbisf-IDBlau-Stripformer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-IDBlau-Stripformer) | Stripformer + ID-Blau (CVPR 2024) | GoPro | 23 MB | 33.6568 (−0.001) | 55.2 ms | done | **no license stated** |
 | [`dbis-DCPT-SwinIR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-DCPT-SwinIR) | SwinIR (DCPT all-in-one pre-training) (ICLR 2025) | mix | 46 MB | 26.4191 | – | exact | **no license stated** |
 | [`dbis-TSRN-RTVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-TSRN-RTVD) | TSRN-RTVD (arXiv 2026) | GoPro | 20 MB | 30.0702 | 12.1 ms | exact | BSD-3-Clause |
-| [`dbisf-TSRN-RTVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-TSRN-RTVD) | TSRN-RTVD (arXiv 2026) | GoPro | 5 MB | 30.0678 (−0.002) | 6.8 ms | done | BSD-3-Clause |
+| [`dbisf-TSRN-RTVD`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-TSRN-RTVD) | TSRN-RTVD (arXiv 2026) | GoPro | 5 MB | 30.0678 (−0.002) | 6.8 ms | done | BSD-3-Clause |
 | [`dbis-TUR-TransWeather`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-TUR-TransWeather) | TUR (TransWeather) (AAAI 2025) | mix | 151 MB | 26.6241 | – | exact | weights CC BY 4.0 (code: no license stated) |
 | [`dbis-UFPNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-UFPNet) | UFPNet (CVPR 2023) | GoPro | 321 MB | 33.4578 | – | exact | **no license stated** |
 | [`dbis-UFPNet-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-UFPNet-RealBlurJ) | UFPNet (CVPR 2023) | RealBlur-J | 321 MB | 24.6098 | – | exact | **no license stated** |
@@ -427,18 +427,18 @@ Terms: 81 models are for non-commercial use only and 86 come from repositories t
 | [`dbis-VDTR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VDTR) | VDTR (IEEE TCSVT 2022) | GoPro | 93 MB | 33.1869 | 121.9 ms | exact | MIT |
 | [`dbis-VDTR-BSD2`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VDTR-BSD2) | VDTR (IEEE TCSVT 2022) | BSD 2ms-16ms | 93 MB | 25.8804 | 121.9 ms | exact | MIT |
 | [`dbis-VDTR-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VDTR-DVD) | VDTR (IEEE TCSVT 2022) | DVD | 93 MB | 30.5064 | 121.9 ms | exact | MIT |
-| [`dbisf-VDTR`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-VDTR) | VDTR (IEEE TCSVT 2022) | GoPro | 24 MB | 33.1862 (−0.001) | 29.9 ms | done | MIT |
+| [`dbisf-VDTR`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-VDTR) | VDTR (IEEE TCSVT 2022) | GoPro | 24 MB | 33.1862 (−0.001) | 29.9 ms | done | MIT |
 | [`dbis-VLU-Net`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VLU-Net) | VLU-Net (CVPR 2025) | mix | 496 MB | 27.4933 | – | exact | **no license stated** |
-| [`dbisf-VRNN`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-VRNN) | VRNN (Pattern Recognition 2023) | GoPro (released demo checkpoint; full train set or the 2-sequence demo subset not stated) | 5 MB | 31.8017 (−0.010) | 62.2 ms | done | **no license stated** |
+| [`dbisf-VRNN`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-VRNN) | VRNN (Pattern Recognition 2023) | GoPro (released demo checkpoint; full train set or the 2-sequence demo subset not stated) | 5 MB | 31.8017 (−0.010) | 62.2 ms | done | **no license stated** |
 | [`dbis-VRT`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VRT) | VRT (IEEE TIP 2024 (arXiv 2201.12288)) | GoPro | 106 MB | 34.8082 | – | exact | **non-commercial**: CC BY-NC 4.0, non-commercial |
 | [`dbis-VRT-DVD`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VRT-DVD) | VRT (IEEE TIP 2024 (arXiv 2201.12288)) | DVD | 106 MB | 31.5948 | – | exact | **non-commercial**: CC BY-NC 4.0, non-commercial |
 | [`dbis-VRT-REDS`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-VRT-REDS) | VRT (IEEE TIP 2024 (arXiv 2201.12288)) | REDS | 106 MB | 27.6179 | – | exact | **non-commercial**: CC BY-NC 4.0, non-commercial |
 | [`dbis-X-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-X-Restormer) | X-Restormer (ECCV 2024) | GoPro | 104 MB | 33.3657 | 214.8 ms | exact | MIT |
-| [`dbisf-X-Restormer`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-X-Restormer) | X-Restormer (ECCV 2024) | GoPro | 24 MB | 33.3654 (−0.000) | 162.7 ms | done | MIT |
+| [`dbisf-X-Restormer`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-X-Restormer) | X-Restormer (ECCV 2024) | GoPro | 24 MB | 33.3654 (−0.000) | 162.7 ms | done | MIT |
 | [`dbis-XYScanNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-XYScanNet) | XYScanNet (CVPR 2025 Workshops (NTIRE)) | GoPro | 254 MB | 33.9071 | – | exact | **non-commercial**: MIT-style, non-commercial |
 | [`dbis-XYScanNet-RealBlurJ`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-XYScanNet-RealBlurJ) | XYScanNet (CVPR 2025 Workshops (NTIRE)) | RealBlur-J | 254 MB | 24.5207 | – | exact | **non-commercial**: MIT-style, non-commercial |
 | [`dbis-XYScanNet-RealBlurR`](https://huggingface.co/Illaitar/dbis/tree/main/dbis-XYScanNet-RealBlurR) | XYScanNet (CVPR 2025 Workshops (NTIRE)) | RealBlur-R | 254 MB | 24.1620 | – | exact | **non-commercial**: MIT-style, non-commercial |
-| [`dbisf-XYScanNet`](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-XYScanNet) | XYScanNet (CVPR 2025 Workshops (NTIRE)) | GoPro | 73 MB | 33.9068 (−0.000) | 281.8 ms | done | **non-commercial**: MIT-style, non-commercial |
+| [`dbisf-XYScanNet`](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-XYScanNet) | XYScanNet (CVPR 2025 Workshops (NTIRE)) | GoPro | 73 MB | 33.9068 (−0.000) | 281.8 ms | done | **non-commercial**: MIT-style, non-commercial |
 
 <!-- ports:end -->
 
@@ -513,9 +513,10 @@ dbisf's rounded weights give −0.010, +0.070, −0.027 and −0.013 dB, with th
 
 ## Use
 
-The weight files are on Hugging Face in one repository, [Illaitar/dbis](https://huggingface.co/Illaitar/dbis), one folder
-per model named as the model (`dbis.path(name)`, for example
-[dbisf-NAFNet-64/](https://huggingface.co/Illaitar/dbis/tree/main/dbisf-NAFNet-64)), each with the terms of its source and a
+The weight files are on Hugging Face in two repositories, [Illaitar/dbis](https://huggingface.co/Illaitar/dbis) for dbis
+and [Illaitar/dbisf](https://huggingface.co/Illaitar/dbisf) for dbisf (`dbis.repo(name)`), one folder per model named as
+the model (`dbis.path(name)`, for example
+[dbisf-NAFNet-64/](https://huggingface.co/Illaitar/dbisf/tree/main/dbisf-NAFNet-64)), each with the terms of its source and a
 card; `dbis.load` fetches only the model's own file. The package (`dbis`, distributed as `deblurring-is-solved`)
 installs with pip from this repository, and `python -m dbis.run` restores an image, a folder of frames or a video file:
 

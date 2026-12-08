@@ -15,7 +15,8 @@
   <a href="https://arxiv.org/abs/2612.10878"><img src="https://img.shields.io/badge/arXiv-2612.10878-b31b1b?style=flat" alt="arXiv 2612.10878"></a>
   <a href="https://deblurring.io"><img src="https://img.shields.io/badge/website-deblurring.io-eb6834?style=flat" alt="Website: deblurring.io"></a>
   <a href="https://deblurring.io/benchmarks.html"><img src="https://img.shields.io/badge/leaderboard-8%20test%20sets%20%C2%B7%2010%20metrics-0d0e11?style=flat" alt="Leaderboard"></a>
-  <a href="https://huggingface.co/Illaitar/dbis"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20weights-Illaitar%2Fdbis-ffd21e?style=flat" alt="Weights on Hugging Face"></a>
+  <a href="https://huggingface.co/Illaitar/dbis"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dbis-Illaitar%2Fdbis-ffd21e?style=flat" alt="dbis weights on Hugging Face"></a>
+  <a href="https://huggingface.co/Illaitar/dbisf"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dbisf-Illaitar%2Fdbisf-ffd21e?style=flat" alt="dbisf weights on Hugging Face"></a>
   <a href="https://github.com/illaitar/deblurring-is-solved/tags"><img src="https://img.shields.io/github/v/tag/illaitar/deblurring-is-solved?label=release&amp;style=flat" alt="Latest release"></a>
 </p>
 
@@ -45,6 +46,9 @@
 
 ## Updates
 
+- **2026-12-08** The weight files are in two Hugging Face repositories: [Illaitar/dbis](https://huggingface.co/Illaitar/dbis)
+  for the versions that give the authors' outputs and [Illaitar/dbisf](https://huggingface.co/Illaitar/dbisf) for the fast
+  ones; the test sets stay in [Illaitar/deblurring-test-sets](https://huggingface.co/datasets/Illaitar/deblurring-test-sets).
 - **2026-12-08** The paper is on arXiv: [Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible](https://arxiv.org/abs/2612.10878).
 - **2026-12-02** The site moves to **[deblurring.io](https://deblurring.io)**. Release
   [v0.4.1](https://github.com/illaitar/deblurring-is-solved/tree/v0.4.1): 374 models of 212 sources, 14 more fast dbisf
@@ -86,7 +90,7 @@ authors' CuPy kernel has no float16). Turtle runs one frame per step with its hi
 15 tiles per 720p frame instead of 45).
 
 ```python
-import dbis                               # weights: huggingface.co/Illaitar/dbis/<model>/, only the model's file, fetched on first use (sha256 checked)
+import dbis                               # weights: huggingface.co/Illaitar/dbis/<model>/ (dbisf: Illaitar/dbisf), only the model's file, fetched on first use (sha256 checked)
 net = dbis.load("dbisf-NAFNet-64")        # or "dbisf-BSSTNet", "dbisf-DSTNetPlus-L", "dbisf-Turtle", or a dbis-* model
 out = net.restore(frames)                 # the same call for every model; options: tile, tile_overlap, window, batch,
                                           # precision, compile, out (DBIS.md)

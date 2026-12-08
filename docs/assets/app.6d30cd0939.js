@@ -310,9 +310,9 @@ window.dbisShown = window.dbisShown || function (e) { e = typeof e === "string" 
   }
   /* 01.12: the download window. One row per file (ours first: dbisf, the one to take, then dbis; the authors' code last),
      then one code block for the chosen version and task, then a line of links. dbis.load fetches the weight file from
-     Hugging Face (Illaitar/dbis, a folder per model) on first use */
+     Hugging Face (Illaitar/dbis for dbis, Illaitar/dbisf for dbisf, a folder per model) on first use */
   var GD_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
-  var HF_DBIS = "https://huggingface.co/Illaitar/dbis";
+  var HF_DBIS = "https://huggingface.co/Illaitar/dbis", HF_DBISF = "https://huggingface.co/Illaitar/dbisf";
   function gdSeg(label, opts, val, set) {
     var g = h("div", { class: "gd-seg", role: "radiogroup", "aria-label": label });
     opts.forEach(function (o) {
@@ -388,7 +388,11 @@ window.dbisShown = window.dbisShown || function (e) { e = typeof e === "string" 
         h("div", { class: "gd-sech" }, h("b", null, "Original")), orig);
       if (v.extra_note) parts.push(h("p", { class: "gd-note" }, v.extra_note));
       var foot = h("div", { class: "gd-foot" });
-      if (hosted) foot.append(h("a", { href: HF_DBIS, target: "_blank", rel: "noopener" }, "\ud83e\udd17 Hugging Face ↗"));
+      if (hosted) {
+        var fastM = v.models.filter(function (x) { return String(x.name).indexOf("dbisf-") === 0; }), slowM = v.models.filter(function (x) { return String(x.name).indexOf("dbisf-") !== 0; });
+        if (slowM.length) foot.append(h("a", { href: HF_DBIS + "/tree/main/" + slowM[0].name, target: "_blank", rel: "noopener" }, "\ud83e\udd17 dbis ↗"));
+        if (fastM.length) foot.append(h("a", { href: HF_DBISF + "/tree/main/" + fastM[0].name, target: "_blank", rel: "noopener" }, "\ud83e\udd17 dbisf ↗"));
+      }
       foot.append(h("a", { href: "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md", target: "_blank", rel: "noopener" }, "What changed ↗"));
       parts.push(foot);
     } else {

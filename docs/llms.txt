@@ -162,5 +162,5 @@ Numbers as of 2026-12-08. By Nikita Alutis and Egor Chistov.
 - Install: `pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"`
 - Use: `import dbis; net = dbis.load("dbisf-NAFNet-64"); out = net.restore(frames)`
 - Code: https://github.com/illaitar/deblurring-is-solved
-- Weights: https://huggingface.co/Illaitar/dbis
+- Weights: https://huggingface.co/Illaitar/dbis (dbis), https://huggingface.co/Illaitar/dbisf (dbisf)
 - All models: https://deblurring.io/download.html

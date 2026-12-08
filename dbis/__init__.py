@@ -5,8 +5,8 @@
     dbisf-<method>   our fast and light version: shorter run time and a smaller weight file, at most 0.05 dB below the
                      authors' mean PSNR on every test set of the benchmark
 
-The weight files are hosted on Hugging Face in one repository, dbis.HF_REPO = Illaitar/dbis, with one folder per model
-named as the model (its file, a JSON card, the model card and the terms of its source; dbis.path(name)): dbis.load
+The weight files are hosted on Hugging Face in two repositories (08.12), dbis-<method> in dbis.HF_REPO = Illaitar/dbis
+and dbisf-<method> in dbis.HF_REPO_FAST = Illaitar/dbisf (dbis.repo(name)), with one folder per model named as the model (its file, a JSON card, the model card and the terms of its source; dbis.path(name)): dbis.load
 fetches only the model's own file into WEIGHTS on first use and checks its sha256 (dbis.download), so no other model is
 downloaded. WEIGHTS is $DBIS_WEIGHTS if set, else weights/dbis/ of the repository
 checkout, else ~/.cache/dbis (the package installed with pip); $HF_ENDPOINT selects a mirror of Hugging Face. The files
@@ -38,8 +38,8 @@ _REPO = Path(__file__).resolve().parent.parent
 WEIGHTS = Path(os.environ.get("DBIS_WEIGHTS") or (_REPO / "weights" / "dbis" if (_REPO / "registry").is_dir()
                                                   else Path.home() / ".cache" / "dbis"))
 HF_OWNER = "Illaitar"
-HF_REPO = f"{HF_OWNER}/dbis"                                  # every weight file, one folder per model (tools/hf_upload_dbis.py)
-COLLECTION = "https://huggingface.co/collections/Illaitar/dbis-6b09930cbf629d8d89c027ba"   # former layout (27.11: a repository per model)
+HF_REPO = f"{HF_OWNER}/dbis"                                  # the dbis-<method> files, one folder per model (tools/hf_upload_dbis.py)
+HF_REPO_FAST = f"{HF_OWNER}/dbisf"                            # 08.12: the dbisf-<method> files, likewise
 ENDPOINT = os.environ.get("HF_ENDPOINT", "https://huggingface.co").rstrip("/")
 
 # the authors' checkpoints the models are made from
@@ -181,20 +181,20 @@ def build(name, device="meta"):
 
 
 def repo(name):
-    """The Hugging Face repository of a model's weight file: the same one for every model (dbis.HF_REPO); the model's
-    files are in its folder, dbis.path(name)."""
-    return HF_REPO
+    """The Hugging Face repository of a model's weight file (08.12): dbis.HF_REPO_FAST = Illaitar/dbisf for dbisf-<method>,
+    dbis.HF_REPO = Illaitar/dbis for every other model; the model's files are in its folder, dbis.path(name)."""
+    return HF_REPO_FAST if name.startswith("dbisf-") else HF_REPO
 
 
 def path(name):
     """The weight file of a model inside the repository: <model>/<file>, next to the model's JSON card, model card
-    and terms. hf_hub_download(dbis.HF_REPO, dbis.path(name)) fetches this file alone."""
+    and terms. hf_hub_download(dbis.repo(name), dbis.path(name)) fetches this file alone."""
     return f"{name}/{MODELS[name]['file']}"
 
 
 def url(name):
     """Where download() fetches a model's weight file from."""
-    return f"{ENDPOINT}/{HF_REPO}/resolve/main/{path(name)}"
+    return f"{ENDPOINT}/{repo(name)}/resolve/main/{path(name)}"
 
 
 def download(name, weights_dir=None):

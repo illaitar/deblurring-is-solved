@@ -3,7 +3,8 @@
     python tools/hf_upload_dbis.py WEIGHTS_DIR [MODEL ...] [--dry] [--private]
 
 WEIGHTS_DIR holds the files made by `python -m dbis.convert` (weights/dbis/ by default). Every model of dbis.MODELS
-with a recorded sha256 (all, or the MODELs named) goes to the folder <model>/ of dbis.HF_REPO = Illaitar/dbis: its
+with a recorded sha256 (all, or the MODELs named) goes to the folder <model>/ of its repository, dbis.repo(model) (08.12: Illaitar/dbis for dbis-<method>,
+Illaitar/dbisf for dbisf-<method>): its
 file, checked against the sha256, a JSON card (from dbis.MODELS and dbis.SOURCES), a model card README.md (the method,
 the file with its numbers from results/dbis/<source>.json or results/dbis/ports.json, how to load it), LICENSE.md and
 the license texts of hf/dbis/licenses/ of its source. The terms come from dbis.SOURCES (01.12): the "license" text of
@@ -13,7 +14,8 @@ repository's own README.md is the index of every model there (rebuilt from what 
 uploaded and what the repository already holds) and its LICENSE.md says that each folder carries its own terms. Files
 inside an uploaded model's folder that are not among its files are deleted in a commit of their own (the history keeps
 them); files outside the model folders (the loose files of 26.11 that older versions of the package fetch) are left.
-A model's file alone: hf_hub_download("Illaitar/dbis", "<model>/<file>") or `hf download Illaitar/dbis <model>/<file>`.
+A model's file alone: hf_hub_download(dbis.repo(model), "<model>/<file>"), e.g.
+`hf download Illaitar/dbisf dbisf-NAFNet-64/dbisf-NAFNet-64.wpk`.
 """
 import hashlib
 import json
@@ -26,9 +28,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
-from dbis import HF_REPO, MODELS, SOURCES, path  # noqa: E402
+from dbis import HF_REPO, HF_REPO_FAST, MODELS, SOURCES, path, repo, url  # noqa: E402
 
-HUB = f"https://huggingface.co/{HF_REPO}"
+
+def hub(x):
+    """The page of a repository, or of the repository that holds model x."""
+    return f"https://huggingface.co/{x if '/' in x else repo(x)}"
+
 
 PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"'
 CODE = "https://github.com/illaitar/deblurring-is-solved"
@@ -155,12 +161,12 @@ def card(name, size):
               + (f" (trained on {trained})" if trained else "") + f" by the conversion of [deblurring is solved]({CODE}) "
               f"([benchmark site]({SITE})); the authors' code: {src['code']}.", ""]
     if sib:
-        lines.append("The same checkpoint in other versions: " + ", ".join(f"[{x}]({HUB}/tree/main/{x})" for x in sib) + ". ")
-    lines += [f"Every model: [the index of {HF_REPO}]({HUB}).", "", f"The paper: [arXiv:{PAPER.rsplit('/', 1)[1]}]({PAPER}).", ""]
+        lines.append("The same checkpoint in other versions: " + ", ".join(f"[{x}]({hub(x)}/tree/main/{x})" for x in sib) + ". ")
+    lines += [f"Every model of this kind: [the index of {repo(name)}]({hub(name)}).", "", f"The paper: [arXiv:{PAPER.rsplit('/', 1)[1]}]({PAPER}).", ""]
     run = (f"python -m dbis.run {name} blurry_frames/ sharp_frames/   # a folder of frames (one clip) or a video file"
            if vid else f"python -m dbis.run {name} blurry.png sharp.png   # an image, a folder of frames or a video")
     lines += ["## Use", "", "```bash", PIP.replace("solved @", "solved[bsst] @") if source == "BSSTNet" else PIP, run,
-              f"hf download {HF_REPO} {path(name)}   # this file alone, without the package", "```", "",
+              f"hf download {repo(name)} {path(name)}   # this file alone, without the package", "```", "",
               "```python", "import dbis",
               f'net = dbis.load("{name}")   # fetches only this folder\'s file on first use and checks its sha256',
               "out = net.restore(frames)   # frames [T, 3, H, W], [B, T, 3, H, W] or [3, H, W]", "```", "", "## File", ""]
@@ -198,30 +204,41 @@ def card(name, size):
     return "\n".join(head + lines), "\n".join(tl), texts
 
 
-def index_card(rows):
-    """The repository's README.md: every model folder with its method, training set, file, size, GoPro PSNR and terms."""
+def index_card(rows, rp):
+    """The README.md of repository rp (08.12: Illaitar/dbis holds dbis-<method>, Illaitar/dbisf dbisf-<method>): every
+    model folder there with its method, training set, file, size, GoPro PSNR and terms."""
+    fast = rp == HF_REPO_FAST
+    other = HF_REPO if fast else HF_REPO_FAST
+    ex = "dbisf-NAFNet-64" if fast else "dbis-NAFNet-64"
+    ex_file = f"{ex}/{ex}." + ("wpk" if fast else "safetensors")
+    ex2 = "dbisf-Turtle" if fast else "dbis-Turtle"
+    ex2_file = f"{ex2}/{ex2}." + ("wpk" if fast else "safetensors")
     head = ["---", "license: other", "license_name: per-model-terms-of-the-authors", "license_link: LICENSE.md",
             "library_name: pytorch", "pipeline_tag: image-to-image",
             "tags:", "- deblurring", "- motion-deblurring", "- video-deblurring", "- image-restoration", "- dbis", "---", ""]
     nc = sum(r["nc"] for r in rows)
     none = sum(r["none"] for r in rows)
-    lines = ["# dbis: every weight file of deblurring is solved", "",
-             f"Plain-PyTorch re-implementations of published deblurring networks ([deblurring is solved]({CODE}), "
-             f"[benchmark site]({SITE})): `dbis-<method>` gives the authors' outputs, `dbisf-<method>` is our fast and "
-             "light version (at most 0.05 dB below the authors on every test set of the benchmark). One folder per "
-             "model, each with its weight file, a JSON card (sha256, source checkpoint and its md5, the network's "
-             "arguments), a model card and the terms of the checkpoint it is made from.", "",
+    title = ("# dbisf: the fast and light weight files of deblurring is solved" if fast else
+             "# dbis: the weight files of deblurring is solved that give the authors' outputs")
+    what = ("`dbisf-<method>`: our fast and light versions of published deblurring networks, with a shorter run time and a "
+            "smaller file, at most 0.05 dB below the authors' mean PSNR on every test set of the benchmark" if fast else
+            "`dbis-<method>`: plain-PyTorch re-implementations of published deblurring networks that give the authors' outputs")
+    lines = [title, "", f"{what} ([deblurring is solved]({CODE}), [benchmark site]({SITE})). One folder per model, each "
+             "with its weight file, a JSON card (sha256, source checkpoint and its md5, the network's arguments), a model "
+             "card and the terms of the checkpoint it is made from. "
+             + ("The versions that give the authors' outputs, `dbis-<method>`," if fast else
+                "The fast and light versions, `dbisf-<method>`,") + f" are in [{other}](https://huggingface.co/{other}).", "",
              f"**Terms differ per folder.** Of the {len(rows)} models, {nc} are for non-commercial use only and {none} "
              "come from repositories that state no license (their authors keep all rights; shared for research and "
              "evaluation only); the column Terms says which. Read the folder's `LICENSE.md` before you use a file.", "",
              f"The paper: [arXiv:{PAPER.rsplit('/', 1)[1]}]({PAPER}). Cite it as", "", "```bibtex", BIBTEX, "```", "",
              "## Download one model, not the repository", "", "```bash", PIP,
              "```", "", "```python", "import dbis",
-             'net = dbis.load("dbisf-NAFNet-64")   # fetches only dbisf-NAFNet-64/dbisf-NAFNet-64.wpk, checks its sha256',
+             f'net = dbis.load("{ex}")   # fetches only {ex_file}, checks its sha256',
              "", "from huggingface_hub import hf_hub_download   # or without the package",
-             f'f = hf_hub_download("{HF_REPO}", "dbisf-NAFNet-64/dbisf-NAFNet-64.wpk")', "```", "",
-             f"`hf download {HF_REPO} dbisf-Turtle/dbisf-Turtle.wpk` works from the shell; "
-             f"`hf download {HF_REPO} --include \"dbisf-Turtle/*\"` takes the whole folder.", "",
+             f'f = hf_hub_download("{rp}", "{ex_file}")', "```", "",
+             f"`hf download {rp} {ex2_file}` works from the shell; "
+             f"`hf download {rp} --include \"{ex2}/*\"` takes the whole folder.", "",
              "## Models", "", "| Model | Method | Trained on | File | Size | GoPro PSNR, dB | Terms of the source |",
              "|---|---|---|---|---:|---:|---|"]
     for r in rows:
@@ -232,12 +249,12 @@ def index_card(rows):
             lic = f"**non-commercial**: {r['lic']}"
         else:
             lic = r["lic"]
-        lines.append(f"| [{r['name']}]({HUB}/tree/main/{r['name']}) | {r['method']} | {r['trained_on'] or '–'} | "
+        lines.append(f"| [{r['name']}]({hub(rp)}/tree/main/{r['name']}) | {r['method']} | {r['trained_on'] or '–'} | "
                      f"`{r['file']}` | {r['bytes'] / 1e6:.0f} MB | {psnr} | {lic} |")
     lines += ["", "GoPro PSNR: the 1,111 GoPro test frames as the benchmark runs the method. Every folder keeps the terms "
               "of the checkpoint it is made from (its `LICENSE.md` and `licenses/`); cite the method's paper when you use "
-              "its weights. The loose files at the top level are the layout of 26.11, kept for older versions of the "
-              "package.", ""]
+              "its weights." + ("" if fast else " The folder `web/` holds NAFNet-64 as ONNX for the in-browser demo of the "
+              "site."), ""]
     terms_md = ["# Terms", "", "The weight files in this repository are made from the authors' released checkpoints (and "
                 "a few checkpoints the benchmark trained with the authors' code) and keep their terms. Each model folder "
                 "has its own `LICENSE.md` (the source checkpoint and its terms) and the license texts in `licenses/`; "
@@ -251,28 +268,28 @@ def index_card(rows):
     return "\n".join(head + lines), "\n".join(terms_md)
 
 
-def prune(api, keep, folders):
-    """Delete the files inside the given model folders that are not in keep (other paths are left), in one commit."""
+def prune(api, keep, folders, rp):
+    """Delete the files inside the given model folders of repository rp that are not in keep (other paths are left)."""
     import hf_push
     from huggingface_hub import CommitOperationDelete
-    have = hf_push._retry(f"list {HF_REPO}", lambda: api.list_repo_files(HF_REPO))
+    have = hf_push._retry(f"list {rp}", lambda: api.list_repo_files(rp))
     gone = [f for f in have if f.split("/", 1)[0] in folders and f not in keep]
     if gone:
         hf_push._retry("prune", lambda: api.create_commit(
-            HF_REPO, [CommitOperationDelete(path_in_repo=f) for f in gone],
+            rp, [CommitOperationDelete(path_in_repo=f) for f in gone],
             commit_message="files that are no longer part of their model's folder"))
     print(f"  {len(gone)} stale files deleted inside the model folders ({', '.join(gone) or 'none'})")
 
 
-def existing_rows(api, names):
-    """Index rows of model folders already in the repository and not uploaded now (read from their JSON cards)."""
+def existing_rows(api, names, rp):
+    """Index rows of model folders already in repository rp and not uploaded now (read from their JSON cards)."""
     import hf_push
     rows = []
-    have = hf_push._retry(f"list {HF_REPO}", lambda: api.list_repo_files(HF_REPO))
+    have = hf_push._retry(f"list {rp}", lambda: api.list_repo_files(rp))
     for f in have:
         top, _, rest = f.partition("/")
-        if top in MODELS and top not in names and rest == Path(MODELS[top]["file"]).stem + ".json":
-            c = json.loads(Path(hf_push._retry(f"card {f}", lambda f=f: api.hf_hub_download(HF_REPO, f))).read_text())
+        if top in MODELS and repo(top) == rp and top not in names and rest == Path(MODELS[top]["file"]).stem + ".json":
+            c = json.loads(Path(hf_push._retry(f"card {f}", lambda f=f: api.hf_hub_download(rp, f))).read_text())
             rows.append(row_of(top, c["bytes"]))
     return rows
 
@@ -290,38 +307,7 @@ args = sys.argv[1:]
 dry, private = "--dry" in args, "--private" in args
 pos = [a for a in args if not a.startswith("--")]
 wdir, only = Path(pos[0]), set(pos[1:])
-stage = Path(tempfile.mkdtemp(prefix="hf_dbis_", dir=wdir.parent))
-keep, rows, names = set(), [], set()
-for name, m in MODELS.items():
-    if not m["sha256"] or (only and name not in only):
-        continue
-    p = wdir / m["file"]
-    sha = sha256(p)
-    if sha != m["sha256"]:
-        sys.exit(f"{p}: sha256 {sha} differs from the recorded {m['sha256']}")
-    src = SOURCES[m["source"]]
-    c = {"model": name, "file": m["file"], "path": path(name), "bytes": p.stat().st_size, "sha256": sha,
-         "store": m["store"], "class": f"dbis.{src['arch']}.{m['cls']}", "args": m["args"],
-         "source": {k: v for k, v in src.items() if k != "arch"}, "load": f'import dbis; net = dbis.load("{name}")',
-         "code": CODE}
-    readme, terms_md, texts = card(name, p.stat().st_size)
-    ops = [(p, m["file"]), (json.dumps(c, indent=1, ensure_ascii=False).encode("utf-8"), Path(m["file"]).stem + ".json"),
-           (readme.encode("utf-8"), "README.md"), (terms_md.encode("utf-8"), "LICENSE.md")]
-    ops += [(LIC / t, "licenses/" + t) for t in texts]
-    for x, q in ops:
-        t = stage / name / q
-        t.parent.mkdir(parents=True, exist_ok=True)
-        keep.add(f"{name}/{q}")
-        if isinstance(x, bytes):
-            t.write_bytes(x)
-        else:
-            try:
-                t.hardlink_to(x)
-            except (OSError, AttributeError):
-                shutil.copy2(x, t)
-    names.add(name)
-    rows.append(row_of(name, p.stat().st_size))
-    print(f"{name}/: {len(ops)} files, {sum(len(x) if isinstance(x, bytes) else x.stat().st_size for x, _ in ops) / 2 ** 20:.0f} MiB")
+stage_root = Path(tempfile.mkdtemp(prefix="hf_dbis_", dir=wdir.parent))
 api = None
 if not dry:
     import huggingface_hub
@@ -330,19 +316,55 @@ if not dry:
     import hf_push
     huggingface_hub.set_client_factory(hf_push._client_factory)
     api = HfApi()
-    rows += existing_rows(api, names)
 order = list(MODELS)
-rows.sort(key=lambda r: order.index(r["name"]))
-index, root_terms = index_card(rows)
-(stage / "README.md").write_text(index, encoding="utf-8")
-(stage / "LICENSE.md").write_text(root_terms, encoding="utf-8")
-print(index)
-if dry:
-    print(f"dry run: staged in {stage}")
-    sys.exit(0)
-hf_push.push(stage, HF_REPO, "model", lfs=["*.wpk", "*/licenses/*.txt"],
-             message="one folder per model: weight file, cards and terms", private=private)
-prune(api, keep, names)
-for n in sorted(names):
-    print(f"{n}: https://huggingface.co/{HF_REPO}/resolve/main/{path(n)}")
-print(f"staged files left in {stage}")
+for rp in (HF_REPO, HF_REPO_FAST):          # 08.12: dbis-<method> -> Illaitar/dbis, dbisf-<method> -> Illaitar/dbisf
+    stage = stage_root / rp.split("/")[1]
+    stage.mkdir()
+    keep, rows, names = set(), [], set()
+    for name, m in MODELS.items():
+        if repo(name) != rp or not m["sha256"] or (only and name not in only):
+            continue
+        p = wdir / m["file"]
+        sha = sha256(p)
+        if sha != m["sha256"]:
+            sys.exit(f"{p}: sha256 {sha} differs from the recorded {m['sha256']}")
+        src = SOURCES[m["source"]]
+        c = {"model": name, "file": m["file"], "path": path(name), "bytes": p.stat().st_size, "sha256": sha,
+             "store": m["store"], "class": f"dbis.{src['arch']}.{m['cls']}", "args": m["args"],
+             "source": {k: v for k, v in src.items() if k != "arch"}, "load": f'import dbis; net = dbis.load("{name}")',
+             "code": CODE}
+        readme, terms_md, texts = card(name, p.stat().st_size)
+        ops = [(p, m["file"]), (json.dumps(c, indent=1, ensure_ascii=False).encode("utf-8"), Path(m["file"]).stem + ".json"),
+               (readme.encode("utf-8"), "README.md"), (terms_md.encode("utf-8"), "LICENSE.md")]
+        ops += [(LIC / t, "licenses/" + t) for t in texts]
+        for x, q in ops:
+            t = stage / name / q
+            t.parent.mkdir(parents=True, exist_ok=True)
+            keep.add(f"{name}/{q}")
+            if isinstance(x, bytes):
+                t.write_bytes(x)
+            else:
+                try:
+                    t.hardlink_to(x)
+                except (OSError, AttributeError):
+                    shutil.copy2(x, t)
+        names.add(name)
+        rows.append(row_of(name, p.stat().st_size))
+        print(f"{name}/: {len(ops)} files, {sum(len(x) if isinstance(x, bytes) else x.stat().st_size for x, _ in ops) / 2 ** 20:.0f} MiB")
+    if only and not names:
+        continue
+    if api is not None:
+        rows += existing_rows(api, names, rp)
+    rows.sort(key=lambda r: order.index(r["name"]))
+    index, root_terms = index_card(rows, rp)
+    (stage / "README.md").write_text(index, encoding="utf-8")
+    (stage / "LICENSE.md").write_text(root_terms, encoding="utf-8")
+    print(f"{rp}: {len(names)} models staged, {len(rows)} in its index")
+    if dry:
+        continue
+    hf_push.push(stage, rp, "model", lfs=["*.wpk", "*/licenses/*.txt"],
+                 message="one folder per model: weight file, cards and terms", private=private)
+    prune(api, keep, names, rp)
+    for n in sorted(names):
+        print(f"{n}: {url(n)}")
+print(f"staged files left in {stage_root}")

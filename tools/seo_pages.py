@@ -26,6 +26,7 @@ DOCS = ROOT / "docs"
 SITE = "https://deblurring.io/"
 CODE = "https://github.com/illaitar/deblurring-is-solved"
 HF = "https://huggingface.co/Illaitar/dbis"
+HFF = "https://huggingface.co/Illaitar/dbisf"   # 08.12: the dbisf files
 # 04.12: Search Console asks every Dataset for "license". Our scores live in the repository under its MIT LICENSE; a test
 # set gets the Creative Commons URL only when its own terms are CC BY 4.0 (no URL is invented for sets that state none)
 DATA_LICENSE = CODE + "/blob/main/LICENSE"
@@ -196,7 +197,7 @@ def page(path, title, desc, body, crumbs, jsonld=None):
 {body}
 </main>
 <footer><div class="wrap">deblurring is solved, by {" and ".join(AUTHORS)}. Numbers as of {TODAY}.
-<a href="https://arxiv.org/abs/2612.10878">Paper</a> · <a href="{CODE}">Code</a> · <a href="{HF}">Weights</a> · <a href="{up}leaderboard.csv">Every score (CSV)</a></div></footer>
+<a href="https://arxiv.org/abs/2612.10878">Paper</a> · <a href="{CODE}">Code</a> · <a href="{HF}">dbis weights</a> · <a href="{HFF}">dbisf weights</a> · <a href="{up}leaderboard.csv">Every score (CSV)</a></div></footer>
 </body></html>
 """
     out = DOCS / path
@@ -470,7 +471,7 @@ llms = [f"# deblurring is solved", "",
         "## Methods", ""] + [f"- [{u}]({SITE}methods/{USLUG[u]}.html)" for u in sorted(UNITS, key=str.lower)] + ["",
         "## Test sets", ""] + [f"- [{LBL[d]}]({SITE}datasets/{SSLUG[d]}.html)" for d in SETS] + ["",
         "## Package", "", f"- Install: `{PIP}`", "- Use: `import dbis; net = dbis.load(\"dbisf-NAFNet-64\"); out = net.restore(frames)`",
-        f"- Code: {CODE}", f"- Weights: {HF}", f"- All models: {SITE}download.html", ""]
+        f"- Code: {CODE}", f"- Weights: {HF} (dbis), {HFF} (dbisf)", f"- All models: {SITE}download.html", ""]
 (DOCS / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
 
 # ------------------------------------------------------------------------------------------------- head tags of the site

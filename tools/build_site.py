@@ -282,7 +282,13 @@ def _tag(name):
 FACTS["tag_dbis"], FACTS["tag_dbisf"] = _tag("dbis-plain-css.svg"), _tag("dbisf-plain-css.svg")
 FACTS["tag_dbis_big"], FACTS["tag_dbisf_big"] = _tag("dbis-css.svg"), _tag("dbisf-css.svg")
 DBIS_FILES = ["NAFNet-64.json", "BSSTNet.json", "DSTNetPlus-L.json", "Turtle.json"]      # results/dbis/<file>, each with a "site" block
-DBIS_URL = "https://huggingface.co/Illaitar/dbis/resolve/main/{model}/"   # one repository, a folder per model (dbis.url); None: "soon"
+class _DbisUrl:   # 08.12: two repositories, dbis-<method> in Illaitar/dbis and dbisf-<method> in Illaitar/dbisf (dbis.repo)
+    def format(self, model):     # the rule of dbis.repo (the package is not on the path yet at this point)
+        rp = "Illaitar/dbisf" if model.startswith("dbisf-") else "Illaitar/dbis"
+        return f"https://huggingface.co/{rp}/resolve/main/{model}/"
+
+
+DBIS_URL = _DbisUrl()   # the folder of a model on Hugging Face (dbis.url); None: "soon"
 # 27.11: the dbis package for pip (pyproject.toml): distribution DBIS_DIST, installed from DBIS_FROM (a PEP 508 direct
 # reference; "" once it is on PyPI), described as coming from DBIS_WHERE; its size in KB of code
 DBIS_DIST, DBIS_FROM, DBIS_WHERE = "deblurring-is-solved", " @ git+https://github.com/illaitar/deblurring-is-solved", "GitHub"
@@ -569,7 +575,7 @@ _tcount = {}
 for _src in _by_src:
     _k = _terms((_DBIS.SOURCES.get(_src) or {}).get("license"))[0]
     _tcount[_k] = _tcount.get(_k, 0) + 1
-_HF = f"https://huggingface.co/{_DBIS.HF_REPO}"
+_HF, _HFF = f"https://huggingface.co/{_DBIS.HF_REPO}", f"https://huggingface.co/{_DBIS.HF_REPO_FAST}"
 _GH = "https://github.com/illaitar/deblurring-is-solved"
 _PIP = f'pip install "{DBIS_DIST}{DBIS_FROM}"'
 FACTS["dbis_table"] = (
@@ -647,12 +653,13 @@ FACTS["dbis_table"] = (
     'out = net.restore(frames)            <span class="c"># an image, a clip or a video</span></pre></div>'
     '<div class="dl-btns"><button type="button" class="dl-btn pri" id="dl-copy">Copy</button>'
     f'<a class="dl-btn" href="{_GH}" target="_blank" rel="noopener">GitHub &nearr;</a>'
-    f'<a class="dl-btn" href="{_HF}" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>Hugging Face &nearr;</a></div></section>'
+    f'<a class="dl-btn" href="{_HF}" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>dbis &nearr;</a>'
+    f'<a class="dl-btn" href="{_HFF}" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>dbisf &nearr;</a></div></section>'
     '<section class="dl-card" id="dl-raw" aria-label="Raw weights"><span class="dl-k">Or by hand</span><h3>Raw weights</h3>'
-    '<p>Each model is a folder on Hugging Face: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON '
+    '<p>Each model is a folder on Hugging Face, the dbis versions in Illaitar/dbis and the dbisf versions in Illaitar/dbisf: its weight file (.safetensors for dbis, .wpk for dbisf, which the package unpacks), a JSON '
     'card and the terms of its source. The Download button of a row below lists its files.</p>'
     f'<div class="dl-btns"><a class="dl-btn" href="{_HF}/tree/main" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>'
-    f'Browse the {len(HOSTED)} models &nearr;</a><a class="dl-btn" href="leaderboard.csv">Every score (CSV)</a></div></section>'
+    f'Browse dbis &nearr;</a><a class="dl-btn" href="{_HFF}/tree/main" target="_blank" rel="noopener"><span class="dl-hf" aria-hidden="true">&#129303;</span>Browse dbisf &nearr;</a><a class="dl-btn" href="leaderboard.csv">Every score (CSV)</a></div></section>'
     '</div>'
     f'<p class="dbc-sum" id="dbc-top"><b>{len(HOSTED)} models</b> of <b>{len(_by_src)}</b> released checkpoints: <b>{_n_dbis} dbis</b> '
     f'({_nst.get("exact", 0)} give the authors\' outputs exactly, {_nst.get("close", 0)} within a small difference) and '

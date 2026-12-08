@@ -18,7 +18,7 @@ import dbis  # noqa: E402
 from terms_dbis import classify  # noqa: E402
 
 NUM = json.loads((ROOT / "results" / "dbis" / "ports.json").read_text(encoding="utf-8"))["models"]
-HF = f"https://huggingface.co/{dbis.HF_REPO}/tree/main"
+HF = None   # 08.12: per model, f"https://huggingface.co/{dbis.repo(n)}/tree/main"
 BEGIN, END = "<!-- ports:begin -->", "<!-- ports:end -->"
 
 
@@ -62,7 +62,7 @@ for n in sorted(names, key=lambda n: (dbis.SOURCES[dbis.MODELS[n]["source"]]["me
     psnr = f"{e['gopro_psnr']:.4f}" if e.get("gopro_psnr") is not None else "–"
     if e.get("gopro_delta_db") is not None:
         psnr += f" ({'−' if e['gopro_delta_db'] < 0 else '+'}{abs(e['gopro_delta_db']):.3f})"
-    rows.append(f"| [`{n}`]({HF}/{n}) | {src['method']} ({src['venue']}) | {src.get('trained_on') or '–'} | {size} | "
+    rows.append(f"| [`{n}`](https://huggingface.co/{dbis.repo(n)}/tree/main/{n}) | {src['method']} ({src['venue']}) | {src.get('trained_on') or '–'} | {size} | "
                 f"{psnr} | {ms(e.get('latency_ms'))} | {e.get('status') or '–'} | {terms(m)[0]} |")
 dbis_md = [BEGIN, "", "### Every ported method (01.12)", "",
            f"{len(names)} more models of {len(fams)} methods, ported from their authors' code by the mass port of "
