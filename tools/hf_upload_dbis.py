@@ -32,6 +32,8 @@ HUB = f"https://huggingface.co/{HF_REPO}"
 
 PIP = 'pip install "deblurring-is-solved @ git+https://github.com/illaitar/deblurring-is-solved"'
 CODE = "https://github.com/illaitar/deblurring-is-solved"
+PAPER = "https://arxiv.org/abs/2612.10878"          # 08.12: arXiv:2612.10878; Hugging Face links a card that names it to the paper page
+BIBTEX = '@misc{alutis2026deblurring,\n  title         = {Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible},\n  author        = {Alutis, Nikita and Chistov, Egor and Vatolin, Dmitriy},\n  year          = {2026},\n  eprint        = {2612.10878},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV},\n  url           = {https://arxiv.org/abs/2612.10878}\n}'
 SITE = "https://deblurring.io/"
 LIC = ROOT / "hf" / "dbis" / "licenses"
 # 01.12: the terms of a weight file come from dbis.SOURCES: the "license" of its source checkpoint (and of the further
@@ -154,7 +156,7 @@ def card(name, size):
               f"([benchmark site]({SITE})); the authors' code: {src['code']}.", ""]
     if sib:
         lines.append("The same checkpoint in other versions: " + ", ".join(f"[{x}]({HUB}/tree/main/{x})" for x in sib) + ". ")
-    lines += [f"Every model: [the index of {HF_REPO}]({HUB}).", ""]
+    lines += [f"Every model: [the index of {HF_REPO}]({HUB}).", "", f"The paper: [arXiv:{PAPER.rsplit('/', 1)[1]}]({PAPER}).", ""]
     run = (f"python -m dbis.run {name} blurry_frames/ sharp_frames/   # a folder of frames (one clip) or a video file"
            if vid else f"python -m dbis.run {name} blurry.png sharp.png   # an image, a folder of frames or a video")
     lines += ["## Use", "", "```bash", PIP.replace("solved @", "solved[bsst] @") if source == "BSSTNet" else PIP, run,
@@ -212,6 +214,7 @@ def index_card(rows):
              f"**Terms differ per folder.** Of the {len(rows)} models, {nc} are for non-commercial use only and {none} "
              "come from repositories that state no license (their authors keep all rights; shared for research and "
              "evaluation only); the column Terms says which. Read the folder's `LICENSE.md` before you use a file.", "",
+             f"The paper: [arXiv:{PAPER.rsplit('/', 1)[1]}]({PAPER}). Cite it as", "", "```bibtex", BIBTEX, "```", "",
              "## Download one model, not the repository", "", "```bash", PIP,
              "```", "", "```python", "import dbis",
              'net = dbis.load("dbisf-NAFNet-64")   # fetches only dbisf-NAFNet-64/dbisf-NAFNet-64.wpk, checks its sha256',

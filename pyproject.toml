@@ -29,6 +29,7 @@ bsst = ["torchvision"]          # BSSTNet's deformable convolutions
 
 [project.urls]
 Homepage = "https://deblurring.io/"
+Paper = "https://arxiv.org/abs/2612.10878"
 Source = "https://github.com/illaitar/deblurring-is-solved"
 Weights = "https://huggingface.co/Illaitar"
 Documentation = "https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md"

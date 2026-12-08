@@ -1286,5 +1286,10 @@
  "· {0} PSNR {1} dB": "· {0} PSNR {1} dB",
  "≈{0} GB of archives on several hosts, each in its own layout": "≈{0} GB архивов на нескольких хостингах, у каждого своя структура",
  "🤗 Hugging Face ↗": "🤗 Hugging Face ↗",
- "Try it": "Попробовать"
+ "Try it": "Попробовать",
+ "Paper": "Статья",
+ "Code": "Код",
+ "The paper on arXiv": "Статья на arXiv",
+ "The paper: <t0/>": "Статья: <t0/>",
+ "Cite the paper": "Сошлитесь на статью"
 }

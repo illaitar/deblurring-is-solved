@@ -225,6 +225,13 @@ FACTS["stars_html"] = (f'<a class="stars" href="https://github.com/{REPO}" targe
                        'fill="currentColor"/></svg><span data-stars>' + (f"{STARS:,}" if STARS is not None else "–") + '</span>'
                        '<span class="sr"> stars on GitHub</span></a>')
 
+# 08.12: the paper, arXiv:2612.10878, next to the authors' names and as BibTeX in Get started
+ARXIV_ID = "2612.10878"
+PAPER_URL = f"https://arxiv.org/abs/{ARXIV_ID}"
+FACTS["paper_html"] = (f'<a class="paper" href="{PAPER_URL}" target="_blank" rel="noopener" title="The paper on arXiv" '
+                       f'translate="no">arXiv:{ARXIV_ID}</a>')
+FACTS["bibtex"] = '@misc{alutis2026deblurring,\n  title         = {Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible},\n  author        = {Alutis, Nikita and Chistov, Egor and Vatolin, Dmitriy},\n  year          = {2026},\n  eprint        = {2612.10878},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV},\n  url           = {https://arxiv.org/abs/2612.10878}\n}'
+
 # ---------------------------------------------------------------- the mark
 # site/logo-inline.svg takes its colours from the page's CSS variables (it follows the theme button); __ID__ keeps the
 # filter ids of its two copies apart. site/logo.svg, logo-dark.svg (README) and favicon.svg are copied to docs/.

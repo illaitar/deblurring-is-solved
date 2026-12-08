@@ -338,7 +338,9 @@ PLAN = {   # page -> the sections it shows, in this order, and its own rules
     "index.html": (["hero", "doors"], ""),
     "benchmarks.html": (["sets", "protocol", "metrics"], BENCH_CSS),
     "visualizations.html": (["frames", "dbis", "data"], "#dbis > :not(#anatomy) { display: none; }"),
-    "download.html": (["dbis"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"),
+    # 08.12: the paper's BibTeX (the Cite step of Get started) at the end of Download
+    "download.html": (["dbis", "start"], "#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }"
+                      " #start > .sh { display: none; } #start .step:not(.cite) { display: none; } #start .steps { grid-template-columns: 1fr; }"),
     "history.html": (["history"], HISTORY.CSS),     # 03.12: its section is added to this page only
     "demo.html": (["demo"], DEMO.CSS),              # 05.12: likewise
 }

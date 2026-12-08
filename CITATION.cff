@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the paper below.
+title: deblurring is solved
+repository-code: https://github.com/illaitar/deblurring-is-solved
+url: https://deblurring.io/
+license: MIT
+authors:
+  - family-names: Alutis
+    given-names: Nikita
+  - family-names: Chistov
+    given-names: Egor
+  - family-names: Vatolin
+    given-names: Dmitriy
+preferred-citation:
+  type: article
+  title: "Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible"
+  authors:
+    - family-names: Alutis
+      given-names: Nikita
+    - family-names: Chistov
+      given-names: Egor
+    - family-names: Vatolin
+      given-names: Dmitriy
+  year: 2026
+  journal: arXiv preprint
+  identifiers:
+    - type: other
+      value: "arXiv:2612.10878"
+  url: "https://arxiv.org/abs/2612.10878"

@@ -1286,5 +1286,10 @@
  "· {0} PSNR {1} dB": "· {0} PSNR {1} dB",
  "≈{0} GB of archives on several hosts, each in its own layout": "複数のホストに置かれた≈{0} GBのアーカイブ（構成はそれぞれ異なる）",
  "🤗 Hugging Face ↗": "🤗 Hugging Face ↗",
- "Try it": "試してみる"
+ "Try it": "試してみる",
+ "Paper": "論文",
+ "Code": "コード",
+ "The paper on arXiv": "arXiv の論文",
+ "The paper: <t0/>": "論文：<t0/>",
+ "Cite the paper": "論文を引用"
 }

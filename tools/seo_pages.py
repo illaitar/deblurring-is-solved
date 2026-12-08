@@ -196,7 +196,7 @@ def page(path, title, desc, body, crumbs, jsonld=None):
 {body}
 </main>
 <footer><div class="wrap">deblurring is solved, by {" and ".join(AUTHORS)}. Numbers as of {TODAY}.
-<a href="{CODE}">Code</a> · <a href="{HF}">Weights</a> · <a href="{up}leaderboard.csv">Every score (CSV)</a></div></footer>
+<a href="https://arxiv.org/abs/2612.10878">Paper</a> · <a href="{CODE}">Code</a> · <a href="{HF}">Weights</a> · <a href="{up}leaderboard.csv">Every score (CSV)</a></div></footer>
 </body></html>
 """
     out = DOCS / path

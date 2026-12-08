@@ -23,6 +23,8 @@ out = net.restore(frames, tile=512, precision="fp16", out="uint8")
 enc = dbis.load_encoder("dbisf-NAFNet-64")   # the encoder alone: a list of feature maps
 ```
 
+The paper: [Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible](https://arxiv.org/abs/2612.10878) (arXiv:2612.10878).
+
 ## Models
 
 All are the authors' GoPro-trained checkpoints. PSNR: the 1,111 GoPro test frames; time: one A100, 1280x720, batch 1.
@@ -163,6 +165,20 @@ follows it (`--noise-every`, `--adapt-batch`), data echoing (`--echo`), frames h
 (`--reader ram|gpu`). What each does and what it measured: [DBIS.md](https://github.com/illaitar/deblurring-is-solved/blob/main/DBIS.md).
 
 Requires Python 3.9+ and PyTorch; numpy, safetensors, zstandard and pillow come with the package.
+
+## Citation
+
+```bibtex
+@misc{alutis2026deblurring,
+  title         = {Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible},
+  author        = {Alutis, Nikita and Chistov, Egor and Vatolin, Dmitriy},
+  year          = {2026},
+  eprint        = {2612.10878},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.10878}
+}
+```
 
 ## License
 

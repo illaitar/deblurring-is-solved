@@ -12,6 +12,7 @@
 <p align="center">Nikita Alutis &nbsp;&middot;&nbsp; Egor Chistov</p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.10878"><img src="https://img.shields.io/badge/arXiv-2612.10878-b31b1b?style=flat" alt="arXiv 2612.10878"></a>
   <a href="https://deblurring.io"><img src="https://img.shields.io/badge/website-deblurring.io-eb6834?style=flat" alt="Website: deblurring.io"></a>
   <a href="https://deblurring.io/benchmarks.html"><img src="https://img.shields.io/badge/leaderboard-8%20test%20sets%20%C2%B7%2010%20metrics-0d0e11?style=flat" alt="Leaderboard"></a>
   <a href="https://huggingface.co/Illaitar/dbis"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20weights-Illaitar%2Fdbis-ffd21e?style=flat" alt="Weights on Hugging Face"></a>
@@ -29,7 +30,7 @@
 <!-- progress:start (tools/build_site.py writes this block; edit the script, not the text) -->
 <p align="center"><a href="https://github.com/illaitar/deblurring-is-solved/stargazers"><img src="https://img.shields.io/github/stars/illaitar/deblurring-is-solved?style=flat&amp;label=stars" alt="GitHub stars"></a></p>
 
-<p align="center"><b>20,768 of 20,840 measurements done (100 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 295 variants, 8 test sets, 10 metrics, as of 2026-12-05</p>
+<p align="center"><b>20,768 of 20,840 measurements done (100 %)</b> &nbsp;&middot;&nbsp; one measurement = a method variant on a test set with a metric &nbsp;&middot;&nbsp; 105 methods, 295 variants, 8 test sets, 10 metrics, as of 2026-12-08</p>
 <!-- progress:end -->
 
 <p align="center">
@@ -44,6 +45,7 @@
 
 ## Updates
 
+- **2026-12-08** The paper is on arXiv: [Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible](https://arxiv.org/abs/2612.10878).
 - **2026-12-02** The site moves to **[deblurring.io](https://deblurring.io)**. Release
   [v0.4.1](https://github.com/illaitar/deblurring-is-solved/tree/v0.4.1): 374 models of 212 sources, 14 more fast dbisf
   versions. Every planned measurement is done (20,768 of 20,840; the rest is the latency of BlurKernelSpace, which
@@ -103,7 +105,7 @@ The interactive leaderboard, with all 8 test sets, filters, 10 metrics and the P
 
 <!-- generated:start (tools/build_site.py writes this block; edit the script, not the text) -->
 > [!NOTE]
-> Numbers as of 2026-12-05: 292 of 295 variants scored on all their sets (eight for image methods, four for video methods), 3 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://deblurring.io/).
+> Numbers as of 2026-12-08: 292 of 295 variants scored on all their sets (eight for image methods, four for video methods), 3 on some. GoPro-trained weights (other training sets are on the site), PSNR in dB (RealBlur: official ECC-aligned PSNR), sorted by PSNR. The full table is in [`docs/leaderboard.csv`](docs/leaderboard.csv) and on the [interactive leaderboard](https://deblurring.io/).
 
 ### GoPro
 
@@ -1196,6 +1198,22 @@ deblurring-is-solved/
   site/template.html           the page
   docs/                        the built site (GitHub Pages)
   tools/                       build_site, run, score, convert_weights, verify, ffv1 store
+```
+
+## Citation
+
+If you use the benchmark, the package or the weights, please cite the paper, [arXiv:2612.10878](https://arxiv.org/abs/2612.10878):
+
+```bibtex
+@misc{alutis2026deblurring,
+  title         = {Deblurring Is Solved: An Open Framework for Making Motion Deblurring Reproducible and Accessible},
+  author        = {Alutis, Nikita and Chistov, Egor and Vatolin, Dmitriy},
+  year          = {2026},
+  eprint        = {2612.10878},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.10878}
+}
 ```
 
 ## License

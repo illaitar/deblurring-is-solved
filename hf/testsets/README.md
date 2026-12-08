@@ -17,7 +17,7 @@ size_categories:
 The test pairs of four public deblurring test sets, exactly the frames the benchmark
 [deblurring is solved](https://deblurring.io/) scores, re-encoded without loss: per sequence
 one FFV1 file of blurry frames and one of sharp frames. The pixels are the original PNG pixels; every frame's CRC is
-listed and was checked after decoding.
+listed and was checked after decoding. The paper: [arXiv:2612.10878](https://arxiv.org/abs/2612.10878).
 
 | Folder | Test set | Pairs | Files of | Size here | PNG of these pairs | To get them from the authors |
 |---|---|---:|---|---:|---:|---|

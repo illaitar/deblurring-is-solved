@@ -108,7 +108,7 @@ main > #pairs { display: none; }
 main > #method { display: none; }
 main > #frames { display: none; }
 main > #dbis { order: 0; }
-main > #start { display: none; }
+main > #start { order: 1; }
 main > #history { display: none; }
 main > #demo { display: none; }
-#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; }
+#anatomy { display: none; } #dbis > pre.code { display: none; } #dbis > .sh { display: none; } #start > .sh { display: none; } #start .step:not(.cite) { display: none; } #start .steps { grid-template-columns: 1fr; }

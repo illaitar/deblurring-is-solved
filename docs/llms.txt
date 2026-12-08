@@ -2,7 +2,7 @@
 
 > A benchmark and a Python package for motion deblurring. 105 methods with released weights (295 checkpoints and variants) run with one protocol (whole frame, batch 1, every frame, 8-bit outputs, one A100) on 8 test sets: GoPro, REDS, BSD, DVD, RealBlur-J, RealBlur-R, GS-Blur and MIORe, scored with 10 metrics. The package deblurring-is-solved (import dbis) loads every model in plain PyTorch, with faster dbisf versions.
 
-Numbers as of 2026-12-05. By Nikita Alutis and Egor Chistov.
+Numbers as of 2026-12-08. By Nikita Alutis and Egor Chistov.
 
 ## Short answers
 
